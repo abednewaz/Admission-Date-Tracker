@@ -248,5 +248,15 @@ window.ADMISSION_NOTICES = [
     "summary": "BSc in Textile Engineering Undergraduate Admission L1-T1 2026-27 Circular BSc in Textile Engineering Undergraduate Admission L1-T1 2026-27 Circular November 19, 2026 Result of Affiliated Colleges: Level-3 Term-1 Exam-2025 November 25, 2026 IPE Dept. Project Work, Industrial Attachment, Comprehensive Viva of BSc in Textile Engineering L-4 T-2 November 25, 2026 Invitation for International Quantum Olympiad (IQO)-2026 November 25, 2026 Re-Admission Notice of MBA in Textiles Program 10th Batch 2nd Semester November 25, 2026 অধিভুক্ত কলেজসমূহের ১৯/১১/২০২৬ তারিখের স্থগিতকৃত পরীক্ষার নতুন সময়সূচি November 24, 2026 Entry Form Notice of MBA in Textiles Program 8th, 9th, 10th Batch November 22, 2026 Entry Form Notice of B.Sc. in Textile Engineering (ID: 22010201025) Fabric Dept. November 22, 2026 BSc in Textile Engineering Undergraduate Admission L1-T1 2026-27 Circular November 19, 2026 Result of MSc in Textile Engineering Dated: 18/11/2026 November 19, 2026 Mid-Term Examination Schedule-2026 of Intake-3, 5 PGD in Textile Industry Management November 19, 2026 Latest Updates Result of Affiliated Colleges: Level-3 Term-1 Exam-2025 November 25, 2026 IPE Dept. Project Work, Industrial Attachment",
     "notify": true,
     "generatedBy": "official-notice-monitor"
+  },
+  {
+    "university": "Bangladesh University of Professionals (BUP)",
+    "title": "Admission Advertisement (Session: 2026–2027)",
+    "date": "",
+    "url": "https://admission.bup.edu.bd/Admission/AdmssionCircular.aspx",
+    "source": "Bangladesh University of Professionals (BUP) official source",
+    "summary": "Admission Advertisement (Session: 2026–2027) Admission Advertisement (Session: 2026–2027) Home FAQ Admission Advertisement (Session: 2026–2027) How To Apply MPhil/PhD Programs Home FAQ Admission Advertisement (Session: 2026–2027) How To Apply MPhil/PhD Programs",
+    "notify": true,
+    "generatedBy": "official-notice-monitor"
   }
 ];
