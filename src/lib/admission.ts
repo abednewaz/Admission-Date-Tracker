@@ -490,6 +490,9 @@ export function requirementNeedsOfficialCheck(
     'official web site - just admission',
     'skip to content',
     'contact_phone',
+    '4360 ঠিকানাঃ',
+    'foreign students',
+    'international students',
     'report panel',
     'notifications auto updates',
     'graduate admission requirements',
@@ -518,5 +521,8 @@ export function requirementNeedsOfficialCheck(
   ];
   if (bad.some((x) => normalized.includes(x))) return true;
   if (text.length > 1400) return true;
+  const unit = String(e.unit || '').toLowerCase();
+  const unitMatch = normalized.match(/\\b([abcd])\\s+unit\\b/i);
+  if (unitMatch && !unit.includes(`${unitMatch[1]} unit`)) return true;
   return false;
 }
