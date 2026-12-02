@@ -8,7 +8,7 @@
     "dev": "tsx watch server.ts",
     "build": "vite build",
     "start": "node server.ts",
-    "lint": "tsc --noEmit && node --check api/board-result.js api/push-broadcast.js api/push-daily.js api/push-subscribe.js api/reviews.js",
+    "lint": "tsc --noEmit && node --check api/board-result.js api/push-broadcast.js api/push-daily.js api/push-subscribe.js api/push-exam-reminders.js api/reviews.js",
     "test": "vitest run"
   },
   "dependencies": {
