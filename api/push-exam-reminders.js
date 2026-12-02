@@ -111,6 +111,7 @@ export default async function handler(req, res) {
     let sent = 0;
     let removed = 0;
     let skipped = 0;
+    let failed = 0;
 
     for (const row of subscriptions) {
       const stored = row.subscription || {};
@@ -167,6 +168,9 @@ export default async function handler(req, res) {
             removed++;
             expired = true;
             break;
+          } else {
+            failed++;
+            console.error('Exam reminder delivery failed', status, error?.message || error);
           }
         }
       }
@@ -189,7 +193,7 @@ export default async function handler(req, res) {
       }
     }
 
-    return json(res, 200, { ok: true, subscribers: subscriptions.length, sent, removed, skipped });
+    return json(res, 200, { ok: true, subscribers: subscriptions.length, sent, removed, skipped, failed });
   } catch (error) {
     console.error('Exam reminder push failed', error);
     return json(res, 500, { error: 'Exam reminder push failed' });
