@@ -8,6 +8,7 @@ import {
   normalizeExams,
   formatExamDate,
   parseDateUTC,
+  requirementNeedsOfficialCheck,
 } from '../admission';
 import { estimatePcmRank, getPcmCutoffs, getPcmVerdict, PCM_CAP, PCM_FLOOR } from '../ranking';
 import type { ExamRecord, SystemStatus } from '../../types';
@@ -99,6 +100,22 @@ describe('admission date and filtering utilities', () => {
     const countdown = getLiveCountdown(exam, afterFirstDayStart);
     expect(countdown.state).toBe('active');
     expect(countdown.text).toBe('Exam in progress');
+  });
+
+  it('flags postgraduate scrape text and requirements copied from another unit', () => {
+    const aUnit = { ...SAMPLE_EXAMS[0], unit: 'A Unit (Science)' };
+    expect(requirementNeedsOfficialCheck(aUnit, {
+      eligible: true,
+      text: 'Graduate Program Requirements — MSc and MBA eligibility.',
+    })).toBe(true);
+    expect(requirementNeedsOfficialCheck(aUnit, {
+      eligible: true,
+      text: 'D Unit applicants need a combined GPA of 6.00.',
+    })).toBe(true);
+    expect(requirementNeedsOfficialCheck(aUnit, {
+      eligible: true,
+      text: 'Applicants need a combined SSC and HSC GPA of 8.00.',
+    })).toBe(false);
   });
 
   it('computes application status from deadline and verified signals', () => {
