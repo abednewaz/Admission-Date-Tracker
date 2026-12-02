@@ -168,6 +168,16 @@ describe('admission date and filtering utilities', () => {
     };
     expect(isCourtSuspendedRecord(SAMPLE_EXAMS[0], active)).toBe(true);
     expect(isCourtSuspendedRecord(SAMPLE_EXAMS[1], active)).toBe(false); // Private university unaffected
+    const multiDay = { ...SAMPLE_EXAMS[0], examDate: '2026-12-31 to 2027-01-02' };
+    const throughDate = {
+      ...active,
+      courtAdmissionSuspension: {
+        ...active.courtAdmissionSuspension!,
+        effectiveFrom: '2026-12-31',
+        through: '2026-12-31',
+      },
+    };
+    expect(isCourtSuspendedRecord(multiDay, throughDate)).toBe(true);
     const normalized = normalizeExams(SAMPLE_EXAMS, active);
     expect(normalized[0].courtSuspended).toBe(true);
     expect(normalized[0].examDate).toBeNull();
