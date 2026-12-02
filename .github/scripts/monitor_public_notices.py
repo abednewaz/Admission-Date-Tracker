@@ -55,7 +55,7 @@ EXCLUDE_NON_UNDERGRAD = re.compile(
     r"post\s*graduate|postgraduate|phd|\bm\.?\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)\b|"
     r"\bms\b|\bma\b|\bmds\b|\bmss\b|\bmba\b|\bemba\b|masters?|master of (?:science|education|pharmacy|arts|social science)|"
     r"মাস্টার\s+অব|মাস্টার্স|এম\.?\s*এড|এম\.?\s*এসসি|এম\.?\s*এস|এম\.?\s*এ(?:\s|$)|এমডিএস|এম\.?\s*ডিএস|এম\.?\s*ফিল|এম\.?\s*ফার্ম|এমফিল|এম\.ফিল|পিএইচডি|স্নাতকোত্তর|"
-    r"scholarship|tender|procurement|recruitment|নিয়োগ|নিয়োগ|"
+    r"scholarship|tender|procurement|recruitment|প্রকল্প\s+প্রস্তাব|প্রস্তাব\s+আহ্বান|ইউজিসি|দরপত্র|টেন্ডার|নিয়োগ|নিয়োগ|"
     r"job circular|course registration|convocation|sports|seminar|workshop|staff|teacher",
     re.I,
 )
