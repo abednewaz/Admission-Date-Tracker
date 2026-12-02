@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowDownRight,
+  Bell,
   Bookmark,
   BookmarkCheck,
   CalendarClock,
@@ -8,6 +10,7 @@ import {
   LayoutGrid,
   List,
   Search,
+  Wrench,
   X,
 } from 'lucide-react';
 import { HelpersStrip } from '../components/HelpersStrip';
@@ -34,9 +37,12 @@ export function HomePage() {
   const {
     exams,
     systemStatus,
+    appearance,
+    language,
     nowMs,
     isMarked,
     toggleMarked,
+    navigate,
     query,
     setQuery,
     statusFilter,
@@ -99,64 +105,174 @@ export function HomePage() {
   const hasMore = !isFiltering && !showAllRows && filteredExams.length > INITIAL_VISIBLE_LIMIT;
 
   const nextExamMarked = nextExam ? isMarked(nextExam.universityName) : false;
-
   const filterKey = `${statusFilter}-${typeFilter}-${categoryFilter}-${viewMode}`;
 
-  return (
-    <div className="space-y-6">
-      {/* Hero Next Upcoming Exam Card */}
-      {nextExam && (
-        <section
-          aria-label={t.nextExamTitle}
-          className="theme-surface relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-7 shadow-[var(--shadow-card)]"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full opacity-25 blur-3xl"
-            style={{ background: 'linear-gradient(135deg, var(--pri), var(--accent))' }}
-          />
+  const scrollToCatalog = () => {
+    document.getElementById('exams-catalog')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div className="flex items-start gap-4 min-w-0">
-              <UniversityLogo exam={nextExam} size="lg" />
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
-                  <CalendarClock className="h-3.5 w-3.5 shrink-0" />
-                  <span>{t.nextExamTitle}</span>
+  return (
+    <div className="space-y-8">
+      {/* Editorial Website Hero Banner with Campus Artwork & Next Exam Spotlight */}
+      <section
+        aria-label="Admission Tracker overview"
+        className="theme-surface relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]"
+      >
+        {/* Full-bleed responsive campus artwork backdrop */}
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+          <img
+            src={appearance === 'dark' ? '/assets/banner-dark.webp' : '/assets/banner-light.webp'}
+            alt=""
+            className="h-full w-full object-cover object-center opacity-35 dark:opacity-45 transition-opacity duration-500 scale-105"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(105deg, var(--surface) 18%, color-mix(in oklch, var(--surface) 78%, transparent) 62%, color-mix(in oklch, var(--bg) 82%, transparent) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-28"
+            style={{
+              background: 'linear-gradient(to top, var(--surface), transparent)',
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          {/* Left Column: Editorial Headline, Value Proposition, Website Actions, Stats */}
+          <div className="lg:col-span-7 space-y-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
+                {language === 'bn'
+                  ? 'বাংলাদেশ স্নাতক ভর্তি · ২০২৬–২৭ শিক্ষাবর্ষ'
+                  : 'Bangladesh Undergraduate Admissions · 2026–27'}
+              </p>
+              <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)] leading-[1.15]">
+                {language === 'bn'
+                  ? 'সব বিশ্ববিদ্যালয়ের পরীক্ষার তারিখ, যোগ্যতা ও নোটিশ এক ওয়েবসাইটে।'
+                  : 'Every University Exam Date, Requirement & Circular in One Place.'}
+              </h1>
+              <p className="mt-3 text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed">
+                {t.tagline}
+              </p>
+            </div>
+
+            {/* Website CTAs */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={scrollToCatalog}
+                className="h-11 px-5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold inline-flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
+              >
+                <span>{t.browseExams}</span>
+                <ArrowDownRight className="h-4 w-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate('/notices')}
+                className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <Bell className="h-4 w-4 text-[var(--accent)]" />
+                <span>{t.navNotices}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate('/tools')}
+                className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <Wrench className="h-4 w-4 text-[var(--pri)]" />
+                <span>{t.navTools}</span>
+              </button>
+            </div>
+
+            {/* Unboxed Clean Metric Strip */}
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-2 border-t border-[var(--border)]/70">
+              <div>
+                <span className="font-mono text-xl font-extrabold text-[var(--text)] tabular-nums">
+                  {stats.upcomingCount}
+                </span>
+                <span className="ml-1.5 text-xs font-semibold text-[var(--muted)]">
+                  {t.upcomingExamsStat}
+                </span>
+              </div>
+              <div>
+                <span className="font-mono text-xl font-extrabold text-[var(--text)] tabular-nums">
+                  {stats.universitiesCount}
+                </span>
+                <span className="ml-1.5 text-xs font-semibold text-[var(--muted)]">
+                  {t.universitiesStat}
+                </span>
+              </div>
+              <div>
+                <span className="font-mono text-xl font-extrabold text-[var(--text)] tabular-nums">
+                  {stats.datedCount}
+                </span>
+                <span className="ml-1.5 text-xs font-semibold text-[var(--muted)]">
+                  {t.withExamDateStat}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Next Exam Spotlight Card */}
+          {nextExam && (
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-5 shadow-lg space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                    <CalendarClock className="h-3.5 w-3.5" />
+                    <span>{t.nextExamTitle}</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setHeroModalExam(nextExam)}
+                    className="text-xs font-bold text-[var(--pri)] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                  >
+                    <span>Details</span>
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
+
                 <button
                   type="button"
                   onClick={() => setHeroModalExam(nextExam)}
-                  className="text-left group cursor-pointer focus:outline-none"
+                  className="w-full text-left flex items-start gap-3.5 group cursor-pointer focus:outline-none"
                 >
-                  <h1 className="mt-1 text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text)] group-hover:text-[var(--pri)] transition-colors">
-                    {nextExam.universityName}
-                  </h1>
+                  <UniversityLogo exam={nextExam} size="lg" />
+                  <div className="min-w-0">
+                    <h2 className="text-base sm:text-lg font-extrabold text-[var(--text)] group-hover:text-[var(--pri)] transition-colors leading-snug">
+                      {nextExam.universityName}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
+                      {nextExam.unit}
+                    </p>
+                  </div>
                 </button>
-                <p className="text-sm text-[var(--muted)] mt-0.5">
-                  {nextExam.unit} · {fieldValue(nextExam, 'examDate')}
-                  {nextExam.examTime && nextExam.examTime !== 'Not published yet'
-                    ? ` · ${nextExam.examTime}`
-                    : ''}
-                </p>
-              </div>
-            </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-end xl:items-center gap-3.5 shrink-0">
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/80 px-4 py-2.5 text-left sm:text-right">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-                  Countdown
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/80 px-4 py-3 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                      {fieldValue(nextExam, 'examDate')}
+                    </div>
+                    <div className="text-xs text-[var(--muted)] mt-0.5">
+                      {nextExam.examTime && nextExam.examTime !== 'Not published yet'
+                        ? nextExam.examTime
+                        : 'Time TBA'}
+                    </div>
+                  </div>
+                  <div className="font-mono text-lg sm:text-xl font-extrabold text-[var(--pri)] tabular-nums text-right">
+                    {nextCountdown.text}
+                  </div>
                 </div>
-                <div className="font-mono text-xl sm:text-2xl font-bold text-[var(--pri)] tabular-nums mt-0.5">
-                  {nextCountdown.text}
-                </div>
-              </div>
 
-              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => toggleMarked(nextExam.universityName)}
-                  className={`h-11 px-4 rounded-xl text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer ${
+                  className={`w-full h-10 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     nextExamMarked
                       ? 'bg-[var(--pri-soft)] text-[var(--pri)] border border-[var(--pri)]/40'
                       : 'bg-[var(--pri)] text-[var(--pri-fg)] hover:opacity-90'
@@ -169,81 +285,55 @@ export function HomePage() {
                   )}
                   <span>{nextExamMarked ? t.inCalendar : t.addToCalendar}</span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => setHeroModalExam(nextExam)}
-                  aria-label="Open exam details"
-                  className="h-11 w-11 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
               </div>
-            </div>
-          </div>
-
-          {/* Court Status Banner — rendered ONLY when active === true */}
-          {court?.active === true && (
-            <div className="relative mt-5 rounded-2xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="h-4 w-4 text-[var(--warn)] shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-bold text-[var(--warn)]">{t.courtNoticeTitle}: </span>
-                  <span>{court.label}</span>
-                  {court.appealStatus && (
-                    <span className="block text-xs text-[var(--muted)] mt-0.5">
-                      {court.appealStatus}
-                    </span>
-                  )}
-                </div>
-              </div>
-              {courtSourceHref && (
-                <a
-                  href={courtSourceHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 text-xs font-bold text-[var(--warn)] hover:underline"
-                >
-                  {t.courtNoticeAction} →
-                </a>
-              )}
             </div>
           )}
-        </section>
-      )}
+        </div>
 
-      {/* Non-intrusive Inline Helper + Install + Notification Strip */}
+        {/* Court Status Banner — rendered ONLY when active === true */}
+        {court?.active === true && (
+          <div className="relative z-10 mx-6 sm:mx-8 lg:mx-10 mb-6 rounded-2xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle className="h-4 w-4 text-[var(--warn)] shrink-0 mt-0.5" />
+              <div>
+                <span className="font-bold text-[var(--warn)]">{t.courtNoticeTitle}: </span>
+                <span>{court.label}</span>
+                {court.appealStatus && (
+                  <span className="block text-xs text-[var(--muted)] mt-0.5">
+                    {court.appealStatus}
+                  </span>
+                )}
+              </div>
+            </div>
+            {courtSourceHref && (
+              <a
+                href={courtSourceHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 text-xs font-bold text-[var(--warn)] hover:underline"
+              >
+                {t.courtNoticeAction} →
+              </a>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Subtle Non-Intrusive Helper Strip */}
       <HelpersStrip />
 
-      {/* Overview Stats + Filter Controls */}
-      <section aria-label="Search and filter exams" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          {/* Unboxed clean overview stats */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <div>
-              <span className="font-mono text-lg sm:text-xl font-extrabold text-[var(--text)] tabular-nums">
-                {stats.upcomingCount}
-              </span>
-              <span className="ml-1.5 text-xs font-medium text-[var(--muted)]">
-                {t.upcomingExamsStat}
-              </span>
-            </div>
-            <div>
-              <span className="font-mono text-lg sm:text-xl font-extrabold text-[var(--text)] tabular-nums">
-                {stats.universitiesCount}
-              </span>
-              <span className="ml-1.5 text-xs font-medium text-[var(--muted)]">
-                {t.universitiesStat}
-              </span>
-            </div>
-            <div>
-              <span className="font-mono text-lg sm:text-xl font-extrabold text-[var(--text)] tabular-nums">
-                {stats.datedCount}
-              </span>
-              <span className="ml-1.5 text-xs font-medium text-[var(--muted)]">
-                {t.withExamDateStat}
-              </span>
-            </div>
+      {/* Universities Schedule & Search Directory */}
+      <section id="exams-catalog" aria-labelledby="catalog-heading" className="space-y-4 scroll-mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="catalog-heading" className="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text)]">
+              {language === 'bn' ? 'বিশ্ববিদ্যালয় ভর্তি পরীক্ষার তালিকা' : 'Admission Exam Directory'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
+              {language === 'bn'
+                ? 'তারিখ, স্থান, বিভাগভিত্তিক যোগ্যতা ও শেয়ার লিংক দেখতে যেকোনো কার্ডে ক্লিক করুন।'
+                : 'Click any university card to view dates, location, applicant requirements, and shareable links.'}
+            </p>
           </div>
 
           {/* Grid / List View Toggle */}
@@ -376,10 +466,8 @@ export function HomePage() {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* University Cards Grid / List */}
-      <section aria-label="Universities list">
+        {/* University Cards Grid / List */}
         {displayedExams.length === 0 ? (
           <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface)]/50 p-10 text-center space-y-3">
             <p className="text-sm font-semibold text-[var(--muted)]">
@@ -404,9 +492,7 @@ export function HomePage() {
           <div
             key={filterKey}
             className={`animate-settle grid gap-3 sm:gap-4 ${
-              viewMode === 'grid'
-                ? 'grid-cols-2 lg:grid-cols-3'
-                : 'grid-cols-1'
+              viewMode === 'grid' ? 'grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'
             }`}
           >
             {displayedExams.map((exam, idx) => (

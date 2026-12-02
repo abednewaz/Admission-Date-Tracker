@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, BellOff, Download, Sparkles, X } from 'lucide-react';
+import { Bell, Download, Sparkles, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { enablePushNotifications, isPushSupported } from '../lib/push';
@@ -43,117 +43,82 @@ export function HelpersStrip() {
     setNotifBusy(false);
   };
 
-  const showPushCard = isPushSupported() && notifPermission !== 'granted';
-  const showInstallCard = canInstall;
+  const showPush = isPushSupported() && notifPermission === 'default';
+  const showInstall = canInstall;
 
-  if (guideDismissed && !showInstallCard && !showPushCard) {
+  if (guideDismissed && !showInstall && !showPush) {
     return null;
   }
 
   return (
-    <section aria-label="Quick helpers" className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-      {/* Combined non-intrusive Guide & Update Card */}
-      {!guideDismissed && (
-        <div
-          className={`theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 flex items-start justify-between gap-3 ${
-            showInstallCard || showPushCard ? 'lg:col-span-6' : 'lg:col-span-12'
-          }`}
-        >
-          <div className="flex items-start gap-3 min-w-0">
-            <span className="h-9 w-9 shrink-0 rounded-xl bg-[var(--pri-soft)] text-[var(--pri)] flex items-center justify-center">
-              <Sparkles className="h-4 w-4" />
-            </span>
-            <div className="min-w-0">
-              <h2 className="text-sm font-bold text-[var(--text)]">{t.helperTitle}</h2>
-              <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5 leading-relaxed">
-                {t.helperBody}
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={dismissHelper}
-            className="shrink-0 h-9 px-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--pri-soft)] text-xs font-bold text-[var(--text)] hover:text-[var(--pri)] transition-colors cursor-pointer"
-          >
-            {t.dismiss}
-          </button>
+    <section
+      aria-label="Site tips and alerts"
+      className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
+    >
+      {/* Combined non-intrusive Guide & Update strip */}
+      {!guideDismissed ? (
+        <div className="flex items-start sm:items-center gap-2.5 min-w-0 flex-1">
+          <Sparkles className="h-4 w-4 text-[var(--pri)] shrink-0 mt-0.5 sm:mt-0" />
+          <p className="text-xs sm:text-sm text-[var(--muted)] leading-snug">
+            <strong className="font-bold text-[var(--text)]">{t.helperTitle}: </strong>
+            {t.helperBody}
+          </p>
+        </div>
+      ) : (
+        <div className="text-xs sm:text-sm text-[var(--muted)]">
+          {showPush ? t.notifBody : t.installBody}
         </div>
       )}
 
-      {/* PWA Install Prompt */}
-      {showInstallCard && (
-        <div
-          className={`theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 flex items-center justify-between gap-3 ${
-            guideDismissed && !showPushCard ? 'lg:col-span-12' : guideDismissed ? 'lg:col-span-6' : 'lg:col-span-3'
-          }`}
-        >
-          <div className="flex items-start gap-3 min-w-0">
-            <span className="h-9 w-9 shrink-0 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center">
-              <Download className="h-4 w-4" />
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-[var(--text)]">{t.installTitle}</h3>
-              <p className="text-xs text-[var(--muted)] mt-0.5 line-clamp-2">
-                {isIOS && !hasNativePrompt ? t.installIOS : t.installBody}
-              </p>
-            </div>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            {hasNativePrompt && (
+      {/* Quiet inline actions */}
+      <div className="flex flex-wrap items-center gap-2 shrink-0">
+        {showPush && (
+          <button
+            type="button"
+            disabled={notifBusy}
+            onClick={() => void handleEnableNotifications()}
+            className="h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--pri)] text-xs font-bold text-[var(--text)] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
+          >
+            <Bell className="h-3.5 w-3.5 text-[var(--pri)]" />
+            <span>{notifBusy ? '…' : t.enableNotif}</span>
+          </button>
+        )}
+
+        {showInstall && (
+          <div className="flex items-center gap-1">
+            {hasNativePrompt ? (
               <button
                 type="button"
                 onClick={() => void promptInstall()}
-                className="h-9 px-3 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                className="h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-xs font-bold text-[var(--text)] flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                {t.installAction}
+                <Download className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <span>{t.installAction}</span>
               </button>
-            )}
+            ) : isIOS ? (
+              <span className="text-xs text-[var(--muted)] px-2">{t.installIOS}</span>
+            ) : null}
             <button
               type="button"
               onClick={dismissInstall}
               aria-label={t.dismiss}
-              className="h-9 w-9 flex items-center justify-center rounded-xl text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="h-8 w-8 flex items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Push Notification Prompt */}
-      {showPushCard && (
-        <div
-          className={`theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 flex items-center justify-between gap-3 ${
-            guideDismissed && !showInstallCard
-              ? 'lg:col-span-12'
-              : guideDismissed || !showInstallCard
-                ? 'lg:col-span-6'
-                : 'lg:col-span-3'
-          }`}
-        >
-          <div className="flex items-start gap-3 min-w-0">
-            <span className="h-9 w-9 shrink-0 rounded-xl bg-[var(--pri-soft)] text-[var(--pri)] flex items-center justify-center">
-              {notifPermission === 'denied' ? <BellOff className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
-            </span>
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-[var(--text)]">{t.notifTitle}</h3>
-              <p className="text-xs text-[var(--muted)] mt-0.5 line-clamp-2">{t.notifBody}</p>
-            </div>
-          </div>
-          {notifPermission === 'denied' ? (
-            <span className="shrink-0 text-xs font-semibold text-[var(--warn)]">{t.notifBlocked}</span>
-          ) : (
-            <button
-              type="button"
-              disabled={notifBusy}
-              onClick={() => void handleEnableNotifications()}
-              className="shrink-0 h-9 px-3 rounded-xl bg-[var(--pri-soft)] text-[var(--pri)] hover:bg-[var(--pri)] hover:text-[var(--pri-fg)] text-xs font-bold transition-colors cursor-pointer disabled:opacity-60 flex items-center gap-1.5"
-            >
-              <span>{notifBusy ? '…' : t.enableNotif}</span>
-            </button>
-          )}
-        </div>
-      )}
+        {!guideDismissed && (
+          <button
+            type="button"
+            onClick={dismissHelper}
+            className="h-9 px-3 rounded-xl bg-[var(--surface-2)] hover:bg-[var(--pri-soft)] text-xs font-bold text-[var(--text)] hover:text-[var(--pri)] transition-colors cursor-pointer"
+          >
+            {t.dismiss}
+          </button>
+        )}
+      </div>
     </section>
   );
 }

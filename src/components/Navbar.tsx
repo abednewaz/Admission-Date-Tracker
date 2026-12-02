@@ -44,26 +44,30 @@ export function Navbar() {
     };
   }, []);
 
-  const navItems: { path: AppRoute; label: string; count?: number }[] = [
+  const navItems: { path: AppRoute; label: string; count?: number; lgOnly?: boolean }[] = [
     { path: '/', label: t.navExams },
     { path: '/calendar', label: t.navCalendar, count: marked.length > 0 ? marked.length : undefined },
     { path: '/notices', label: t.navNotices },
     { path: '/tools', label: t.navTools },
+    { path: '/about', label: t.footerAbout, lgOnly: true },
   ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl theme-surface">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        {/* Left: Brand Identity */}
-        <button
-          type="button"
-          onClick={() => navigate('/')}
-          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer group focus:outline-none"
+        {/* Left: Website Brand */}
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate('/');
+          }}
+          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 group focus:outline-none"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xs group-hover:border-[var(--pri)] transition-colors">
             <img
               src={appearance === 'dark' ? '/icon.svg' : '/icon-light.svg'}
-              alt="Admission Tracker icon"
+              alt="Admission Tracker"
               className="h-6 w-6 object-contain"
             />
           </span>
@@ -72,22 +76,25 @@ export function Navbar() {
               {t.brand}
             </span>
             <span className="hidden sm:block text-[11px] font-medium text-[var(--muted)] mt-0.5">
-              Bangladesh
+              admissiontracker.site
             </span>
           </span>
-        </button>
+        </a>
 
-        {/* Center: Primary Navigation (Desktop) */}
+        {/* Center: Primary Website Menu (Desktop) */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 whitespace-nowrap shrink-0">
           {navItems.map((item) => {
             const active = route === item.path;
             return (
-              <button
+              <a
                 key={item.path}
-                type="button"
-                onClick={() => navigate(item.path)}
+                href={item.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(item.path);
+                }}
                 aria-current={active ? 'page' : undefined}
-                className={`relative px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                className={`${item.lgOnly ? 'hidden lg:flex' : 'flex'} relative px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap shrink-0 items-center gap-1.5 ${
                   active
                     ? 'bg-[var(--pri-soft)] text-[var(--pri)]'
                     : 'text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
@@ -99,7 +106,7 @@ export function Navbar() {
                     {item.count}
                   </span>
                 )}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -110,7 +117,7 @@ export function Navbar() {
             type="button"
             onClick={toggleLanguage}
             aria-label="Switch language"
-            className="h-10 min-w-[44px] px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
+            className="h-9 min-w-[44px] px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
           >
             {language === 'en' ? 'বাংলা' : 'EN'}
           </button>
@@ -120,7 +127,7 @@ export function Navbar() {
             onClick={toggleAppearance}
             aria-label={appearance === 'dark' ? t.lightMode : t.darkMode}
             title={appearance === 'dark' ? t.lightMode : t.darkMode}
-            className="h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
+            className="h-9 w-9 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
           >
             {appearance === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -132,7 +139,7 @@ export function Navbar() {
               aria-label={t.themeLabel}
               aria-expanded={paletteOpen}
               title={t.themeLabel}
-              className="h-10 w-10 sm:w-auto sm:px-3 flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
+              className="h-9 w-9 sm:w-auto sm:px-3 flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
             >
               <Palette className="h-4 w-4 text-[var(--pri)]" />
               <span className="hidden lg:inline text-xs font-semibold">{t.themes[colorTheme]}</span>
