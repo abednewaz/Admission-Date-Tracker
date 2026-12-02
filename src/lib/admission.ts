@@ -86,7 +86,7 @@ export function todayBD(now: Date = new Date()): string {
 
 export function parseDateUTC(s: string | null | undefined): Date | null {
   if (!s || s === 'Not published yet' || s === 'Better check Yourself') return null;
-  const match = String(s).match(/^(\\d{4}-\\d{2}-\\d{2})(?:\\s+to\\s+\\d{4}-\\d{2}-\\d{2})?$/i);
+  const match = String(s).match(/^(\d{4}-\d{2}-\d{2})(?:\s+to\s+\d{4}-\d{2}-\d{2})?$/i);
   if (!match) return null;
   const [year, month, day] = match[1].split('-').map(Number);
   const dt = new Date(Date.UTC(year, month - 1, day));
@@ -113,7 +113,7 @@ export function formatExamDate(s: string | null | undefined): string {
       timeZone: 'UTC',
     });
   };
-  const range = String(s).match(/^(\\d{4}-\\d{2}-\\d{2})\\s+to\\s+(\\d{4}-\\d{2}-\\d{2})$/i);
+  const range = String(s).match(/^(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
   if (range) return `${formatOne(range[1])} – ${formatOne(range[2])}`;
   return formatOne(String(s));
 }
