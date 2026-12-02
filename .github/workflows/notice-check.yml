@@ -43,6 +43,9 @@ jobs:
       - name: Re-check Supreme Court / High Court status
         run: python .github/scripts/check_admission_dates.py --mode court
 
+      - name: Sync React app snapshot from monitored data
+        run: node scripts/sync-snapshot.cjs
+
       - name: Notify subscribers about newly detected notices
         run: |
           python - <<'PY'
@@ -119,13 +122,13 @@ jobs:
 
       - name: Commit detected notice updates
         run: |
-          if git diff --quiet -- notices.js system-status.js; then
+          if git diff --quiet -- notices.js system-status.js src/data/snapshot.json public/data/snapshot.json; then
             echo "No notice-feed or court-status changes detected."
             exit 0
           fi
           git config user.name "Admission Date Tracker Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notices.js system-status.js notice-state.json
+          git add notices.js system-status.js notice-state.json src/data/snapshot.json public/data/snapshot.json
           git commit -m "Auto-update admission notices and court status"
           git fetch origin main
           git rebase origin/main
