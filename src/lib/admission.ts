@@ -133,7 +133,10 @@ export function getCountdownStatus(
   }
   const days = daysBetween(todayStr, examDate);
   if (days === null) return { s: 'unk', l: 'Not published yet', d: null };
-  if (days < 0) return { s: 'fin', l: 'Exam finished', d: days };
+  const range = String(examDate).match(/^\\d{4}-\\d{2}-\\d{2}\\s+to\\s+(\\d{4}-\\d{2}-\\d{2})$/i);
+  const endDays = range ? daysBetween(todayStr, range[1]) : days;
+  if (endDays !== null && endDays < 0) return { s: 'fin', l: 'Exam finished', d: endDays };
+  if (days < 0 && endDays !== null && endDays >= 0) return { s: 'tod', l: 'Exam in progress', d: 0 };
   if (days === 0) return { s: 'tod', l: 'Today', d: 0 };
   if (days === 1) return { s: 'tom', l: 'Tomorrow', d: 1 };
   return { s: 'up', l: `${days} days left`, d: days };
