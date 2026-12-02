@@ -1,10 +1,34 @@
 {
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=20"
   },
+  "scripts": {
+    "dev": "tsx watch server.ts",
+    "build": "vite build",
+    "start": "node server.ts",
+    "lint": "tsc --noEmit && node --check api/board-result.js api/push-broadcast.js api/push-daily.js api/push-subscribe.js api/reviews.js",
+    "test": "vitest run"
+  },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "express": "^5.3.0",
     "jose": "^6.2.18",
+    "lucide-react": "^1.86.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
     "web-push": "^3.6.7"
   }
 }

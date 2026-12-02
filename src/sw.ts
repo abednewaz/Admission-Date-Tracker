@@ -1,0 +1,153 @@
+export {};
+
+interface ManifestEntry {
+  url: string;
+  revision: string | null;
+}
+
+interface SWExtendableEvent extends Event {
+  waitUntil(f: Promise<unknown>): void;
+}
+
+interface SWFetchEvent extends SWExtendableEvent {
+  request: Request;
+  respondWith(r: Promise<Response> | Response): void;
+}
+
+interface SWPushEvent extends SWExtendableEvent {
+  data?: {
+    json(): unknown;
+  } | null;
+}
+
+interface SWNotificationEvent extends SWExtendableEvent {
+  notification: Notification;
+}
+
+interface SWClient {
+  focus?: () => Promise<SWClient>;
+}
+
+interface SWScope {
+  skipWaiting(): Promise<void>;
+  clients: {
+    claim(): Promise<void>;
+    matchAll(options?: { type?: string; includeUncontrolled?: boolean }): Promise<SWClient[]>;
+    openWindow?(url: string): Promise<SWClient | null>;
+  };
+  registration: ServiceWorkerRegistration;
+  addEventListener(type: 'install' | 'activate', listener: (event: SWExtendableEvent) => void): void;
+  addEventListener(type: 'fetch', listener: (event: SWFetchEvent) => void): void;
+  addEventListener(type: 'push', listener: (event: SWPushEvent) => void): void;
+  addEventListener(type: 'notificationclick', listener: (event: SWNotificationEvent) => void): void;
+}
+
+declare global {
+  interface Window {
+    __WB_MANIFEST?: Array<ManifestEntry | string>;
+  }
+}
+
+const sw = self as unknown as SWScope;
+
+const CACHE_NAME = 'adt-sw-v2';
+const PRECACHE_URLS = (self.__WB_MANIFEST || []).map((entry) =>
+  typeof entry === 'string' ? entry : entry.url
+);
+
+sw.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => sw.skipWaiting())
+  );
+});
+
+sw.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      )
+      .then(() => sw.clients.claim())
+  );
+});
+
+sw.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Never intercept or cache Vite dev-server modules / HMR client
+  if (
+    url.pathname.startsWith('/@') ||
+    url.pathname.startsWith('/src/') ||
+    url.pathname.startsWith('/node_modules/') ||
+    url.pathname === '/dev-sw.js'
+  ) {
+    return;
+  }
+
+  // Network-first for live API data and HTML navigation
+  if (url.pathname.startsWith('/api/') || event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === 'navigate') {
+          const root = await caches.match('/index.html');
+          if (root) return root;
+        }
+        return Response.error();
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return res;
+      });
+    })
+  );
+});
+
+sw.addEventListener('push', (event) => {
+  let data: { title?: string; body?: string; url?: string; tag?: string } = {};
+  try {
+    data = event.data ? (event.data.json() as typeof data) : {};
+  } catch {
+    data = {};
+  }
+  const title = data.title || 'Admission Tracker';
+  const options: NotificationOptions = {
+    body: data.body || 'A new admission notice is available.',
+    icon: '/icon-192.png',
+    badge: '/icon-192.png',
+    tag: data.tag || 'admission-notice',
+    data: { url: data.url || '/' },
+  };
+  event.waitUntil(sw.registration.showNotification(title, options));
+});
+
+sw.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const targetUrl = (event.notification.data as { url?: string } | undefined)?.url || '/';
+  event.waitUntil(
+    sw.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.focus) return client.focus();
+      }
+      if (sw.clients.openWindow) return sw.clients.openWindow(targetUrl);
+      return undefined;
+    })
+  );
+});

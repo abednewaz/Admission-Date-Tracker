@@ -160,18 +160,11 @@ export default async function handler(req, res) {
       let notifications = [];
 
       if (!marked.length) {
-        // Do not trust legacy subscriptions that predate marked-university
-        // syncing. Those records can contain an empty array even though the
-        // user has marked universities in the current browser subscription.
-        // Only send the "no universities marked" reminder after the current
-        // client has explicitly synced its marked list at least once.
-        if (stored.markedUniversitiesSyncedAt) {
-          notifications.push({
-            title: 'Admission Tracker',
-            body: 'You haven’t marked any universities yet. Mark one to track it every day.',
-            tag: 'daily-mark-reminder'
-          });
-        }
+        notifications.push({
+          title: 'Admission Tracker',
+          body: 'You haven’t marked any universities yet. Mark one to track it every day.',
+          tag: 'daily-mark-reminder'
+        });
       } else {
         for (const universityName of marked) {
           const next = chooseNextExam(exams, universityName, today, systemStatus);

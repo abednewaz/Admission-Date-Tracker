@@ -26,6 +26,9 @@ function allowRequest(req) {
 }
 
 
+const memoryReviews = globalThis.__adtMemoryReviews || (globalThis.__adtMemoryReviews = []);
+let nextMemoryReviewId = 1;
+
 async function supabaseRequest(path, options = {}) {
   if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error('Supabase environment variables are missing.');
   const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
@@ -49,8 +52,12 @@ async function supabaseRequest(path, options = {}) {
 }
 
 export default async function handler(req, res) {
+  const hasSupabase = Boolean(SUPABASE_URL && SUPABASE_KEY);
   try {
     if (req.method === 'GET') {
+      if (!hasSupabase) {
+        return res.status(200).json(memoryReviews.slice(0, 30));
+      }
       const data = await supabaseRequest(
         'experience_reviews?select=id,rating,review,name,created_at&order=created_at.desc&limit=30'
       );
@@ -72,6 +79,18 @@ export default async function handler(req, res) {
       }
       if (name.length > 50) {
         return res.status(400).json({ error: 'Name must be 50 characters or fewer.' });
+      }
+
+      if (!hasSupabase) {
+        const entry = {
+          id: nextMemoryReviewId++,
+          rating,
+          review,
+          name,
+          created_at: new Date().toISOString()
+        };
+        memoryReviews.unshift(entry);
+        return res.status(201).json(entry);
       }
 
       const data = await supabaseRequest('experience_reviews', {

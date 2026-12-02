@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   ADMISSION TRACKER — OKLCH THEME SYSTEM
+   4 Colour Themes: aurora (default violet & cyan), sunset, emerald, ocean
+   2 Appearance Modes: Dark (default via .dark on <html>) & Light (:root)
+   ============================================================================ */
+
+:root,
+:root[data-theme="aurora"] {
+  --bg: oklch(0.975 0.008 275);
+  --surface: oklch(0.996 0.004 275);
+  --surface-2: oklch(0.945 0.015 275);
+  --border: oklch(0.885 0.018 275);
+  --text: oklch(0.195 0.028 275);
+  --muted: oklch(0.47 0.026 275);
+
+  --pri: oklch(0.54 0.22 286);
+  --pri-fg: oklch(0.985 0.005 286);
+  --pri-soft: oklch(0.935 0.045 286);
+
+  --accent: oklch(0.62 0.165 204);
+  --accent-fg: oklch(0.985 0.005 204);
+  --accent-soft: oklch(0.93 0.04 204);
+
+  --good: oklch(0.56 0.16 155);
+  --good-soft: oklch(0.93 0.045 155);
+  --warn: oklch(0.66 0.16 68);
+  --warn-soft: oklch(0.945 0.045 75);
+  --danger: oklch(0.58 0.21 24);
+  --danger-soft: oklch(0.945 0.04 24);
+
+  --mesh-1: oklch(0.76 0.16 286 / 0.16);
+  --mesh-2: oklch(0.78 0.14 204 / 0.15);
+  --shadow-card: 0 10px 30px -12px oklch(0.25 0.06 280 / 0.12);
+}
+
+:root.dark,
+:root.dark[data-theme="aurora"] {
+  --bg: oklch(0.145 0.024 278);
+  --surface: oklch(0.192 0.028 278);
+  --surface-2: oklch(0.242 0.032 278);
+  --border: oklch(0.31 0.035 278);
+  --text: oklch(0.955 0.01 278);
+  --muted: oklch(0.72 0.025 278);
+
+  --pri: oklch(0.70 0.20 288);
+  --pri-fg: oklch(0.14 0.03 288);
+  --pri-soft: oklch(0.28 0.075 288);
+
+  --accent: oklch(0.77 0.145 202);
+  --accent-fg: oklch(0.14 0.03 202);
+  --accent-soft: oklch(0.28 0.06 202);
+
+  --good: oklch(0.74 0.16 156);
+  --good-soft: oklch(0.27 0.06 156);
+  --warn: oklch(0.79 0.15 74);
+  --warn-soft: oklch(0.29 0.06 74);
+  --danger: oklch(0.71 0.19 25);
+  --danger-soft: oklch(0.28 0.07 25);
+
+  --mesh-1: oklch(0.58 0.24 288 / 0.20);
+  --mesh-2: oklch(0.66 0.17 202 / 0.17);
+  --shadow-card: 0 18px 40px -16px oklch(0.05 0.02 278 / 0.65);
+}
+
+:root[data-theme="sunset"] {
+  --bg: oklch(0.978 0.01 35);
+  --surface: oklch(0.996 0.004 35);
+  --surface-2: oklch(0.946 0.018 35);
+  --border: oklch(0.885 0.022 35);
+  --text: oklch(0.205 0.03 28);
+  --muted: oklch(0.48 0.028 28);
+
+  --pri: oklch(0.58 0.22 25);
+  --pri-fg: oklch(0.985 0.005 25);
+  --pri-soft: oklch(0.935 0.05 25);
+
+  --accent: oklch(0.65 0.19 58);
+  --accent-fg: oklch(0.16 0.03 58);
+  --accent-soft: oklch(0.94 0.045 58);
+
+  --mesh-1: oklch(0.76 0.18 22 / 0.16);
+  --mesh-2: oklch(0.80 0.16 62 / 0.16);
+}
+
+:root.dark[data-theme="sunset"] {
+  --bg: oklch(0.148 0.024 22);
+  --surface: oklch(0.194 0.028 22);
+  --surface-2: oklch(0.245 0.032 24);
+  --border: oklch(0.32 0.036 26);
+  --text: oklch(0.96 0.01 35);
+  --muted: oklch(0.73 0.028 32);
+
+  --pri: oklch(0.71 0.20 26);
+  --pri-fg: oklch(0.15 0.03 26);
+  --pri-soft: oklch(0.29 0.08 26);
+
+  --accent: oklch(0.78 0.165 66);
+  --accent-fg: oklch(0.16 0.03 66);
+  --accent-soft: oklch(0.29 0.07 66);
+
+  --mesh-1: oklch(0.60 0.22 24 / 0.21);
+  --mesh-2: oklch(0.68 0.17 64 / 0.16);
+}
+
+:root[data-theme="emerald"] {
+  --bg: oklch(0.976 0.01 162);
+  --surface: oklch(0.996 0.004 162);
+  --surface-2: oklch(0.942 0.018 162);
+  --border: oklch(0.88 0.022 162);
+  --text: oklch(0.195 0.028 166);
+  --muted: oklch(0.46 0.026 166);
+
+  --pri: oklch(0.52 0.17 160);
+  --pri-fg: oklch(0.985 0.005 160);
+  --pri-soft: oklch(0.93 0.045 160);
+
+  --accent: oklch(0.58 0.14 195);
+  --accent-fg: oklch(0.985 0.005 195);
+  --accent-soft: oklch(0.93 0.04 195);
+
+  --mesh-1: oklch(0.74 0.15 160 / 0.16);
+  --mesh-2: oklch(0.77 0.12 195 / 0.15);
+}
+
+:root.dark[data-theme="emerald"] {
+  --bg: oklch(0.145 0.022 168);
+  --surface: oklch(0.192 0.026 168);
+  --surface-2: oklch(0.242 0.03 168);
+  --border: oklch(0.315 0.032 168);
+  --text: oklch(0.955 0.01 165);
+  --muted: oklch(0.72 0.025 165);
+
+  --pri: oklch(0.74 0.17 160);
+  --pri-fg: oklch(0.14 0.03 160);
+  --pri-soft: oklch(0.27 0.065 160);
+
+  --accent: oklch(0.76 0.13 196);
+  --accent-fg: oklch(0.14 0.03 196);
+  --accent-soft: oklch(0.27 0.055 196);
+
+  --mesh-1: oklch(0.60 0.18 160 / 0.20);
+  --mesh-2: oklch(0.64 0.14 196 / 0.16);
+}
+
+:root[data-theme="ocean"] {
+  --bg: oklch(0.976 0.01 236);
+  --surface: oklch(0.996 0.004 236);
+  --surface-2: oklch(0.942 0.018 236);
+  --border: oklch(0.88 0.022 236);
+  --text: oklch(0.195 0.03 240);
+  --muted: oklch(0.46 0.028 240);
+
+  --pri: oklch(0.52 0.19 248);
+  --pri-fg: oklch(0.985 0.005 248);
+  --pri-soft: oklch(0.93 0.045 248);
+
+  --accent: oklch(0.62 0.15 206);
+  --accent-fg: oklch(0.985 0.005 206);
+  --accent-soft: oklch(0.93 0.04 206);
+
+  --mesh-1: oklch(0.74 0.17 248 / 0.16);
+  --mesh-2: oklch(0.78 0.14 206 / 0.15);
+}
+
+:root.dark[data-theme="ocean"] {
+  --bg: oklch(0.145 0.026 244);
+  --surface: oklch(0.192 0.03 244);
+  --surface-2: oklch(0.242 0.034 244);
+  --border: oklch(0.315 0.038 244);
+  --text: oklch(0.955 0.01 240);
+  --muted: oklch(0.72 0.026 240);
+
+  --pri: oklch(0.72 0.18 248);
+  --pri-fg: oklch(0.14 0.03 248);
+  --pri-soft: oklch(0.28 0.07 248);
+
+  --accent: oklch(0.78 0.14 204);
+  --accent-fg: oklch(0.14 0.03 204);
+  --accent-soft: oklch(0.28 0.06 204);
+
+  --mesh-1: oklch(0.60 0.21 248 / 0.21);
+  --mesh-2: oklch(0.66 0.16 204 / 0.17);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    background-image:
+      radial-gradient(64rem 42rem at 8% -8%, var(--mesh-1), transparent 62%),
+      radial-gradient(56rem 38rem at 92% -4%, var(--mesh-2), transparent 60%);
+    background-attachment: fixed;
+    transition:
+      background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Cross-fade transitions across theme & mode switches */
+.theme-surface {
+  transition:
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth accordion expand/collapse using CSS Grid rows */
+.expand-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.expand-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.expand-panel > div {
+  overflow: hidden;
+}
+
+/* Scroll-reveal entrance for cards */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Filter/grid transition */
+@keyframes cardSettle {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-settle {
+  animation: cardSettle 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal {
+  animation: modalRise 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Safe area padding for iOS/Android bottom nav */
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.25rem);
+}
+
+/* Respect device reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal-card {
+    opacity: 1;
+    transform: none;
+  }
+}

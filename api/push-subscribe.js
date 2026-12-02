@@ -33,10 +33,11 @@ function json(res, status, body) {
   res.status(status).json(body);
 }
 
+const memorySubscriptions = globalThis.__adtMemorySubscriptions || (globalThis.__adtMemorySubscriptions = new Map());
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
   if (!allowRequest(req)) return json(res, 429, { error: 'Too many subscription requests. Please try again later.' });
-  if (!SUPABASE_URL || !SUPABASE_KEY) return json(res, 500, { error: 'Supabase environment variables are missing' });
 
   try {
     const subscription = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -47,7 +48,12 @@ export default async function handler(req, res) {
     const markedUniversities = Array.isArray(subscription.markedUniversities)
       ? subscription.markedUniversities.filter((x) => typeof x === 'string').slice(0, 100)
       : [];
-    const storedSubscription = { ...subscription, markedUniversities, markedUniversitiesSyncedAt: new Date().toISOString(), isAppInstalled: subscription.isAppInstalled === true };
+    const storedSubscription = { ...subscription, markedUniversities, isAppInstalled: subscription.isAppInstalled === true };
+
+    if (!SUPABASE_URL || !SUPABASE_KEY) {
+      memorySubscriptions.set(subscription.endpoint, storedSubscription);
+      return json(res, 200, { ok: true, mode: 'memory' });
+    }
 
     const response = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/push_subscriptions', {
       method: 'POST',
