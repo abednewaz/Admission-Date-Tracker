@@ -133,7 +133,7 @@ export function getCountdownStatus(
   }
   const days = daysBetween(todayStr, examDate);
   if (days === null) return { s: 'unk', l: 'Not published yet', d: null };
-  const range = String(examDate).match(/^\\d{4}-\\d{2}-\\d{2}\\s+to\\s+(\\d{4}-\\d{2}-\\d{2})$/i);
+  const range = String(examDate).match(/^\d{4}-\d{2}-\d{2}\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
   const endDays = range ? daysBetween(todayStr, range[1]) : days;
   if (endDays !== null && endDays < 0) return { s: 'fin', l: 'Exam finished', d: endDays };
   if (days < 0 && endDays !== null && endDays >= 0) return { s: 'tod', l: 'Exam in progress', d: 0 };
@@ -529,7 +529,7 @@ export function requirementNeedsOfficialCheck(
   if (bad.some((x) => normalized.includes(x))) return true;
   if (text.length > 1400) return true;
   const unit = String(e.unit || '').toLowerCase();
-  const unitMatch = normalized.match(/\\b([abcd])\\s+unit\\b/i);
+  const unitMatch = normalized.match(/\b([abcd])\s+unit\b/i);
   if (unitMatch && !unit.includes(`${unitMatch[1]} unit`)) return true;
   return false;
 }
