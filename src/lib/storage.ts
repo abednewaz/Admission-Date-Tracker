@@ -5,6 +5,7 @@ export const STORAGE_KEYS = {
   colorTheme: 'adt_color_theme_v1',
   markedUniversities: 'adt_marked_universities_v1',
   manualSeen: 'adt_manual_seen_v1',
+  websiteTourSeen: 'adt_website_tour_seen_v2',
   updateNoticeSeen: 'adt_app_update_notice_v1_20261128',
   installDismissed: 'adt_install_dismissed_v3',
   language: 'adt_language_v3',

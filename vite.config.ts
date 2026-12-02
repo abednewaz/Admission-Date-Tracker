@@ -19,7 +19,6 @@ export default defineConfig({
         'favicon.svg',
         'apple-touch-icon.png',
         'icon.svg',
-        'icon-light.svg',
         'icon-192.png',
         'icon-512.png',
         'Abed_Newaz_Profile.png',

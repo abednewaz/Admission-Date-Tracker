@@ -145,7 +145,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [tourOpen, setTourOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return parseRoute(window.location.pathname) === '/' && readStorage(STORAGE_KEYS.manualSeen) !== '1';
+    const isHome = parseRoute(window.location.pathname) === '/';
+    const hasShared = Boolean(new URLSearchParams(window.location.search).get('share'));
+    return isHome && !hasShared && readStorage(STORAGE_KEYS.websiteTourSeen) !== '1';
   });
 
   const initialFilters = useMemo(() => readFiltersFromUrl(), []);
@@ -268,12 +270,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const startTour = useCallback(() => {
     if (route !== '/') {
       navigate('/');
+      window.setTimeout(() => setTourOpen(true), 160);
+    } else {
+      setTourOpen(true);
     }
-    window.setTimeout(() => setTourOpen(true), 120);
   }, [route, navigate]);
 
   const closeTour = useCallback(() => {
     setTourOpen(false);
+    writeStorage(STORAGE_KEYS.websiteTourSeen, '1');
     writeStorage(STORAGE_KEYS.manualSeen, '1');
     writeStorage(STORAGE_KEYS.updateNoticeSeen, '1');
   }, []);

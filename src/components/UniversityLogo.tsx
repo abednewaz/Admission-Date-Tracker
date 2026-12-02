@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getInitials, resolveUniversityLogo } from '../lib/logos';
 import type { ExamRecord } from '../types';
 
@@ -17,6 +17,10 @@ export function UniversityLogo({ exam, size = 'md' }: UniversityLogoProps) {
   const [failed, setFailed] = useState(false);
   const logoSrc = resolveUniversityLogo(exam);
   const initials = getInitials(exam.universityName || '', exam.universityShortName);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [logoSrc]);
 
   if (!logoSrc || failed) {
     return (

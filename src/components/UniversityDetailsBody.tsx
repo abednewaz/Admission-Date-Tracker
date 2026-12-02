@@ -15,6 +15,7 @@ import {
   fieldValue,
   formatExamDate,
   getApplicationStatus,
+  getCountdownStatus,
   getLiveCountdown,
   requirementNeedsOfficialCheck,
 } from '../lib/admission';
@@ -44,6 +45,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
 
   const marked = isMarked(exam.universityName);
   const appStatus = getApplicationStatus(exam);
+  const cd = getCountdownStatus(exam.examDate);
   const live = getLiveCountdown(exam, nowMs);
   const gapWarning = gapWarnings.get(exam.id);
   const officialHref = safeHttpUrl(exam.officialUrl);
@@ -151,9 +153,13 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
             <CalendarClock className="h-3.5 w-3.5 text-[var(--pri)] shrink-0" />
             <span>{fieldValue(exam, 'examDate')}</span>
           </dd>
-          {live.state === 'active' && (
+          {marked && live.state === 'active' ? (
             <dd className="mt-0.5 font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
               {live.text}
+            </dd>
+          ) : (
+            <dd className="mt-0.5 text-xs font-semibold text-[var(--muted)]">
+              {cd.l}
             </dd>
           )}
         </div>

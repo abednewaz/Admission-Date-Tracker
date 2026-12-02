@@ -218,6 +218,7 @@ export function Navbar() {
           {/* Mobile Responsive Website Menu Button */}
           <button
             type="button"
+            data-tour="mobile-menu"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Toggle website menu"
             aria-expanded={mobileMenuOpen}
