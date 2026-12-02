@@ -30,7 +30,7 @@ function json(res, status, body) {
 const POSTGRAD_NOTICE = /post\s*graduate|postgraduate|phd|\bm\.?\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)\b|\bmss\b|\bmba\b|\bemba\b|\bms\b|\bma\b|\bmds\b|masters?|master of (?:science|education|pharmacy|arts|social science)|মাস্টার\s+অব|মাস্টার্স|এম\.?\s*এড|এম\.?\s*এসসি|এম\.?\s*এস|এম\.?\s*ফিল|এম\.?\s*ফার্ম|এমফিল|এম\.ফিল|এমডিএস|এম\.?\s*এ(?:\s|$)|এম\.?\s*ডিএস|পিএইচডি|স্নাতকোত্তর/i;
 const FOREIGN_NOTICE = /foreign students?|international students?|foreign applicants?|international applicants?/i;
 const ADMISSION_NOTICE = /admission|ভর্তি|ভর্তির|ভর্তি পরীক্ষা/i;
-const NON_ADMISSION_NOTICE = /scholarship|tender|procurement|recruitment|project proposal|প্রকল্প\\s+প্রস্তাব|প্রস্তাব\\s+আহ্বান|ইউজিসি|দরপত্র|টেন্ডার|নিয়োগ|নিয়োগ/i;
+const NON_ADMISSION_NOTICE = /scholarship|tender|procurement|recruitment|project proposal|প্রকল্প\s+প্রস্তাব|প্রস্তাব\s+আহ্বান|ইউজিসি|দরপত্র|টেন্ডার|নিয়োগ|নিয়োগ/i;
 
 function isUndergraduateNotice(notice) {
   const title = String(notice?.title || '');
