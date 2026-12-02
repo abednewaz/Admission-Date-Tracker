@@ -34,7 +34,7 @@ jobs:
           if not value:
               raise SystemExit("GitHub Actions OIDC token was not returned")
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
-              f.write("ADT_PUSH_OIDC_TOKEN=" + value + "\\n")
+              print("ADT_PUSH_OIDC_TOKEN=" + value, file=f)
           PY
 
       - name: Send countdown notifications to marked universities
