@@ -126,12 +126,16 @@ export default async function handler(req, res) {
         sent++;
       } catch (error) {
         const status = error?.statusCode;
-        if (status === 404 || status === 410) {
-          await fetch(base + '/rest/v1/push_subscriptions?id=eq.' + encodeURIComponent(row.id), {
+        if (status === 404 || status === 410 || status === 403) {
+          const deleteResponse = await fetch(base + '/rest/v1/push_subscriptions?id=eq.' + encodeURIComponent(row.id), {
             method: 'DELETE',
             headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
           });
-          removed++;
+          if (deleteResponse.ok) removed++;
+          else {
+            failed++;
+            console.error('Could not remove rejected push subscription', deleteResponse.status);
+          }
         } else {
           failed++;
           console.error('Push delivery failed', status, error?.message || error);
