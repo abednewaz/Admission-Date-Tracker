@@ -78,8 +78,12 @@ function isCourtSuspended(e, systemStatus) {
   const s = systemStatus && systemStatus.courtAdmissionSuspension;
   if (!s || !s.active || !e.examDate) return false;
   if (String(e.admissionType || '').includes('Private')) return false;
-  return String(e.examDate) >= String(s.effectiveFrom || '9999-99-99') &&
-    String(e.examDate) <= String(s.through || '0000-00-00');
+  const range = String(e.examDate).match(/^(\\d{4}-\\d{2}-\\d{2})(?:\\s+to\\s+(\\d{4}-\\d{2}-\\d{2}))?/i);
+  if (!range) return false;
+  const start = range[1];
+  const end = range[2] || start;
+  return start <= String(s.through || '0000-00-00') &&
+    end >= String(s.effectiveFrom || '9999-99-99');
 }
 
 function examStartDate(value) {
