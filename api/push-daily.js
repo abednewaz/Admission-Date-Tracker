@@ -83,7 +83,7 @@ function isCourtSuspended(e, systemStatus) {
 }
 
 function examStartDate(value) {
-  const match = String(value || '').match(/^(\\d{4}-\\d{2}-\\d{2})(?:\\s+to\\s+\\d{4}-\\d{2}-\\d{2})?/i);
+  const match = String(value || '').match(/^(\d{4}-\d{2}-\d{2})(?:\s+to\s+\d{4}-\d{2}-\d{2})?/i);
   return match ? parseDate(match[1]) : null;
 }
 
