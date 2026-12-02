@@ -141,6 +141,27 @@ def parse_date(text):
             pass
     return ""
 
+def publication_date(soup, response):
+    # Prefer explicit publication metadata. Dates in page body text are usually
+    # application deadlines or exam dates and must not be labelled as notice dates.
+    candidates = []
+    for meta in soup.find_all("meta"):
+        key = str(meta.get("property") or meta.get("name") or meta.get("itemprop") or "").lower()
+        if key in {
+            "article:published_time", "article:modified_time", "date",
+            "datepublished", "pubdate", "publishdate", "datepublished",
+        }:
+            candidates.append(meta.get("content", ""))
+    for tag in soup.find_all("time"):
+        candidates.append(tag.get("datetime") or tag.get_text(" ", strip=True))
+    candidates.append(response.headers.get("Last-Modified", ""))
+    for value in candidates:
+        parsed = parse_date(value)
+        if parsed:
+            return parsed
+    return ""
+
+
 def clean_url(url):
     p = urlparse(url)
     path = re.sub(r"/+", "/", p.path or "/")
@@ -277,7 +298,7 @@ def candidate_urls(seed):
 def extract_html_items(url, response, university, follow_links=True):
     soup = BeautifulSoup(response.text, "html.parser")
     page_text = normalize(soup.get_text(" ", strip=True))
-    page_date = parse_date(page_text)
+    page_date = publication_date(soup, response)
     items = []
 
     page_title = ""
@@ -325,7 +346,7 @@ def extract_html_items(url, response, university, follow_links=True):
                 if 8 <= len(parent) <= 500 and NOTICE_WORDS.search(parent):
                     title = parent
                     break
-        date = parse_date(context_text) or page_date
+        date = page_date
         key = (href, title.lower())
         if key in seen:
             continue
