@@ -137,5 +137,18 @@ jobs:
           git add notices.js system-status.js notice-state.json src/data/snapshot.json public/data/snapshot.json
           git commit -m "Auto-update admission notices and court status"
           git fetch origin main
-          git rebase origin/main
+          if ! git rebase origin/main; then
+            conflicts="$(git diff --name-only --diff-filter=U)"
+            if [[ -n "$conflicts" ]] && ! grep -vE '^(src/data/snapshot.json|public/data/snapshot.json)
+ <<< "$conflicts" | grep -q .; then
+              git checkout --ours -- src/data/snapshot.json public/data/snapshot.json
+              node scripts/sync-snapshot.cjs
+              git add src/data/snapshot.json public/data/snapshot.json
+              GIT_EDITOR=true git rebase --continue
+            else
+              git rebase --abort
+              echo "Non-snapshot merge conflict; refusing to overwrite source data."
+              exit 1
+            fi
+          fi
           git push
