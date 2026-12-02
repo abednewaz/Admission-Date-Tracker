@@ -1,8 +1,8 @@
-import { Bell, BellRing, Compass, Download } from 'lucide-react';
+import { Bell, BellRing, Compass, Download, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export function HelpersStrip() {
-  const { push, pwa, startTour, language, t } = useApp();
+  const { push, pwa, startTour, openUpdateNotice, language, t } = useApp();
 
   const isGranted = push.permission === 'granted';
 
@@ -55,6 +55,15 @@ export function HelpersStrip() {
             <span>{t.installAction}</span>
           </button>
         )}
+
+        <button
+          type="button"
+          onClick={openUpdateNotice}
+          className="h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] text-xs font-bold text-[var(--text)] flex items-center gap-1.5 transition-colors cursor-pointer"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
+          <span>{language === 'bn' ? 'নতুন কী?' : "What's New"}</span>
+        </button>
 
         <button
           type="button"

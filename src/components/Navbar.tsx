@@ -84,11 +84,11 @@ export function Navbar() {
           }}
           className="flex items-center gap-2 sm:gap-2.5 text-left whitespace-nowrap shrink-0 group focus:outline-none min-w-0"
         >
-          <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[#0d1220] shadow-xs group-hover:border-[var(--pri)] transition-colors">
+          <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-[var(--pri)]/40 shadow-sm group-hover:border-[var(--pri)] transition-colors">
             <img
-              src="/icon.svg"
+              src="/icon-192.png?v=4"
               alt="Admission Tracker"
-              className="h-5 w-5 sm:h-6 sm:w-6 object-contain"
+              className="h-full w-full object-cover"
             />
           </span>
           <span className="flex flex-col leading-none truncate">

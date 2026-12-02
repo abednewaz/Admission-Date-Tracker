@@ -3,7 +3,7 @@ import { Bell, Download, Share, Smartphone, WifiOff, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export function PWAInstallBanner() {
-  const { pwa, push, tourOpen, language, t } = useApp();
+  const { pwa, push, tourOpen, updateNoticeOpen, language, t } = useApp();
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
@@ -33,11 +33,12 @@ export function PWAInstallBanner() {
 
   const isBn = language === 'bn';
 
-  // Floating App Install pop-up for mobile users or when native install prompt is available (suppressed while tutorial is open or if already installed/dismissed)
+  // Floating App Install pop-up for mobile users or when native install prompt is available
   const showPopup =
     !pwa.isInstalled &&
     !pwa.dismissed &&
     !tourOpen &&
+    !updateNoticeOpen &&
     (pwa.isInstallable || pwa.isIOS || pwa.isMobile);
 
   return (
@@ -74,8 +75,8 @@ export function PWAInstallBanner() {
           className="fixed left-3 right-3 sm:left-auto sm:right-5 sm:w-[390px] z-40 animate-modal rounded-2xl border-2 border-[var(--pri)]/55 bg-[var(--surface)] p-4 shadow-2xl"
         >
           <div className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[#0d1220]">
-              <img src="/icon.svg" alt="Admission Tracker" className="h-7 w-7 object-contain" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-[var(--pri)]/40">
+              <img src="/icon-192.png?v=4" alt="Admission Tracker" className="h-full w-full object-cover" />
             </span>
 
             <div className="min-w-0 flex-1">

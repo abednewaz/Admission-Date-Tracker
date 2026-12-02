@@ -10,6 +10,7 @@ import {
   getSavedColorTheme,
   getSavedLanguage,
   getSavedMarked,
+  hasPreviousVersionUsage,
   readStorage,
   saveMarked,
   STORAGE_KEYS,
@@ -127,6 +128,10 @@ interface AppContextValue {
   tourOpen: boolean;
   startTour: () => void;
   closeTour: () => void;
+  updateNoticeOpen: boolean;
+  openUpdateNotice: () => void;
+  closeUpdateNotice: () => void;
+  swUpdateReady: boolean;
   pwa: ReturnType<typeof usePWAInstall>;
   push: ReturnType<typeof usePushNotifications>;
 }
@@ -149,11 +154,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const pwa = usePWAInstall();
   const push = usePushNotifications(marked);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [swUpdateReady, setSwUpdateReady] = useState(false);
+  const [updateNoticeOpen, setUpdateNoticeOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const hasShared = Boolean(new URLSearchParams(window.location.search).get('share'));
+    return (
+      !hasShared &&
+      hasPreviousVersionUsage() &&
+      readStorage(STORAGE_KEYS.v2UpdateNoticeSeen) !== '1'
+    );
+  });
   const [tourOpen, setTourOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     const isHome = parseRoute(window.location.pathname) === '/';
     const hasShared = Boolean(new URLSearchParams(window.location.search).get('share'));
-    return isHome && !hasShared && readStorage(STORAGE_KEYS.websiteTourSeen) !== '1';
+    const showingUpgradeFirst =
+      hasPreviousVersionUsage() && readStorage(STORAGE_KEYS.v2UpdateNoticeSeen) !== '1';
+    return (
+      isHome &&
+      !hasShared &&
+      !showingUpgradeFirst &&
+      readStorage(STORAGE_KEYS.websiteTourSeen) !== '1'
+    );
   });
 
   const initialFilters = useMemo(() => readFiltersFromUrl(), []);
@@ -177,6 +199,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = language === 'bn' ? 'bn' : 'en';
   }, [language]);
+
+  useEffect(() => {
+    const onSwReady = () => setSwUpdateReady(true);
+    window.addEventListener('adt:sw-update-ready', onSwReady);
+
+    const onSwMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === 'ADT_SW_UPDATED') {
+        setSwUpdateReady(true);
+      }
+    };
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', onSwMessage);
+    }
+
+    return () => {
+      window.removeEventListener('adt:sw-update-ready', onSwReady);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', onSwMessage);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -287,6 +330,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     writeStorage(STORAGE_KEYS.websiteTourSeen, '1');
     writeStorage(STORAGE_KEYS.manualSeen, '1');
     writeStorage(STORAGE_KEYS.updateNoticeSeen, '1');
+  }, []);
+
+  const openUpdateNotice = useCallback(() => {
+    setUpdateNoticeOpen(true);
+  }, []);
+
+  const closeUpdateNotice = useCallback(() => {
+    setUpdateNoticeOpen(false);
+    writeStorage(STORAGE_KEYS.v2UpdateNoticeSeen, '1');
   }, []);
 
   const setQuery = useCallback(
@@ -453,6 +505,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     tourOpen,
     startTour,
     closeTour,
+    updateNoticeOpen,
+    openUpdateNotice,
+    closeUpdateNotice,
+    swUpdateReady,
     pwa,
     push,
   };

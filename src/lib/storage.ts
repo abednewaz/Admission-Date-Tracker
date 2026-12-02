@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   markedUniversities: 'adt_marked_universities_v1',
   manualSeen: 'adt_manual_seen_v1',
   websiteTourSeen: 'adt_website_tour_seen_v2',
+  v2UpdateNoticeSeen: 'adt_v2_update_notice_seen_v1',
   updateNoticeSeen: 'adt_app_update_notice_v1_20261128',
   installDismissed: 'adt_install_dismissed_v3',
   language: 'adt_language_v3',
@@ -13,6 +14,26 @@ export const STORAGE_KEYS = {
   vapidVersion: 'adt_vapid_key_version',
   sentNotifications: 'adt_sent_notifications_v1',
 } as const;
+
+export function hasPreviousVersionUsage(): boolean {
+  if (typeof window === 'undefined') return false;
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.navigator as unknown as { standalone?: boolean }).standalone === true;
+  if (isStandalone) return true;
+
+  const legacyKeys = [
+    STORAGE_KEYS.markedUniversities,
+    STORAGE_KEYS.manualSeen,
+    STORAGE_KEYS.returningUser,
+    STORAGE_KEYS.themeMode,
+    STORAGE_KEYS.language,
+    STORAGE_KEYS.vapidVersion,
+    STORAGE_KEYS.installDismissed,
+    STORAGE_KEYS.updateNoticeSeen,
+  ];
+  return legacyKeys.some((k) => readStorage(k) !== null);
+}
 
 export function readStorage(key: string): string | null {
   try {

@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import type { AppRoute } from '../types';
 
 export function Footer() {
-  const { navigate, startTour, language, t } = useApp();
+  const { navigate, startTour, openUpdateNotice, language, t } = useApp();
 
   const exploreLinks: { path: AppRoute; label: string }[] = [
     { path: '/', label: t.navExams },
@@ -26,8 +26,8 @@ export function Footer() {
           {/* Column 1: Universal Dark Logo Brand & Maintainer */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[#0d1220]">
-                <img src="/icon.svg" alt="Admission Tracker" className="h-6 w-6 object-contain" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-[var(--pri)]/40 shadow-sm">
+                <img src="/icon-192.png?v=4" alt="Admission Tracker" className="h-full w-full object-cover" />
               </span>
               <div>
                 <div className="text-base font-extrabold text-[var(--text)]">{t.brand}</div>
@@ -110,6 +110,15 @@ export function Footer() {
                   className="text-sm font-medium text-[var(--pri)] hover:underline cursor-pointer"
                 >
                   {language === 'bn' ? 'ওয়েবসাইট টিউটোরিয়াল' : 'Website Tutorial'}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openUpdateNotice}
+                  className="text-sm font-medium text-[var(--accent)] hover:underline cursor-pointer"
+                >
+                  {language === 'bn' ? 'নতুন আপডেট (v2)' : "What's New (v2 Update)"}
                 </button>
               </li>
             </ul>

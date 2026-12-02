@@ -3,6 +3,7 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { UniversityDetailModal } from './components/UniversityDetailModal';
+import { UpdateNoticeModal } from './components/UpdateNoticeModal';
 import { WebsiteTour } from './components/WebsiteTour';
 import { AppProvider, useApp } from './context/AppContext';
 import { CalendarPage } from './pages/CalendarPage';
@@ -36,6 +37,7 @@ function AppShell() {
 
       <Footer />
       <PWAInstallBanner />
+      <UpdateNoticeModal />
       <WebsiteTour />
 
       <UniversityDetailModal exam={sharedExam} onClose={() => setSharedExamId(null)} />

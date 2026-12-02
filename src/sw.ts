@@ -50,7 +50,7 @@ declare global {
 
 const sw = self as unknown as SWScope;
 
-const CACHE_NAME = 'adt-sw-v2';
+const CACHE_NAME = 'adt-sw-v3';
 const PRECACHE_URLS = (self.__WB_MANIFEST || []).map((entry) =>
   typeof entry === 'string' ? entry : entry.url
 );
@@ -72,6 +72,18 @@ sw.addEventListener('activate', (event) => {
         Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
       )
       .then(() => sw.clients.claim())
+      .then(async () => {
+        const clientList = await sw.clients.matchAll({
+          type: 'window',
+          includeUncontrolled: true,
+        });
+        for (const client of clientList) {
+          (client as unknown as { postMessage?: (msg: unknown) => void }).postMessage?.({
+            type: 'ADT_SW_UPDATED',
+            version: CACHE_NAME,
+          });
+        }
+      })
   );
 });
 
@@ -107,7 +119,7 @@ sw.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
