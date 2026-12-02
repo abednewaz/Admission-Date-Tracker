@@ -2149,7 +2149,7 @@ function closeRequirements(){reqOverlay.classList.remove('show');document.body.s
     var notifEl=document.getElementById('notif'),installBox=document.getElementById('installBox'),installBtn=document.getElementById('installBtn');
     (function(){try{var returning=localStorage.getItem('adt_returning_user_v1')==='1'||localStorage.getItem('adt_manual_seen_v1')==='1'||localStorage.getItem('adt_install_dismissed_v3')==='1'||localStorage.getItem('adt_vapid_key_version')!==null||localStorage.getItem('adt_sent_notifications_v1')!==null;if(returning){localStorage.setItem('adt_returning_user_v1','1');hideNotif()}else if('serviceWorker' in navigator&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(regs){if(regs&&regs.length){try{localStorage.setItem('adt_returning_user_v1','1')}catch(e){}hideNotif()}}).catch(function(){})}}catch(e){}})();
     function hideNotif(){if(notifEl){notifEl.hidden=true;notifEl.style.display='none';notifEl.setAttribute('aria-hidden','true')}} function hideInstall(){if(installBox)installBox.style.display='none'}
-    var VAPID_PUBLIC_KEY='BC9OwY4GKq1Rygoxn2e7fM7nc15VxH20RzQCwb4hr0BMPvAHPDqwLn-dTsVnt3owy4YkNSxaiGGgjHWKz_tIhgw';
+    var VAPID_PUBLIC_KEY='BNaSH5GJZTxqUC7AqSauqQG9kRrcCc8vzBEbU8ODlUCG8AjoFD3SM26vktop2n6BGUROuH5sRvp7Y9IRupYud58';
     function urlBase64ToUint8Array(base64String){var padding='='.repeat((4-base64String.length%4)%4),base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/'),raw=atob(base64),output=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);return output}
     function withTimeout(promise,ms,label){
       return Promise.race([
