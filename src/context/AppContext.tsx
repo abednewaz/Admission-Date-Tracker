@@ -230,7 +230,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    fetch('/data/snapshot.json')
+    fetch('/data/snapshot.json', { cache: 'no-store' })
       .then((res) => (res.ok ? res.json() : null))
       .then((data: LiveAdmissionPayload | null) => {
         if (!active || !data || !Array.isArray(data.exams) || data.exams.length === 0) return;
