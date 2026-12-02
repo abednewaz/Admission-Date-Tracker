@@ -45,7 +45,7 @@ export function isCourtSuspendedRecord(
   const publicRecord = String(e.admissionType || '').includes('Public');
   const medicalRecord = isMedicalRecord(e);
   if (!(publicRecord || medicalRecord)) return false;
-  const range = String(e.examDate).match(/^(\\d{4}-\\d{2}-\\d{2})(?:\\s+to\\s+(\\d{4}-\\d{2}-\\d{2}))?$/i);
+  const range = String(e.examDate).match(/^(\d{4}-\d{2}-\d{2})(?:\s+to\s+(\d{4}-\d{2}-\d{2}))?$/i);
   if (!range) return false;
   const start = range[1];
   const end = range[2] || start;
