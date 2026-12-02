@@ -150,6 +150,12 @@ def origin(url):
     p = urlparse(url)
     return f"{p.scheme}://{p.netloc}"
 
+def source_label(university, url):
+    host = urlparse(url).netloc.lower()
+    if host == "students.bd" or host.endswith(".students.bd"):
+        return f"Third-party source: {host} — verify with the official university portal"
+    return f"{university} official source"
+
 def fetch(url):
     last = None
     for verify in (True, False):
@@ -192,12 +198,7 @@ def extract_pdf_item(url, response, university):
     summary = normalize(" ".join(lines[:35]))[:1200]
     if not is_relevant_notice(title, summary):
         return None
-    host = urlparse(url).netloc.lower()
-    source = (
-        f"Third-party source: {host} — verify with the official university portal"
-        if host == "students.bd" or host.endswith(".students.bd")
-        else f"{university} official source"
-    )
+    source = source_label(university, url)
     return {
         "university": university,
         "title": title[:300],
@@ -291,7 +292,7 @@ def extract_html_items(url, response, university, follow_links=True):
             "title": page_title[:300],
             "date": page_date,
             "url": clean_url(response.url),
-            "source": f"{university} official source",
+            "source": source_label(university, response.url),
             "summary": page_text[:1200],
             "notify": True,
             "generatedBy": "official-notice-monitor",
@@ -349,7 +350,7 @@ def extract_html_items(url, response, university, follow_links=True):
                 "title": title[:300],
                 "date": date,
                 "url": href,
-                "source": f"{university} official source",
+                "source": source_label(university, href),
                 "summary": context_text[:1200],
                 "notify": True,
                 "generatedBy": "official-notice-monitor",
