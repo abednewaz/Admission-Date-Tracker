@@ -125,6 +125,7 @@ jobs:
                   print("Broadcast:", notice.get("title"), response.status_code)
                   print(response.text)
                   response.raise_for_status()
+          PY
 
       - name: Commit detected notice updates
         run: |
@@ -137,10 +138,16 @@ jobs:
           git add notices.js system-status.js notice-state.json src/data/snapshot.json public/data/snapshot.json
           git commit -m "Auto-update admission notices and court status"
           git fetch origin main
-          if ! git rebase origin/main; then
+if ! git rebase origin/main; then
             conflicts="$(git diff --name-only --diff-filter=U)"
-            if [[ -n "$conflicts" ]] && ! grep -vE '^(src/data/snapshot.json|public/data/snapshot.json)
- <<< "$conflicts" | grep -q .; then
+            other_conflict=0
+            while IFS= read -r file; do
+              case "$file" in
+                src/data/snapshot.json|public/data/snapshot.json) ;;
+                *) other_conflict=1 ;;
+              esac
+            done <<< "$conflicts"
+            if [[ -n "$conflicts" && "$other_conflict" -eq 0 ]]; then
               git checkout --ours -- src/data/snapshot.json public/data/snapshot.json
               node scripts/sync-snapshot.cjs
               git add src/data/snapshot.json public/data/snapshot.json
