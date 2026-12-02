@@ -1,29 +1,5 @@
 window.ADMISSION_NOTICES = [
   {
-    "university": "GUB",
-    "title": "GUB admission test date updated to 11 December 2026",
-    "date": "2026-12-02",
-    "url": "",
-    "source": "Official admission source",
-    "sourceUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
-    "notify": true,
-    "generatedBy": "admission-date-check",
-    "summary": "The official admission source changed the scheduled admission-test date from 2026-11-30 to 2026-12-11. Admission Tracker updated the exam record automatically.",
-    "manualReview": true
-  },
-  {
-    "university": "AIUB",
-    "title": "AIUB admission test date updated to 2 December 2026",
-    "date": "2026-12-01",
-    "url": "",
-    "source": "Official admission source",
-    "sourceUrl": "https://aiub.edu/category/notices",
-    "notify": true,
-    "generatedBy": "admission-date-check",
-    "summary": "The official admission source changed the scheduled admission-test date from 2026-11-30 to 2026-12-02. Admission Tracker updated the exam record automatically.",
-    "manualReview": true
-  },
-  {
     "university": "Admission Tracker",
     "title": "IMPORTANT: Supreme Court stays High Court order — admission tests can proceed",
     "date": "2026-11-23",
