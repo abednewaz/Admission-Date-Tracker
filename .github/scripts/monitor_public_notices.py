@@ -52,12 +52,14 @@ ADMISSION_ONLY = re.compile(
     re.I,
 )
 EXCLUDE_NON_UNDERGRAD = re.compile(
-    r"post\s*graduate|postgraduate|phd|m\.?(?:phil|sc|eng|arch)|masters?|mba|emba|"
-    r"মাস্টার্স|এমফিল|এম\.ফিল|এমফিল|পিএইচডি|স্নাতকোত্তর|"
+    r"post\\s*graduate|postgraduate|phd|m\\.?\\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)|"
+    r"\\bmss\\b|\\bmba\\b|\\bemba\\b|masters?|master of (?:science|education|pharmacy|arts|social science)|"
+    r"মাস্টার্স|এমফিল|এম\\.ফিল|এমফিল|পিএইচডি|স্নাতকোত্তর|"
     r"scholarship|tender|procurement|recruitment|নিয়োগ|নিয়োগ|"
     r"job circular|course registration|convocation|sports|seminar|workshop|staff|teacher",
     re.I,
 )
+FOREIGN_ONLY = re.compile(r"foreign students?|international students?|foreign applicants?|international applicants?", re.I)
 
 def is_relevant_notice(title, summary="", allow_summary_cycle=False):
     title_text = normalize(title)
@@ -83,6 +85,8 @@ def is_relevant_notice(title, summary="", allow_summary_cycle=False):
         r"undergraduate|1st year|first year|honours|স্নাতক|সম্মান|১ম বর্ষ",
         title_text, re.I
     ):
+        return False
+    if FOREIGN_ONLY.search(title_text) or FOREIGN_ONLY.search(summary_text):
         return False
     if re.search(r"parent directory|name\s+last\s+modified|^prospectus$|^registration$|^resources$|^selection procedure$|^home(?:\s+admission\s+notices)?$|^read more$|portal$|admission portal|payment instructions|helpline|complaint|photo/selfie instructions|^faq$", title_text, re.I):
         return False
@@ -182,17 +186,25 @@ def extract_pdf_item(url, response, university):
     title = next((x for x in lines[:25] if len(x) >= 12 and NOTICE_WORDS.search(x)), "")
     if not title:
         title = next((x for x in lines[:12] if len(x) >= 12), f"{university} admission notice")
-    date = parse_date("\n".join(lines[:80]))
-    if not date:
-        lm = response.headers.get("Last-Modified", "")
-        date = parse_date(lm)
+    # Dates inside a PDF are commonly exam dates, not publication dates.
+    # Use only the HTTP Last-Modified header; otherwise leave the date unknown.
+    date = parse_date(response.headers.get("Last-Modified", ""))
+    summary = normalize(" ".join(lines[:35]))[:1200]
+    if not is_relevant_notice(title, summary):
+        return None
+    host = urlparse(url).netloc.lower()
+    source = (
+        f"Third-party source: {host} — verify with the official university portal"
+        if host == "students.bd" or host.endswith(".students.bd")
+        else f"{university} official source"
+    )
     return {
         "university": university,
         "title": title[:300],
         "date": date,
         "url": clean_url(url),
-        "source": f"{university} official source",
-        "summary": normalize(" ".join(lines[:35]))[:1200],
+        "source": source,
+        "summary": summary,
         "notify": True,
         "generatedBy": "official-notice-monitor",
     }
@@ -502,7 +514,17 @@ def main():
             print(" -", item)
 
     # Never delete manual notices. Auto notices are keyed by canonical URL.
-    manual = [n for n in existing if not n.get("url")]
+    manual = [
+        n for n in existing
+        if not n.get("url") and (
+            n.get("generatedBy") in ("admission-date-check", "court-status-monitor")
+            or is_relevant_notice(n.get("title", ""), n.get("summary", ""), allow_summary_cycle=True)
+            or (
+                str(n.get("university", "")).lower() == "admission tracker"
+                and "supreme court" in str(n.get("title", "")).lower()
+            )
+        )
+    ]
     auto = {notice_key(n): n for n in existing if n.get("url")}
     for item in all_items:
         if is_relevant_notice(item.get("title",""), item.get("summary","")):
