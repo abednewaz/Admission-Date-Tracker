@@ -199,7 +199,7 @@ export function ToolsPage() {
     typeof reqDetail === 'string'
       ? reqDetail
       : reqDetail?.text || selectedExam?.requirements || '';
-  const reqNeedsOfficial = requirementNeedsOfficialCheck(selectedExam, reqDetail || reqText);
+  const reqNeedsOfficial = !reqDetail || requirementNeedsOfficialCheck(selectedExam, reqDetail);
 
   const filteredColleges = useMemo(() => {
     const list = medSector === 'public' ? medicalColleges.public : medicalColleges.private;
