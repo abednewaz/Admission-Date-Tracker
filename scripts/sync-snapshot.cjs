@@ -1,0 +1,26 @@
+const fs = require('fs');
+const vm = require('vm');
+
+const snapshotPath = 'src/data/snapshot.json';
+const current = JSON.parse(fs.readFileSync(snapshotPath, 'utf8'));
+const sandbox = { window: {} };
+vm.createContext(sandbox);
+
+for (const file of ['data.js', 'medical-data.js', 'notices.js', 'system-status.js']) {
+  const source = fs.readFileSync(file, 'utf8');
+  vm.runInContext(source, sandbox, { filename: file, timeout: 5000 });
+}
+
+const payload = {
+  exams: sandbox.window.ADMISSION_EXAMS || [],
+  notices: sandbox.window.ADMISSION_NOTICES || [],
+  medicalColleges: current.medicalColleges || { public: [], private: [] },
+  systemStatus: sandbox.window.ADMISSION_SYSTEM_STATUS || current.systemStatus || {},
+  source: 'github',
+};
+
+if (!payload.exams.length) throw new Error('Refusing to publish an empty admission dataset');
+fs.writeFileSync(snapshotPath, JSON.stringify(payload, null, 2) + '\n');
+fs.mkdirSync('public/data', { recursive: true });
+fs.writeFileSync('public/data/snapshot.json', JSON.stringify(payload) + '\n');
+console.log('Synced live snapshot:', payload.exams.length, 'exams,', payload.notices.length, 'notices');
