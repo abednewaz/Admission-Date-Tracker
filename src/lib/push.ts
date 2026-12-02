@@ -3,7 +3,7 @@ import { examMoment } from './admission';
 import { readStorage, STORAGE_KEYS, writeStorage } from './storage';
 
 export const VAPID_PUBLIC_KEY =
-  'BC9OwY4GKq1Rygoxn2e7fM7nc15VxH20RzQCwb4hr0BMPvAHPDqwLn-dTsVnt3owy4YkNSxaiGGgjHWKz_tIhgw';
+  'BNaSH5GJZTxqUC7AqSauqQG9kRrcCc8vzBEbU8ODlUCG8AjoFD3SM26vktop2n6BGUROuH5sRvp7Y9IRupYud58';
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
@@ -33,12 +33,36 @@ export function isPushSupported(): boolean {
   );
 }
 
+async function getCurrentVapidSubscription(reg: ServiceWorkerRegistration): Promise<PushSubscription> {
+  const expectedKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+  let sub = await reg.pushManager.getSubscription();
+  if (sub) {
+    const currentKey = sub.options.applicationServerKey;
+    const currentBytes = currentKey ? new Uint8Array(currentKey) : null;
+    const matches = Boolean(
+      currentBytes &&
+      currentBytes.length === expectedKey.length &&
+      currentBytes.every((value, index) => value === expectedKey[index])
+    );
+    if (!matches) {
+      await sub.unsubscribe();
+      sub = null;
+    }
+  }
+  if (!sub) {
+    sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: expectedKey,
+    });
+  }
+  return sub;
+}
+
 export async function syncPushPreferences(markedUniversities: string[]): Promise<boolean> {
   try {
     if (!isPushSupported() || Notification.permission !== 'granted') return false;
     const reg = await navigator.serviceWorker.ready;
-    const sub = await reg.pushManager.getSubscription();
-    if (!sub) return false;
+    const sub = await getCurrentVapidSubscription(reg);
     const payload = {
       ...sub.toJSON(),
       markedUniversities,
@@ -49,6 +73,7 @@ export async function syncPushPreferences(markedUniversities: string[]): Promise
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
+    if (res.ok) writeStorage(STORAGE_KEYS.vapidVersion, 'vapid-v3');
     return res.ok;
   } catch {
     return false;
@@ -64,13 +89,7 @@ export async function enablePushNotifications(markedUniversities: string[]): Pro
       return permission === 'denied' ? 'denied' : 'error';
     }
     const reg = await navigator.serviceWorker.ready;
-    let sub = await reg.pushManager.getSubscription();
-    if (!sub) {
-      sub = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
-      });
-    }
+    const sub = await getCurrentVapidSubscription(reg);
     const payload = {
       ...sub.toJSON(),
       markedUniversities,
@@ -82,7 +101,7 @@ export async function enablePushNotifications(markedUniversities: string[]): Pro
       body: JSON.stringify(payload),
     });
     if (!res.ok) return 'error';
-    writeStorage(STORAGE_KEYS.vapidVersion, 'vapid-v2');
+    writeStorage(STORAGE_KEYS.vapidVersion, 'vapid-v3');
     writeStorage(STORAGE_KEYS.returningUser, '1');
     return 'granted';
   } catch {
