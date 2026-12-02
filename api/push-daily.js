@@ -236,8 +236,8 @@ export default async function handler(req, res) {
       }
     }
 
-    return json(res, 200, {
-      ok: true,
+    return json(res, failed > 0 ? 502 : 200, {
+      ok: failed === 0,
       date: dateOnlyInDhaka(),
       subscribers: subscriptions.length,
       sent,
