@@ -15,6 +15,10 @@ on:
     - cron: "34 * * * *"
       timezone: "Asia/Dhaka"
 
+concurrency:
+  group: admission-data-sync
+  cancel-in-progress: false
+
 permissions:
   contents: write
   id-token: write
