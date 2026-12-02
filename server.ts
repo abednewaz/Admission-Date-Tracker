@@ -62,6 +62,7 @@ async function startServer() {
     });
     const spaPaths = new Set([
       '/',
+      '/index.html',
       '/calendar',
       '/notices',
       '/tools',
@@ -70,37 +71,115 @@ async function startServer() {
       '/disclaimer',
       '/privacy',
     ]);
+
+    const viteClientShim = `
+const sheetsMap = new Map();
+const linkSheetsMap = new Map();
+if (typeof document !== "undefined") {
+  document.querySelectorAll("style[data-vite-dev-id]").forEach((el) => {
+    sheetsMap.set(el.getAttribute("data-vite-dev-id"), el);
+  });
+  document.querySelectorAll('link[rel="stylesheet"][data-vite-dev-id]').forEach((el) => {
+    linkSheetsMap.set(el.getAttribute("data-vite-dev-id"), el);
+  });
+}
+let lastInsertedStyle;
+export function updateStyle(id, content) {
+  if (linkSheetsMap.has(id)) return;
+  let style = sheetsMap.get(id);
+  if (!style) {
+    style = document.createElement("style");
+    style.setAttribute("type", "text/css");
+    style.setAttribute("data-vite-dev-id", id);
+    style.textContent = content;
+    if (!lastInsertedStyle) {
+      document.head.appendChild(style);
+      setTimeout(() => { lastInsertedStyle = undefined; }, 0);
+    } else {
+      lastInsertedStyle.insertAdjacentElement("afterend", style);
+    }
+    lastInsertedStyle = style;
+  } else if (style.textContent !== content) {
+    style.textContent = content;
+  }
+  sheetsMap.set(id, style);
+}
+export function removeStyle(id) {
+  if (linkSheetsMap.has(id)) {
+    document.querySelectorAll(\`link[rel="stylesheet"][data-vite-dev-id="\${CSS.escape(id)}"]\`).forEach((el) => el.remove());
+    linkSheetsMap.delete(id);
+  }
+  const style = sheetsMap.get(id);
+  if (style) {
+    document.head.removeChild(style);
+    sheetsMap.delete(id);
+  }
+}
+export function createHotContext() {
+  const noop = () => {};
+  return { accept: noop, acceptExports: noop, prune: noop, dispose: noop, decline: noop, invalidate: noop, on: noop, off: noop, send: noop, data: {} };
+}
+export function injectQuery(url, queryToInject) {
+  if (url[0] !== "." && url[0] !== "/") return url;
+  const pathname = url.replace(/[?#].*$/, "");
+  const { search, hash } = new URL(url, "http://vite.dev");
+  return \`\${pathname}?\${queryToInject}\${search ? "&" + search.slice(1) : ""}\${hash || ""}\`;
+}
+export class ErrorOverlay {}
+`;
+
+    const devHmrGuardScript = `<script>
+(function(){
+  try {
+    var NativeWS = window.WebSocket;
+    if (NativeWS && !NativeWS.__adtVitePatched) {
+      var WrappedWS = function(url, protocols) {
+        if (protocols === 'vite-hmr' || protocols === 'vite-ping' || (typeof url === 'string' && url.indexOf('token=') !== -1 && (Array.isArray(protocols) ? protocols.indexOf('vite-hmr') !== -1 : false))) {
+          return { addEventListener: function(){}, removeEventListener: function(){}, send: function(){}, close: function(){}, readyState: 1, OPEN: 1, CONNECTING: 0, CLOSING: 2, CLOSED: 3 };
+        }
+        return arguments.length > 1 ? new NativeWS(url, protocols) : new NativeWS(url);
+      };
+      WrappedWS.prototype = NativeWS.prototype;
+      WrappedWS.CONNECTING = 0; WrappedWS.OPEN = 1; WrappedWS.CLOSING = 2; WrappedWS.CLOSED = 3;
+      WrappedWS.__adtVitePatched = true;
+      window.WebSocket = WrappedWS;
+    }
+    if ('caches' in window) {
+      caches.keys().then(function(keys){
+        keys.forEach(function(k){
+          caches.open(k).then(function(c){ c.delete('/@vite/client').catch(function(){}); }).catch(function(){});
+        });
+      }).catch(function(){});
+    }
+  } catch (e) {}
+})();
+</script>`;
+
     app.use(async (req, res, next) => {
       if (req.method === 'GET' && req.path === '/@vite/client') {
-        try {
-          const result = await vite.transformRequest('/@vite/client');
-          if (result?.code) {
-            const patched = result.code
-              .replace(
-                'transport.connect(createHMRHandler(handleMessage));',
-                '/* HMR WebSocket disabled */'
-              )
-              .replaceAll(
-                'new WebSocket(',
-                '(() => ({ addEventListener() {}, send() {}, close() {}, readyState: 3, OPEN: 1 }))('
-              );
-            return res
-              .status(200)
-              .set({
-                'Content-Type': 'application/javascript; charset=utf-8',
-                'Cache-Control': 'no-store',
-              })
-              .end(patched);
-          }
-        } catch (err) {
-          return next(err);
-        }
+        return res
+          .status(200)
+          .set({
+            'Content-Type': 'application/javascript; charset=utf-8',
+            'Cache-Control': 'no-store, no-cache, must-revalidate',
+          })
+          .end(viteClientShim);
       }
       if (req.method === 'GET' && spaPaths.has(req.path)) {
         try {
           const rawHtml = await fs.readFile(path.join(__dirname, 'index.html'), 'utf8');
-          const html = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-          return res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+          const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+          const html = transformed.replace(
+            '<script type="module" src="/@vite/client"></script>',
+            `${devHmrGuardScript}<script type="module" src="/@vite/client?nohmr=1"></script>`
+          );
+          return res
+            .status(200)
+            .set({
+              'Content-Type': 'text/html',
+              'Cache-Control': 'no-store',
+            })
+            .end(html);
         } catch (err) {
           return next(err);
         }
