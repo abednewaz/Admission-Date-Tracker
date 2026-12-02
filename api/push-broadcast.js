@@ -29,10 +29,12 @@ function json(res, status, body) {
 
 const POSTGRAD_NOTICE = /post\s*graduate|postgraduate|phd|m\.?\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)|\bmss\b|\bmba\b|\bemba\b|\bms\b|\bma\b|\bmds\b|masters?|master of (?:science|education|pharmacy|arts|social science)|মাস্টার\s+অব|মাস্টার্স|এম\.?\s*এড|এম\.?\s*এসসি|এম\.?\s*এস|এম\.?\s*ফিল|এম\.?\s*ফার্ম|এমফিল|এম\.ফিল|এমডিএস|এম\.?\s*এ(?:\s|$)|এম\.?\s*ডিএস|পিএইচডি|স্নাতকোত্তর/i;
 const FOREIGN_NOTICE = /foreign students?|international students?|foreign applicants?|international applicants?/i;
+const ADMISSION_NOTICE = /admission|ভর্তি|ভর্তির|ভর্তি পরীক্ষা/i;
 
 function isUndergraduateNotice(notice) {
   const title = String(notice?.title || '');
   const summary = String(notice?.summary || '');
+  if (!ADMISSION_NOTICE.test(title)) return false;
   if (POSTGRAD_NOTICE.test(title)) return false;
   if (FOREIGN_NOTICE.test(title + ' ' + summary)) return false;
   return true;
