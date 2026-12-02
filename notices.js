@@ -24,6 +24,17 @@ window.ADMISSION_NOTICES = [
     "manualReview": true
   },
   {
+    "university": "Medical Admission",
+    "title": "Medical/dental admission test set for 18 December after Supreme Court stay",
+    "date": "2026-11-25",
+    "url": "https://dgme.teletalk.com.bd/",
+    "source": "Directorate General of Medical Education (DGME) — official instructions",
+    "sourceUrl": "https://dgme.teletalk.com.bd/mbbs/docs/instructions.pdf",
+    "notify": true,
+    "summary": "The official DGME instructions for the 2026–27 MBBS/BDS central admission test are dated 25 November 2026. Online applications run from 25 November to 3 December; the fee deadline is 4 December. The admission test is scheduled for 18 December 2026, 10:00–11:15 AM. The same central test applies to government and private medical and dental colleges.",
+    "manualReview": true
+  },
+  {
     "university": "Admission Tracker",
     "title": "IMPORTANT: Supreme Court stays High Court order — admission tests can proceed",
     "date": "2026-11-23",
@@ -46,6 +57,31 @@ window.ADMISSION_NOTICES = [
     "manualReview": true
   },
   {
+    "university": "Khulna University of Engineering & Technology (KUET)",
+    "title": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology",
+    "date": "",
+    "url": "https://admission.kuet.ac.bd/",
+    "source": "Khulna University of Engineering & Technology (KUET) official source",
+    "summary": "KUET undergraduate admission applications run from 10 November to 10 December 2026 (5:00 PM). The admission test is scheduled for 8 January 2027, 9:30 AM–12:30 PM. The eligible-candidate list is scheduled for 20 December 2026. See the official prospectus for complete instructions.",
+    "notify": true,
+    "generatedBy": "official-notice-monitor",
+    "sourceUrl": "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
+    "manualReview": true
+  },
+  {
+    "university": "Jagannath University",
+    "title": "Jagannath University Undergraduate Admission Circular 2026-2027 (Apply Online & Routine)",
+    "date": "",
+    "url": "https://students.bd/en/notice/jagannath-university-undergraduate-admission-circular-2026-2027",
+    "source": "Third-party listing (students.bd) — verify with the official JnU portal",
+    "summary": "A third-party admission listing is available. Confirm the circular, eligibility criteria and all dates on the official Jagannath University admission portal before applying.",
+    "notify": false,
+    "generatedBy": "official-notice-monitor",
+    "sourceUrl": "https://www.admission.jnu.ac.bd/",
+    "important": false,
+    "manualReview": true
+  },
+  {
     "university": "University of Rajshahi",
     "title": "University of Rajshahi Undergraduate Admission 2026-2027",
     "date": "2026-11-12",
@@ -56,89 +92,6 @@ window.ADMISSION_NOTICES = [
     "generatedBy": "official-notice-monitor",
     "sourceUrl": "https://www.ru.ac.bd/wp-content/uploads/2026/11/Admission-Notice-Website-2026-2027.pdf",
     "manualReview": true
-  },
-  {
-    "university": "Jagannath University",
-    "title": "Jagannath University Undergraduate Admission Circular 2026-2027 (Apply Online & Routine)",
-    "date": "2026-11-11",
-    "url": "https://students.bd/en/notice/jagannath-university-undergraduate-admission-circular-2026-2027",
-    "source": "Third-party listing (students.bd) — verify with the official JnU portal",
-    "summary": "A third-party admission listing is available. Confirm the circular, eligibility criteria and all dates on the official Jagannath University admission portal before applying.",
-    "notify": false,
-    "generatedBy": "official-notice-monitor",
-    "important": false,
-    "manualReview": true
-  },
-  {
-    "university": "Khulna University of Engineering & Technology (KUET)",
-    "title": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology",
-    "date": "",
-    "url": "https://admission.kuet.ac.bd/",
-    "source": "Khulna University of Engineering & Technology (KUET) official source",
-    "summary": "KUET undergraduate admission applications run from 10 November to 10 December 2026 (5:00 PM). The admission test is scheduled for 8 January 2027, 9:30 AM–12:30 PM. The eligible-candidate list is scheduled for 20 December 2026. See the official prospectus for complete instructions.",
-    "notify": true,
-    "generatedBy": "official-notice-monitor",
-    "manualReview": true
-  },
-  {
-    "university": "Khulna University",
-    "title": "২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন)",
-    "date": "",
-    "url": "https://ku.ac.bd/uploads/noticeboardfiles/MEd_Admission_Brochure_2026-2027_tracked.pdf",
-    "source": "Khulna University official source",
-    "summary": "২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) ২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) 2 ২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) 1 Master of Social Science (MSS) in Sociology_Session_2026-2027_Guidelines 2 ২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) 3 MBA in HRM Admission Notice & application form for the 2026-2027 session 4 সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) 5 পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম 6 এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭ 7 MSS in Economics Program Admissionn Form and Guidelines, session 2026-27 8 ২০২৬-২০২৭ শিক্ষাবর্ষের M. Pharm. প্রোগ্রামে ভর্তির আবেদন পত্র ও নিয়মাবলী / Application Form and Admission Guidelines for the M. Pharm. Program, Academic Year 2026–2027 9 ডিএস ডিসিপ্লিনের এমডিএস প্রোগ্রামের ২০২৬-২০২৭ শিক্ষাবর্ষের ",
-    "notify": true,
-    "generatedBy": "official-notice-monitor"
-  },
-  {
-    "university": "Khulna University",
-    "title": "সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027)",
-    "date": "",
-    "url": "https://ku.ac.bd/uploads/noticeboardfiles/Notice and Application Form for26–27).pdf",
-    "source": "Khulna University official source",
-    "summary": "সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) 4 সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) 1 Master of Social Science (MSS) in Sociology_Session_2026-2027_Guidelines 2 ২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) 3 MBA in HRM Admission Notice & application form for the 2026-2027 session 4 সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) 5 পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম 6 এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক",
-    "notify": true,
-    "generatedBy": "official-notice-monitor"
-  },
-  {
-    "university": "Khulna University",
-    "title": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি) কর্তৃক ২০২৬–২০২৭ অর্থবছরের জন্য প্রকল্প প্রস্তাব আহ্বান বিজ্ঞপ্তি",
-    "date": "",
-    "url": "https://ku.ac.bd/uploads/noticeboardfiles/প্রকল্প প্রস্তাব আহ্বান বিজ্ঞপ্তি- 2026-27.pdf",
-    "source": "Khulna University official source",
-    "summary": "বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি) কর্তৃক ২০২৬–২০২৭ অর্থবছরের জন্য প্রকল্প প্রস্তাব আহ্বান বিজ্ঞপ্তি বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি) কর্তৃক ২০২৬–২০২৭ অর্থবছরের জন্য প্রকল্প প্রস্তাব আহ্বান বিজ্ঞপ্তি 29 বাংলাদেশ বিশ্ববিদ্যালয় মঞ্জুরী কমিশন (ইউজিসি) কর্তৃক ২০২৬–২০২৭ অর্থবছরের জন্য প্রকল্প প্রস্তাব আহ্বান বিজ্ঞপ্তি 1 Master of Social Science (MSS) in Sociology_Session_2026-2027_Guidelines 2 ২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) 3 MBA in HRM Admission Notice & application form for the 2026-2027 session 4 সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) 5 পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম 6 এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭ 7 MSS in Economics Program Admissionn Form and Guidelines, session 2026-27 8 ২০২৬-২০২৭ শিক্ষাবর্ষের M. Pharm. প্রোগ্রামে ভর্তির আবেদন পত্র ও নিয়মাবলী / Application Form and Admission Guidelines for the M. Pharm. Program, Academic Year 2026–2027 9 ড",
-    "notify": true,
-    "generatedBy": "official-notice-monitor"
-  },
-  {
-    "university": "Khulna University",
-    "title": "পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম",
-    "date": "",
-    "url": "https://ku.ac.bd/uploads/noticeboardfiles/Merged Circuler & Form.pdf",
-    "source": "Khulna University official source",
-    "summary": "পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম 5 পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম 1 Master of Social Science (MSS) in Sociology_Session_2026-2027_Guidelines 2 ২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) 3 MBA in HRM Admission Notice & application form for the 2026-2027 session 4 সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) 5 পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম 6 এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭ 7 MSS in Economics Program Admissionn Form and Guidelines, session 2026-27 8 ২০২৬-২০২৭ শিক্ষাবর্ষের M. Pharm. প্রোগ্রামে ভর্তির আবেদন পত্র ও নিয়মাবলী / Application Form and Admission Guidelines for the M. Pharm. Program, Academic Year 2026–2027 9 ডিএস ডিসিপ্লিনের এমডিএস প্রোগ্রামের ২০২৬-২০২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি / Admission Notice for the 2026-2027 Academic Year of",
-    "notify": true,
-    "generatedBy": "official-notice-monitor"
-  },
-  {
-    "university": "Khulna University",
-    "title": "ডিএস ডিসিপ্লিনের এমডিএস প্রোগ্রামের ২০২৬-২০২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি / Admission Notice for the 2026-2027 Academic Year of MDS Program of DS Discipline",
-    "date": "",
-    "url": "https://ku.ac.bd/uploads/noticeboardfiles/MDS ADMISSION GUIDELINES 2026-2027.pdf",
-    "source": "Khulna University official source",
-    "summary": "ডিএস ডিসিপ্লিনের এমডিএস প্রোগ্রামের ২০২৬-২০২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি / Admission Notice for the 2026-2027 Academic Year of MDS Program of DS Discipline ডিএস ডিসিপ্লিনের এমডিএস প্রোগ্রামের ২০২৬-২০২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি / Admission Notice for the 2026-2027 Academic Year of MDS Program of DS Discipline 9 ডিএস ডিসিপ্লিনের এমডিএস প্রোগ্রামের ২০২৬-২০২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি / Admission Notice for the 2026-2027 Academic Year of MDS Program of DS Discipline 1 Master of Social Science (MSS) in Sociology_Session_2026-2027_Guidelines 2 ২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) 3 MBA in HRM Admission Notice & application form for the 2026-2027 session 4 সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) 5 পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম 6 এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭ 7 MSS in Economics Program Admissionn Form and Guidelines, session 2026-27 8 ২০২৬-২০২৭ শিক্ষাবর্ষের M. Pharm. প্রো",
-    "notify": true,
-    "generatedBy": "official-notice-monitor"
-  },
-  {
-    "university": "Khulna University",
-    "title": "এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭",
-    "date": "",
-    "url": "https://ku.ac.bd/uploads/noticeboardfiles/ma bangla.pdf",
-    "source": "Khulna University official source",
-    "summary": "এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭ এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭ 6 এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭ 1 Master of Social Science (MSS) in Sociology_Session_2026-2027_Guidelines 2 ২০২৬-২০২৭ শিক্ষাবর্ষে মাস্টার অব এডুকেশন (এমএড) প্রোগ্রামে ভর্তির গাইডলাইন (এডুকেশন ডিসিপ্লন) 3 MBA in HRM Admission Notice & application form for the 2026-2027 session 4 সয়েল, ওয়াটার এন্ড এনভায়রনমন্টে ডিসিপ্লিনে ২০২৬-২০২৭ শিক্ষাবর্ষে MS প্রোগ্রামে শিক্ষার্থী ভর্তি সংক্রান্ত বিজ্ঞপ্তি ও আবেদন ফরম / Notice and Application Form for Admission to the MS Program in SWE (2026–2027) 5 পরিসংখ্যান ডিসিপ্লিনের এমএস ২০২৬-২০২৭ প্রোগ্রামে ভর্তি বিজ্ঞপ্তি ও ফরম 6 এম এ (বাংলা ডিসিপ্লিন) প্রোগ্রামে ভর্তি সংক্রান্ত তথ্যাবলী, শিক্ষাবর্ষ ২০২৬-২৭ 7 MSS in Economics Program Admissionn Form and Guidelines, session 2026-27 8 ২০২৬-২০২৭ শিক্ষাবর্ষের M. Pharm. প্রোগ্রামে ভর্তির আবেদন পত্র ও নিয়মাবলী / Application Form and Admission Guidelines for the M. Pharm. Program, Academic Year 2026–2027 9 ডিএস ডিসিপ্লিনের এমডিএস প্রোগ্রামের ২০২৬-২০২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি / Admission Notice for the 20",
-    "notify": true,
-    "generatedBy": "official-notice-monitor"
   },
   {
     "university": "Bangladesh University of Textiles",
