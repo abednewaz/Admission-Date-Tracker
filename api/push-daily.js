@@ -140,6 +140,7 @@ export default async function handler(req, res) {
     let sent = 0;
     let removed = 0;
     let skipped = 0;
+    let failed = 0;
 
     for (const row of subscriptions) {
       const stored = row.subscription || {};
@@ -218,6 +219,9 @@ export default async function handler(req, res) {
             });
             removed++;
             break;
+          } else {
+            failed++;
+            console.error('Daily push delivery failed', status, error?.message || error);
           }
         }
       }
@@ -229,7 +233,8 @@ export default async function handler(req, res) {
       subscribers: subscriptions.length,
       sent,
       removed,
-      skipped
+      skipped,
+      failed
     });
   } catch (error) {
     console.error('Daily push failed', error);
