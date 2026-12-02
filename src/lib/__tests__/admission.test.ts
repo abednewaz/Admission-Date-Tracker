@@ -6,6 +6,8 @@ import {
   getLiveCountdown,
   isCourtSuspendedRecord,
   normalizeExams,
+  formatExamDate,
+  parseDateUTC,
 } from '../admission';
 import { estimatePcmRank, getPcmCutoffs, getPcmVerdict, PCM_CAP, PCM_FLOOR } from '../ranking';
 import type { ExamRecord, SystemStatus } from '../../types';
@@ -63,6 +65,40 @@ describe('admission date and filtering utilities', () => {
       l: 'Not published yet',
       d: null,
     });
+  });
+
+  it('supports multi-day exam date ranges in parsing, formatting and countdowns', () => {
+    const dateRange = '2027-02-05 to 2027-02-07';
+    expect(parseDateUTC(dateRange)?.toISOString()).toBe('2027-02-05T00:00:00.000Z');
+    expect(formatExamDate(dateRange)).toBe('5 February 2027 – 7 February 2027');
+    expect(getCountdownStatus(dateRange, '2027-02-01')).toEqual({
+      s: 'up',
+      l: '4 days left',
+      d: 4,
+    });
+    expect(getCountdownStatus(dateRange, '2027-02-06')).toEqual({
+      s: 'tod',
+      l: 'Exam in progress',
+      d: 0,
+    });
+    expect(getCountdownStatus(dateRange, '2027-02-08')).toEqual({
+      s: 'fin',
+      l: 'Exam finished',
+      d: -1,
+    });
+  });
+
+  it('keeps a timed multi-day exam active after the first day starts', () => {
+    const exam: ExamRecord = {
+      ...SAMPLE_EXAMS[0],
+      examDate: '2027-02-05 to 2027-02-07',
+      examTime: '09:00 AM',
+    };
+    // 10:00 AM Dhaka on the first day, after the 9:00 AM start.
+    const afterFirstDayStart = Date.UTC(2027, 1, 5, 4, 0, 0);
+    const countdown = getLiveCountdown(exam, afterFirstDayStart);
+    expect(countdown.state).toBe('active');
+    expect(countdown.text).toBe('Exam in progress');
   });
 
   it('computes application status from deadline and verified signals', () => {
