@@ -126,6 +126,9 @@ export async function checkLocalExamNotifications(exams: ExamRecord[], markedUni
     return;
   }
 
+  // The server-side hourly job handles subscribed users even when the app is closed.
+  if (await reg.pushManager.getSubscription()) return;
+
   const thresholds = [
     { suffix: '7d', ms: 604800000, label: 'Exam in 1 week' },
     { suffix: '2d', ms: 172800000, label: 'Exam in 2 days' },
