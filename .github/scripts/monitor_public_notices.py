@@ -554,8 +554,20 @@ def main():
     ]
     auto = {notice_key(n): n for n in existing if n.get("url")}
     for item in all_items:
-        if is_relevant_notice(item.get("title",""), item.get("summary","")):
-            auto[notice_key(item)] = item
+        if not is_relevant_notice(item.get("title",""), item.get("summary","")):
+            continue
+        key = notice_key(item)
+        previous = existing_by_key.get(key) or auto.get(key)
+        if previous and previous.get("manualReview"):
+            # Keep human-reviewed summary, source label and notification choice;
+            # still accept a fresh title and publication date from the official source.
+            for field in ("summary", "source", "notify", "important"):
+                if field in previous:
+                    item[field] = previous[field]
+            item["manualReview"] = True
+        if previous and not item.get("date") and previous.get("date"):
+            item["date"] = previous["date"]
+        auto[key] = item
     auto = {
         k: v for k, v in auto.items()
         if is_relevant_notice(v.get("title",""), v.get("summary",""))
