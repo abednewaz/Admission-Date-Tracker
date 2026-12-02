@@ -86,6 +86,7 @@ export default async function handler(req, res) {
     const subscriptions = await listResponse.json();
     let sent = 0;
     let removed = 0;
+    let failed = 0;
 
     for (const row of subscriptions) {
       try {
@@ -113,11 +114,14 @@ export default async function handler(req, res) {
             headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
           });
           removed++;
+        } else {
+          failed++;
+          console.error('Push delivery failed', status, error?.message || error);
         }
       }
     }
 
-    return json(res, 200, { ok: true, sent, removed });
+    return json(res, 200, { ok: true, sent, removed, failed });
   } catch (error) {
     console.error('Broadcast failed', error);
     return json(res, 500, { error: 'Broadcast failed' });
