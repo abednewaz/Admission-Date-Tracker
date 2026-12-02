@@ -202,7 +202,7 @@ export default async function handler(req, res) {
       }
     }
 
-    return json(res, 200, { ok: true, subscribers: subscriptions.length, sent, removed, skipped, failed });
+    return json(res, failed > 0 ? 502 : 200, { ok: failed === 0, subscribers: subscriptions.length, sent, removed, skipped, failed });
   } catch (error) {
     console.error('Exam reminder push failed', error);
     return json(res, 500, { error: 'Exam reminder push failed' });
