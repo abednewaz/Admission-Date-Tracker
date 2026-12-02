@@ -128,7 +128,7 @@ jobs:
           git add data.js notices.js src/data/snapshot.json public/data/snapshot.json
           git commit -m "Auto-update admission dates, requirements and notices"
           git fetch origin main
-if ! git rebase origin/main; then
+          if ! git rebase origin/main; then
             conflicts="$(git diff --name-only --diff-filter=U)"
             other_conflict=0
             while IFS= read -r file; do
