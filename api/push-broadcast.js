@@ -27,6 +27,17 @@ function json(res, status, body) {
   res.status(status).json(body);
 }
 
+const POSTGRAD_NOTICE = /post\\s*graduate|postgraduate|phd|m\\.?\\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)|\\bmss\\b|\\bmba\\b|\\bemba\\b|masters?|master of (?:science|education|pharmacy|arts|social science)|মাস্টার\\s+অব|মাস্টার্স|এম\\.?\\s*এড|এম\\.?\\s*এসসি|এম\\.?\\s*এস|এম\\.?\\s*ফিল|এম\\.?\\s*ফার্ম|এমফিল|এম\\.ফিল|পিএইচডি|স্নাতকোত্তর/i;
+const FOREIGN_NOTICE = /foreign students?|international students?|foreign applicants?|international applicants?/i;
+
+function isUndergraduateNotice(notice) {
+  const title = String(notice?.title || '');
+  const summary = String(notice?.summary || '');
+  if (POSTGRAD_NOTICE.test(title)) return false;
+  if (FOREIGN_NOTICE.test(title + ' ' + summary)) return false;
+  return true;
+}
+
 async function verifyGitHubOidcToken(token) {
   try {
     const { jwtVerify } = await josePromise;
@@ -69,6 +80,9 @@ export default async function handler(req, res) {
   try {
     const notice = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     if (!notice?.title) return json(res, 400, { error: 'Notice title is required' });
+    if (!isUndergraduateNotice(notice)) {
+      return json(res, 200, { ok: true, skipped: true, reason: 'Not an undergraduate admission notice' });
+    }
     const appOnly = notice.appOnly === true;
 
     webpush.setVapidDetails(
