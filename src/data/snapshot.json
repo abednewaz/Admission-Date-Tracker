@@ -3157,17 +3157,6 @@
       "manualReview": true
     },
     {
-      "university": "Medical Admission",
-      "title": "2026–27 MBBS/BDS central admission test set for 18 December",
-      "date": "2026-11-25",
-      "url": "https://dgme.teletalk.com.bd/",
-      "source": "Directorate General of Medical Education (DGME) — official instructions",
-      "sourceUrl": "https://dgme.teletalk.com.bd/mbbs/docs/instructions.pdf",
-      "notify": true,
-      "summary": "The official DGME instructions for the 2026–27 MBBS/BDS central admission test are dated 25 November 2026. Online applications run from 25 November to 3 December; the fee deadline is 4 December. The admission test is scheduled for 18 December 2026, 10:00–11:15 AM. The same central test applies to government and private medical and dental colleges.",
-      "manualReview": true
-    },
-    {
       "university": "Admission Tracker",
       "title": "IMPORTANT: Supreme Court stays High Court order — admission tests can proceed",
       "date": "2026-11-23",
@@ -3176,6 +3165,17 @@
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
       "notify": true,
       "summary": "The Appellate Division of the Supreme Court stayed the High Court order that had suspended public university and medical admission tests until 31 December. This clears the way for public universities and medical colleges to hold admission tests according to their announced schedules. Admission Tracker has restored the affected published exam dates.",
+      "manualReview": true
+    },
+    {
+      "university": "Medical Admission",
+      "title": "2026–27 MBBS/BDS central admission test set for 18 December",
+      "date": "2026-11-25",
+      "url": "https://dgme.teletalk.com.bd/",
+      "source": "Directorate General of Medical Education (DGME) — official instructions",
+      "sourceUrl": "https://dgme.teletalk.com.bd/mbbs/docs/instructions.pdf",
+      "notify": true,
+      "summary": "The official DGME instructions for the 2026–27 MBBS/BDS central admission test are dated 25 November 2026. Online applications run from 25 November to 3 December; the fee deadline is 4 December. The admission test is scheduled for 18 December 2026, 10:00–11:15 AM. The same central test applies to government and private medical and dental colleges.",
       "manualReview": true
     },
     {
@@ -3190,31 +3190,6 @@
       "manualReview": true
     },
     {
-      "university": "Khulna University of Engineering & Technology (KUET)",
-      "title": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology",
-      "date": "",
-      "url": "https://admission.kuet.ac.bd/",
-      "source": "Khulna University of Engineering & Technology (KUET) official source",
-      "summary": "KUET undergraduate admission applications run from 10 November to 10 December 2026 (5:00 PM). The admission test is scheduled for 8 January 2027, 9:30 AM–12:30 PM. The eligible-candidate list is scheduled for 20 December 2026. See the official prospectus for complete instructions.",
-      "notify": true,
-      "generatedBy": "official-notice-monitor",
-      "sourceUrl": "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
-      "manualReview": true
-    },
-    {
-      "university": "Jagannath University",
-      "title": "Jagannath University Undergraduate Admission Circular 2026-2027 (Apply Online & Routine)",
-      "date": "",
-      "url": "https://students.bd/en/notice/jagannath-university-undergraduate-admission-circular-2026-2027",
-      "source": "Third-party listing (students.bd) — verify with the official JnU portal",
-      "summary": "A third-party admission listing is available. Confirm the circular, eligibility criteria and all dates on the official Jagannath University admission portal before applying.",
-      "notify": false,
-      "generatedBy": "official-notice-monitor",
-      "sourceUrl": "https://www.admission.jnu.ac.bd/",
-      "important": false,
-      "manualReview": true
-    },
-    {
       "university": "University of Rajshahi",
       "title": "University of Rajshahi Undergraduate Admission 2026-2027",
       "date": "2026-11-12",
@@ -3224,6 +3199,29 @@
       "notify": true,
       "generatedBy": "official-notice-monitor",
       "sourceUrl": "https://www.ru.ac.bd/wp-content/uploads/2026/11/Admission-Notice-Website-2026-2027.pdf",
+      "manualReview": true
+    },
+    {
+      "university": "Jagannath University",
+      "title": "Jagannath University Undergraduate Admission Circular 2026-2027 (Apply Online & Routine)",
+      "date": "2026-11-11",
+      "url": "https://students.bd/en/notice/jagannath-university-undergraduate-admission-circular-2026-2027",
+      "source": "Third-party listing (students.bd) — verify with the official JnU portal",
+      "summary": "A third-party admission listing is available. Confirm the circular, eligibility criteria and all dates on the official Jagannath University admission portal before applying.",
+      "notify": false,
+      "generatedBy": "official-notice-monitor",
+      "important": false,
+      "manualReview": true
+    },
+    {
+      "university": "Khulna University of Engineering & Technology (KUET)",
+      "title": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology",
+      "date": "",
+      "url": "https://admission.kuet.ac.bd/",
+      "source": "Khulna University of Engineering & Technology (KUET) official source",
+      "summary": "KUET undergraduate admission applications run from 10 November to 10 December 2026 (5:00 PM). The admission test is scheduled for 8 January 2027, 9:30 AM–12:30 PM. The eligible-candidate list is scheduled for 20 December 2026. See the official prospectus for complete instructions.",
+      "notify": true,
+      "generatedBy": "official-notice-monitor",
       "manualReview": true
     },
     {
