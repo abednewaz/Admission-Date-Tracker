@@ -7,7 +7,10 @@ for (const file of ['data.js', 'medical-data.js', 'notices.js', 'system-status.j
   vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox, { filename: file, timeout: 5000 });
 }
 
-const exams = sandbox.window.ADMISSION_EXAMS;
+const exams = (sandbox.window.ADMISSION_EXAMS || []).map((exam) => {
+  const { medicalColleges, ...record } = exam;
+  return record;
+});
 const notices = sandbox.window.ADMISSION_NOTICES;
 const systemStatus = sandbox.window.ADMISSION_SYSTEM_STATUS;
 if (!Array.isArray(exams) || exams.length === 0) throw new Error('Admission exam dataset is empty');
