@@ -235,8 +235,9 @@ export function getLiveCountdown(e: Partial<ExamRecord> | null | undefined, nowM
   }
   const ms = moment.getTime() - nowMs;
   if (ms <= 0) {
-    const dayStatus = getCountdownStatus(e.examDate, todayBD(new Date(nowMs)));
-    if (dayStatus.s !== 'fin' && dayStatus.l === 'Exam in progress') {
+    const today = todayBD(new Date(nowMs));
+    const range = String(e.examDate || '').match(/^(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
+    if (range && today >= range[1] && today <= range[2]) {
       return { state: 'active', days: 0, hours: 0, minutes: 0, seconds: 0, text: 'Exam in progress' };
     }
     return { state: 'done', days: 0, hours: 0, minutes: 0, seconds: 0, text: 'Exam finished' };
