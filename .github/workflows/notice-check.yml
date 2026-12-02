@@ -52,6 +52,7 @@ jobs:
         run: node scripts/sync-snapshot.cjs
 
       - name: Notify subscribers about newly detected notices
+        if: github.ref == 'refs/heads/main'
         run: |
           python - <<'PY'
           import json, os, re, subprocess
