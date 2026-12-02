@@ -52,9 +52,9 @@ ADMISSION_ONLY = re.compile(
     re.I,
 )
 EXCLUDE_NON_UNDERGRAD = re.compile(
-    r"post\\s*graduate|postgraduate|phd|m\\.?\\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)|"
-    r"\\bmss\\b|\\bmba\\b|\\bemba\\b|masters?|master of (?:science|education|pharmacy|arts|social science)|"
-    r"মাস্টার্স|এমফিল|এম\\.ফিল|এমফিল|পিএইচডি|স্নাতকোত্তর|"
+    r"post\s*graduate|postgraduate|phd|m\.?\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)|"
+    r"\bmss\b|\bmba\b|\bemba\b|masters?|master of (?:science|education|pharmacy|arts|social science)|"
+    r"মাস্টার্স|এমফিল|এম\.ফিল|এমফিল|পিএইচডি|স্নাতকোত্তর|"
     r"scholarship|tender|procurement|recruitment|নিয়োগ|নিয়োগ|"
     r"job circular|course registration|convocation|sports|seminar|workshop|staff|teacher",
     re.I,
