@@ -259,7 +259,7 @@
     "https://ugadmission.buet.ac.bd": {
       "university": "BUET",
       "seed": "https://ugadmission.buet.ac.bd",
-      "checkedAt": "2026-12-02T16:33:15Z",
+      "checkedAt": "2026-12-02T16:36:28Z",
       "candidatePages": 9,
       "pagesFetched": 2,
       "noticePagesFound": 2,
@@ -267,21 +267,32 @@
       "requestErrors": 7,
       "healthy": true
     },
-    "https://admission.ru.ac.bd": {
-      "university": "University of Rajshahi",
-      "seed": "https://admission.ru.ac.bd",
-      "checkedAt": "2026-12-02T16:33:19Z",
+    "https://admission.eis.du.ac.bd": {
+      "university": "University of Dhaka",
+      "seed": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
+      "checkedAt": "2026-12-02T16:36:29Z",
       "candidatePages": 8,
+      "pagesFetched": 2,
+      "noticePagesFound": 2,
+      "noticesExtracted": 1,
+      "requestErrors": 6,
+      "healthy": true
+    },
+    "https://admission.jnu.ac.bd": {
+      "university": "Jagannath University",
+      "seed": "https://admission.jnu.ac.bd",
+      "checkedAt": "2026-12-02T16:36:32Z",
+      "candidatePages": 13,
       "pagesFetched": 1,
       "noticePagesFound": 1,
-      "noticesExtracted": 0,
-      "requestErrors": 7,
+      "noticesExtracted": 1,
+      "requestErrors": 12,
       "healthy": true
     },
     "https://admission.cu.ac.bd": {
       "university": "University of Chittagong",
       "seed": "https://admission.cu.ac.bd",
-      "checkedAt": "2026-12-02T16:33:19Z",
+      "checkedAt": "2026-12-02T16:36:33Z",
       "candidatePages": 8,
       "pagesFetched": 8,
       "noticePagesFound": 8,
@@ -292,73 +303,40 @@
     "https://admission.kuet.ac.bd": {
       "university": "Khulna University of Engineering & Technology (KUET)",
       "seed": "https://admission.kuet.ac.bd",
-      "checkedAt": "2026-12-02T16:33:23Z",
+      "checkedAt": "2026-12-02T16:36:35Z",
       "candidatePages": 8,
       "pagesFetched": 1,
       "noticePagesFound": 1,
       "noticesExtracted": 1,
+      "requestErrors": 7,
+      "healthy": true
+    },
+    "https://admission.ru.ac.bd": {
+      "university": "University of Rajshahi",
+      "seed": "https://admission.ru.ac.bd",
+      "checkedAt": "2026-12-02T16:36:35Z",
+      "candidatePages": 8,
+      "pagesFetched": 1,
+      "noticePagesFound": 1,
+      "noticesExtracted": 0,
       "requestErrors": 7,
       "healthy": true
     },
     "https://cuet.ac.bd": {
       "university": "Chittagong University of Engineering & Technology (CUET)",
       "seed": "https://cuet.ac.bd/admission",
-      "checkedAt": "2026-12-02T16:33:26Z",
+      "checkedAt": "2026-12-02T16:36:37Z",
       "candidatePages": 8,
       "pagesFetched": 1,
       "noticePagesFound": 1,
       "noticesExtracted": 0,
       "requestErrors": 7,
-      "healthy": true
-    },
-    "https://admission.eis.du.ac.bd": {
-      "university": "University of Dhaka",
-      "seed": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
-      "checkedAt": "2026-12-02T16:33:29Z",
-      "candidatePages": 8,
-      "pagesFetched": 2,
-      "noticePagesFound": 2,
-      "noticesExtracted": 1,
-      "requestErrors": 6,
-      "healthy": true
-    },
-    "https://admission.bup.edu.bd": {
-      "university": "Bangladesh University of Professionals (BUP)",
-      "seed": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-      "checkedAt": "2026-12-02T16:33:33Z",
-      "candidatePages": 8,
-      "pagesFetched": 2,
-      "noticePagesFound": 1,
-      "noticesExtracted": 1,
-      "requestErrors": 6,
-      "healthy": true
-    },
-    "https://admission.mist.ac.bd": {
-      "university": "Military Institute of Science and Technology",
-      "seed": "https://admission.mist.ac.bd/",
-      "checkedAt": "2026-12-02T16:33:34Z",
-      "candidatePages": 8,
-      "pagesFetched": 1,
-      "noticePagesFound": 1,
-      "noticesExtracted": 0,
-      "requestErrors": 7,
-      "healthy": true
-    },
-    "https://admission.jnu.ac.bd": {
-      "university": "Jagannath University",
-      "seed": "https://admission.jnu.ac.bd",
-      "checkedAt": "2026-12-02T16:33:36Z",
-      "candidatePages": 13,
-      "pagesFetched": 1,
-      "noticePagesFound": 1,
-      "noticesExtracted": 1,
-      "requestErrors": 12,
       "healthy": true
     },
     "https://gstadmission.ac.bd": {
       "university": "GST Cluster — 20 Public Universities",
       "seed": "https://gstadmission.ac.bd/",
-      "checkedAt": "2026-12-02T16:33:38Z",
+      "checkedAt": "2026-12-02T16:36:43Z",
       "candidatePages": 13,
       "pagesFetched": 4,
       "noticePagesFound": 4,
@@ -366,10 +344,32 @@
       "requestErrors": 9,
       "healthy": true
     },
+    "https://admission.mist.ac.bd": {
+      "university": "Military Institute of Science and Technology",
+      "seed": "https://admission.mist.ac.bd/",
+      "checkedAt": "2026-12-02T16:36:44Z",
+      "candidatePages": 8,
+      "pagesFetched": 1,
+      "noticePagesFound": 1,
+      "noticesExtracted": 0,
+      "requestErrors": 7,
+      "healthy": true
+    },
+    "https://admission.iutoic-dhaka.edu": {
+      "university": "Islamic University of Technology",
+      "seed": "https://admission.iutoic-dhaka.edu/",
+      "checkedAt": "2026-12-02T16:36:45Z",
+      "candidatePages": 8,
+      "pagesFetched": 0,
+      "noticePagesFound": 0,
+      "noticesExtracted": 0,
+      "requestErrors": 8,
+      "healthy": false
+    },
     "https://admission.ruet.ac.bd": {
       "university": "Rajshahi University of Engineering & Technology",
       "seed": "https://admission.ruet.ac.bd/",
-      "checkedAt": "2026-12-02T16:33:45Z",
+      "checkedAt": "2026-12-02T16:36:48Z",
       "candidatePages": 8,
       "pagesFetched": 2,
       "noticePagesFound": 2,
@@ -380,7 +380,7 @@
     "https://admission.sust.edu.bd": {
       "university": "Shahjalal University of Science & Technology",
       "seed": "https://admission.sust.edu.bd/",
-      "checkedAt": "2026-12-02T16:33:45Z",
+      "checkedAt": "2026-12-02T16:36:50Z",
       "candidatePages": 8,
       "pagesFetched": 1,
       "noticePagesFound": 1,
@@ -388,32 +388,21 @@
       "requestErrors": 7,
       "healthy": true
     },
-    "https://ku.ac.bd": {
-      "university": "Khulna University",
-      "seed": "https://ku.ac.bd/news-details/2884",
-      "checkedAt": "2026-12-02T16:33:47Z",
-      "candidatePages": 10,
-      "pagesFetched": 10,
-      "noticePagesFound": 3,
-      "noticesExtracted": 6,
-      "requestErrors": 0,
-      "healthy": true
-    },
-    "https://admission.iutoic-dhaka.edu": {
-      "university": "Islamic University of Technology",
-      "seed": "https://admission.iutoic-dhaka.edu/",
-      "checkedAt": "2026-12-02T16:33:49Z",
+    "https://admission.bup.edu.bd": {
+      "university": "Bangladesh University of Professionals (BUP)",
+      "seed": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+      "checkedAt": "2026-12-02T16:36:55Z",
       "candidatePages": 8,
-      "pagesFetched": 0,
-      "noticePagesFound": 0,
-      "noticesExtracted": 0,
-      "requestErrors": 8,
-      "healthy": false
+      "pagesFetched": 2,
+      "noticePagesFound": 1,
+      "noticesExtracted": 1,
+      "requestErrors": 6,
+      "healthy": true
     },
     "https://hstu.ac.bd": {
       "university": "Hajee Mohammad Danesh Science and Technology University",
       "seed": "https://hstu.ac.bd/",
-      "checkedAt": "2026-12-02T16:33:53Z",
+      "checkedAt": "2026-12-02T16:36:55Z",
       "candidatePages": 8,
       "pagesFetched": 8,
       "noticePagesFound": 2,
@@ -421,21 +410,21 @@
       "requestErrors": 0,
       "healthy": true
     },
-    "https://admission.juniv.edu": {
-      "university": "Jahangirnagar University — IBA-JU",
-      "seed": "https://admission.juniv.edu/",
-      "checkedAt": "2026-12-02T16:33:54Z",
-      "candidatePages": 8,
-      "pagesFetched": 8,
-      "noticePagesFound": 2,
-      "noticesExtracted": 0,
+    "https://ku.ac.bd": {
+      "university": "Khulna University",
+      "seed": "https://ku.ac.bd/news-details/2884",
+      "checkedAt": "2026-12-02T16:36:57Z",
+      "candidatePages": 10,
+      "pagesFetched": 10,
+      "noticePagesFound": 3,
+      "noticesExtracted": 1,
       "requestErrors": 0,
       "healthy": true
     },
     "https://admission.aaub.edu.bd": {
       "university": "Aviation and Aerospace University, Bangladesh",
       "seed": "https://admission.aaub.edu.bd/",
-      "checkedAt": "2026-12-02T16:33:55Z",
+      "checkedAt": "2026-12-02T16:36:58Z",
       "candidatePages": 8,
       "pagesFetched": 1,
       "noticePagesFound": 1,
@@ -443,10 +432,21 @@
       "requestErrors": 7,
       "healthy": true
     },
+    "https://admission.juniv.edu": {
+      "university": "Jahangirnagar University — IBA-JU",
+      "seed": "https://admission.juniv.edu/",
+      "checkedAt": "2026-12-02T16:37:00Z",
+      "candidatePages": 8,
+      "pagesFetched": 8,
+      "noticePagesFound": 2,
+      "noticesExtracted": 0,
+      "requestErrors": 0,
+      "healthy": true
+    },
     "https://bmu.edu.bd": {
       "university": "Bangladesh Maritime University",
       "seed": "https://bmu.edu.bd/admission/admission-notice",
-      "checkedAt": "2026-12-02T16:33:55Z",
+      "checkedAt": "2026-12-02T16:37:02Z",
       "candidatePages": 8,
       "pagesFetched": 2,
       "noticePagesFound": 2,
@@ -457,7 +457,7 @@
     "https://www.cou.ac.bd": {
       "university": "Comilla University",
       "seed": "https://www.cou.ac.bd/index.php/admission",
-      "checkedAt": "2026-12-02T16:33:58Z",
+      "checkedAt": "2026-12-02T16:37:06Z",
       "candidatePages": 8,
       "pagesFetched": 3,
       "noticePagesFound": 3,
@@ -468,7 +468,7 @@
     "https://application.ru.ac.bd": {
       "university": "Rajshahi University — IBA",
       "seed": "https://application.ru.ac.bd/",
-      "checkedAt": "2026-12-02T16:34:06Z",
+      "checkedAt": "2026-12-02T16:37:08Z",
       "candidatePages": 8,
       "pagesFetched": 1,
       "noticePagesFound": 1,
@@ -479,7 +479,7 @@
     "https://www.butex.edu.bd": {
       "university": "Bangladesh University of Textiles",
       "seed": "https://www.butex.edu.bd/",
-      "checkedAt": "2026-12-02T16:34:21Z",
+      "checkedAt": "2026-12-02T16:37:23Z",
       "candidatePages": 8,
       "pagesFetched": 4,
       "noticePagesFound": 4,
