@@ -27,32 +27,13 @@ jobs:
           import re
           import requests
 
-          with open("data.js", encoding="utf-8") as f:
-              text = f.read()
+          with open("public/data/snapshot.json", encoding="utf-8") as f:
+              snapshot = json.load(f)
 
-          match = re.search(r"window\.ADMISSION_EXAMS\s*=\s*(\[.*?\])\s*;?\s*$", text, re.S)
-          if not match:
-              raise SystemExit("Could not parse data.js")
-
-          exams = json.loads(match.group(1))
-
-          with open("system-status.js", encoding="utf-8") as f:
-              status_text = f.read()
-          status_match = re.search(
-              r"window\.ADMISSION_SYSTEM_STATUS\s*=\s*(\{.*?\})\s*;?\s*$",
-              status_text,
-              re.S,
-          )
-          if not status_match:
-              raise SystemExit("Could not parse system-status.js")
-          # system-status.js is a JavaScript object literal. Quote bare property names
-          # before decoding because Python's json module requires strict JSON.
-          system_status_text = re.sub(
-              r'([,{])\s*([A-Za-z_][A-Za-z0-9_]*)\s*:',
-              r'\1"\2":',
-              status_match.group(1),
-          )
-          system_status = json.loads(system_status_text)
+          exams = snapshot.get("exams", [])
+          system_status = snapshot.get("systemStatus", {})
+          if not exams:
+              raise SystemExit("Snapshot contains no admission exams")
 
           token_url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
           token_request_token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
