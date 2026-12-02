@@ -11,8 +11,15 @@ for (const file of ['data.js', 'medical-data.js', 'notices.js', 'system-status.j
   vm.runInContext(source, sandbox, { filename: file, timeout: 5000 });
 }
 
+const exams = (sandbox.window.ADMISSION_EXAMS || []).map((exam) => {
+  // The legacy medical-data.js card embeds the directory for the old UI.
+  // The React snapshot keeps the directory once at the top level.
+  const { medicalColleges, ...record } = exam;
+  return record;
+});
+
 const payload = {
-  exams: sandbox.window.ADMISSION_EXAMS || [],
+  exams,
   notices: sandbox.window.ADMISSION_NOTICES || [],
   medicalColleges: current.medicalColleges || { public: [], private: [] },
   systemStatus: sandbox.window.ADMISSION_SYSTEM_STATUS || current.systemStatus || {},
