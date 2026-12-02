@@ -51,9 +51,28 @@ EXAM_RE = re.compile(
     re.I,
 )
 
+EXAM_DATE_LABEL_RE = re.compile(
+    r"admission\s*(?:written\s*)?(?:test|exam|examination)|"
+    r"entrance\s*(?:test|exam)|written\s*(?:test|exam|examination)|"
+    r"(?:test|exam|examination)\s*(?:date|schedule|scheduled)|"
+    r"(?:date|schedule)\s*(?:of\s+)?(?:admission\s+)?(?:test|exam|examination)|"
+    r"ভর্তি\s*পরীক্ষা|পরীক্ষার\s*তারিখ|পরীক্ষা\s*(?:অনুষ্ঠিত|হবে)",
+    re.I,
+)
+
+NON_EXAM_DATE_LABEL_RE = re.compile(
+    r"application\s*(?:open|start|end|close|deadline|submission)|"
+    r"last\s*date\s*to\s*apply|fee\s*(?:payment|deadline)|payment\s*deadline|"
+    r"date\s+of\s+(?:written\s+)?result|result\s*date|viva|final\s*result|"
+    r"admission\s*(?:&|and)\s*registration|registration\s*date|waiting\s*list|"
+    r"orientation|class\s*starts|"
+    r"আবেদনের\s*(?:শেষ|শুরু)|আবেদন\s*(?:শেষ|শুরু)|ফলাফল|ভাইভা|মেধা\s*তালিকা",
+    re.I,
+)
+
 POSTGRAD_CONTEXT_RE = re.compile(
     r"post\s*graduate|postgraduate|m\.?(?:sc|eng|arch)|m\.engg|m\.arch|mba|emba|mphil|phd|"
-    r"masters?|master\\s+degree|ms\\b|pg\\b|এম\\.?(?:এসসি|ইঞ্জিনিয়ারিং)|স্নাতকোত্তর",
+    r"masters?|master\s+degree|ms\b|pg\b|এম\.?(?:এসসি|ইঞ্জিনিয়ারিং)|স্নাতকোত্তর",
     re.I,
 )
 
@@ -263,13 +282,17 @@ def extract_dates(text):
             except (ValueError, KeyError):
                 continue
 
-            left = max(0, m.start() - 260)
-            right = min(len(text), m.end() + 260)
+            left = max(0, m.start() - 140)
+            right = min(len(text), m.end() + 50)
             ctx = text[left:right]
+            before = text[max(0, m.start() - 140):m.start()]
+            after = text[m.end():min(len(text), m.end() + 50)]
+            strength = 1
+            if not NON_EXAM_DATE_LABEL_RE.search(before[-100:]) and (
+                EXAM_DATE_LABEL_RE.search(before[-140:]) or EXAM_DATE_LABEL_RE.search(after[:50])
+            ):
+                strength = 3
             if CONTEXT_RE.search(ctx):
-                strength = 1
-                if EXAM_RE.search(ctx):
-                    strength = 3
                 found.append((dt.date().isoformat(), strength, ctx))
 
     # Bangla month + year dates, including Bengali month names.
@@ -284,9 +307,18 @@ def extract_dates(text):
             dt = datetime(y, month_union[month.lower()], d)
         except (ValueError, KeyError):
             continue
-        ctx = text[max(0, m.start()-260):min(len(text), m.end()+260)]
+        left = max(0, m.start() - 140)
+        right = min(len(text), m.end() + 50)
+        ctx = text[left:right]
+        before = text[max(0, m.start() - 140):m.start()]
+        after = text[m.end():min(len(text), m.end() + 50)]
+        strength = 1
+        if not NON_EXAM_DATE_LABEL_RE.search(before[-100:]) and (
+            EXAM_DATE_LABEL_RE.search(before[-140:]) or EXAM_DATE_LABEL_RE.search(after[:50])
+        ):
+            strength = 3
         if CONTEXT_RE.search(ctx):
-            found.append((dt.date().isoformat(), 3 if EXAM_RE.search(ctx) else 1, ctx))
+            found.append((dt.date().isoformat(), strength, ctx))
 
     unique = {}
     for date, strength, ctx in found:
