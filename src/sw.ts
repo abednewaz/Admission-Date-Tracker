@@ -102,8 +102,8 @@ sw.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for live API data and HTML navigation
-  if (url.pathname.startsWith('/api/') || event.request.mode === 'navigate') {
+  // Network-first for live API data, the admission snapshot, and HTML navigation
+  if (url.pathname.startsWith('/api/') || url.pathname === '/data/snapshot.json' || event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request).catch(async () => {
         const cached = await caches.match(event.request);
