@@ -37,7 +37,7 @@ function isUndergraduateNotice(notice) {
   const summary = String(notice?.summary || '');
   if (!ADMISSION_NOTICE.test(title)) return false;
   if (NON_ADMISSION_NOTICE.test(title)) return false;
-  if (POSTGRAD_NOTICE.test(title)) return false;
+  if (POSTGRAD_NOTICE.test(title + ' ' + summary)) return false;
   if (FOREIGN_NOTICE.test(title + ' ' + summary)) return false;
   return true;
 }
