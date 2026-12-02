@@ -143,7 +143,7 @@ export default async function handler(req, res) {
       }
     }
 
-    return json(res, 200, { ok: true, sent, removed, failed });
+    return json(res, failed > 0 ? 502 : 200, { ok: failed === 0, sent, removed, failed });
   } catch (error) {
     console.error('Broadcast failed', error);
     return json(res, 500, { error: 'Broadcast failed' });
