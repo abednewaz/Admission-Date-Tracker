@@ -164,13 +164,18 @@ export default async function handler(req, res) {
           sent++;
         } catch (error) {
           const status = error?.statusCode;
-          if (status === 404 || status === 410) {
-            await fetch(base + '/rest/v1/push_subscriptions?id=eq.' + encodeURIComponent(row.id), {
+          if (status === 404 || status === 410 || status === 403) {
+            const deleteResponse = await fetch(base + '/rest/v1/push_subscriptions?id=eq.' + encodeURIComponent(row.id), {
               method: 'DELETE',
               headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY },
             });
-            removed++;
-            expired = true;
+            if (deleteResponse.ok) {
+              removed++;
+              expired = true;
+            } else {
+              failed++;
+              console.error('Could not remove rejected exam push subscription', deleteResponse.status);
+            }
             break;
           } else {
             failed++;
