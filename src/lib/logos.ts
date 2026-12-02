@@ -1,18 +1,26 @@
 import type { ExamRecord } from '../types';
 
 const AVAILABLE_LOGO_FILES = new Set([
+  'AAUB.png',
   'AIUB.webp',
   'Ahsanullah_University_of_Science_and_Technology.webp',
+  'BMU.png',
   'BRAC.webp',
   'BUET.webp',
   'BUP.webp',
+  'BUTEX.svg',
   'CUET.webp',
+  'Comilla_University.png',
+  'DGME.png',
   'DU.webp',
   'EWU.webp',
   'GST_Guccho_Universities_Integrated_Admission_Test.webp',
   'GUB.webp',
+  'HSTU.png',
+  'IIUC.webp',
   'Independent_University_Bangladesh.webp',
   'Islamic_University_of_Technology.webp',
+  'JU.png',
   'Jagannath_University.webp',
   'KU.webp',
   'KUET.webp',
@@ -51,6 +59,14 @@ const CLEAR_LOGOS: Record<string, string> = {
   'university of dhaka': 'DU.webp',
   'university of rajshahi': 'RU.webp',
   'gst cluster': 'GST_Guccho_Universities_Integrated_Admission_Test.webp',
+  'international islamic university chittagong': 'IIUC.webp',
+  'comilla university': 'Comilla_University.png',
+  'bangladesh university of textiles': 'BUTEX.svg',
+  'hajee mohammad danesh science and technology university': 'HSTU.png',
+  'aviation and aerospace university, bangladesh': 'AAUB.png',
+  'bangladesh maritime university': 'BMU.png',
+  'jahangirnagar university': 'JU.png',
+  'medical admission': 'DGME.png',
 };
 
 export function resolveUniversityLogo(e: Partial<ExamRecord> | { universityName?: string; officialUrl?: string }): string | null {
@@ -67,6 +83,14 @@ export function resolveUniversityLogo(e: Partial<ExamRecord> | { universityName?
   else if (/^cuet\b/.test(n)) file = CLEAR_LOGOS['chittagong university of engineering & technology'];
   else if (/^mist\b/.test(n)) file = CLEAR_LOGOS['military institute of science and technology'];
   else if (/^iut\b/.test(n)) file = CLEAR_LOGOS['islamic university of technology'];
+  else if (/jahangirnagar|\biba-ju\b/.test(n)) file = CLEAR_LOGOS['jahangirnagar university'];
+  else if (/medical admission|\bdgme\b|mbbs|dental/.test(n)) file = CLEAR_LOGOS['medical admission'];
+  else if (/\biiuc\b|international islamic university chittagong/.test(n)) file = CLEAR_LOGOS['international islamic university chittagong'];
+  else if (/comilla university|\bcou\b/.test(n)) file = CLEAR_LOGOS['comilla university'];
+  else if (/bangladesh university of textiles|\bbutex\b/.test(n)) file = CLEAR_LOGOS['bangladesh university of textiles'];
+  else if (/hajee mohammad danesh|\bhstu\b/.test(n)) file = CLEAR_LOGOS['hajee mohammad danesh science and technology university'];
+  else if (/aviation and aerospace|\baaub\b/.test(n)) file = CLEAR_LOGOS['aviation and aerospace university, bangladesh'];
+  else if (/maritime university|\bbmu\b/.test(n)) file = CLEAR_LOGOS['bangladesh maritime university'];
   else {
     const base = n.replace(/\s*\([^)]*\)\s*$/, '').trim();
     if (CLEAR_LOGOS[base]) {

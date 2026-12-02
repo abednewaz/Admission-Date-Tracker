@@ -55,8 +55,12 @@ export function UniversityCard({
   const live = getLiveCountdown(exam, nowMs);
   const app = getApplicationStatus(exam);
 
-  const countdownDisplay =
-    live.state === 'active' ? live.text : exam.courtSuspended ? 'Court suspended' : cd.l;
+  // Live countdown timer is active only when the university is marked; unmarked cards show default status writing
+  const countdownDisplay = exam.courtSuspended
+    ? 'Court suspended'
+    : marked && live.state === 'active'
+      ? live.text
+      : cd.l;
 
   const statusToneClass =
     exam.courtSuspended || exam.dateChanged
@@ -67,12 +71,12 @@ export function UniversityCard({
           ? 'text-[var(--muted)]'
           : 'text-[var(--pri)]';
 
-  // When expanded inside a multi-column grid, expand across all columns so details stay spacious
   const spanClass = expanded && viewMode === 'grid' ? 'col-span-2 lg:col-span-3' : '';
 
   return (
     <article
       ref={cardRef}
+      data-tour={index === 0 ? 'exam-card' : undefined}
       style={{ transitionDelay: `${Math.min(index, 6) * 24}ms` }}
       className={`reveal-card ${visible ? 'is-visible' : ''} ${spanClass} rounded-2xl border bg-[var(--surface)] shadow-[var(--shadow-card)] ${
         expanded
@@ -80,7 +84,6 @@ export function UniversityCard({
           : 'border-[var(--border)] hover:border-[var(--pri)]/60 p-3.5 sm:p-4'
       }`}
     >
-      {/* Top interactive summary header */}
       <div
         className={`flex gap-3 ${
           viewMode === 'list' || expanded
@@ -114,7 +117,6 @@ export function UniversityCard({
               {exam.unit ? ` — ${exam.unit}` : ''}
             </p>
 
-            {/* Primary date, live countdown & status line (zero pill clutter) */}
             <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
               <span className="font-semibold text-[var(--text)]">
                 {fieldValue(exam, 'examDate')}
@@ -139,7 +141,6 @@ export function UniversityCard({
           </div>
         </button>
 
-        {/* Right Controls: Bookmark + Expand Chevron */}
         <div
           className={`flex items-center gap-1 shrink-0 ${
             viewMode === 'grid' && !expanded ? 'self-end sm:self-start' : ''
@@ -151,7 +152,11 @@ export function UniversityCard({
               e.stopPropagation();
               toggleMarked(exam.universityName);
             }}
-            aria-label={marked ? `Remove ${exam.universityShortName} bookmark` : `Bookmark ${exam.universityShortName}`}
+            aria-label={
+              marked
+                ? `Remove ${exam.universityShortName} bookmark`
+                : `Bookmark ${exam.universityShortName}`
+            }
             title={marked ? 'Marked' : 'Mark University'}
             className={`h-10 w-10 flex items-center justify-center rounded-xl transition-colors cursor-pointer ${
               marked
@@ -177,7 +182,6 @@ export function UniversityCard({
         </div>
       </div>
 
-      {/* Smooth Accordion Details Drawer */}
       <div className="expand-panel" data-open={expanded}>
         <div>
           {expanded && (

@@ -40,6 +40,7 @@ export function HomePage() {
     appearance,
     language,
     nowMs,
+    marked,
     isMarked,
     toggleMarked,
     navigate,
@@ -61,8 +62,23 @@ export function HomePage() {
   const [showAllRows, setShowAllRows] = useState(false);
 
   const todayStr = todayBD(new Date(nowMs));
-  const nextExam = useMemo(() => findNearestUpcomingExam(exams, nowMs), [exams, nowMs]);
-  const nextCountdown = useMemo(() => getLiveCountdown(nextExam, nowMs), [nextExam, nowMs]);
+
+  // Personal exam timer applies ONLY when the user has marked at least one university
+  const markedNextExam = useMemo(() => {
+    if (marked.length === 0) return null;
+    const markedList = exams.filter((e) => marked.includes(e.universityName));
+    if (markedList.length === 0) return null;
+    return (
+      findNearestUpcomingExam(markedList, nowMs) ||
+      markedList.slice().sort(compareExamRecords)[0] ||
+      null
+    );
+  }, [exams, marked, nowMs]);
+
+  const markedCountdown = useMemo(
+    () => getLiveCountdown(markedNextExam, nowMs),
+    [markedNextExam, nowMs]
+  );
 
   const court = systemStatus?.courtAdmissionSuspension;
   const courtSourceHref = safeHttpUrl(court?.sourceUrl);
@@ -104,7 +120,6 @@ export function HomePage() {
     isFiltering || showAllRows ? filteredExams : filteredExams.slice(0, INITIAL_VISIBLE_LIMIT);
   const hasMore = !isFiltering && !showAllRows && filteredExams.length > INITIAL_VISIBLE_LIMIT;
 
-  const nextExamMarked = nextExam ? isMarked(nextExam.universityName) : false;
   const filterKey = `${statusFilter}-${typeFilter}-${categoryFilter}-${viewMode}`;
 
   const scrollToCatalog = () => {
@@ -113,12 +128,11 @@ export function HomePage() {
 
   return (
     <div className="space-y-8">
-      {/* Editorial Website Hero Banner with Campus Artwork & Next Exam Spotlight */}
+      {/* Editorial Website Hero Banner */}
       <section
         aria-label="Admission Tracker overview"
         className="theme-surface relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]"
       >
-        {/* Full-bleed responsive campus artwork backdrop */}
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
           <img
             src={appearance === 'dark' ? '/assets/banner-dark.webp' : '/assets/banner-light.webp'}
@@ -141,7 +155,7 @@ export function HomePage() {
         </div>
 
         <div className="relative z-10 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-          {/* Left Column: Editorial Headline, Value Proposition, Website Actions, Stats */}
+          {/* Left Column: Website Hero Copy & Actions */}
           <div className="lg:col-span-7 space-y-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
@@ -159,7 +173,6 @@ export function HomePage() {
               </p>
             </div>
 
-            {/* Website CTAs */}
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
@@ -170,26 +183,27 @@ export function HomePage() {
                 <ArrowDownRight className="h-4 w-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => navigate('/notices')}
-                className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-2 transition-colors cursor-pointer"
-              >
-                <Bell className="h-4 w-4 text-[var(--accent)]" />
-                <span>{t.navNotices}</span>
-              </button>
+              <div data-tour="tools-btn" className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => navigate('/notices')}
+                  className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Bell className="h-4 w-4 text-[var(--accent)]" />
+                  <span>{t.navNotices}</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => navigate('/tools')}
-                className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-2 transition-colors cursor-pointer"
-              >
-                <Wrench className="h-4 w-4 text-[var(--pri)]" />
-                <span>{t.navTools}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/tools')}
+                  className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Wrench className="h-4 w-4 text-[var(--pri)]" />
+                  <span>{t.navTools}</span>
+                </button>
+              </div>
             </div>
 
-            {/* Unboxed Clean Metric Strip */}
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-2 border-t border-[var(--border)]/70">
               <div>
                 <span className="font-mono text-xl font-extrabold text-[var(--text)] tabular-nums">
@@ -218,37 +232,39 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Right Column: Next Exam Spotlight Card */}
-          {nextExam && (
-            <div className="lg:col-span-5">
+          {/* Right Column: Marked-Only Timer OR Default Writing */}
+          <div className="lg:col-span-5" data-tour="hero-timer">
+            {markedNextExam ? (
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-5 shadow-lg space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
                     <CalendarClock className="h-3.5 w-3.5" />
-                    <span>{t.nextExamTitle}</span>
+                    <span>
+                      {language === 'bn' ? 'আপনার পরবর্তী সংরক্ষিত পরীক্ষা' : 'Your Next Marked Exam'}
+                    </span>
                   </span>
                   <button
                     type="button"
-                    onClick={() => setHeroModalExam(nextExam)}
+                    onClick={() => setHeroModalExam(markedNextExam)}
                     className="text-xs font-bold text-[var(--pri)] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
                   >
-                    <span>Details</span>
+                    <span>{language === 'bn' ? 'বিস্তারিত' : 'Details'}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => setHeroModalExam(nextExam)}
+                  onClick={() => setHeroModalExam(markedNextExam)}
                   className="w-full text-left flex items-start gap-3.5 group cursor-pointer focus:outline-none"
                 >
-                  <UniversityLogo exam={nextExam} size="lg" />
+                  <UniversityLogo exam={markedNextExam} size="lg" />
                   <div className="min-w-0">
                     <h2 className="text-base sm:text-lg font-extrabold text-[var(--text)] group-hover:text-[var(--pri)] transition-colors leading-snug">
-                      {nextExam.universityName}
+                      {markedNextExam.universityName}
                     </h2>
                     <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
-                      {nextExam.unit}
+                      {markedNextExam.unit}
                     </p>
                   </div>
                 </button>
@@ -256,38 +272,71 @@ export function HomePage() {
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/80 px-4 py-3 flex items-center justify-between gap-3">
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-                      {fieldValue(nextExam, 'examDate')}
+                      {fieldValue(markedNextExam, 'examDate')}
                     </div>
                     <div className="text-xs text-[var(--muted)] mt-0.5">
-                      {nextExam.examTime && nextExam.examTime !== 'Not published yet'
-                        ? nextExam.examTime
+                      {markedNextExam.examTime && markedNextExam.examTime !== 'Not published yet'
+                        ? markedNextExam.examTime
                         : 'Time TBA'}
                     </div>
                   </div>
                   <div className="font-mono text-lg sm:text-xl font-extrabold text-[var(--pri)] tabular-nums text-right">
-                    {nextCountdown.text}
+                    {markedCountdown.text}
                   </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigate('/calendar')}
+                    className="flex-1 h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
+                  >
+                    <BookmarkCheck className="h-4 w-4" />
+                    <span>{t.navCalendar} ({marked.length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleMarked(markedNextExam.universityName)}
+                    className="h-10 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--muted)] hover:text-[var(--danger)] transition-colors cursor-pointer"
+                  >
+                    {t.unmark}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* Default writing when user has NOT marked any university (no countdown timer shown) */
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-6 shadow-lg space-y-4">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                  <Bookmark className="h-4 w-4" />
+                  <span>{language === 'bn' ? 'ব্যক্তিগত পরীক্ষার টাইমার' : 'Personal Exam Timer'}</span>
+                </div>
+
+                <div className="space-y-2">
+                  <h2 className="text-lg sm:text-xl font-extrabold text-[var(--text)] leading-snug">
+                    {language === 'bn'
+                      ? 'কাউন্টডাউন দেখতে একটি বিশ্ববিদ্যালয় মার্ক করুন'
+                      : 'Mark a University to Start Your Countdown'}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+                    {language === 'bn'
+                      ? 'এখনো কোনো বিশ্ববিদ্যালয় সংরক্ষিত নেই। নিচের তালিকা থেকে আপনার পছন্দের বিশ্ববিদ্যালয় বুকমার্ক করলে এখানে লাইভ টাইমার ও আপনার ব্যক্তিগত ভর্তি ক্যালেন্ডার চালু হবে।'
+                      : 'No universities are marked yet. Bookmark any target university from the directory below to activate its live countdown timer here and track it on My Calendar.'}
+                  </p>
                 </div>
 
                 <button
                   type="button"
-                  onClick={() => toggleMarked(nextExam.universityName)}
-                  className={`w-full h-10 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                    nextExamMarked
-                      ? 'bg-[var(--pri-soft)] text-[var(--pri)] border border-[var(--pri)]/40'
-                      : 'bg-[var(--pri)] text-[var(--pri-fg)] hover:opacity-90'
-                  }`}
+                  onClick={scrollToCatalog}
+                  className="w-full h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
                 >
-                  {nextExamMarked ? (
-                    <BookmarkCheck className="h-4 w-4" />
-                  ) : (
-                    <Bookmark className="h-4 w-4" />
-                  )}
-                  <span>{nextExamMarked ? t.inCalendar : t.addToCalendar}</span>
+                  <Bookmark className="h-4 w-4" />
+                  <span>
+                    {language === 'bn' ? 'তালিকা থেকে মার্ক করুন' : 'Browse & Mark Universities'}
+                  </span>
                 </button>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
         {/* Court Status Banner — rendered ONLY when active === true */}
@@ -319,10 +368,10 @@ export function HomePage() {
         )}
       </section>
 
-      {/* Subtle Non-Intrusive Helper Strip */}
+      {/* Subtle Website Guide & Alert Strip */}
       <HelpersStrip />
 
-      {/* Universities Schedule & Search Directory */}
+      {/* Universities Directory with High-Visibility Highlighted Search Bar */}
       <section id="exams-catalog" aria-labelledby="catalog-heading" className="space-y-4 scroll-mt-20">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -336,7 +385,6 @@ export function HomePage() {
             </p>
           </div>
 
-          {/* Grid / List View Toggle */}
           <div className="flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1">
             <button
               type="button"
@@ -369,32 +417,48 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Search Input + Filter Chips */}
-        <div className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 space-y-3">
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted)]" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t.searchPlaceholder}
-              aria-label={t.searchPlaceholder}
-              className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] pl-10 pr-10 text-sm text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--pri)]"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label={t.clearSearch}
-                className="absolute right-2 top-1/2 -translate-y-1/2 h-8 w-8 flex items-center justify-center rounded-lg text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
+        {/* Highlighted Search Bar + Filters */}
+        <div className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 space-y-4 shadow-[var(--shadow-card)]">
+          {/* Unmistakable High-Contrast Search Input in both Light and Dark mode */}
+          <div data-tour="search-bar" className="space-y-1.5">
+            <label
+              htmlFor="university-search-input"
+              className="block text-xs font-extrabold uppercase tracking-wider text-[var(--pri)]"
+            >
+              {language === 'bn'
+                ? 'বিশ্ববিদ্যালয়, ইউনিট বা তারিখ খুঁজুন'
+                : 'Search Universities, Units & Exam Dates'}
+            </label>
+            <div
+              className="relative flex items-center rounded-2xl border-2 border-[var(--pri)]/70 bg-white dark:bg-[var(--bg)] shadow-[0_8px_28px_-10px_color-mix(in_oklch,var(--pri)_45%,transparent)] focus-within:border-[var(--pri)] focus-within:ring-4 focus-within:ring-[var(--pri)]/20 transition-all"
+            >
+              <span className="ml-2.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--pri)] text-[var(--pri-fg)]">
+                <Search className="h-4 w-4" />
+              </span>
+              <input
+                id="university-search-input"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t.searchPlaceholder}
+                aria-label={t.searchPlaceholder}
+                className="w-full h-12 sm:h-13 bg-transparent px-3.5 pr-11 text-sm sm:text-base font-medium text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label={t.clearSearch}
+                  className="mr-2 h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2.5">
-            {/* Status Chips */}
+          {/* Filter Chips Row */}
+          <div data-tour="filters" className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Exam timing filter">
               {(
                 [
@@ -422,7 +486,6 @@ export function HomePage() {
               })}
             </div>
 
-            {/* University Type Chips + Track Select */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-1.5" role="group" aria-label="University type filter">
                 {(
@@ -525,10 +588,8 @@ export function HomePage() {
         )}
       </section>
 
-      {/* Experience Reviews */}
       <ReviewsSection />
 
-      {/* Focused Detail Modal for Hero Next Exam */}
       <UniversityDetailModal exam={heroModalExam} onClose={() => setHeroModalExam(null)} />
     </div>
   );

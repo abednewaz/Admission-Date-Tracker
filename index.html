@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="aurora" class="dark">
+<html lang="en" data-theme="ocean" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -58,10 +58,10 @@
           var root = document.documentElement;
           root.classList.toggle('dark', !isLight);
           var theme = localStorage.getItem('adt_color_theme_v1');
-          if (theme === 'aurora' || theme === 'sunset' || theme === 'emerald' || theme === 'ocean') {
+          if (theme === 'ocean' || theme === 'sunset' || theme === 'emerald') {
             root.setAttribute('data-theme', theme);
           } else {
-            root.setAttribute('data-theme', 'aurora');
+            root.setAttribute('data-theme', 'ocean');
           }
           var metaTheme = document.querySelector('meta[name="theme-color"]');
           if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f7f8fc' : '#0d1220');

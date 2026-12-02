@@ -8,6 +8,7 @@ import {
   getSavedColorTheme,
   getSavedLanguage,
   getSavedMarked,
+  readStorage,
   saveMarked,
   STORAGE_KEYS,
   writeStorage,
@@ -109,7 +110,6 @@ interface AppContextValue {
   isMarked: (universityName: string) => boolean;
   toggleMarked: (universityName: string) => void;
   nowMs: number;
-  // Home filter state synced with URL query params
   query: string;
   setQuery: (q: string) => void;
   statusFilter: ExamSectionFilter;
@@ -122,6 +122,9 @@ interface AppContextValue {
   setViewMode: (v: ViewMode) => void;
   sharedExamId: string | null;
   setSharedExamId: (id: string | null) => void;
+  tourOpen: boolean;
+  startTour: () => void;
+  closeTour: () => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -140,6 +143,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => getSavedLanguage());
   const [marked, setMarked] = useState<string[]>(() => getSavedMarked());
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [tourOpen, setTourOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return parseRoute(window.location.pathname) === '/' && readStorage(STORAGE_KEYS.manualSeen) !== '1';
+  });
 
   const initialFilters = useMemo(() => readFiltersFromUrl(), []);
   const [query, setQueryState] = useState<string>(initialFilters.q);
@@ -149,7 +156,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [viewMode, setViewModeState] = useState<ViewMode>(initialFilters.view);
   const [sharedExamId, setSharedExamIdState] = useState<string | null>(initialFilters.share);
 
-  // Sync <html> classes, data-theme, and <meta name="theme-color">
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', appearance === 'dark');
@@ -160,12 +166,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [appearance, colorTheme]);
 
-  // Update <html lang>
   useEffect(() => {
     document.documentElement.lang = language === 'bn' ? 'bn' : 'en';
   }, [language]);
 
-  // 1-second live countdown ticker
   useEffect(() => {
     const id = window.setInterval(() => {
       setNowMs(Date.now());
@@ -173,7 +177,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => window.clearInterval(id);
   }, []);
 
-  // Hydrate live admission data from /api/data
   useEffect(() => {
     let active = true;
     fetch('/api/data')
@@ -182,9 +185,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (!active || !data || !Array.isArray(data.exams) || data.exams.length === 0) return;
         setPayload(data);
       })
-      .catch(() => {
-        // Keep bundled snapshot smoothly
-      })
+      .catch(() => {})
       .finally(() => {
         if (active) setIsRefreshingData(false);
       });
@@ -193,7 +194,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Sync URL query params whenever filters/share/route change
   const syncUrlParams = useCallback(
     (
       nextRoute: AppRoute,
@@ -230,7 +230,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  // Listen to browser back/forward navigation
   useEffect(() => {
     const onPopState = () => {
       setRoute(parseRoute(window.location.pathname));
@@ -265,6 +264,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     },
     [query, statusFilter, typeFilter, categoryFilter, viewMode, sharedExamId, syncUrlParams]
   );
+
+  const startTour = useCallback(() => {
+    if (route !== '/') {
+      navigate('/');
+    }
+    window.setTimeout(() => setTourOpen(true), 120);
+  }, [route, navigate]);
+
+  const closeTour = useCallback(() => {
+    setTourOpen(false);
+    writeStorage(STORAGE_KEYS.manualSeen, '1');
+    writeStorage(STORAGE_KEYS.updateNoticeSeen, '1');
+  }, []);
 
   const setQuery = useCallback(
     (q: string) => {
@@ -348,7 +360,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const exams = useMemo(() => normalizeExams(payload.exams || [], payload.systemStatus), [payload]);
   const gapWarnings = useMemo(() => computeGapWarnings(exams), [exams]);
 
-  // Periodically check local exam reminder notifications for marked universities
   useEffect(() => {
     if (marked.length === 0 || exams.length === 0) return;
     checkLocalExamNotifications(exams, marked);
@@ -377,7 +388,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [exams]
   );
 
-  // Sync page <title> & canonical on route changes
   useEffect(() => {
     const titles: Record<AppRoute, string> = {
       '/': 'Admission Tracker — Bangladesh University Admission Dates & Schedules',
@@ -429,6 +439,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setViewMode,
     sharedExamId,
     setSharedExamId,
+    tourOpen,
+    startTour,
+    closeTour,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

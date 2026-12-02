@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
-import { BottomNav } from './components/BottomNav';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { UniversityDetailModal } from './components/UniversityDetailModal';
+import { WebsiteTour } from './components/WebsiteTour';
 import { AppProvider, useApp } from './context/AppContext';
 import { CalendarPage } from './pages/CalendarPage';
 import { HomePage } from './pages/HomePage';
@@ -34,9 +34,8 @@ function AppShell() {
       </main>
 
       <Footer />
-      <BottomNav />
+      <WebsiteTour />
 
-      {/* Shared university deep-link modal (?share=examId) */}
       <UniversityDetailModal exam={sharedExam} onClose={() => setSharedExamId(null)} />
     </div>
   );

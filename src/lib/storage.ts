@@ -35,10 +35,10 @@ export function getSavedAppearance(): AppearanceMode {
 
 export function getSavedColorTheme(): ColorTheme {
   const val = readStorage(STORAGE_KEYS.colorTheme);
-  if (val === 'aurora' || val === 'sunset' || val === 'emerald' || val === 'ocean') {
+  if (val === 'ocean' || val === 'sunset' || val === 'emerald') {
     return val;
   }
-  return 'aurora';
+  return 'ocean';
 }
 
 export function getSavedLanguage(): Language {

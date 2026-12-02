@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import type { AppRoute } from '../types';
 
 export function Footer() {
-  const { navigate, appearance, t } = useApp();
+  const { navigate, startTour, language, t } = useApp();
 
   const exploreLinks: { path: AppRoute; label: string }[] = [
     { path: '/', label: t.navExams },
@@ -20,17 +20,15 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--surface)]/80 theme-surface mt-14 pb-20 md:pb-10">
+    <footer className="border-t border-[var(--border)] bg-[var(--surface)]/80 theme-surface mt-14">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          {/* Column 1: Brand & Maintainer */}
+          {/* Column 1: Universal Dark Logo Brand & Maintainer */}
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
-              <img
-                src={appearance === 'dark' ? '/icon.svg' : '/icon-light.svg'}
-                alt="Admission Tracker"
-                className="h-8 w-8 object-contain"
-              />
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[#0d1220]">
+                <img src="/icon.svg" alt="Admission Tracker" className="h-6 w-6 object-contain" />
+              </span>
               <div>
                 <div className="text-base font-extrabold text-[var(--text)]">{t.brand}</div>
                 <div className="text-xs text-[var(--muted)]">admissiontracker.site</div>
@@ -105,6 +103,15 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={startTour}
+                  className="text-sm font-medium text-[var(--pri)] hover:underline cursor-pointer"
+                >
+                  {language === 'bn' ? 'ওয়েবসাইট টিউটোরিয়াল' : 'Website Tutorial'}
+                </button>
+              </li>
             </ul>
           </div>
         </div>

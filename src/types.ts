@@ -95,7 +95,7 @@ export interface ReviewItem {
   created_at: string;
 }
 
-export type ColorTheme = 'aurora' | 'sunset' | 'emerald' | 'ocean';
+export type ColorTheme = 'ocean' | 'sunset' | 'emerald';
 export type AppearanceMode = 'dark' | 'light';
 export type Language = 'en' | 'bn';
 export type ExamSectionFilter = 'upcoming' | 'all' | 'finished';

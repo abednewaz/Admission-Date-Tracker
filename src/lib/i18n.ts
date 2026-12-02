@@ -9,10 +9,9 @@ export interface Translations {
   navTools: string;
   themeLabel: string;
   themes: {
-    aurora: string;
+    ocean: string;
     sunset: string;
     emerald: string;
-    ocean: string;
   };
   darkMode: string;
   lightMode: string;
@@ -109,10 +108,9 @@ const EN: Translations = {
   navTools: 'Tools',
   themeLabel: 'Colour theme',
   themes: {
-    aurora: 'Aurora',
+    ocean: 'Ocean',
     sunset: 'Sunset',
     emerald: 'Emerald',
-    ocean: 'Ocean',
   },
   darkMode: 'Dark',
   lightMode: 'Light',
@@ -210,10 +208,9 @@ const BN: Translations = {
   navTools: 'টুলস',
   themeLabel: 'রঙের থিম',
   themes: {
-    aurora: 'অরোরা',
+    ocean: 'ওশান',
     sunset: 'সানসেট',
     emerald: 'এমেরাল্ড',
-    ocean: 'ওশান',
   },
   darkMode: 'ডার্ক',
   lightMode: 'লাইট',

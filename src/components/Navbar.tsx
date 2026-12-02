@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Moon, Palette, Sun } from 'lucide-react';
+import { Check, HelpCircle, Menu, Moon, Palette, Sun, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { AppRoute, ColorTheme } from '../types';
 
 const THEME_SWATCHES: { id: ColorTheme; swatches: [string, string] }[] = [
-  { id: 'aurora', swatches: ['oklch(0.68 0.22 288)', 'oklch(0.75 0.15 202)'] },
+  { id: 'ocean', swatches: ['oklch(0.68 0.20 248)', 'oklch(0.76 0.15 204)'] },
   { id: 'sunset', swatches: ['oklch(0.68 0.22 26)', 'oklch(0.78 0.17 66)'] },
   { id: 'emerald', swatches: ['oklch(0.70 0.17 160)', 'oklch(0.74 0.14 196)'] },
-  { id: 'ocean', swatches: ['oklch(0.68 0.20 248)', 'oklch(0.76 0.15 204)'] },
 ];
 
 export function Navbar() {
@@ -21,10 +20,12 @@ export function Navbar() {
     language,
     toggleLanguage,
     marked,
+    startTour,
     t,
   } = useApp();
 
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +35,10 @@ export function Navbar() {
       }
     };
     const onEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setPaletteOpen(false);
+      if (e.key === 'Escape') {
+        setPaletteOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', onOutside);
     document.addEventListener('keydown', onEsc);
@@ -55,18 +59,19 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl theme-surface">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        {/* Left: Website Brand */}
+        {/* Left: Universal Dark-Mode Brand Logo */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
+            setMobileMenuOpen(false);
             navigate('/');
           }}
           className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 group focus:outline-none"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-xs group-hover:border-[var(--pri)] transition-colors">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[#0d1220] shadow-xs group-hover:border-[var(--pri)] transition-colors">
             <img
-              src={appearance === 'dark' ? '/icon.svg' : '/icon-light.svg'}
+              src="/icon.svg"
               alt="Admission Tracker"
               className="h-6 w-6 object-contain"
             />
@@ -82,7 +87,11 @@ export function Navbar() {
         </a>
 
         {/* Center: Primary Website Menu (Desktop) */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 whitespace-nowrap shrink-0">
+        <nav
+          data-tour="nav"
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-1 whitespace-nowrap shrink-0"
+        >
           {navItems.map((item) => {
             const active = route === item.path;
             return (
@@ -111,8 +120,21 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Language, Light/Dark, Colour Theme Picker */}
-        <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0">
+        {/* Right: Language, Light/Dark, Colour Theme Picker, Site Tour & Mobile Menu */}
+        <div
+          data-tour="controls"
+          className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0"
+        >
+          <button
+            type="button"
+            onClick={startTour}
+            aria-label={language === 'bn' ? 'টিউটোরিয়াল দেখুন' : 'Site tutorial'}
+            title={language === 'bn' ? 'টিউটোরিয়াল' : 'Site tutorial'}
+            className="hidden sm:flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--pri)] hover:border-[var(--pri)] transition-colors cursor-pointer"
+          >
+            <HelpCircle className="h-4 w-4" />
+          </button>
+
           <button
             type="button"
             onClick={toggleLanguage}
@@ -192,8 +214,76 @@ export function Navbar() {
               </div>
             )}
           </div>
+
+          {/* Mobile Responsive Website Menu Button */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label="Toggle website menu"
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden h-9 w-9 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Website Slide-down Navigation Menu */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Mobile website navigation"
+          className="md:hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 space-y-1 animate-settle"
+        >
+          {[
+            { path: '/' as AppRoute, label: t.navExams },
+            {
+              path: '/calendar' as AppRoute,
+              label: t.navCalendar,
+              count: marked.length > 0 ? marked.length : undefined,
+            },
+            { path: '/notices' as AppRoute, label: t.navNotices },
+            { path: '/tools' as AppRoute, label: t.navTools },
+            { path: '/about' as AppRoute, label: t.footerAbout },
+            { path: '/contact' as AppRoute, label: t.footerContact },
+          ].map((item) => {
+            const active = route === item.path;
+            return (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  navigate(item.path);
+                }}
+                className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+                  active
+                    ? 'bg-[var(--pri-soft)] text-[var(--pri)]'
+                    : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.count !== undefined && (
+                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-[var(--pri)] text-[var(--pri-fg)]">
+                    {item.count}
+                  </span>
+                )}
+              </a>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              startTour();
+            }}
+            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[var(--pri)] hover:bg-[var(--pri-soft)] cursor-pointer"
+          >
+            <HelpCircle className="h-4 w-4" />
+            <span>{language === 'bn' ? 'ওয়েবসাইট টিউটোরিয়াল' : 'Interactive Website Tutorial'}</span>
+          </button>
+        </nav>
+      )}
     </header>
   );
 }
