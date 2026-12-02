@@ -42,6 +42,9 @@ jobs:
       - name: Check official admission dates and requirements
         run: python .github/scripts/check_admission_dates.py --mode admission
 
+      - name: Sync React app snapshot from monitored data
+        run: node scripts/sync-snapshot.cjs
+
       - name: Broadcast automatically generated date-change notices
         if: success()
         run: |
@@ -50,7 +53,7 @@ jobs:
           import requests
 
           def parse_notices(text):
-              match = re.search(r"window\\.ADMISSION_NOTICES\\s*=\\s*(\\[.*?\\])\\s*;?\\s*$", text, re.S)
+              match = re.search(r"window\.ADMISSION_NOTICES\s*=\s*(\[.*?\])\s*;?\s*$", text, re.S)
               return json.loads(match.group(1)) if match else []
 
           try:
@@ -112,12 +115,12 @@ jobs:
 
       - name: Commit detected admission updates
         run: |
-          if git diff --quiet -- data.js; then
+          if git diff --quiet -- data.js notices.js src/data/snapshot.json public/data/snapshot.json; then
             echo "No admission-date or requirement changes detected."
             exit 0
           fi
           git config user.name "Admission Date Tracker Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js notices.js
+          git add data.js notices.js src/data/snapshot.json public/data/snapshot.json
           git commit -m "Auto-update admission dates, requirements and notices"
           git push
