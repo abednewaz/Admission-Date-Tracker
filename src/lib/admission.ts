@@ -176,7 +176,7 @@ export function examMoment(e: Partial<ExamRecord> | null | undefined): Date | nu
   if (!e || !e.examDate || e.examDate === 'Not published yet' || e.examDate === 'Better check Yourself') {
     return null;
   }
-  const m = String(e.examDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const m = String(e.examDate).match(/(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return null;
   const t = String(e.examTime || '').trim();
   if (!t || t === 'Not published yet' || t === 'Better check Yourself') return null;
