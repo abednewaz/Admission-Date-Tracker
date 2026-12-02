@@ -424,6 +424,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const gapWarnings = useMemo(() => computeGapWarnings(exams), [exams]);
 
   useEffect(() => {
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      void syncPushPreferences(marked);
+    }
+  }, [marked]);
+
+  useEffect(() => {
     if (marked.length === 0 || exams.length === 0) return;
     checkLocalExamNotifications(exams, marked);
     const id = window.setInterval(() => {
@@ -443,7 +449,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const exists = prev.includes(universityName);
         const next = exists ? prev.filter((item) => item !== universityName) : [...prev, universityName];
         saveMarked(next);
-        void syncPushPreferences(next);
         void checkLocalExamNotifications(exams, next);
         return next;
       });
