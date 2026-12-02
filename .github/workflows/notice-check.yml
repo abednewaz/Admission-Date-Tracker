@@ -122,7 +122,7 @@ jobs:
 
       - name: Commit detected notice updates
         run: |
-          if git diff --quiet -- notices.js system-status.js src/data/snapshot.json public/data/snapshot.json; then
+          if git diff --quiet -- notices.js system-status.js notice-state.json src/data/snapshot.json public/data/snapshot.json; then
             echo "No notice-feed or court-status changes detected."
             exit 0
           fi
