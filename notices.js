@@ -1,16 +1,5 @@
 window.ADMISSION_NOTICES = [
   {
-    "university": "Admission Tracker",
-    "title": "IMPORTANT: Supreme Court stays High Court order — admission tests can proceed",
-    "date": "2026-11-23",
-    "url": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
-    "source": "BSS / The Daily Star",
-    "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
-    "notify": true,
-    "summary": "The Appellate Division of the Supreme Court stayed the High Court order that had suspended public university and medical admission tests until 31 December. This clears the way for public universities and medical colleges to hold admission tests according to their announced schedules. Admission Tracker has restored the affected published exam dates.",
-    "manualReview": true
-  },
-  {
     "university": "Medical Admission",
     "title": "2026–27 MBBS/BDS central admission test set for 18 December",
     "date": "2026-11-25",
