@@ -3158,9 +3158,9 @@
       "university": "Medical Admission",
       "title": "Medical/dental admission test set for 18 December after Supreme Court stay",
       "date": "2026-11-25",
-      "url": "https://dgme.teletalk.com.bd/mbbs/docs/instructions.pdf",
+      "url": "https://dgme.teletalk.com.bd/",
       "source": "Directorate General of Medical Education (DGME) — official instructions",
-      "sourceUrl": "https://dgme.teletalk.com.bd/",
+      "sourceUrl": "https://dgme.teletalk.com.bd/mbbs/docs/instructions.pdf",
       "notify": true,
       "summary": "The official DGME instructions for the 2026–27 MBBS/BDS central admission test are dated 25 November 2026. Online applications run from 25 November to 3 December; the fee deadline is 4 December. The admission test is scheduled for 18 December 2026, 10:00–11:15 AM. The same central test applies to government and private medical and dental colleges."
     },
@@ -3178,7 +3178,7 @@
       "university": "BUET",
       "title": "BUET publishes 2026-27 undergraduate admission circular",
       "date": "2026-11-22",
-      "url": "",
+      "url": "https://ugadmission.buet.ac.bd/",
       "source": "BUET Undergraduate Admission Portal",
       "sourceUrl": "https://ugadmission.buet.ac.bd/",
       "notify": true,
@@ -3188,11 +3188,12 @@
       "university": "Khulna University of Engineering & Technology (KUET)",
       "title": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology",
       "date": "",
-      "url": "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
+      "url": "https://admission.kuet.ac.bd/",
       "source": "Khulna University of Engineering & Technology (KUET) official source",
       "summary": "KUET undergraduate admission applications run from 10 November to 10 December 2026 (5:00 PM). The admission test is scheduled for 8 January 2027, 9:30 AM–12:30 PM. The eligible-candidate list is scheduled for 20 December 2026. See the official prospectus for complete instructions.",
       "notify": true,
-      "generatedBy": "official-notice-monitor"
+      "generatedBy": "official-notice-monitor",
+      "sourceUrl": "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf"
     },
     {
       "university": "Jagannath University",
@@ -3210,11 +3211,12 @@
       "university": "University of Rajshahi",
       "title": "University of Rajshahi Undergraduate Admission 2026-2027",
       "date": "2026-11-12",
-      "url": "https://www.ru.ac.bd/wp-content/uploads/2026/11/Admission-Notice-Website-2026-2027.pdf",
+      "url": "https://admission.ru.ac.bd/",
       "source": "University of Rajshahi official admission portal",
       "summary": "The official 2026–27 undergraduate circular lists the application period as 15–30 November 2026. Unit B admission tests are scheduled for 12 February 2027, Unit C for 13 February, and Unit A for 20 February. See the circular for eligibility, regional centres and instructions.",
       "notify": true,
-      "generatedBy": "official-notice-monitor"
+      "generatedBy": "official-notice-monitor",
+      "sourceUrl": "https://www.ru.ac.bd/wp-content/uploads/2026/11/Admission-Notice-Website-2026-2027.pdf"
     },
     {
       "university": "Bangladesh University of Textiles",
