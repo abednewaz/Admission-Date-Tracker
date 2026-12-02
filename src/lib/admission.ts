@@ -86,10 +86,12 @@ export function todayBD(now: Date = new Date()): string {
 
 export function parseDateUTC(s: string | null | undefined): Date | null {
   if (!s || s === 'Not published yet' || s === 'Better check Yourself') return null;
-  const parts = String(s).split('-').map(Number);
-  if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
-  const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-  return Number.isNaN(dt.getTime()) ? null : dt;
+  const match = String(s).match(/^(\d{4}-\d{2}-\d{2})(?:\s+to\s+\d{4}-\d{2}-\d{2})?$/i);
+  if (!match) return null;
+  const [year, month, day] = match[1].split('-').map(Number);
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (dt.getUTCFullYear() !== year || dt.getUTCMonth() !== month - 1 || dt.getUTCDate() !== day) return null;
+  return dt;
 }
 
 export function daysBetween(fromStr: string | null | undefined, toStr: string | null | undefined): number | null {
@@ -101,14 +103,19 @@ export function daysBetween(fromStr: string | null | undefined, toStr: string | 
 
 export function formatExamDate(s: string | null | undefined): string {
   if (!s || s === 'Not published yet') return 'Not published yet';
-  const d = parseDateUTC(s);
-  if (!d) return s;
-  return d.toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+  const formatOne = (value: string) => {
+    const d = parseDateUTC(value);
+    if (!d) return value;
+    return d.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+  };
+  const range = String(s).match(/^(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
+  if (range) return `${formatOne(range[1])} – ${formatOne(range[2])}`;
+  return formatOne(String(s));
 }
 
 export interface CountdownStatus {
@@ -126,7 +133,10 @@ export function getCountdownStatus(
   }
   const days = daysBetween(todayStr, examDate);
   if (days === null) return { s: 'unk', l: 'Not published yet', d: null };
-  if (days < 0) return { s: 'fin', l: 'Exam finished', d: days };
+  const range = String(examDate).match(/^\d{4}-\d{2}-\d{2}\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
+  const endDays = range ? daysBetween(todayStr, range[1]) : days;
+  if (endDays !== null && endDays < 0) return { s: 'fin', l: 'Exam finished', d: endDays };
+  if (days < 0 && endDays !== null && endDays >= 0) return { s: 'tod', l: 'Exam in progress', d: 0 };
   if (days === 0) return { s: 'tod', l: 'Today', d: 0 };
   if (days === 1) return { s: 'tom', l: 'Tomorrow', d: 1 };
   return { s: 'up', l: `${days} days left`, d: days };
@@ -166,7 +176,7 @@ export function examMoment(e: Partial<ExamRecord> | null | undefined): Date | nu
   if (!e || !e.examDate || e.examDate === 'Not published yet' || e.examDate === 'Better check Yourself') {
     return null;
   }
-  const m = String(e.examDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const m = String(e.examDate).match(/(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return null;
   const t = String(e.examTime || '').trim();
   if (!t || t === 'Not published yet' || t === 'Better check Yourself') return null;
@@ -225,6 +235,11 @@ export function getLiveCountdown(e: Partial<ExamRecord> | null | undefined, nowM
   }
   const ms = moment.getTime() - nowMs;
   if (ms <= 0) {
+    const today = todayBD(new Date(nowMs));
+    const range = String(e.examDate || '').match(/^(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
+    if (range && today >= range[1] && today <= range[2]) {
+      return { state: 'active', days: 0, hours: 0, minutes: 0, seconds: 0, text: 'Exam in progress' };
+    }
     return { state: 'done', days: 0, hours: 0, minutes: 0, seconds: 0, text: 'Exam finished' };
   }
   let sec = Math.floor(ms / 1000);
@@ -473,19 +488,49 @@ export function requirementNeedsOfficialCheck(
   if (e.requirementsStatus === 'check_official' || e.requirementsStatus === 'not_published') return true;
   const text = typeof raw === 'string' ? raw : raw?.text || '';
   if (!text.trim()) return true;
+  const normalized = text.toLowerCase();
   const bad = [
-    'SKINS SETTINGS',
-    'GENERAL SETTINGS',
+    'skins settings',
+    'general settings',
     'playlist_play',
     'assignment সাধারণ',
-    'Central Admission Office',
-    'Official Web Site - JUST ADMISSION',
-    'CDATA',
+    'central admission office',
+    'official web site - just admission',
+    'skip to content',
+    'contact_phone',
+    '4360 ঠিকানাঃ',
+    'foreign students',
+    'international students',
+    'report panel',
+    'notifications auto updates',
+    'graduate admission requirements',
+    'graduate program requirements',
+    'postgraduate',
+    'post graduate',
+    'm.pharm',
+    'm. pharm',
+    'm.ed',
+    'm. ed',
+    'm.sc',
+    'm. sc',
+    'm.engg',
+    'm.arch',
+    'mss in ',
+    'mba in ',
+    'phd',
+    'tender',
+    'procurement',
+    'project proposal',
+    'photo/selfie instructions',
+    'payment instructions',
+    'helpline faq',
+    '<![cdata[',
     '<!--',
-    'Report Panel',
-    'Notifications Auto Updates',
   ];
-  if (bad.some((x) => text.includes(x))) return true;
+  if (bad.some((x) => normalized.includes(x))) return true;
   if (text.length > 1400) return true;
+  const unit = String(e.unit || '').toLowerCase();
+  const unitMatch = normalized.match(/\b([abcd])\s+unit\b/i);
+  if (unitMatch && !unit.includes(`${unitMatch[1]} unit`)) return true;
   return false;
 }

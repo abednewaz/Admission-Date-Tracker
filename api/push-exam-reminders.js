@@ -44,7 +44,7 @@ async function authorized(req) {
 }
 
 function examDateTime(exam) {
-  const date = String(exam.examDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const date = String(exam.examDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   const time = String(exam.examTime || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
   if (!date || !time || ['Not published yet', 'Better check Yourself'].includes(exam.examDate) ||
       ['Not published yet', 'Better check Yourself'].includes(exam.examTime)) return null;
@@ -60,8 +60,12 @@ function examDateTime(exam) {
 function suspended(exam, status) {
   const court = status?.courtAdmissionSuspension;
   if (!court?.active || !exam.examDate || String(exam.admissionType || '').includes('Private')) return false;
-  return String(exam.examDate) >= String(court.effectiveFrom || '9999-99-99') &&
-    String(exam.examDate) <= String(court.through || '0000-00-00');
+  const range = String(exam.examDate).match(/^(\d{4}-\d{2}-\d{2})(?:\s+to\s+(\d{4}-\d{2}-\d{2}))?/i);
+  if (!range) return false;
+  const start = range[1];
+  const end = range[2] || start;
+  return start <= String(court.through || '0000-00-00') &&
+    end >= String(court.effectiveFrom || '9999-99-99');
 }
 
 function dhakaDateTime(date) {

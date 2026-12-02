@@ -106,7 +106,7 @@ export function NoticesPage() {
                       {isPriority ? ' · Important' : ''}
                     </span>
                     <span className="font-mono text-[var(--muted)] shrink-0">
-                      {formatExamDate(notice.date)}
+                      {notice.date ? formatExamDate(notice.date) : 'Date not provided'}
                     </span>
                   </div>
 
@@ -156,7 +156,7 @@ export function NoticesPage() {
                   <Bell className="h-3.5 w-3.5 shrink-0" />
                   <span>{activeNotice.university}</span>
                   <span className="font-mono text-[var(--muted)]">
-                    · {formatExamDate(activeNotice.date)}
+                    · {activeNotice.date ? formatExamDate(activeNotice.date) : 'Date not provided'}
                   </span>
                 </div>
                 <h2

@@ -58,6 +58,7 @@ export interface NoticeRecord {
   important?: boolean;
   noticeBoardUrl?: string;
   generatedBy?: string;
+  manualReview?: boolean;
 }
 
 export interface SystemStatus {

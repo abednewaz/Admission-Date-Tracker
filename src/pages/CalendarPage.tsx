@@ -53,10 +53,18 @@ export function CalendarPage() {
   const markedByDate = useMemo(() => {
     const map = new Map<string, ExamRecord[]>();
     for (const e of markedExams) {
-      if (!e.examDate || !parseDateUTC(e.examDate)) continue;
-      const list = map.get(e.examDate) || [];
-      list.push(e);
-      map.set(e.examDate, list);
+      if (!e.examDate) continue;
+      const start = parseDateUTC(e.examDate);
+      if (!start) continue;
+      const range = String(e.examDate).match(/^\d{4}-\d{2}-\d{2}\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
+      const end = range ? parseDateUTC(range[1]) : start;
+      if (!end || end < start) continue;
+      for (let day = start.getTime(); day <= end.getTime(); day += 86400000) {
+        const dateKey = new Date(day).toISOString().slice(0, 10);
+        const list = map.get(dateKey) || [];
+        list.push(e);
+        map.set(dateKey, list);
+      }
     }
     return map;
   }, [markedExams]);
