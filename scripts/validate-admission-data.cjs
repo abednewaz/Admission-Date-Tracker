@@ -3,7 +3,7 @@ const vm = require('vm');
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-for (const file of ['data.js', 'notices.js', 'system-status.js']) {
+for (const file of ['data.js', 'medical-data.js', 'notices.js', 'system-status.js']) {
   vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox, { filename: file, timeout: 5000 });
 }
 
