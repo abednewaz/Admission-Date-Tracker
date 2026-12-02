@@ -37,5 +37,8 @@ jobs:
       - name: Build production app
         run: npm run build
 
+      - name: Test admission-date extraction safeguards
+        run: python .github/scripts/test_check_admission_dates.py
+
       - name: Validate automation scripts
-        run: python -m py_compile .github/scripts/check_admission_dates.py .github/scripts/monitor_public_notices.py
+        run: python -m py_compile .github/scripts/check_admission_dates.py .github/scripts/monitor_public_notices.py .github/scripts/test_check_admission_dates.py
