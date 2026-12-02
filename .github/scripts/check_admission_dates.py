@@ -1304,7 +1304,7 @@ def update_court_status():
                         "Supreme Court changes the High Court admission-test suspension"
                     ),
                     "date": datetime.now(ZoneInfo("Asia/Dhaka")).date().isoformat(),
-                    "url": "",
+                    "url": court["sourceUrl"],
                     "source": court["source"],
                     "sourceUrl": court["sourceUrl"],
                     "notify": True,
@@ -1384,7 +1384,7 @@ def main():
                                 + datetime.strptime(new_date, "%Y-%m-%d").strftime("%-d %B %Y")
                             ),
                             "date": datetime.now(ZoneInfo("Asia/Dhaka")).date().isoformat(),
-                            "url": "",
+                            "url": source_url,
                             "source": "Official admission source",
                             "sourceUrl": source_url,
                             "notify": True,
