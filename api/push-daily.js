@@ -82,6 +82,11 @@ function isCourtSuspended(e, systemStatus) {
     String(e.examDate) <= String(s.through || '0000-00-00');
 }
 
+function examStartDate(value) {
+  const match = String(value || '').match(/^(\\d{4}-\\d{2}-\\d{2})(?:\\s+to\\s+\\d{4}-\\d{2}-\\d{2})?/i);
+  return match ? parseDate(match[1]) : null;
+}
+
 function chooseNextExam(exams, universityName, today, systemStatus) {
   const rows = exams
     .filter((e) =>
@@ -92,7 +97,7 @@ function chooseNextExam(exams, universityName, today, systemStatus) {
       e.examDate !== 'Better check Yourself' &&
       !isCourtSuspended(e, systemStatus)
     )
-    .map((e) => ({ e, date: parseDate(e.examDate) }))
+    .map((e) => ({ e, date: examStartDate(e.examDate) }))
     .filter((x) => x.date && x.date.getTime() >= today.getTime())
     .sort((a, b) => a.date - b.date);
 
@@ -212,12 +217,16 @@ export default async function handler(req, res) {
           sent++;
         } catch (error) {
           const status = error?.statusCode;
-          if (status === 404 || status === 410) {
-            await fetch(base + '/rest/v1/push_subscriptions?id=eq.' + encodeURIComponent(row.id), {
+          if (status === 404 || status === 410 || status === 403) {
+            const deleteResponse = await fetch(base + '/rest/v1/push_subscriptions?id=eq.' + encodeURIComponent(row.id), {
               method: 'DELETE',
               headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
             });
-            removed++;
+            if (deleteResponse.ok) removed++;
+            else {
+              failed++;
+              console.error('Could not remove rejected daily push subscription', deleteResponse.status);
+            }
             break;
           } else {
             failed++;
