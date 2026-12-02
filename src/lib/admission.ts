@@ -480,19 +480,43 @@ export function requirementNeedsOfficialCheck(
   if (e.requirementsStatus === 'check_official' || e.requirementsStatus === 'not_published') return true;
   const text = typeof raw === 'string' ? raw : raw?.text || '';
   if (!text.trim()) return true;
+  const normalized = text.toLowerCase();
   const bad = [
-    'SKINS SETTINGS',
-    'GENERAL SETTINGS',
+    'skins settings',
+    'general settings',
     'playlist_play',
     'assignment সাধারণ',
-    'Central Admission Office',
-    'Official Web Site - JUST ADMISSION',
-    'CDATA',
+    'central admission office',
+    'official web site - just admission',
+    'skip to content',
+    'contact_phone',
+    'report panel',
+    'notifications auto updates',
+    'graduate admission requirements',
+    'graduate program requirements',
+    'postgraduate',
+    'post graduate',
+    'm.pharm',
+    'm. pharm',
+    'm.ed',
+    'm. ed',
+    'm.sc',
+    'm. sc',
+    'm.engg',
+    'm.arch',
+    'mss in ',
+    'mba in ',
+    'phd',
+    'tender',
+    'procurement',
+    'project proposal',
+    'photo/selfie instructions',
+    'payment instructions',
+    'helpline faq',
+    '<![cdata[',
     '<!--',
-    'Report Panel',
-    'Notifications Auto Updates',
   ];
-  if (bad.some((x) => text.includes(x))) return true;
+  if (bad.some((x) => normalized.includes(x))) return true;
   if (text.length > 1400) return true;
   return false;
 }
