@@ -8,7 +8,8 @@ window.ADMISSION_NOTICES = [
     "sourceUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
     "notify": true,
     "generatedBy": "admission-date-check",
-    "summary": "The official admission source changed the scheduled admission-test date from 2026-11-30 to 2026-12-11. Admission Tracker updated the exam record automatically."
+    "summary": "The official admission source changed the scheduled admission-test date from 2026-11-30 to 2026-12-11. Admission Tracker updated the exam record automatically.",
+    "manualReview": true
   },
   {
     "university": "AIUB",
@@ -19,7 +20,8 @@ window.ADMISSION_NOTICES = [
     "sourceUrl": "https://aiub.edu/category/notices",
     "notify": true,
     "generatedBy": "admission-date-check",
-    "summary": "The official admission source changed the scheduled admission-test date from 2026-11-30 to 2026-12-02. Admission Tracker updated the exam record automatically."
+    "summary": "The official admission source changed the scheduled admission-test date from 2026-11-30 to 2026-12-02. Admission Tracker updated the exam record automatically.",
+    "manualReview": true
   },
   {
     "university": "Medical Admission",
@@ -29,7 +31,8 @@ window.ADMISSION_NOTICES = [
     "source": "Directorate General of Medical Education (DGME) — official instructions",
     "sourceUrl": "https://dgme.teletalk.com.bd/mbbs/docs/instructions.pdf",
     "notify": true,
-    "summary": "The official DGME instructions for the 2026–27 MBBS/BDS central admission test are dated 25 November 2026. Online applications run from 25 November to 3 December; the fee deadline is 4 December. The admission test is scheduled for 18 December 2026, 10:00–11:15 AM. The same central test applies to government and private medical and dental colleges."
+    "summary": "The official DGME instructions for the 2026–27 MBBS/BDS central admission test are dated 25 November 2026. Online applications run from 25 November to 3 December; the fee deadline is 4 December. The admission test is scheduled for 18 December 2026, 10:00–11:15 AM. The same central test applies to government and private medical and dental colleges.",
+    "manualReview": true
   },
   {
     "university": "Admission Tracker",
@@ -39,7 +42,8 @@ window.ADMISSION_NOTICES = [
     "source": "BSS / The Daily Star",
     "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
     "notify": true,
-    "summary": "The Appellate Division of the Supreme Court stayed the High Court order that had suspended public university and medical admission tests until 31 December. This clears the way for public universities and medical colleges to hold admission tests according to their announced schedules. Admission Tracker has restored the affected published exam dates."
+    "summary": "The Appellate Division of the Supreme Court stayed the High Court order that had suspended public university and medical admission tests until 31 December. This clears the way for public universities and medical colleges to hold admission tests according to their announced schedules. Admission Tracker has restored the affected published exam dates.",
+    "manualReview": true
   },
   {
     "university": "BUET",
@@ -49,7 +53,8 @@ window.ADMISSION_NOTICES = [
     "source": "BUET Undergraduate Admission Portal",
     "sourceUrl": "https://ugadmission.buet.ac.bd/",
     "notify": true,
-    "summary": "BUET published the 2026-27 undergraduate admission circular on 22 November 2026. Applications open on 1 December 2026 and close on 7 January 2027, with fee payment until 8 January. The admission test is scheduled for 1 February 2027. Module A is 9:00 AM–12:00 PM and Module B for Architecture is 2:30 PM–4:00 PM. Verify the official BUET admission portal for final instructions."
+    "summary": "BUET published the 2026-27 undergraduate admission circular on 22 November 2026. Applications open on 1 December 2026 and close on 7 January 2027, with fee payment until 8 January. The admission test is scheduled for 1 February 2027. Module A is 9:00 AM–12:00 PM and Module B for Architecture is 2:30 PM–4:00 PM. Verify the official BUET admission portal for final instructions.",
+    "manualReview": true
   },
   {
     "university": "Khulna University of Engineering & Technology (KUET)",
@@ -60,7 +65,8 @@ window.ADMISSION_NOTICES = [
     "summary": "KUET undergraduate admission applications run from 10 November to 10 December 2026 (5:00 PM). The admission test is scheduled for 8 January 2027, 9:30 AM–12:30 PM. The eligible-candidate list is scheduled for 20 December 2026. See the official prospectus for complete instructions.",
     "notify": true,
     "generatedBy": "official-notice-monitor",
-    "sourceUrl": "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf"
+    "sourceUrl": "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
+    "manualReview": true
   },
   {
     "university": "Jagannath University",
@@ -72,7 +78,8 @@ window.ADMISSION_NOTICES = [
     "notify": false,
     "generatedBy": "official-notice-monitor",
     "sourceUrl": "https://www.admission.jnu.ac.bd/",
-    "important": false
+    "important": false,
+    "manualReview": true
   },
   {
     "university": "University of Rajshahi",
@@ -83,7 +90,8 @@ window.ADMISSION_NOTICES = [
     "summary": "The official 2026–27 undergraduate circular lists the application period as 15–30 November 2026. Unit B admission tests are scheduled for 12 February 2027, Unit C for 13 February, and Unit A for 20 February. See the circular for eligibility, regional centres and instructions.",
     "notify": true,
     "generatedBy": "official-notice-monitor",
-    "sourceUrl": "https://www.ru.ac.bd/wp-content/uploads/2026/11/Admission-Notice-Website-2026-2027.pdf"
+    "sourceUrl": "https://www.ru.ac.bd/wp-content/uploads/2026/11/Admission-Notice-Website-2026-2027.pdf",
+    "manualReview": true
   },
   {
     "university": "Bangladesh University of Textiles",
@@ -93,7 +101,8 @@ window.ADMISSION_NOTICES = [
     "source": "Bangladesh University of Textiles official source",
     "summary": "BUTEX postponed the start of applications for the 2026–27 B.Sc. in Textile Engineering Level 1 Term 1 programme from 1 December to 10 December 2026. Check the official notice for the revised application window and instructions.",
     "notify": true,
-    "generatedBy": "official-notice-monitor"
+    "generatedBy": "official-notice-monitor",
+    "manualReview": true
   },
   {
     "university": "Bangladesh University of Professionals (BUP)",
@@ -104,6 +113,7 @@ window.ADMISSION_NOTICES = [
     "summary": "Admission Advertisement (Session: 2026–2027) Admission Advertisement (Session: 2026–2027) Home FAQ Admission Advertisement (Session: 2026–2027) How To Apply MPhil/PhD Programs Home FAQ Admission Advertisement (Session: 2026–2027) How To Apply MPhil/PhD Programs",
     "notify": false,
     "generatedBy": "official-notice-monitor",
-    "important": false
+    "important": false,
+    "manualReview": true
   }
 ];
