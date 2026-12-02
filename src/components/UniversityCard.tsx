@@ -71,7 +71,7 @@ export function UniversityCard({
           ? 'text-[var(--muted)]'
           : 'text-[var(--pri)]';
 
-  const spanClass = expanded && viewMode === 'grid' ? 'col-span-2 lg:col-span-3' : '';
+  const spanClass = expanded && viewMode === 'grid' ? 'sm:col-span-2 lg:col-span-3' : '';
 
   return (
     <article

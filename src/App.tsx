@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { UniversityDetailModal } from './components/UniversityDetailModal';
 import { WebsiteTour } from './components/WebsiteTour';
 import { AppProvider, useApp } from './context/AppContext';
@@ -22,7 +23,7 @@ function AppShell() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
 
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 mx-auto w-full max-w-6xl px-3.5 sm:px-6 py-5 sm:py-8">
         {route === '/' && <HomePage />}
         {route === '/calendar' && <CalendarPage />}
         {route === '/notices' && <NoticesPage />}
@@ -34,6 +35,7 @@ function AppShell() {
       </main>
 
       <Footer />
+      <PWAInstallBanner />
       <WebsiteTour />
 
       <UniversityDetailModal exam={sharedExam} onClose={() => setSharedExamId(null)} />

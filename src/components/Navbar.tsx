@@ -1,5 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, HelpCircle, Menu, Moon, Palette, Sun, X } from 'lucide-react';
+import {
+  Bell,
+  BellRing,
+  Check,
+  Download,
+  HelpCircle,
+  Menu,
+  Moon,
+  Palette,
+  Sun,
+  X,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import type { AppRoute, ColorTheme } from '../types';
 
@@ -21,6 +32,8 @@ export function Navbar() {
     toggleLanguage,
     marked,
     startTour,
+    push,
+    pwa,
     t,
   } = useApp();
 
@@ -56,9 +69,11 @@ export function Navbar() {
     { path: '/about', label: t.footerAbout, lgOnly: true },
   ];
 
+  const notifGranted = push.permission === 'granted';
+
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl theme-surface">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
         {/* Left: Universal Dark-Mode Brand Logo */}
         <a
           href="/"
@@ -67,17 +82,17 @@ export function Navbar() {
             setMobileMenuOpen(false);
             navigate('/');
           }}
-          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 group focus:outline-none"
+          className="flex items-center gap-2 sm:gap-2.5 text-left whitespace-nowrap shrink-0 group focus:outline-none min-w-0"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border)] bg-[#0d1220] shadow-xs group-hover:border-[var(--pri)] transition-colors">
+          <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[#0d1220] shadow-xs group-hover:border-[var(--pri)] transition-colors">
             <img
               src="/icon.svg"
               alt="Admission Tracker"
-              className="h-6 w-6 object-contain"
+              className="h-5 w-5 sm:h-6 sm:w-6 object-contain"
             />
           </span>
-          <span className="flex flex-col leading-none">
-            <span className="text-sm sm:text-base font-extrabold tracking-tight text-[var(--text)]">
+          <span className="flex flex-col leading-none truncate">
+            <span className="text-xs sm:text-base font-extrabold tracking-tight text-[var(--text)] truncate">
               {t.brand}
             </span>
             <span className="hidden sm:block text-[11px] font-medium text-[var(--muted)] mt-0.5">
@@ -120,11 +135,33 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Language, Light/Dark, Colour Theme Picker, Site Tour & Mobile Menu */}
+        {/* Right: Notifications, Tutorial, Language, Light/Dark, Colour Theme Picker & Mobile Menu */}
         <div
           data-tour="controls"
-          className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0"
+          className="flex items-center gap-1 sm:gap-2 whitespace-nowrap shrink-0"
         >
+          {/* Notification Bell Button — visible on all devices */}
+          <button
+            type="button"
+            disabled={push.busy}
+            onClick={() => void push.triggerEnable()}
+            aria-label={notifGranted ? t.notifEnabled : t.enableNotif}
+            title={notifGranted ? t.notifEnabled : t.enableNotif}
+            className={`relative h-9 w-9 flex items-center justify-center rounded-xl border transition-colors cursor-pointer disabled:opacity-60 ${
+              notifGranted
+                ? 'border-[var(--good)]/50 bg-[var(--good-soft)] text-[var(--good)]'
+                : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)]'
+            }`}
+          >
+            {notifGranted ? <BellRing className="h-4 w-4" /> : <Bell className="h-4 w-4" />}
+            {!notifGranted && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--pri)]"
+              />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={startTour}
@@ -139,7 +176,7 @@ export function Navbar() {
             type="button"
             onClick={toggleLanguage}
             aria-label="Switch language"
-            className="h-9 min-w-[44px] px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
+            className="h-9 min-w-[40px] sm:min-w-[44px] px-2 sm:px-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
           >
             {language === 'en' ? 'বাংলা' : 'EN'}
           </button>
@@ -272,17 +309,53 @@ export function Navbar() {
               </a>
             );
           })}
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              startTour();
-            }}
-            className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[var(--pri)] hover:bg-[var(--pri-soft)] cursor-pointer"
-          >
-            <HelpCircle className="h-4 w-4" />
-            <span>{language === 'bn' ? 'ওয়েবসাইট টিউটোরিয়াল' : 'Interactive Website Tutorial'}</span>
-          </button>
+
+          <div className="pt-2 mt-2 border-t border-[var(--border)] space-y-1">
+            <button
+              type="button"
+              disabled={push.busy}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                void push.triggerEnable();
+              }}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                {notifGranted ? (
+                  <BellRing className="h-4 w-4 text-[var(--good)]" />
+                ) : (
+                  <Bell className="h-4 w-4 text-[var(--pri)]" />
+                )}
+                <span>{notifGranted ? t.notifEnabled : t.enableNotif}</span>
+              </span>
+            </button>
+
+            {!pwa.isInstalled && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  void pwa.install();
+                }}
+                className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[var(--accent)] hover:bg-[var(--accent-soft)] cursor-pointer"
+              >
+                <Download className="h-4 w-4" />
+                <span>{t.installAction}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                startTour();
+              }}
+              className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[var(--pri)] hover:bg-[var(--pri-soft)] cursor-pointer"
+            >
+              <HelpCircle className="h-4 w-4" />
+              <span>{language === 'bn' ? 'ওয়েবসাইট টিউটোরিয়াল' : 'Interactive Website Tutorial'}</span>
+            </button>
+          </div>
         </nav>
       )}
     </header>

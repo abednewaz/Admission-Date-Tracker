@@ -154,7 +154,7 @@ export function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div className="relative z-10 p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-center">
           {/* Left Column: Website Hero Copy & Actions */}
           <div className="lg:col-span-7 space-y-5">
             <div>
@@ -518,7 +518,7 @@ export function HomePage() {
                 aria-label={t.allCategories}
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="h-9 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
+                className="h-9 w-full sm:w-auto max-w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
               >
                 {EXAM_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -555,7 +555,7 @@ export function HomePage() {
           <div
             key={filterKey}
             className={`animate-settle grid gap-3 sm:gap-4 ${
-              viewMode === 'grid' ? 'grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'
+              viewMode === 'grid' ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'
             }`}
           >
             {displayedExams.map((exam, idx) => (

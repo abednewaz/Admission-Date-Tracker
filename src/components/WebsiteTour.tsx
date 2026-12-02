@@ -25,12 +25,12 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'controls',
     selectors: ['[data-tour="controls"]'],
-    titleEn: '2. Language, Dark/Light & Themes',
-    titleBn: '২. ভাষা, ডার্ক/লাইট ও রঙের থিম',
+    titleEn: '2. Alerts, Language & Themes',
+    titleBn: '২. নোটিফিকেশন, ভাষা ও থিম',
     bodyEn:
-      'Switch between English and বাংলা, toggle Dark or Light mode, choose Ocean, Sunset, or Emerald colour themes, or reopen this tutorial anytime with the ? button.',
+      'Tap the bell to turn on exam alerts, switch between English and বাংলা, toggle Dark or Light mode, pick Ocean/Sunset/Emerald themes, or reopen this tutorial anytime.',
     bodyBn:
-      'ইংরেজি ও বাংলা পরিবর্তন করুন, ডার্ক বা লাইট মোড বেছে নিন, Ocean/Sunset/Emerald থিম নির্বাচন করুন অথবা যেকোনো সময় ? বাটনে ক্লিক করে এই টিউটোরিয়াল দেখুন।',
+      'পরীক্ষার অ্যালার্ট চালু করতে ঘণ্টি আইকনে চাপুন, ইংরেজি/বাংলা ও ডার্ক/লাইট পরিবর্তন করুন, রঙের থিম বেছে নিন অথবা যেকোনো সময় এই টিউটোরিয়াল দেখুন।',
   },
   {
     id: 'hero-timer',
@@ -277,7 +277,7 @@ export function WebsiteTour() {
 
       {/* Tutorial Card */}
       <div
-        className="fixed z-50 pointer-events-auto animate-modal rounded-2xl border-2 border-[var(--pri)]/75 bg-[var(--surface)] p-5 shadow-2xl"
+        className="fixed z-50 pointer-events-auto animate-modal max-h-[calc(100dvh-32px)] overflow-y-auto rounded-2xl border-2 border-[var(--pri)]/75 bg-[var(--surface)] p-5 shadow-2xl"
         style={cardStyle}
       >
         <div className="flex items-start justify-between gap-3">

@@ -1,58 +1,58 @@
-import { useState } from 'react';
-import { Bell, Compass } from 'lucide-react';
+import { Bell, BellRing, Compass, Download } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { enablePushNotifications, isPushSupported } from '../lib/push';
 
 export function HelpersStrip() {
-  const { marked, startTour, language, t } = useApp();
+  const { push, pwa, startTour, language, t } = useApp();
 
-  const [notifPermission, setNotifPermission] = useState<NotificationPermission>(() => {
-    if (typeof window !== 'undefined' && 'Notification' in window) {
-      return Notification.permission;
-    }
-    return 'default';
-  });
-  const [notifBusy, setNotifBusy] = useState(false);
-
-  const handleEnableNotifications = async () => {
-    setNotifBusy(true);
-    const result = await enablePushNotifications(marked);
-    if (typeof window !== 'undefined' && 'Notification' in window) {
-      setNotifPermission(Notification.permission);
-    } else if (result === 'granted') {
-      setNotifPermission('granted');
-    } else if (result === 'denied') {
-      setNotifPermission('denied');
-    }
-    setNotifBusy(false);
-  };
-
-  const showPush = isPushSupported() && notifPermission === 'default';
+  const isGranted = push.permission === 'granted';
 
   return (
     <section
-      aria-label="Website alerts and tutorial"
-      className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)]/80 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
+      aria-label="Website alerts, install, and tutorial"
+      className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
     >
-      <div className="flex items-center gap-2 text-xs sm:text-sm text-[var(--muted)]">
+      <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--muted)]">
         <Compass className="h-4 w-4 text-[var(--pri)] shrink-0" />
         <span>
           {language === 'bn'
-            ? 'নতুন ব্যবহারকারী? প্রতিটি অপশন সহজে বুঝতে গাইড দেখুন।'
-            : 'New here? Take a quick walkthrough of every option on the website.'}
+            ? 'পরীক্ষার রিমাইন্ডার পেতে নোটিফিকেশন চালু করুন, অ্যাপ ইনস্টল করুন অথবা গাইড দেখুন।'
+            : 'Turn on exam alerts, install for quick mobile access, or take the site tutorial.'}
         </span>
       </div>
 
       <div className="flex flex-wrap items-center gap-2 shrink-0">
-        {showPush && (
+        <button
+          type="button"
+          disabled={push.busy}
+          onClick={() => void push.triggerEnable()}
+          className={`h-9 px-3 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 ${
+            isGranted
+              ? 'border-[var(--good)]/45 bg-[var(--good-soft)] text-[var(--good)]'
+              : 'border-[var(--border)] bg-[var(--bg)] hover:border-[var(--pri)] text-[var(--text)]'
+          }`}
+        >
+          {isGranted ? (
+            <BellRing className="h-3.5 w-3.5" />
+          ) : (
+            <Bell className="h-3.5 w-3.5 text-[var(--pri)]" />
+          )}
+          <span>
+            {push.busy
+              ? '…'
+              : isGranted
+                ? t.notifEnabled
+                : t.enableNotif}
+          </span>
+        </button>
+
+        {!pwa.isInstalled && (
           <button
             type="button"
-            disabled={notifBusy}
-            onClick={() => void handleEnableNotifications()}
-            className="h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--pri)] text-xs font-bold text-[var(--text)] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
+            onClick={() => void pwa.install()}
+            className="h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] hover:border-[var(--pri)] text-xs font-bold text-[var(--text)] flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <Bell className="h-3.5 w-3.5 text-[var(--pri)]" />
-            <span>{notifBusy ? '…' : t.enableNotif}</span>
+            <Download className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>{t.installAction}</span>
           </button>
         )}
 

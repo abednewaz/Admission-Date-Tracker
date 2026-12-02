@@ -1,6 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import snapshotData from '../data/snapshot.json';
 import { computeGapWarnings, normalizeExams } from '../lib/admission';
+import { usePWAInstall } from '../hooks/usePWAInstall';
+import { usePushNotifications } from '../hooks/usePushNotifications';
 import { getTranslations, type Translations } from '../lib/i18n';
 import { checkLocalExamNotifications, syncPushPreferences } from '../lib/push';
 import {
@@ -125,6 +127,8 @@ interface AppContextValue {
   tourOpen: boolean;
   startTour: () => void;
   closeTour: () => void;
+  pwa: ReturnType<typeof usePWAInstall>;
+  push: ReturnType<typeof usePushNotifications>;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -142,6 +146,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [colorTheme, setColorThemeState] = useState<ColorTheme>(() => getSavedColorTheme());
   const [language, setLanguageState] = useState<Language>(() => getSavedLanguage());
   const [marked, setMarked] = useState<string[]>(() => getSavedMarked());
+  const pwa = usePWAInstall();
+  const push = usePushNotifications(marked);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [tourOpen, setTourOpen] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -447,6 +453,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     tourOpen,
     startTour,
     closeTour,
+    pwa,
+    push,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
