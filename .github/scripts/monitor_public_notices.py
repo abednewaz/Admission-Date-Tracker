@@ -148,8 +148,8 @@ def publication_date(soup, response):
     for meta in soup.find_all("meta"):
         key = str(meta.get("property") or meta.get("name") or meta.get("itemprop") or "").lower()
         if key in {
-            "article:published_time", "article:modified_time", "date",
-            "datepublished", "pubdate", "publishdate", "datepublished",
+            "article:published_time", "date",
+            "datepublished", "pubdate", "publishdate",
         }:
             candidates.append(meta.get("content", ""))
     for tag in soup.find_all("time"):
@@ -171,9 +171,14 @@ def origin(url):
     p = urlparse(url)
     return f"{p.scheme}://{p.netloc}"
 
+def is_third_party_source(url):
+    host = urlparse(url).netloc.lower()
+    return host == "students.bd" or host.endswith(".students.bd")
+
+
 def source_label(university, url):
     host = urlparse(url).netloc.lower()
-    if host == "students.bd" or host.endswith(".students.bd"):
+    if is_third_party_source(url):
         return f"Third-party source: {host} — verify with the official university portal"
     return f"{university} official source"
 
@@ -227,7 +232,7 @@ def extract_pdf_item(url, response, university):
         "url": clean_url(url),
         "source": source,
         "summary": summary,
-        "notify": True,
+        "notify": not is_third_party_source(url),
         "generatedBy": "official-notice-monitor",
     }
 
@@ -315,7 +320,7 @@ def extract_html_items(url, response, university, follow_links=True):
             "url": clean_url(response.url),
             "source": source_label(university, response.url),
             "summary": page_text[:1200],
-            "notify": True,
+            "notify": not is_third_party_source(response.url),
             "generatedBy": "official-notice-monitor",
         })
     if not follow_links:
@@ -373,7 +378,7 @@ def extract_html_items(url, response, university, follow_links=True):
                 "url": href,
                 "source": source_label(university, href),
                 "summary": context_text[:1200],
-                "notify": True,
+                "notify": not is_third_party_source(href),
                 "generatedBy": "official-notice-monitor",
             })
 
