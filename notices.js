@@ -24,12 +24,12 @@ window.ADMISSION_NOTICES = [
   {
     "university": "Medical Admission",
     "title": "Medical/dental admission test set for 18 December after Supreme Court stay",
-    "date": "2026-11-24",
-    "url": "",
-    "source": "The Daily Star / DGME",
-    "sourceUrl": "https://www.thedailystar.net/news/news/medical-dental-admission-tests-december-18-after-sc-order-4331041",
+    "date": "2026-11-25",
+    "url": "https://dgme.teletalk.com.bd/mbbs/docs/instructions.pdf",
+    "source": "Directorate General of Medical Education (DGME) — official instructions",
+    "sourceUrl": "https://dgme.teletalk.com.bd/",
     "notify": true,
-    "summary": "Following the Appellate Division's 23 November stay of the High Court admission-test suspension, the 2026-27 MBBS/BDS admission tests are set for 18 December 2026. The formal DGME circular was expected on 24 November; verify the official circular when published. The previous legal-bar warning is no longer applicable."
+    "summary": "The official DGME instructions for the 2026–27 MBBS/BDS central admission test are dated 25 November 2026. Online applications run from 25 November to 3 December; the fee deadline is 4 December. The admission test is scheduled for 18 December 2026, 10:00–11:15 AM. The same central test applies to government and private medical and dental colleges."
   },
   {
     "university": "Admission Tracker",
@@ -55,9 +55,9 @@ window.ADMISSION_NOTICES = [
     "university": "Khulna University of Engineering & Technology (KUET)",
     "title": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology",
     "date": "",
-    "url": "https://admission.kuet.ac.bd/",
+    "url": "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
     "source": "Khulna University of Engineering & Technology (KUET) official source",
-    "summary": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology Undergraduate Admission 2026-27 Khulna University of Engineering & Technology Home Process Notices Foreign Board Available Seats Login Undergraduate Admission 2026-27 Khulna University of Engineering & Technology Home Process Notices Foreign Board Available Seats Login Application & fee payment open until 10 December 2026 admission@kuet.ac.bd (preferred) | +880 1714 087339 (9 AM – 5 PM office days only) Undergraduate Admission 2026-27 Khulna University of Engineering & Technology Home Process Notices Foreign Board Available Seats Login NOW: Applications are open 1st Year B.Sc. Engineering, B.URP, B.Arch Admission Submit your online application and pay the fee by 10 December 2026. The MCQ admission test is on 08 January 2027 at Khulna, Dhaka and Rajshahi. Apply now Download circular 18 days left to apply Check your status Result, merit position and allocated department Application ID Date of birth Show my status",
+    "summary": "KUET undergraduate admission applications run from 10 November to 10 December 2026 (5:00 PM). The admission test is scheduled for 8 January 2027, 9:30 AM–12:30 PM. The eligible-candidate list is scheduled for 20 December 2026. See the official prospectus for complete instructions.",
     "notify": true,
     "generatedBy": "official-notice-monitor"
   },
@@ -76,10 +76,10 @@ window.ADMISSION_NOTICES = [
   {
     "university": "University of Rajshahi",
     "title": "University of Rajshahi Undergraduate Admission 2026-2027",
-    "date": "",
-    "url": "https://admission.ru.ac.bd/",
+    "date": "2026-11-12",
+    "url": "https://www.ru.ac.bd/wp-content/uploads/2026/11/Admission-Notice-Website-2026-2027.pdf",
     "source": "University of Rajshahi official admission portal",
-    "summary": "University of Rajshahi Undergraduate Admission 2026-2027 University of Rajshahi Undergraduate Admission 2026-2027 Home Admission Notices 1 new notices Application Guideline Payment Instructions Photo/Selfie Instructions Helpline FAQ Skip to main content University of Rajshahi Undergraduate Admission 2026-2027 Home Admission Notices 1 new notices Application Guideline Payment Instructions Photo/Selfie Instructions Helpline FAQ Skip to main content University of Rajshahi Undergraduate Admission 2026-2027 Home Admission Notices 1 new notices Application Guideline Payment Instructions Photo/Selfie Instructions Helpline FAQ Applicant Panel Menu Home Admission Notices 1 Application Guideline Payment Instructions Photo/Selfie Instructions Helpline FAQ Complaint Important Dates Online Application Nov 15, 2026 12:00 PM - Nov 30, 2026 11:59 PM Admit Card Download To Be Announced Admission Test (Unit - B) Feb 12, 2027 Admission Test (Unit - C) Feb 13, 2027 Admission Test (Unit - A) Feb 20, 2027 Undergraduate Admission 2026-2027 ছবি ও সেলফি যাচাইকরণ সংক্রান্ত গুরুত্বপূর্ণ নির্দেশনাঃ আগামী ০৮/১২/২০২৬ তারিখে আবেদনকৃত সকল প্রার্থীর ছবি ও সেলফির Accept/Reject স্ট্যাটাস প্রকাশ করা হবে। যে সকল প্রার",
+    "summary": "The official 2026–27 undergraduate circular lists the application period as 15–30 November 2026. Unit B admission tests are scheduled for 12 February 2027, Unit C for 13 February, and Unit A for 20 February. See the circular for eligibility, regional centres and instructions.",
     "notify": true,
     "generatedBy": "official-notice-monitor"
   },
@@ -89,7 +89,7 @@ window.ADMISSION_NOTICES = [
     "date": "",
     "url": "https://www.butex.edu.bd/%e0%a6%ac%e0%a6%bf%e0%a6%8f%e0%a6%b8%e0%a6%b8%e0%a6%bf-%e0%a6%87%e0%a6%a8-%e0%a6%9f%e0%a7%87%e0%a6%95%e0%a7%8d%e0%a6%b8%e0%a6%9f%e0%a6%be%e0%a6%87%e0%a6%b2-%e0%a6%87%e0%a6%9e%e0%a7%8d%e0%a6%9c-3",
     "source": "Bangladesh University of Textiles official source",
-    "summary": "বিএসসি ইন টেক্সটাইল ইঞ্জিনিয়ারিং প্রোগ্রামের ২০২৬- ২৭ সেশনে লেভেল-১ টার্ম-১ এ ভর্তির আবেদন অনিবার্য কারণবশত ০১/১২/২০২৬ তারিখের পরিবর্তে আগামী ১০/১২/২০২৬ তারিখ থেকে শুরু হবে বিএসসি ইন টেক্সটাইল ইঞ্জিনিয়ারিং প্রোগ্রামের ২০২৬- ২৭ সেশনে লেভেল-১ টার্ম-১ এ ভর্তির আবেদন অনিবার্য কারণবশত ০১/১২/২০২৬ তারিখের পরিবর্তে আগামী ১০/১২/২০২৬ তারিখ থেকে শুরু হবে বিএসসি ইন টেক্সটাইল ইঞ্জিনিয়ারিং প্রোগ্রামের ২০২৬- ২৭ সেশনে লেভেল-১ টার্ম-১ এ ভর্তির আবেদন অনিবার্য কারণবশত ০১/১২/২০২৬ তারিখের পরিবর্তে আগামী ১০/১২/২০২৬ তারিখ থেকে শুরু হবে বিএসসি ইন টেক্সটাইল ইঞ্জিনিয়ারিং প্রোগ্রামের ২০২৬- ২৭ সেশনে লেভেল-১ টার্ম-১ এ ভর্তির আবেদন অনিবার্য কারণবশত ০১/১২/২০২৬ তারিখের পরিবর্তে আগামী ১০/১২/২০২৬ তারিখ থেকে শুরু হবে Re-Admission Notice of B.Sc. in Textile Engineering L4-T2 Session: 2024-25 Revised Examination Schedule Notice of L4-T2 Exam-2026 Schedule of MBA in Textiles Program 8th, 9th, 10th Batch Examination Reschedule Notice of L4-T2",
+    "summary": "BUTEX postponed the start of applications for the 2026–27 B.Sc. in Textile Engineering Level 1 Term 1 programme from 1 December to 10 December 2026. Check the official notice for the revised application window and instructions.",
     "notify": true,
     "generatedBy": "official-notice-monitor"
   },
