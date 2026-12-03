@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bookmark, BookmarkCheck, ChevronDown } from 'lucide-react';
+import { Bookmark, BookmarkCheck, ChevronDown, Check, Share2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
   fieldValue,
@@ -29,6 +29,7 @@ export function UniversityCard({
   const { isMarked, toggleMarked, nowMs } = useApp();
   const cardRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(index < 8);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const el = cardRef.current;
@@ -54,6 +55,36 @@ export function UniversityCard({
   const cd = getCountdownStatus(exam.examDate);
   const live = getLiveCountdown(exam, nowMs);
   const app = getApplicationStatus(exam);
+
+  const handleShare = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    const shareUrl = new URL(window.location.href);
+    shareUrl.pathname = '/';
+    shareUrl.search = '';
+    shareUrl.searchParams.set('share', exam.id);
+    const url = shareUrl.toString();
+
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `${exam.universityShortName} — ${exam.unit}`,
+          text: `${exam.universityName} (${exam.unit}) · ${fieldValue(exam, 'examDate')}`,
+          url,
+        });
+        return;
+      } catch {
+        // Fall through to clipboard when native sharing is cancelled/unavailable.
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Ignore clipboard restrictions.
+    }
+  };
 
   // Live countdown timer is active only when the university is marked; unmarked cards show default status writing
   const countdownDisplay = exam.courtSuspended
@@ -165,6 +196,16 @@ export function UniversityCard({
             }`}
           >
             {marked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={(e) => void handleShare(e)}
+            aria-label={copied ? 'Share link copied' : `Share ${exam.universityShortName}`}
+            title={copied ? 'Link copied' : 'Share'}
+            className="h-10 w-10 flex items-center justify-center rounded-xl text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--pri)] transition-colors cursor-pointer"
+          >
+            {copied ? <Check className="h-4 w-4 text-[var(--good)]" /> : <Share2 className="h-4 w-4" />}
           </button>
 
           <button
