@@ -91,7 +91,7 @@ export function Navbar() {
               className="h-full w-full object-cover"
             />
           </span>
-          <span className="flex flex-col leading-none truncate">
+          <span className="flex flex-col leading-none truncate max-[380px]:hidden">
             <span className="text-xs sm:text-base font-extrabold tracking-tight text-[var(--text)] truncate">
               {t.brand}
             </span>
