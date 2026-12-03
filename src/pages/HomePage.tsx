@@ -555,7 +555,7 @@ export function HomePage() {
           <div
             key={filterKey}
             className={`animate-settle grid gap-3 sm:gap-4 ${
-              viewMode === 'grid' ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'
+              viewMode === 'grid' ? 'grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'
             }`}
           >
             {displayedExams.map((exam, idx) => (
