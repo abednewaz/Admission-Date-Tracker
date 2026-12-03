@@ -141,11 +141,11 @@ export function Navbar() {
           className="flex items-center gap-1 sm:gap-2 whitespace-nowrap shrink-0"
         >
           {/* Notification Bell Button — shown only until notifications are enabled */
-          {!notifGranted && (
+          {notifGranted ? null : (
             <button
               type="button"
               disabled={push.busy}
-              onClick={() => void push.triggerEnable()}
+              onClick={() => push.triggerEnable()}
               aria-label={t.enableNotif}
               title={t.enableNotif}
               className="relative h-9 w-9 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer disabled:opacity-60"
