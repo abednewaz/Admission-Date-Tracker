@@ -140,23 +140,21 @@ export function Navbar() {
           data-tour="controls"
           className="flex items-center gap-1 sm:gap-2 whitespace-nowrap shrink-0"
         >
-          {/* Notification Bell Button — shown only until notifications are enabled */
-          {notifGranted ? null : (
-            <button
-              type="button"
-              disabled={push.busy}
-              onClick={() => push.triggerEnable()}
-              aria-label={t.enableNotif}
-              title={t.enableNotif}
-              className="relative h-9 w-9 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer disabled:opacity-60"
-            >
-              <Bell className="h-4 w-4" />
-              <span
-                aria-hidden="true"
-                className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--pri)]"
-              />
-            </button>
-          )}
+          {/* Notification Bell Button — hidden after notifications are enabled */}
+          <button
+            type="button"
+            disabled={push.busy}
+            onClick={() => void push.triggerEnable()}
+            aria-label={t.enableNotif}
+            title={t.enableNotif}
+            className={notifGranted ? 'hidden' : 'relative h-9 w-9 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer disabled:opacity-60'}
+          >
+            <Bell className="h-4 w-4" />
+            <span
+              aria-hidden="true"
+              className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--pri)]"
+            />
+          </button>
 
           <button
             type="button"
@@ -307,22 +305,24 @@ export function Navbar() {
           })}
 
           <div className="pt-2 mt-2 border-t border-[var(--border)] space-y-1">
-            {!notifGranted && (
-              <button
-                type="button"
-                disabled={push.busy}
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  void push.triggerEnable();
-                }}
-                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] cursor-pointer"
-              >
-                <span className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={push.busy}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                void push.triggerEnable();
+              }}
+              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface-2)] cursor-pointer"
+            >
+              <span className="flex items-center gap-2">
+                {notifGranted ? (
+                  <BellRing className="h-4 w-4 text-[var(--good)]" />
+                ) : (
                   <Bell className="h-4 w-4 text-[var(--pri)]" />
-                  <span>{t.enableNotif}</span>
-                </span>
-              </button>
-            )}
+                )}
+                <span>{notifGranted ? t.notifEnabled : t.enableNotif}</span>
+              </span>
+            </button>
 
             {!pwa.isInstalled && (
               <button
