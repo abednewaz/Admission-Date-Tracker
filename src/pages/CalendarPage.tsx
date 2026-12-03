@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   Bookmark,
   CalendarDays,
@@ -7,8 +7,11 @@ import {
   ExternalLink,
   Trash2,
 } from 'lucide-react';
-import { UniversityDetailModal } from '../components/UniversityDetailModal';
 import { UniversityLogo } from '../components/UniversityLogo';
+
+const UniversityDetailModal = lazy(() =>
+  import('../components/UniversityDetailModal').then((m) => ({ default: m.UniversityDetailModal }))
+);
 import { safeHttpUrl, useApp } from '../context/AppContext';
 import {
   compareExamRecords,
@@ -21,11 +24,13 @@ import {
 } from '../lib/admission';
 import type { ExamRecord } from '../types';
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const WEEKDAYS_BN = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'];
 
 export function CalendarPage() {
-  const { exams, marked, toggleMarked, navigate, nowMs, t } = useApp();
+  const { exams, marked, toggleMarked, navigate, nowMs, language, t } = useApp();
   const [selectedExam, setSelectedExam] = useState<ExamRecord | null>(null);
+  const isBn = language === 'bn';
 
   const todayStr = todayBD(new Date(nowMs));
 
@@ -49,7 +54,6 @@ export function CalendarPage() {
       .filter((x): x is { uni: string; exam: ExamRecord } => Boolean(x));
   }, [exams, marked, nowMs]);
 
-  // Map YYYY-MM-DD -> marked ExamRecord[]
   const markedByDate = useMemo(() => {
     const map = new Map<string, ExamRecord[]>();
     for (const e of markedExams) {
@@ -69,7 +73,6 @@ export function CalendarPage() {
     return map;
   }, [markedExams]);
 
-  // Initial calendar month: nearest future marked exam month, or current Dhaka month
   const [viewMonth, setViewMonth] = useState<{ year: number; month: number }>(() => {
     const upcomingMarked = markedExams.find((e) => e.examDate && e.examDate >= todayStr);
     const seed = upcomingMarked?.examDate || todayStr;
@@ -83,7 +86,7 @@ export function CalendarPage() {
     const first = new Date(Date.UTC(viewMonth.year, viewMonth.month, 1));
     const startWeekday = first.getUTCDay();
     const daysInMonth = new Date(Date.UTC(viewMonth.year, viewMonth.month + 1, 0)).getUTCDate();
-    const label = first.toLocaleDateString('en-US', {
+    const label = first.toLocaleDateString(isBn ? 'bn-BD' : 'en-US', {
       month: 'long',
       year: 'numeric',
       timeZone: 'UTC',
@@ -99,7 +102,7 @@ export function CalendarPage() {
       cells.push({ day: d, dateStr: `${viewMonth.year}-${mm}-${dd}` });
     }
     return { label, cells };
-  }, [viewMonth]);
+  }, [viewMonth, isBn]);
 
   const shiftMonth = (delta: number) => {
     setViewMonth((prev) => {
@@ -112,6 +115,8 @@ export function CalendarPage() {
     if (!selectedDay) return [];
     return markedByDate.get(selectedDay) || [];
   }, [markedByDate, selectedDay]);
+
+  const weekdays = isBn ? WEEKDAYS_BN : WEEKDAYS_EN;
 
   return (
     <div className="space-y-6">
@@ -131,21 +136,21 @@ export function CalendarPage() {
           }}
           className="self-start sm:self-auto h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
         >
-          Today ({formatExamDate(todayStr)})
+          {isBn ? 'আজ' : 'Today'} ({formatExamDate(todayStr)})
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Month View Calendar */}
         <section
-          aria-label="Month calendar"
-          className="lg:col-span-5 theme-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-[var(--shadow-card)]"
+          aria-label={isBn ? 'মাসভিত্তিক ক্যালেন্ডার' : 'Month calendar'}
+          className="lg:col-span-5 min-w-0 theme-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-5 shadow-[var(--shadow-card)]"
         >
           <div className="flex items-center justify-between mb-4">
             <button
               type="button"
               onClick={() => shiftMonth(-1)}
-              aria-label="Previous month"
+              aria-label={isBn ? 'পূর্ববর্তী মাস' : 'Previous month'}
               className="h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -154,7 +159,7 @@ export function CalendarPage() {
             <button
               type="button"
               onClick={() => shiftMonth(1)}
-              aria-label="Next month"
+              aria-label={isBn ? 'পরবর্তী মাস' : 'Next month'}
               className="h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
@@ -162,7 +167,7 @@ export function CalendarPage() {
           </div>
 
           <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] mb-2">
-            {WEEKDAYS.map((w) => (
+            {weekdays.map((w) => (
               <div key={w} className="py-1">
                 {w}
               </div>
@@ -172,7 +177,7 @@ export function CalendarPage() {
           <div className="grid grid-cols-7 gap-1">
             {monthMeta.cells.map((cell, idx) => {
               if (!cell.day || !cell.dateStr) {
-                return <div key={`empty-${idx}`} className="h-11" />;
+                return <div key={`empty-${idx}`} className="h-10 sm:h-11" />;
               }
               const examsOnDay = markedByDate.get(cell.dateStr) || [];
               const hasExam = examsOnDay.length > 0;
@@ -184,8 +189,12 @@ export function CalendarPage() {
                   key={cell.dateStr}
                   type="button"
                   onClick={() => setSelectedDay(cell.dateStr)}
-                  aria-label={`${formatExamDate(cell.dateStr)}${hasExam ? `, ${examsOnDay.length} marked exam(s)` : ''}`}
-                  className={`relative h-11 rounded-xl flex flex-col items-center justify-center font-mono text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                  aria-label={
+                    isBn
+                      ? `${formatExamDate(cell.dateStr)}${hasExam ? `, ${examsOnDay.length}টি পরীক্ষা` : ''}`
+                      : `${formatExamDate(cell.dateStr)}${hasExam ? `, ${examsOnDay.length} marked exam(s)` : ''}`
+                  }
+                  className={`relative h-10 sm:h-11 rounded-xl flex flex-col items-center justify-center font-mono text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                       : hasExam
@@ -215,7 +224,9 @@ export function CalendarPage() {
                 {formatExamDate(selectedDay)}
               </div>
               {selectedDayExams.length === 0 ? (
-                <p className="text-xs text-[var(--muted)]">No bookmarked exams on this day.</p>
+                <p className="text-xs text-[var(--muted)]">
+                  {isBn ? 'এই তারিখে কোনো সংরক্ষিত পরীক্ষা নেই।' : 'No bookmarked exams on this day.'}
+                </p>
               ) : (
                 <div className="space-y-2">
                   {selectedDayExams.map((e) => (
@@ -242,7 +253,7 @@ export function CalendarPage() {
         {/* Marked Universities List */}
         <section
           aria-label={t.markedHeading}
-          className="lg:col-span-7 space-y-3"
+          className="lg:col-span-7 min-w-0 space-y-3"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold text-[var(--text)] flex items-center gap-2">
@@ -281,14 +292,14 @@ export function CalendarPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedExam(exam)}
-                      className="flex items-start gap-3.5 text-left min-w-0 flex-1 cursor-pointer group focus:outline-none"
+                      className="flex items-start gap-3.5 text-left min-w-0 flex-1 cursor-pointer group focus-visible:outline-2 focus-visible:outline-[var(--pri)] rounded-xl"
                     >
                       <UniversityLogo exam={exam} size="md" />
                       <div className="min-w-0">
-                        <div className="text-sm sm:text-base font-extrabold text-[var(--text)] group-hover:text-[var(--pri)] transition-colors">
+                        <div className="text-sm sm:text-base font-extrabold text-[var(--text)] group-hover:text-[var(--pri)] transition-colors break-words">
                           {exam.universityName}
                         </div>
-                        <div className="text-xs text-[var(--muted)] mt-0.5">{exam.unit}</div>
+                        <div className="text-xs text-[var(--muted)] mt-0.5 break-words">{exam.unit}</div>
                         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                           <span className="font-semibold text-[var(--text)]">
                             {fieldValue(exam, 'examDate')}
@@ -306,7 +317,7 @@ export function CalendarPage() {
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`${exam.universityShortName} official site`}
+                          aria-label={`${exam.universityShortName} ${t.officialSite}`}
                           className="h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] transition-colors"
                         >
                           <ExternalLink className="h-4 w-4" />
@@ -330,7 +341,11 @@ export function CalendarPage() {
         </section>
       </div>
 
-      <UniversityDetailModal exam={selectedExam} onClose={() => setSelectedExam(null)} />
+      {selectedExam && (
+        <Suspense fallback={null}>
+          <UniversityDetailModal exam={selectedExam} onClose={() => setSelectedExam(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

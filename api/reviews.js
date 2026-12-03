@@ -1,48 +1,37 @@
+import { applyRateLimit, parseJsonBody } from './_rateLimit.js';
+
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET || process.env.SUPABASE_SECRET_KEY_2;
-
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_LIMIT = 5;
-const rateStore = globalThis.__adtReviewRateStore || (globalThis.__adtReviewRateStore = new Map());
-
-function requestIp(req) {
-  const forwarded = req.headers['x-forwarded-for'];
-  return String(forwarded || req.headers['x-real-ip'] || 'unknown').split(',')[0].trim().slice(0, 80);
-}
-
-function allowRequest(req) {
-  const key = requestIp(req);
-  const now = Date.now();
-  const recent = (rateStore.get(key) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
-  if (recent.length >= RATE_LIMIT) return false;
-  recent.push(now);
-  rateStore.set(key, recent);
-  if (rateStore.size > 2000) {
-    for (const [ip, timestamps] of rateStore) {
-      if (!timestamps.some((ts) => now - ts < RATE_WINDOW_MS)) rateStore.delete(ip);
-    }
-  }
-  return true;
-}
-
+const SUPABASE_KEY =
+  process.env.SUPABASE_SECRET_KEY ||
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_SECRET ||
+  process.env.SUPABASE_SECRET_KEY_2;
 
 const memoryReviews = globalThis.__adtMemoryReviews || (globalThis.__adtMemoryReviews = []);
 let nextMemoryReviewId = 1;
 
+const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]/g;
+
+function sanitizeText(value) {
+  return String(value || '').replace(CONTROL_CHARS_RE, ' ').replace(/\s+/g, ' ').trim();
+}
+
 async function supabaseRequest(path, options = {}) {
   if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error('Supabase environment variables are missing.');
-  const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+  const res = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/' + path, {
     ...options,
     headers: {
       apikey: SUPABASE_KEY,
       Authorization: 'Bearer ' + SUPABASE_KEY,
       'Content-Type': 'application/json',
-      ...(options.headers || {})
-    }
+      ...(options.headers || {}),
+    },
   });
   const text = await res.text();
   let data = null;
-  try { data = text ? JSON.parse(text) : null; } catch (e) {}
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {}
   if (!res.ok) {
     const err = new Error((data && data.message) || text || 'Supabase request failed');
     err.status = res.status;
@@ -55,6 +44,15 @@ export default async function handler(req, res) {
   const hasSupabase = Boolean(SUPABASE_URL && SUPABASE_KEY);
   try {
     if (req.method === 'GET') {
+      const limitResult = await applyRateLimit(req, res, {
+        scope: 'reviews-get',
+        limit: 60,
+        windowMs: 60 * 1000,
+      });
+      if (!limitResult.allowed) {
+        return res.status(429).json({ error: 'Too many requests. Please slow down.' });
+      }
+      res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
       if (!hasSupabase) {
         return res.status(200).json(memoryReviews.slice(0, 30));
       }
@@ -65,11 +63,25 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'POST') {
-      if (!allowRequest(req)) return res.status(429).json({ error: 'Too many reviews submitted. Please try again later.' });
-      const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
+      const limitResult = await applyRateLimit(req, res, {
+        scope: 'reviews-post',
+        limit: 5,
+        windowMs: 10 * 60 * 1000,
+      });
+      if (!limitResult.allowed) {
+        return res.status(429).json({ error: 'Too many reviews submitted. Please try again later.' });
+      }
+
+      let body;
+      try {
+        body = parseJsonBody(req);
+      } catch {
+        return res.status(400).json({ error: 'Invalid JSON request body.' });
+      }
+
       const rating = Number(body.rating);
-      const review = String(body.review || '').trim();
-      const name = String(body.name || 'Anonymous').trim() || 'Anonymous';
+      const review = sanitizeText(body.review);
+      const name = sanitizeText(body.name || 'Anonymous') || 'Anonymous';
 
       if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
         return res.status(400).json({ error: 'Please select a rating from 1 to 5.' });
@@ -87,7 +99,7 @@ export default async function handler(req, res) {
           rating,
           review,
           name,
-          created_at: new Date().toISOString()
+          created_at: new Date().toISOString(),
         };
         memoryReviews.unshift(entry);
         return res.status(201).json(entry);
@@ -96,7 +108,7 @@ export default async function handler(req, res) {
       const data = await supabaseRequest('experience_reviews', {
         method: 'POST',
         headers: { Prefer: 'return=representation' },
-        body: JSON.stringify({ rating, review, name })
+        body: JSON.stringify({ rating, review, name }),
       });
       return res.status(201).json(Array.isArray(data) ? data[0] : data);
     }

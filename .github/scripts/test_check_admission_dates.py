@@ -1,11 +1,21 @@
 import importlib.util
+import inspect
+import json
+import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
-MODULE_PATH = Path(__file__).with_name("check_admission_dates.py")
-SPEC = importlib.util.spec_from_file_location("check_admission_dates", MODULE_PATH)
-MODULE = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(MODULE)
+CHECK_PATH = Path(__file__).with_name("check_admission_dates.py")
+CHECK_SPEC = importlib.util.spec_from_file_location("check_admission_dates", CHECK_PATH)
+MODULE = importlib.util.module_from_spec(CHECK_SPEC)
+CHECK_SPEC.loader.exec_module(MODULE)
+
+NOTICE_PATH = Path(__file__).with_name("monitor_public_notices.py")
+NOTICE_SPEC = importlib.util.spec_from_file_location("monitor_public_notices", NOTICE_PATH)
+NOTICE_MODULE = importlib.util.module_from_spec(NOTICE_SPEC)
+NOTICE_SPEC.loader.exec_module(NOTICE_MODULE)
 
 
 class ExamDateExtractionTests(unittest.TestCase):
@@ -47,6 +57,128 @@ class ExamDateExtractionTests(unittest.TestCase):
             "officialUrl": "https://example.edu/admission",
         }
         self.assertIsNone(MODULE.choose_exam_date(row, [(text, row["officialUrl"])]))
+
+
+class SecurityAndValidationTests(unittest.TestCase):
+    def test_tls_verification_cannot_be_disabled(self):
+        self.assertNotIn("verify=False", CHECK_PATH.read_text(encoding="utf-8"))
+        self.assertNotIn("verify=False", NOTICE_PATH.read_text(encoding="utf-8"))
+        with self.assertRaises(ValueError):
+            MODULE.request_source("file:///etc/passwd")
+        with self.assertRaises(ValueError):
+            NOTICE_MODULE.fetch("ftp://example.edu/notice")
+
+    def test_requirement_candidates_reject_nav_and_postgrad_noise(self):
+        noisy = (
+            "Undergraduate admission requirements Skip to content North South University "
+            "Office of Admissions Home Undergraduate Admission Information Requirement. "
+            "2. Eligibility Criteria for Postgraduate Program: Master of Science in Engineering (MSCSE)."
+        )
+        self.assertEqual(MODULE.requirement_candidates(noisy), [])
+
+        clean = (
+            "Admission Eligibility Criteria: Applicants must have combined SSC and HSC GPA 8.00 "
+            "with minimum GPA 3.50 in each examination in Science group."
+        )
+        cands = MODULE.requirement_candidates(clean)
+        self.assertEqual(len(cands), 1)
+        self.assertIn("combined SSC and HSC GPA 8.00", cands[0][1])
+
+    def test_extract_notice_page_parses_iso_publication_dates(self):
+        html = (
+            "<html><head>"
+            '<meta property="article:published_time" content="2026-11-28T09:00:00+06:00">'
+            "</head><body><main><h1>BUET Undergraduate Circular 2026-27</h1>"
+            "<p>" + ("Official undergraduate admission schedule details. " * 4) + "</p>"
+            "</main></body></html>"
+        )
+        fake_response = mock.Mock(text=html, headers={})
+        with mock.patch.object(MODULE, "request_source", return_value=fake_response):
+            result = MODULE.extract_notice_page("https://ugadmission.buet.ac.bd/")
+        self.assertEqual(result["date"], "2026-11-28")
+        self.assertIn("BUET Undergraduate Circular", result["title"])
+
+
+class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
+    def test_parse_date_handles_dd_mm_yyyy_and_rejects_invalid_calendar_dates(self):
+        self.assertEqual(NOTICE_MODULE.parse_date("Published on 18/11/2026"), "2026-11-18")
+        self.assertEqual(NOTICE_MODULE.parse_date("Date: 2026-12-05"), "2026-12-05")
+        self.assertEqual(NOTICE_MODULE.parse_date("15 November 2026"), "2026-11-15")
+        self.assertEqual(NOTICE_MODULE.parse_date("31/02/2026"), "")
+
+    def test_build_sources_covers_both_public_and_private_universities(self):
+        rows = [
+            {
+                "universityName": "DU - Science Unit",
+                "admissionType": "Public University",
+                "officialUrl": "https://admission.eis.du.ac.bd/en/",
+            },
+            {
+                "universityName": "BRAC University",
+                "admissionType": "Private University",
+                "officialUrl": "https://admissions.bracu.ac.bd/",
+            },
+            {
+                "universityName": "IUT",
+                "admissionType": "International University (OIC)",
+                "officialUrl": "https://admission.iutoic-dhaka.edu/",
+            },
+        ]
+        sources = NOTICE_MODULE.build_sources(rows)
+        types = {s["institutionType"] for s in sources}
+        self.assertIn("Public", types)
+        self.assertIn("Private", types)
+        self.assertIn("International", types)
+
+    def test_court_status_requires_corroboration_and_separates_timestamps(self):
+        initial_status = {
+            "courtAdmissionSuspension": {
+                "active": False,
+                "effectiveFrom": "2026-11-18",
+                "through": "2026-12-31",
+                "appliesTo": "public-universities-and-medical",
+                "label": "High Court suspension stayed by Appellate Division — admission tests may proceed",
+                "shortLabel": "Admission tests may proceed — Supreme Court stay",
+                "source": "BSS / The Daily Star",
+                "sourceUrl": "https://example.com/original",
+                "appealStatus": "Appellate Division stay issued on 23 November 2026",
+                "lastVerified": "2026-11-24T08:16:00+06:00",
+                "lastChecked": "2026-11-24T08:16:00+06:00",
+                "lastStatusChange": "2026-11-24T08:16:00+06:00",
+                "verificationStatus": "verified",
+            }
+        }
+        single_source_news = ([
+            {
+                "title": "Supreme Court hears DU admission appeal; order remains suspended",
+                "description": "Appeal dismissed and stay rejected for public university admission test.",
+                "source": "The Daily Star",
+                "link": "https://example.com/single",
+                "published": datetime.now(timezone.utc),
+            }
+        ], 1)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            status_path = Path(tmp) / "system-status.js"
+            status_path.write_text(
+                "window.ADMISSION_SYSTEM_STATUS = " + json.dumps(initial_status) + ";\n",
+                encoding="utf-8",
+            )
+            orig_cwd = Path.cwd()
+            try:
+                import os
+                os.chdir(tmp)
+                with mock.patch.object(MODULE, "_court_news_items", return_value=single_source_news):
+                    MODULE.update_court_status()
+                updated = MODULE._load_system_status(status_path.read_text(encoding="utf-8"))
+                court = updated["courtAdmissionSuspension"]
+                self.assertFalse(court["active"])
+                self.assertEqual(court["appliesTo"], "public-universities-and-medical")
+                self.assertEqual(court["verificationStatus"], "unverified-single-source")
+                self.assertEqual(court["lastStatusChange"], "2026-11-24T08:16:00+06:00")
+                self.assertNotEqual(court["lastChecked"], "2026-11-24T08:16:00+06:00")
+            finally:
+                os.chdir(orig_cwd)
 
 
 if __name__ == "__main__":

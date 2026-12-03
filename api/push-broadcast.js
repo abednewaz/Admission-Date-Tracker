@@ -1,4 +1,5 @@
 import webpush from 'web-push';
+import { isSafeHttpsUrl, parseJsonBody } from './_rateLimit.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY =
@@ -81,8 +82,14 @@ export default async function handler(req, res) {
     return json(res, 500, { error: 'Push environment variables are missing' });
   }
 
+  let notice;
   try {
-    const notice = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    notice = parseJsonBody(req);
+  } catch {
+    return json(res, 400, { error: 'Invalid JSON request body' });
+  }
+
+  try {
     if (!notice?.title) return json(res, 400, { error: 'Notice title is required' });
     if (!isUndergraduateNotice(notice)) {
       return json(res, 200, { ok: true, skipped: true, reason: 'Not an undergraduate admission notice' });
@@ -111,7 +118,7 @@ export default async function handler(req, res) {
         const stored = row.subscription || {};
         if (appOnly && stored.isAppInstalled !== true) continue;
         const pushSubscription = { endpoint: stored.endpoint || row.endpoint, keys: stored.keys };
-        if (!pushSubscription.endpoint || !pushSubscription.keys?.p256dh || !pushSubscription.keys?.auth) continue;
+        if (!isSafeHttpsUrl(pushSubscription.endpoint) || !pushSubscription.keys?.p256dh || !pushSubscription.keys?.auth) continue;
 
         await webpush.sendNotification(
           pushSubscription,

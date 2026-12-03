@@ -3,9 +3,9 @@ name: Generate PWA PNG icons
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'icon-192.png'
-      - 'icon-512.png'
+    paths:
+      - 'public/icon.svg'
+      - '.github/workflows/generate-pwa-icons.yml'
   workflow_dispatch:
 
 permissions:
@@ -13,30 +13,22 @@ permissions:
 
 jobs:
   icons:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install SVG/WebP converter
-        run: sudo apt-get update && sudo apt-get install -y imagemagick
-      - name: Generate PNG icons
-        shell: bash
+      - name: Install SVG renderer
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+      - name: Generate PNG icons from public/icon.svg
         run: |
-          python - <<'PY'
-          import base64, re
-          svg = open('icon.svg', 'r', encoding='utf-8').read()
-          match = re.search(r'data:image/webp;base64,([^"]+)', svg)
-          if not match:
-              raise SystemExit('Embedded WebP icon payload not found in icon.svg')
-          with open('/tmp/admission-tracker-icon.webp', 'wb') as f:
-              f.write(base64.b64decode(match.group(1)))
-          PY
-          convert -background none /tmp/admission-tracker-icon.webp -resize 192x192 -strip icon-192.png
-          convert -background none /tmp/admission-tracker-icon.webp -resize 512x512 -strip icon-512.png
+          rsvg-convert -w 192 -h 192 public/icon.svg -o public/icon-192.png
+          rsvg-convert -w 512 -h 512 public/icon.svg -o public/icon-512.png
+          rsvg-convert -w 180 -h 180 public/icon.svg -o public/apple-touch-icon.png
       - name: Commit icons
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add icon-192.png icon-512.png
+          git add public/icon-192.png public/icon-512.png public/apple-touch-icon.png
           git diff --cached --quiet && exit 0
           git commit -m "Generate PNG PWA icons"
           git push

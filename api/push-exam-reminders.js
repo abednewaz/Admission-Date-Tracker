@@ -1,5 +1,6 @@
 import webpush from 'web-push';
 import { readFile } from 'node:fs/promises';
+import { isSafeHttpsUrl } from './_rateLimit.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY =
@@ -43,9 +44,9 @@ async function authorized(req) {
   }
 }
 
-function examDateTime(exam) {
+export function examDateTime(exam) {
   const date = String(exam.examDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-  const time = String(exam.examTime || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+  const time = String(exam.examTime || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
   if (!date || !time || ['Not published yet', 'Better check Yourself'].includes(exam.examDate) ||
       ['Not published yet', 'Better check Yourself'].includes(exam.examTime)) return null;
   let hour = Number(time[1]);
@@ -126,7 +127,7 @@ export default async function handler(req, res) {
         endpoint: stored.endpoint || row.endpoint,
         keys: stored.keys,
       };
-      if (!marked.length || !pushSubscription.endpoint || !pushSubscription.keys?.p256dh || !pushSubscription.keys?.auth) {
+      if (!marked.length || !isSafeHttpsUrl(pushSubscription.endpoint) || !pushSubscription.keys?.p256dh || !pushSubscription.keys?.auth) {
         skipped++;
         continue;
       }

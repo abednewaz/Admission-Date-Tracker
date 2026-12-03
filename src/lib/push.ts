@@ -5,6 +5,26 @@ import { readStorage, STORAGE_KEYS, writeStorage } from './storage';
 export const VAPID_PUBLIC_KEY =
   'BNaSH5GJZTxqUC7AqSauqQG9kRrcCc8vzBEbU8ODlUCG8AjoFD3SM26vktop2n6BGUROuH5sRvp7Y9IRupYud58';
 
+export interface PushSyncResult {
+  ok: boolean;
+  endpoint?: string;
+  markedCount?: number;
+  error?: string;
+}
+
+export interface PushEnableResult {
+  status: 'granted' | 'denied' | 'error';
+  endpoint?: string;
+  error?: string;
+}
+
+export interface PushSubscriptionStatus {
+  supported: boolean;
+  permission: NotificationPermission;
+  subscribed: boolean;
+  endpoint: string | null;
+}
+
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -33,84 +53,222 @@ export function isPushSupported(): boolean {
   );
 }
 
-async function getCurrentVapidSubscription(reg: ServiceWorkerRegistration): Promise<PushSubscription> {
+async function getReadyRegistration(timeoutMs = 10000): Promise<ServiceWorkerRegistration> {
+  const existing = await navigator.serviceWorker.getRegistration();
+  if (existing && existing.active) return existing;
+
+  return new Promise<ServiceWorkerRegistration>((resolve, reject) => {
+    const timer = window.setTimeout(() => {
+      reject(new Error('Service worker is not active yet. Please reload the page and try again.'));
+    }, timeoutMs);
+
+    navigator.serviceWorker.ready
+      .then((reg) => {
+        window.clearTimeout(timer);
+        resolve(reg);
+      })
+      .catch((err) => {
+        window.clearTimeout(timer);
+        reject(err);
+      });
+  });
+}
+
+function subscriptionMatchesVapidKey(sub: PushSubscription): boolean {
+  const expectedKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+  const currentKey = sub.options.applicationServerKey;
+  const currentBytes = currentKey ? new Uint8Array(currentKey) : null;
+  return Boolean(
+    currentBytes &&
+    currentBytes.length === expectedKey.length &&
+    currentBytes.every((value, index) => value === expectedKey[index])
+  );
+}
+
+async function getCurrentVapidSubscription(reg: ServiceWorkerRegistration): Promise<{
+  sub: PushSubscription;
+  createdNew: boolean;
+}> {
   const expectedKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
   let sub = await reg.pushManager.getSubscription();
-  if (sub) {
-    const currentKey = sub.options.applicationServerKey;
-    const currentBytes = currentKey ? new Uint8Array(currentKey) : null;
-    const matches = Boolean(
-      currentBytes &&
-      currentBytes.length === expectedKey.length &&
-      currentBytes.every((value, index) => value === expectedKey[index])
-    );
-    if (!matches) {
-      await sub.unsubscribe();
-      sub = null;
-    }
+  if (sub && !subscriptionMatchesVapidKey(sub)) {
+    await sub.unsubscribe();
+    sub = null;
   }
   if (!sub) {
     sub = await reg.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: expectedKey,
     });
+    return { sub, createdNew: true };
   }
-  return sub;
+  return { sub, createdNew: false };
 }
 
-export async function syncPushPreferences(markedUniversities: string[]): Promise<boolean> {
-  try {
-    if (!isPushSupported() || Notification.permission !== 'granted') return false;
-    const reg = await navigator.serviceWorker.ready;
-    const sub = await getCurrentVapidSubscription(reg);
-    const payload = {
-      ...sub.toJSON(),
-      markedUniversities,
-      isAppInstalled: isStandaloneMode(),
+async function postSubscription(
+  sub: PushSubscription,
+  markedUniversities: string[],
+  language?: string
+): Promise<PushSyncResult> {
+  const serialized = sub.toJSON();
+  const payload = {
+    ...serialized,
+    markedUniversities,
+    isAppInstalled: isStandaloneMode(),
+    language: language === 'bn' ? 'bn' : 'en',
+  };
+  const res = await fetch('/api/push-subscribe', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; markedCount?: number } | null;
+  if (!res.ok || data?.ok === false) {
+    return {
+      ok: false,
+      error: data?.error || `Server rejected subscription (HTTP ${res.status}).`,
     };
-    const res = await fetch('/api/push-subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (res.ok) writeStorage(STORAGE_KEYS.vapidVersion, 'vapid-v3');
-    return res.ok;
+  }
+  writeStorage(STORAGE_KEYS.vapidVersion, 'vapid-v3');
+  writeStorage(STORAGE_KEYS.pushSyncedEndpoint, sub.endpoint);
+  writeStorage(STORAGE_KEYS.pushUnsubscribed, '0');
+  writeStorage(STORAGE_KEYS.returningUser, '1');
+  return {
+    ok: true,
+    endpoint: sub.endpoint,
+    markedCount: data?.markedCount ?? markedUniversities.length,
+  };
+}
+
+export async function getPushSubscriptionStatus(): Promise<PushSubscriptionStatus> {
+  const supported = isPushSupported();
+  const permission: NotificationPermission =
+    typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'default';
+
+  if (!supported || permission !== 'granted') {
+    return { supported, permission, subscribed: false, endpoint: null };
+  }
+  if (readStorage(STORAGE_KEYS.pushUnsubscribed) === '1') {
+    return { supported, permission, subscribed: false, endpoint: null };
+  }
+
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) {
+      return { supported, permission, subscribed: false, endpoint: null };
+    }
+    const sub = await reg.pushManager.getSubscription();
+    if (!sub || !subscriptionMatchesVapidKey(sub)) {
+      return { supported, permission, subscribed: false, endpoint: null };
+    }
+    const syncedEndpoint = readStorage(STORAGE_KEYS.pushSyncedEndpoint);
+    return {
+      supported,
+      permission,
+      subscribed: Boolean(syncedEndpoint && syncedEndpoint === sub.endpoint),
+      endpoint: sub.endpoint,
+    };
   } catch {
-    return false;
+    return { supported, permission, subscribed: false, endpoint: null };
   }
 }
 
-export async function enablePushNotifications(markedUniversities: string[]): Promise<'granted' | 'denied' | 'error'> {
-  if (!isPushSupported()) return 'error';
+export async function syncPushPreferences(
+  markedUniversities: string[],
+  options?: { force?: boolean; language?: string }
+): Promise<PushSyncResult> {
+  try {
+    if (!isPushSupported() || Notification.permission !== 'granted') {
+      return { ok: false, error: 'Notification permission is not granted.' };
+    }
+    if (!options?.force && readStorage(STORAGE_KEYS.pushUnsubscribed) === '1') {
+      return { ok: false, error: 'Notifications are unsubscribed on this device.' };
+    }
+    const reg = await getReadyRegistration();
+    const { sub } = await getCurrentVapidSubscription(reg);
+    return await postSubscription(sub, markedUniversities, options?.language);
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Could not synchronize notification preferences.',
+    };
+  }
+}
+
+export async function enablePushNotifications(
+  markedUniversities: string[],
+  language?: string
+): Promise<PushEnableResult> {
+  if (!isPushSupported()) {
+    return { status: 'error', error: 'Push notifications are not supported on this browser.' };
+  }
   try {
     const permission =
       Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
     if (permission !== 'granted') {
-      return permission === 'denied' ? 'denied' : 'error';
+      return {
+        status: permission === 'denied' ? 'denied' : 'error',
+        error: permission === 'denied' ? 'Notification permission was denied.' : 'Notification prompt was dismissed.',
+      };
     }
-    const reg = await navigator.serviceWorker.ready;
-    const sub = await getCurrentVapidSubscription(reg);
-    const payload = {
-      ...sub.toJSON(),
-      markedUniversities,
-      isAppInstalled: isStandaloneMode(),
+
+    const reg = await getReadyRegistration();
+    const { sub, createdNew } = await getCurrentVapidSubscription(reg);
+    const syncRes = await postSubscription(sub, markedUniversities, language);
+    if (!syncRes.ok) {
+      if (createdNew) {
+        await sub.unsubscribe().catch(() => {});
+      }
+      return { status: 'error', error: syncRes.error || 'Could not register push subscription on server.' };
+    }
+    return { status: 'granted', endpoint: syncRes.endpoint };
+  } catch (err) {
+    return {
+      status: 'error',
+      error: err instanceof Error ? err.message : 'Could not activate notifications.',
     };
-    const res = await fetch('/api/push-subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) return 'error';
-    writeStorage(STORAGE_KEYS.vapidVersion, 'vapid-v3');
-    writeStorage(STORAGE_KEYS.returningUser, '1');
-    return 'granted';
-  } catch {
-    return 'error';
+  }
+}
+
+export async function disablePushNotifications(): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : undefined;
+    const sub = reg ? await reg.pushManager.getSubscription() : null;
+    const endpoint = sub?.endpoint || readStorage(STORAGE_KEYS.pushSyncedEndpoint);
+
+    if (endpoint) {
+      const res = await fetch('/api/push-subscribe', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ endpoint }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        return {
+          ok: false,
+          error: data?.error || `Could not remove server subscription (HTTP ${res.status}).`,
+        };
+      }
+    }
+
+    if (sub) {
+      await sub.unsubscribe().catch(() => {});
+    }
+    writeStorage(STORAGE_KEYS.pushUnsubscribed, '1');
+    writeStorage(STORAGE_KEYS.pushSyncedEndpoint, '');
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Could not unsubscribe right now.',
+    };
   }
 }
 
 export async function checkLocalExamNotifications(exams: ExamRecord[], markedUniversities: string[]): Promise<void> {
   if (!isPushSupported() || Notification.permission !== 'granted') return;
+  if (readStorage(STORAGE_KEYS.pushUnsubscribed) === '1') return;
+
   const now = Date.now();
   let sent: Record<string, number> = {};
   try {
@@ -119,12 +277,13 @@ export async function checkLocalExamNotifications(exams: ExamRecord[], markedUni
     sent = {};
   }
 
-  let reg: ServiceWorkerRegistration | null = null;
+  let reg: ServiceWorkerRegistration | undefined;
   try {
-    reg = await navigator.serviceWorker.ready;
+    reg = await navigator.serviceWorker.getRegistration();
   } catch {
     return;
   }
+  if (!reg) return;
 
   // The server-side hourly job handles subscribed users even when the app is closed.
   if (await reg.pushManager.getSubscription()) return;

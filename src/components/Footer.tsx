@@ -21,10 +21,10 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--surface)]/80 theme-surface mt-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10">
+      <div className="mx-auto max-w-6xl px-3.5 sm:px-6 py-8 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Column 1: Universal Dark Logo Brand & Maintainer */}
-          <div className="md:col-span-6 space-y-4">
+          <div className="md:col-span-6 min-w-0 space-y-4">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-[var(--pri)]/40 shadow-sm">
                 <img src="/icon-192.png?v=4" alt="Admission Tracker" className="h-full w-full object-cover" />

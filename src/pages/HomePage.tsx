@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDownRight,
@@ -9,6 +9,7 @@ import {
   ChevronRight,
   LayoutGrid,
   List,
+  RefreshCw,
   Search,
   Wrench,
   X,
@@ -16,8 +17,11 @@ import {
 import { HelpersStrip } from '../components/HelpersStrip';
 import { ReviewsSection } from '../components/ReviewsSection';
 import { UniversityCard } from '../components/UniversityCard';
-import { UniversityDetailModal } from '../components/UniversityDetailModal';
 import { UniversityLogo } from '../components/UniversityLogo';
+
+const UniversityDetailModal = lazy(() =>
+  import('../components/UniversityDetailModal').then((m) => ({ default: m.UniversityDetailModal }))
+);
 import { safeHttpUrl, useApp } from '../context/AppContext';
 import {
   compareExamRecords,
@@ -37,6 +41,11 @@ export function HomePage() {
   const {
     exams,
     systemStatus,
+    dataStatus,
+    lastSuccessfulUpdate,
+    dataFetchError,
+    isRefreshingData,
+    refreshData,
     appearance,
     language,
     nowMs,
@@ -57,9 +66,26 @@ export function HomePage() {
     t,
   } = useApp();
 
-  const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [heroModalExam, setHeroModalExam] = useState<ExamRecord | null>(null);
+  const [selectedExam, setSelectedExam] = useState<ExamRecord | null>(null);
   const [showAllRows, setShowAllRows] = useState(false);
+
+  const formattedLastUpdate = useMemo(() => {
+    if (!lastSuccessfulUpdate) return null;
+    try {
+      const dt = new Date(lastSuccessfulUpdate);
+      if (Number.isNaN(dt.getTime())) return null;
+      return dt.toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB', {
+        timeZone: 'Asia/Dhaka',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    } catch {
+      return null;
+    }
+  }, [lastSuccessfulUpdate, language]);
 
   const todayStr = todayBD(new Date(nowMs));
 
@@ -154,9 +180,9 @@ export function HomePage() {
           />
         </div>
 
-        <div className="relative z-10 p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 items-center">
+        <div className="relative z-10 p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center">
           {/* Left Column: Website Hero Copy & Actions */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 min-w-0 space-y-5">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
                 {language === 'bn'
@@ -233,9 +259,9 @@ export function HomePage() {
           </div>
 
           {/* Right Column: Marked-Only Timer OR Default Writing */}
-          <div className="lg:col-span-5" data-tour="hero-timer">
+          <div className="lg:col-span-5 min-w-0" data-tour="hero-timer">
             {markedNextExam ? (
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-5 shadow-lg space-y-4">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-4 sm:p-5 shadow-lg space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
                     <CalendarClock className="h-3.5 w-3.5" />
@@ -245,7 +271,7 @@ export function HomePage() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => setHeroModalExam(markedNextExam)}
+                    onClick={() => setSelectedExam(markedNextExam)}
                     className="text-xs font-bold text-[var(--pri)] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
                   >
                     <span>{language === 'bn' ? 'বিস্তারিত' : 'Details'}</span>
@@ -255,7 +281,7 @@ export function HomePage() {
 
                 <button
                   type="button"
-                  onClick={() => setHeroModalExam(markedNextExam)}
+                  onClick={() => setSelectedExam(markedNextExam)}
                   className="w-full text-left flex items-start gap-3.5 group cursor-pointer focus:outline-none"
                 >
                   <UniversityLogo exam={markedNextExam} size="lg" />
@@ -269,29 +295,29 @@ export function HomePage() {
                   </div>
                 </button>
 
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/80 px-4 py-3 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/80 px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] break-words">
                       {fieldValue(markedNextExam, 'examDate')}
                     </div>
-                    <div className="text-xs text-[var(--muted)] mt-0.5">
+                    <div className="text-xs text-[var(--muted)] mt-0.5 break-words">
                       {markedNextExam.examTime && markedNextExam.examTime !== 'Not published yet'
                         ? markedNextExam.examTime
                         : 'Time TBA'}
                     </div>
                   </div>
-                  <div className="font-mono text-lg sm:text-xl font-extrabold text-[var(--pri)] tabular-nums text-right">
+                  <div className="font-mono text-base sm:text-xl font-extrabold text-[var(--pri)] tabular-nums">
                     {markedCountdown.text}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => navigate('/calendar')}
-                    className="flex-1 h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
+                    className="flex-1 min-w-[140px] h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
                   >
-                    <BookmarkCheck className="h-4 w-4" />
+                    <BookmarkCheck className="h-4 w-4 shrink-0" />
                     <span>{t.navCalendar} ({marked.length})</span>
                   </button>
                   <button
@@ -305,7 +331,7 @@ export function HomePage() {
               </div>
             ) : (
               /* Default writing when user has NOT marked any university (no countdown timer shown) */
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-6 shadow-lg space-y-4">
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-4 sm:p-6 shadow-lg space-y-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
                   <Bookmark className="h-4 w-4" />
                   <span>{language === 'bn' ? 'ব্যক্তিগত পরীক্ষার টাইমার' : 'Personal Exam Timer'}</span>
@@ -341,7 +367,7 @@ export function HomePage() {
 
         {/* Court Status Banner — rendered ONLY when active === true */}
         {court?.active === true && (
-          <div className="relative z-10 mx-6 sm:mx-8 lg:mx-10 mb-6 rounded-2xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="relative z-10 mx-4 sm:mx-8 lg:mx-10 mb-5 sm:mb-6 rounded-2xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-start gap-2.5">
               <AlertTriangle className="h-4 w-4 text-[var(--warn)] shrink-0 mt-0.5" />
               <div>
@@ -371,6 +397,47 @@ export function HomePage() {
       {/* Subtle Website Guide & Alert Strip */}
       <HelpersStrip />
 
+      {/* Explicit Stale / Cached / Bundled Fallback Data Notice */}
+      {!isRefreshingData && dataStatus !== 'live' && (
+        <div
+          role="status"
+          className="rounded-2xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+        >
+          <div className="flex items-start gap-2.5 min-w-0">
+            <AlertTriangle className="h-4 w-4 text-[var(--warn)] shrink-0 mt-0.5" />
+            <div className="min-w-0 space-y-0.5">
+              <p className="font-bold text-[var(--warn)]">
+                {dataStatus === 'cached'
+                  ? language === 'bn'
+                    ? 'ক্যাশ করা তথ্য দেখানো হচ্ছে (সর্বশেষ লাইভ ফিড পাওয়া যায়নি)'
+                    : 'Showing cached schedule data (latest live feed unavailable)'
+                  : language === 'bn'
+                    ? 'অফলাইন বান্ডেলড তথ্য দেখানো হচ্ছে'
+                    : 'Showing offline bundled fallback data'}
+              </p>
+              <p className="text-xs text-[var(--muted)] break-words">
+                {formattedLastUpdate
+                  ? language === 'bn'
+                    ? `সর্বশেষ সফল আপডেট: ${formattedLastUpdate} (বাংলাদেশ সময়)`
+                    : `Last successful update: ${formattedLastUpdate} (BDT)`
+                  : dataFetchError ||
+                    (language === 'bn'
+                      ? 'তথ্যগুলো বর্তমান কিনা তা নিশ্চিত নয় — অফিশিয়াল ওয়েবসাইটে যাচাই করুন।'
+                      : 'Live sync has not succeeded yet — verify critical dates on official portals.')}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => void refreshData()}
+            className="h-9 px-3.5 shrink-0 rounded-xl border border-[var(--warn)]/40 bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>{language === 'bn' ? 'পুনরায় চেষ্টা করুন' : 'Retry Sync'}</span>
+          </button>
+        </div>
+      )}
+
       {/* Universities Directory with High-Visibility Highlighted Search Bar */}
       <section id="exams-catalog" aria-labelledby="catalog-heading" className="space-y-4 scroll-mt-20">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -385,42 +452,42 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1">
+          <div className="flex items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1 shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               aria-label={t.gridView}
               aria-pressed={viewMode === 'grid'}
-              className={`h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer ${
+              className={`h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 viewMode === 'grid'
                   ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{t.gridView}</span>
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
+              <span>{t.gridView}</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('list')}
               aria-label={t.listView}
               aria-pressed={viewMode === 'list'}
-              className={`h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer ${
+              className={`h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 viewMode === 'list'
                   ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
-              <List className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">{t.listView}</span>
+              <List className="h-3.5 w-3.5 shrink-0" />
+              <span>{t.listView}</span>
             </button>
           </div>
         </div>
 
         {/* Highlighted Search Bar + Filters */}
-        <div className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 space-y-4 shadow-[var(--shadow-card)]">
+        <div className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-5 space-y-4 shadow-[var(--shadow-card)]">
           {/* Unmistakable High-Contrast Search Input in both Light and Dark mode */}
-          <div data-tour="search-bar" className="space-y-1.5">
+          <div data-tour="search-bar" className="space-y-1.5 min-w-0">
             <label
               htmlFor="university-search-input"
               className="block text-xs font-extrabold uppercase tracking-wider text-[var(--pri)]"
@@ -430,9 +497,9 @@ export function HomePage() {
                 : 'Search Universities, Units & Exam Dates'}
             </label>
             <div
-              className="relative flex items-center rounded-2xl border-2 border-[var(--pri)]/70 bg-white dark:bg-[var(--bg)] shadow-[0_8px_28px_-10px_color-mix(in_oklch,var(--pri)_45%,transparent)] focus-within:border-[var(--pri)] focus-within:ring-4 focus-within:ring-[var(--pri)]/20 transition-all"
+              className="relative flex items-center min-w-0 rounded-2xl border-2 border-[var(--pri)]/70 bg-white dark:bg-[var(--bg)] shadow-[0_8px_28px_-10px_color-mix(in_oklch,var(--pri)_45%,transparent)] focus-within:border-[var(--pri)] focus-within:ring-4 focus-within:ring-[var(--pri)]/20 transition-all"
             >
-              <span className="ml-2.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--pri)] text-[var(--pri-fg)]">
+              <span className="ml-2 sm:ml-2.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--pri)] text-[var(--pri-fg)]">
                 <Search className="h-4 w-4" />
               </span>
               <input
@@ -442,7 +509,7 @@ export function HomePage() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t.searchPlaceholder}
                 aria-label={t.searchPlaceholder}
-                className="w-full h-12 sm:h-13 bg-transparent px-3.5 pr-11 text-sm sm:text-base font-medium text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none"
+                className="flex-1 min-w-0 h-12 sm:h-13 bg-transparent px-3 pr-2 text-sm sm:text-base font-medium text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none"
               />
               {query && (
                 <button
@@ -474,7 +541,7 @@ export function HomePage() {
                     type="button"
                     onClick={() => setStatusFilter(chip.id)}
                     aria-pressed={active}
-                    className={`h-9 px-3.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                    className={`h-9 px-3 sm:px-3.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                       active
                         ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                         : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]'
@@ -486,8 +553,8 @@ export function HomePage() {
               })}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1.5" role="group" aria-label="University type filter">
+            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="University type filter">
                 {(
                   [
                     { id: 'all', label: t.allTypes },
@@ -554,8 +621,10 @@ export function HomePage() {
         ) : (
           <div
             key={filterKey}
-            className={`animate-settle grid gap-3 sm:gap-4 ${
-              viewMode === 'grid' ? 'grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'
+            className={`animate-settle grid gap-2.5 sm:gap-4 ${
+              viewMode === 'grid'
+                ? 'grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3'
+                : 'grid-cols-1'
             }`}
           >
             {displayedExams.map((exam, idx) => (
@@ -563,10 +632,7 @@ export function HomePage() {
                 key={exam.id}
                 exam={exam}
                 viewMode={viewMode}
-                expanded={expandedId === exam.id}
-                onToggleExpand={() =>
-                  setExpandedId((prev) => (prev === exam.id ? null : exam.id))
-                }
+                onOpenDetails={(selected) => setSelectedExam(selected)}
                 index={idx}
               />
             ))}
@@ -590,7 +656,11 @@ export function HomePage() {
 
       <ReviewsSection />
 
-      <UniversityDetailModal exam={heroModalExam} onClose={() => setHeroModalExam(null)} />
+      {selectedExam && (
+        <Suspense fallback={null}>
+          <UniversityDetailModal exam={selectedExam} onClose={() => setSelectedExam(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }

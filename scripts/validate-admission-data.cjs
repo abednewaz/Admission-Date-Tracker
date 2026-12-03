@@ -15,14 +15,46 @@ const notices = sandbox.window.ADMISSION_NOTICES;
 const systemStatus = sandbox.window.ADMISSION_SYSTEM_STATUS;
 if (!Array.isArray(exams) || exams.length === 0) throw new Error('Admission exam dataset is empty');
 if (!Array.isArray(notices)) throw new Error('Admission notice dataset is invalid');
+if (!systemStatus || typeof systemStatus.courtAdmissionSuspension !== 'object') {
+  throw new Error('system-status.js is missing courtAdmissionSuspension');
+}
+
+const court = systemStatus.courtAdmissionSuspension;
+if (typeof court.active !== 'boolean') throw new Error('courtAdmissionSuspension.active must be boolean');
+for (const field of ['effectiveFrom', 'through', 'appliesTo', 'label', 'source', 'appealStatus', 'lastVerified', 'lastChecked', 'lastStatusChange']) {
+  if (!court[field] || typeof court[field] !== 'string') {
+    throw new Error('courtAdmissionSuspension missing ' + field);
+  }
+}
+
+const PLACEHOLDERS = new Set(['Not published yet', 'Better check Yourself']);
+const NOISE_REQUIREMENT_RE =
+  /skip to (?:main )?content|useful links|important links|quick links|students information|upcoming students|notices search notices|graduate admission requirement|post\s*graduate|postgraduate program|\bmscse\b|reputed journal|dissertation|edusoft consultants|contact[_\s]*phone|close\s*×|4360 ঠিকানাঃ/i;
+const VALID_REQUIREMENTS_STATUS = new Set(['verified', 'check_official', 'not_published']);
+
+function parseIsoDateStrict(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+    return null;
+  }
+  if (y < 2025 || y > 2028) return null;
+  return dt;
+}
+
+function parseDateFieldRange(value) {
+  if (value == null || value === '' || PLACEHOLDERS.has(value)) return { ok: true, start: null, end: null };
+  const match = String(value).match(/^(\d{4}-\d{2}-\d{2})(?:\s+to\s+(\d{4}-\d{2}-\d{2}))?$/);
+  if (!match) return { ok: false };
+  const start = parseIsoDateStrict(match[1]);
+  const end = match[2] ? parseIsoDateStrict(match[2]) : start;
+  if (!start || !end || start.getTime() > end.getTime()) return { ok: false };
+  return { ok: true, start, end };
+}
 
 const ids = new Set();
-const validDate = (value) =>
-  value == null ||
-  value === '' ||
-  value === 'Not published yet' ||
-  value === 'Better check Yourself' ||
-  /^\d{4}-\d{2}-\d{2}(?:\s+to\s+\d{4}-\d{2}-\d{2})?$/.test(String(value));
+const unitKeys = new Set();
 
 for (const exam of exams) {
   for (const field of ['id', 'universityName', 'universityShortName', 'unit', 'admissionType', 'officialUrl']) {
@@ -31,14 +63,44 @@ for (const exam of exams) {
   if (ids.has(exam.id)) throw new Error('Duplicate exam id: ' + exam.id);
   ids.add(exam.id);
 
+  const unitKey = `${String(exam.universityName).trim().toLowerCase()}|${String(exam.unit).trim().toLowerCase()}`;
+  if (unitKeys.has(unitKey)) throw new Error('Duplicate university unit record: ' + unitKey);
+  unitKeys.add(unitKey);
+
   try {
     if (new URL(exam.officialUrl).protocol !== 'https:') throw new Error('not HTTPS');
   } catch {
     throw new Error('Invalid official URL for ' + exam.id + ': ' + exam.officialUrl);
   }
 
+  const parsedDates = {};
   for (const field of ['applicationOpenDate', 'applicationDeadline', 'examDate']) {
-    if (!validDate(exam[field])) throw new Error('Invalid ' + field + ' for ' + exam.id + ': ' + exam[field]);
+    const parsed = parseDateFieldRange(exam[field]);
+    if (!parsed.ok) throw new Error('Invalid or out-of-range ' + field + ' for ' + exam.id + ': ' + exam[field]);
+    parsedDates[field] = parsed;
+  }
+
+  if (parsedDates.applicationOpenDate.start && parsedDates.applicationDeadline.end &&
+      parsedDates.applicationOpenDate.start.getTime() > parsedDates.applicationDeadline.end.getTime()) {
+    throw new Error('applicationOpenDate is after applicationDeadline for ' + exam.id);
+  }
+  if (parsedDates.applicationDeadline.start && parsedDates.examDate.end &&
+      parsedDates.applicationDeadline.start.getTime() > parsedDates.examDate.end.getTime()) {
+    throw new Error('applicationDeadline is after examDate for ' + exam.id);
+  }
+
+  if (exam.requirementsStatus && !VALID_REQUIREMENTS_STATUS.has(exam.requirementsStatus)) {
+    throw new Error('Invalid requirementsStatus for ' + exam.id + ': ' + exam.requirementsStatus);
+  }
+  if (typeof exam.requirements === 'string' && NOISE_REQUIREMENT_RE.test(exam.requirements)) {
+    throw new Error('Contaminated scraped HTML/postgrad text detected in requirements for ' + exam.id);
+  }
+  if (exam.requirementsByGroup && typeof exam.requirementsByGroup === 'object') {
+    for (const [group, entry] of Object.entries(exam.requirementsByGroup)) {
+      if (entry && typeof entry.text === 'string' && NOISE_REQUIREMENT_RE.test(entry.text)) {
+        throw new Error(`Contaminated scraped text in ${exam.id}.requirementsByGroup.${group}`);
+      }
+    }
   }
 }
 
@@ -57,6 +119,9 @@ for (const notice of notices) {
     if (new URL(source).protocol !== 'https:') throw new Error('not HTTPS');
   } catch {
     throw new Error('Invalid notice source URL: ' + source);
+  }
+  if (notice.date && !parseIsoDateStrict(String(notice.date))) {
+    throw new Error('Invalid calendar date on notice: ' + notice.date + ' (' + notice.title + ')');
   }
   if (notice.notify !== false && postgraduate.test(notice.title)) {
     throw new Error('Postgraduate notice is marked for broadcast: ' + notice.title);

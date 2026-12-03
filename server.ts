@@ -7,6 +7,7 @@ import { getAdmissionData } from './server/dataService.ts';
 import boardResultHandler from './api/board-result.js';
 import pushBroadcastHandler from './api/push-broadcast.js';
 import pushDailyHandler from './api/push-daily.js';
+import pushExamRemindersHandler from './api/push-exam-reminders.js';
 import pushSubscribeHandler from './api/push-subscribe.js';
 import reviewsHandler from './api/reviews.js';
 
@@ -19,8 +20,22 @@ const isProd = process.env.NODE_ENV === 'production';
 
 async function startServer() {
   const app = express();
-  app.set('trust proxy', true);
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+  });
   app.use(express.json({ limit: '2mb' }));
+  app.use((err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (err instanceof SyntaxError && typeof err === 'object' && err !== null && 'body' in err) {
+      return res.status(400).json({ error: 'Invalid JSON request body' });
+    }
+    return next(err);
+  });
   app.use(express.urlencoded({ extended: true }));
 
   // Live admission data endpoint (GitHub raw with short cache + bundled fallback)
@@ -39,6 +54,7 @@ async function startServer() {
   app.all('/api/board-result', (req, res) => boardResultHandler(req, res));
   app.all('/api/push-broadcast', (req, res) => pushBroadcastHandler(req, res));
   app.all('/api/push-daily', (req, res) => pushDailyHandler(req, res));
+  app.all('/api/push-exam-reminders', (req, res) => pushExamRemindersHandler(req, res));
   app.all('/api/push-subscribe', (req, res) => pushSubscribeHandler(req, res));
   app.all('/api/reviews', (req, res) => reviewsHandler(req, res));
 

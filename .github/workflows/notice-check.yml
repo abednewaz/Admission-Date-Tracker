@@ -11,9 +11,8 @@ on:
       - .github/scripts/monitor_public_notices.py
       - .github/workflows/notice-check.yml
   schedule:
-    # Bangladesh local time: every hour at minute 34.
+    # UTC schedule (Bangladesh time is UTC+6): every hour at minute 34.
     - cron: "34 * * * *"
-      timezone: "Asia/Dhaka"
 
 concurrency:
   group: admission-data-sync
@@ -25,12 +24,17 @@ permissions:
 
 jobs:
   check-notices:
-    if: github.actor != 'github-actions[bot]'
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -42,7 +46,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4 pypdf
 
-      - name: Monitor every public university official notice source
+      - name: Monitor public and private university official notice sources
         run: python .github/scripts/monitor_public_notices.py
 
       - name: Re-check Supreme Court / High Court status
@@ -51,8 +55,11 @@ jobs:
       - name: Sync React app snapshot from monitored data
         run: node scripts/sync-snapshot.cjs
 
+      - name: Validate admission data integrity before broadcast or commit
+        run: node scripts/validate-admission-data.cjs
+
       - name: Notify subscribers about newly detected notices
-        if: github.ref == 'refs/heads/main'
+        if: success() && github.ref == 'refs/heads/main'
         run: |
           python - <<'PY'
           import json, os, re, subprocess
@@ -99,8 +106,9 @@ jobs:
               if not token_url or not token_request_token:
                   raise SystemExit("GitHub Actions OIDC token endpoint is unavailable")
 
+              separator = "&" if "?" in token_url else "?"
               response = requests.get(
-                  token_url + "&audience=https://admissiontracker.site",
+                  token_url + separator + "audience=https://admissiontracker.site",
                   headers={
                       "Authorization": "Bearer " + token_request_token,
                       "Accept": "application/json",

@@ -1,23 +1,21 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Bell, ExternalLink, Search, Sparkles, X } from 'lucide-react';
 import { safeHttpUrl, useApp } from '../context/AppContext';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 import { formatExamDate } from '../lib/admission';
 import type { NoticeRecord } from '../types';
 
 export function NoticesPage() {
-  const { notices, t } = useApp();
+  const { notices, language, t } = useApp();
   const [search, setSearch] = useState('');
   const [importantOnly, setImportantOnly] = useState(false);
   const [activeNotice, setActiveNotice] = useState<NoticeRecord | null>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const isBn = language === 'bn';
 
-  useEffect(() => {
-    if (!activeNotice) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveNotice(null);
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [activeNotice]);
+  useBodyScrollLock(Boolean(activeNotice));
+  useDialogA11y(Boolean(activeNotice), modalRef, () => setActiveNotice(null));
 
   const filteredNotices = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -93,20 +91,24 @@ export function NoticesPage() {
             return (
               <article
                 key={`${notice.university}-${notice.date}-${idx}`}
-                className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--pri)]/60 p-4 shadow-[var(--shadow-card)] flex flex-col justify-between gap-3"
+                className="min-w-0 theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--pri)]/60 p-4 shadow-[var(--shadow-card)] flex flex-col justify-between gap-3"
               >
                 <button
                   type="button"
                   onClick={() => setActiveNotice(notice)}
-                  className="text-left focus:outline-none group cursor-pointer"
+                  className="text-left focus-visible:outline-2 focus-visible:outline-[var(--pri)] rounded-xl group cursor-pointer min-w-0"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-[var(--pri)] truncate">
                       {notice.university}
-                      {isPriority ? ' · Important' : ''}
+                      {isPriority ? (isBn ? ' · গুরুত্বপূর্ণ' : ' · Important') : ''}
                     </span>
                     <span className="font-mono text-[var(--muted)] shrink-0">
-                      {notice.date ? formatExamDate(notice.date) : 'Date not provided'}
+                      {notice.date
+                        ? formatExamDate(notice.date)
+                        : isBn
+                          ? 'তারিখ দেওয়া হয়নি'
+                          : 'Date not provided'}
                     </span>
                   </div>
 
@@ -122,13 +124,15 @@ export function NoticesPage() {
                 </button>
 
                 <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
-                  <span className="text-[var(--muted)] truncate">{notice.source || 'Official Notice'}</span>
+                  <span className="text-[var(--muted)] truncate">
+                    {notice.source || (isBn ? 'অফিশিয়াল নোটিশ' : 'Official Notice')}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setActiveNotice(notice)}
                     className="font-bold text-[var(--pri)] hover:underline cursor-pointer shrink-0"
                   >
-                    Read details →
+                    {isBn ? 'বিস্তারিত পড়ুন →' : 'Read details →'}
                   </button>
                 </div>
               </article>
@@ -147,21 +151,30 @@ export function NoticesPage() {
           onClick={() => setActiveNotice(null)}
         >
           <div
-            className="animate-modal w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-2xl space-y-4"
+            ref={modalRef}
+            tabIndex={-1}
+            className="animate-modal w-full max-w-xl max-h-[90dvh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="shrink-0 flex items-start justify-between gap-3 px-4 sm:px-6 pt-4 sm:pt-6 pb-3 border-b border-[var(--border)]/60">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-xs font-bold text-[var(--pri)]">
-                  <Bell className="h-3.5 w-3.5 shrink-0" />
-                  <span>{activeNotice.university}</span>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-bold text-[var(--pri)]">
+                  <span className="inline-flex items-center gap-1.5 min-w-0">
+                    <Bell className="h-3.5 w-3.5 shrink-0" />
+                    <span className="break-words">{activeNotice.university}</span>
+                  </span>
                   <span className="font-mono text-[var(--muted)]">
-                    · {activeNotice.date ? formatExamDate(activeNotice.date) : 'Date not provided'}
+                    ·{' '}
+                    {activeNotice.date
+                      ? formatExamDate(activeNotice.date)
+                      : isBn
+                        ? 'তারিখ দেওয়া হয়নি'
+                        : 'Date not provided'}
                   </span>
                 </div>
                 <h2
                   id="notice-modal-title"
-                  className="mt-1 text-lg sm:text-xl font-extrabold text-[var(--text)] leading-snug"
+                  className="mt-1 text-base sm:text-xl font-extrabold text-[var(--text)] leading-snug break-words"
                 >
                   {activeNotice.title}
                 </h2>
@@ -177,46 +190,52 @@ export function NoticesPage() {
               </button>
             </div>
 
-            {activeNotice.summary && (
-              <p className="text-sm text-[var(--text)] leading-relaxed whitespace-pre-line">
-                {activeNotice.summary}
-              </p>
+            <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4 space-y-4">
+              {activeNotice.summary && (
+                <p className="text-sm text-[var(--text)] leading-relaxed whitespace-pre-line break-words">
+                  {activeNotice.summary}
+                </p>
+              )}
+
+              <div className="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3.5 text-xs text-[var(--muted)] space-y-1">
+                {activeNotice.source && (
+                  <div>
+                    <span className="font-bold text-[var(--text)]">
+                      {isBn ? 'উৎস: ' : 'Source: '}
+                    </span>
+                    <span className="break-words">{activeNotice.source}</span>
+                  </div>
+                )}
+                <div>{t.officialFinalNote}</div>
+              </div>
+            </div>
+
+            {(safeHttpUrl(activeNotice.sourceUrl) || safeHttpUrl(activeNotice.url) || safeHttpUrl(activeNotice.noticeBoardUrl)) && (
+              <div className="shrink-0 flex flex-wrap items-center justify-end gap-2 px-4 sm:px-6 py-3.5 border-t border-[var(--border)] bg-[var(--surface)]">
+                {(safeHttpUrl(activeNotice.sourceUrl) || safeHttpUrl(activeNotice.url)) && (
+                  <a
+                    href={safeHttpUrl(activeNotice.sourceUrl) || safeHttpUrl(activeNotice.url) || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-10 sm:h-11 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center gap-2 hover:opacity-90 transition-opacity"
+                  >
+                    <span>{t.openSource}</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                )}
+                {safeHttpUrl(activeNotice.noticeBoardUrl) && (
+                  <a
+                    href={safeHttpUrl(activeNotice.noticeBoardUrl) || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-10 sm:h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-xs sm:text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] flex items-center gap-2"
+                  >
+                    <span>{isBn ? 'নোটিশ বোর্ড' : 'Notice Board'}</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                )}
+              </div>
             )}
-
-            <div className="rounded-2xl bg-[var(--bg)] border border-[var(--border)] p-3.5 text-xs text-[var(--muted)] space-y-1">
-              {activeNotice.source && (
-                <div>
-                  <span className="font-bold text-[var(--text)]">Source: </span>
-                  <span>{activeNotice.source}</span>
-                </div>
-              )}
-              <div>{t.officialFinalNote}</div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
-              {(safeHttpUrl(activeNotice.sourceUrl) || safeHttpUrl(activeNotice.url)) && (
-                <a
-                  href={safeHttpUrl(activeNotice.sourceUrl) || safeHttpUrl(activeNotice.url) || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-11 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold flex items-center gap-2 hover:opacity-90 transition-opacity"
-                >
-                  <span>{t.openSource}</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              )}
-              {safeHttpUrl(activeNotice.noticeBoardUrl) && (
-                <a
-                  href={safeHttpUrl(activeNotice.noticeBoardUrl) || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] flex items-center gap-2"
-                >
-                  <span>Notice Board</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
-              )}
-            </div>
           </div>
         </div>
       )}

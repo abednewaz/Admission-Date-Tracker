@@ -185,8 +185,12 @@ SOURCE_FALLBACKS = {
 }
 
 def request_source(url):
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"Unsupported URL scheme for source request: {url}")
+
     candidates = [url]
-    host = urlparse(url).netloc.lower()
+    host = parsed.netloc.lower()
     candidates.extend(SOURCE_FALLBACKS.get(host, []))
 
     last_error = None
@@ -198,34 +202,29 @@ def request_source(url):
     }
 
     for candidate in list(dict.fromkeys(candidates)):
-        for verify in (True, False):
-            try:
-                headers = dict(browser_headers)
-                headers["Referer"] = candidate
-                r = session.get(
-                    candidate,
-                    timeout=TIMEOUT,
-                    allow_redirects=True,
-                    verify=verify,
-                    headers=headers,
-                )
-                r.raise_for_status()
-                if "students.bd" in urlparse(r.url).netloc.lower():
-                    r.encoding = "utf-8"
-                elif not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
-                    try:
-                        r.encoding = r.apparent_encoding
-                    except Exception:
-                        pass
-                return r
-            except requests.exceptions.SSLError as exc:
-                last_error = exc
-                if verify:
-                    continue
-                break
-            except requests.exceptions.RequestException as exc:
-                last_error = exc
-                break
+        if urlparse(candidate).scheme not in ("http", "https"):
+            continue
+        try:
+            headers = dict(browser_headers)
+            headers["Referer"] = candidate
+            r = session.get(
+                candidate,
+                timeout=TIMEOUT,
+                allow_redirects=True,
+                verify=True,
+                headers=headers,
+            )
+            r.raise_for_status()
+            if "students.bd" in urlparse(r.url).netloc.lower():
+                r.encoding = "utf-8"
+            elif not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
+                try:
+                    r.encoding = r.apparent_encoding
+                except Exception:
+                    pass
+            return r
+        except requests.exceptions.RequestException as exc:
+            last_error = exc
 
     raise last_error or RuntimeError(f"Could not fetch source: {url}")
 
@@ -406,13 +405,41 @@ GENERIC_REQUIREMENT_TEXTS = {
     "O-Level/A-Level applicants must satisfy the university's published equivalent-qualification and equivalence requirements. Check the official admission guideline for the exact subject, grade and equivalence rules.",
 }
 
+NOISE_REQUIREMENT_RE = re.compile(
+    r"skip to (?:main )?content|useful links|important links|quick links|"
+    r"students information|upcoming students|notices search notices|"
+    r"graduate admission|post\s*graduate|postgraduate program|master of science|"
+    r"\bmscse\b|\bm\.?\s*sc\.?\s*eng|doctor of philosophy|\bphd\b|dissertation|"
+    r"reputed journal|all rights reserved|edusoft consultants|"
+    r"contact[_\s]*phone|close\s*×|হেল্প ডেস্ক|ঠিকানাঃ|ডিন অফিস",
+    re.I,
+)
+
+
 def normalize_requirement_text(text):
     text = normalize(text)
     text = re.sub(r"\s+", " ", text).strip(" -–—:;,.")
     return text
 
+
+def is_noisy_requirement(text):
+    value = normalize_requirement_text(text)
+    if not value:
+        return True
+    if NOISE_REQUIREMENT_RE.search(value):
+        return True
+    if POSTGRAD_CONTEXT_RE.search(value) and not re.search(
+        r"undergraduate|1st year|first year|b\.?sc|honours|bba|mbbs|bds|স্নাতক|সম্মান|১ম বর্ষ",
+        value,
+        re.I,
+    ):
+        return True
+    return False
+
+
 def requirement_hash(text):
     return hashlib.sha256(normalize_requirement_text(text).lower().encode("utf-8")).hexdigest()
+
 
 def requirement_candidates(text):
     text = normalize(text)
@@ -438,6 +465,8 @@ def requirement_candidates(text):
         block = normalize_requirement_text(block)
 
         if len(block) < 70 or len(block) > 3000:
+            continue
+        if is_noisy_requirement(block):
             continue
 
         score = 100
@@ -808,7 +837,7 @@ def add_curated_notice(notice):
     existing.sort(key=lambda x: x.get("date", ""), reverse=True)
     path.write_text(
         "window.ADMISSION_NOTICES = "
-        + json.dumps(existing[:20], ensure_ascii=False, indent=2)
+        + json.dumps(existing[:60], ensure_ascii=False, indent=2)
         + ";\n",
         encoding="utf-8",
     )
@@ -932,28 +961,37 @@ def extract_notice_page(url):
             date_candidates.append(last_modified)
 
         for raw in date_candidates:
-            match = re.search(r"(20\\d{2})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\\d|3[01])", raw)
+            match = re.search(r"(20\d{2})[-/](1[0-2]|0?[1-9])[-/](3[01]|[12]\d|0?[1-9])(?!\d)", str(raw))
             if match:
-                date_value = f"{match.group(1)}-{int(match.group(2)):02d}-{int(match.group(3)):02d}"
-                break
+                try:
+                    dt = datetime(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+                    date_value = dt.date().isoformat()
+                    break
+                except ValueError:
+                    pass
 
         for label in ("published", "publication", "updated", "last updated", "প্রকাশিত"):
             if date_value:
                 break
             text = normalize(soup.get_text(" ", strip=True))
             match = re.search(
-                rf"{re.escape(label)}\\s*[:\\-]?\\s*(20\\d{{2}})[-/](0?[1-9]|1[0-2])[-/](0?[1-9]|[12]\\d|3[01])",
+                rf"{re.escape(label)}\s*[:\-]?\s*(20\d{{2}})[-/](1[0-2]|0?[1-9])[-/](3[01]|[12]\d|0?[1-9])(?!\d)",
                 text,
                 re.I,
             )
             if match:
-                date_value = f"{match.group(1)}-{int(match.group(2)):02d}-{int(match.group(3)):02d}"
+                try:
+                    dt = datetime(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+                    date_value = dt.date().isoformat()
+                    break
+                except ValueError:
+                    pass
 
         content_root = soup.find("main") or soup.find("article") or soup.body or soup
         for tag in content_root.find_all(["script", "style", "noscript", "nav", "footer", "header", "form"]):
             tag.decompose()
         body_text = normalize(content_root.get_text(" ", strip=True))
-        body_text = re.sub(r"\\s+", " ", body_text).strip()
+        body_text = re.sub(r"\s+", " ", body_text).strip()
         summary = body_text[:1200] if len(body_text) >= 80 else ""
         return {
             "title": title,
@@ -1169,6 +1207,59 @@ def update_notice_feed():
         return 0
 
 
+TRUSTED_COURT_NEWS_SOURCES = (
+    "the daily star",
+    "daily star",
+    "prothom alo",
+    "bdnews24",
+    "bss",
+    "bangladesh sangbad sangstha",
+    "new age",
+    "dhaka tribune",
+    "the business standard",
+    "business standard",
+    "daily ittefaq",
+    "ittefaq",
+    "jugantor",
+    "samakal",
+    "kaler kantho",
+    "somoy",
+    "channel i",
+    "united news of bangladesh",
+    "unb",
+    "financial express",
+    "daily sun",
+    "observer",
+    "banglanews24",
+)
+
+
+def _is_trusted_court_source(source_name):
+    low = normalize(source_name).lower()
+    return any(trusted in low for trusted in TRUSTED_COURT_NEWS_SOURCES)
+
+
+def _classify_court_outcome(blob):
+    text = normalize(blob).lower()
+    lifted = bool(re.search(
+        r"stay granted|order stayed|suspension lifted|order set aside|order quashed|"
+        r"tests can proceed|tests may proceed|clears way|appeal allowed|"
+        r"স্থগিতাদেশ বাতিল|আদেশ স্থগিত|পরীক্ষা অনুষ্ঠিত হবে|বাধা কাটল",
+        text,
+    ))
+    upheld = bool(re.search(
+        r"no stay|stay denied|stay rejected|suspension remains|remains in effect|"
+        r"order remains|order upheld|appeal dismissed|appeal rejected|"
+        r"স্থগিতাদেশ বহাল|আদেশ বহাল|স্থগিতই থাক|আপিল খারিজ",
+        text,
+    ))
+    if lifted and not upheld:
+        return "inactive"
+    if upheld and not lifted:
+        return "active"
+    return None
+
+
 def _court_news_items():
     queries = [
         "Bangladesh Supreme Court admission tests public universities December 31 2026",
@@ -1177,6 +1268,7 @@ def _court_news_items():
     ]
     items = []
     seen = set()
+    feeds_ok = 0
     for query in queries:
         rss_url = (
             "https://news.google.com/rss/search?q="
@@ -1185,6 +1277,7 @@ def _court_news_items():
         )
         try:
             response = request_source(rss_url)
+            feeds_ok += 1
             soup = BeautifulSoup(response.text, "html.parser")
             for item in soup.find_all("item"):
                 title = normalize(item.find("title").get_text(" ", strip=True) if item.find("title") else "")
@@ -1218,13 +1311,62 @@ def _court_news_items():
         key=lambda x: x.get("published") or datetime.min.replace(tzinfo=timezone.utc),
         reverse=True,
     )
-    return items
+    return items, feeds_ok
+
+
+def _load_system_status(status_text):
+    match = re.search(r"window\.ADMISSION_SYSTEM_STATUS\s*=\s*(\{.*\})\s*;?\s*$", status_text, re.S)
+    if match:
+        try:
+            parsed = json.loads(match.group(1))
+            if isinstance(parsed, dict) and isinstance(parsed.get("courtAdmissionSuspension"), dict):
+                return parsed
+        except Exception:
+            pass
+
+    def read_status_value(name, default=None):
+        pattern = r'\b' + re.escape(name) + r'\s*:\s*(?:"([^"]*)"|(true|false))'
+        m = re.search(pattern, status_text)
+        if not m:
+            return default
+        if m.group(2) is not None:
+            return m.group(2) == "true"
+        return m.group(1)
+
+    return {
+        "courtAdmissionSuspension": {
+            "active": read_status_value("active", True),
+            "effectiveFrom": read_status_value("effectiveFrom", "2026-11-18"),
+            "through": read_status_value("through", "2026-12-31"),
+            "appliesTo": read_status_value("appliesTo", "public-universities-and-medical"),
+            "label": read_status_value("label", "Suspended by High Court — Supreme Court appeal pending"),
+            "shortLabel": read_status_value("shortLabel", "Admission test suspended — court order"),
+            "source": read_status_value("source", "The Daily Star"),
+            "sourceUrl": read_status_value("sourceUrl", ""),
+            "appealStatus": read_status_value("appealStatus", "Supreme Court appeal status pending"),
+            "lastVerified": read_status_value("lastVerified", ""),
+            "lastChecked": read_status_value("lastChecked", ""),
+            "lastStatusChange": read_status_value("lastStatusChange", ""),
+            "verificationStatus": read_status_value("verificationStatus", "verified"),
+        }
+    }
+
 
 def update_court_status():
     path = Path("system-status.js")
     try:
-        news_items = _court_news_items()
+        feed_result = _court_news_items()
+        if isinstance(feed_result, tuple):
+            news_items, feeds_ok = feed_result
+        else:
+            news_items, feeds_ok = feed_result, 1
+
+        if feeds_ok == 0:
+            print("All court news feeds failed; retaining current status without updating check timestamp.")
+            return False
+
         now = datetime.now(timezone.utc)
+        now_dhaka = datetime.now(ZoneInfo("Asia/Dhaka")).isoformat(timespec="seconds")
         relevant = []
         for item in news_items:
             published = item.get("published")
@@ -1243,83 +1385,92 @@ def update_court_status():
             relevant.append(item)
 
         status_text = path.read_text(encoding="utf-8") if path.exists() else ""
-        def read_status_value(name, default=None):
-            pattern = r'\b' + re.escape(name) + r'\s*:\s*(?:"([^"]*)"|(true|false))'
-            match = re.search(pattern, status_text)
-            if not match:
-                return default
-            if match.group(2) is not None:
-                return match.group(2) == "true"
-            return match.group(1)
-
-        current = {
-            "courtAdmissionSuspension": {
-                "active": read_status_value("active", True),
-                "effectiveFrom": read_status_value("effectiveFrom", "2026-11-18"),
-                "through": read_status_value("through", "2026-12-31"),
-                "label": read_status_value("label", "Suspended by High Court — Supreme Court appeal pending"),
-                "shortLabel": read_status_value("shortLabel", "Admission test suspended — court order"),
-                "source": read_status_value("source", "The Daily Star"),
-                "sourceUrl": read_status_value("sourceUrl", ""),
-                "appealStatus": read_status_value("appealStatus", "Supreme Court appeal status pending"),
-                "lastVerified": read_status_value("lastVerified", ""),
-            }
-        }
+        current = _load_system_status(status_text)
         court = current["courtAdmissionSuspension"]
+        court.setdefault("appliesTo", "public-universities-and-medical")
         old_active = bool(court.get("active", True))
         old_status = str(court.get("appealStatus", ""))
+        old_verified = str(court.get("lastVerified", ""))
 
-        outcome = None
+        # Always record the last successful monitor check separately from lastVerified/lastStatusChange.
+        court["lastChecked"] = now_dhaka
+        if not court.get("lastStatusChange") and old_verified:
+            court["lastStatusChange"] = old_verified
+
+        classified = []
         for item in relevant:
-            blob = (item.get("title", "") + " " + item.get("description", "")).lower()
-            if re.search(r"stay granted|order stayed|suspension lifted|order set aside|order quashed|tests can proceed|tests may proceed|appeal allowed|স্থগিতাদেশ বাতিল|আদেশ স্থগিত|পরীক্ষা অনুষ্ঠিত হবে", blob):
-                outcome = ("inactive", item)
-                break
-            if re.search(r"no stay|stay denied|stay rejected|suspension remains|remains in effect|order remains|order upheld|appeal dismissed|appeal rejected|স্থগিতাদেশ বহাল|আদেশ বহাল|স্থগিতই থাক|আপিল খারিজ", blob):
-                outcome = ("active", item)
-                break
+            state = _classify_court_outcome(item.get("title", "") + " " + item.get("description", ""))
+            if not state:
+                continue
+            classified.append((state, item, _is_trusted_court_source(item.get("source", ""))))
 
-        if outcome:
-            state, item = outcome
-            active = state == "active"
-            court["active"] = active
-            court["lastVerified"] = datetime.now(ZoneInfo("Asia/Dhaka")).isoformat(timespec="seconds")
-            court["source"] = item.get("source") or "News report"
-            court["sourceUrl"] = item.get("link") or court.get("sourceUrl", "")
-            if active:
-                court["label"] = "Admission test suspension remains in effect — Supreme Court appeal"
-                court["shortLabel"] = "Admission test suspended — court order remains in effect"
-                court["appealStatus"] = "Supreme Court appeal heard; latest verified reports say the suspension remains in effect"
+        trusted_hits = [entry for entry in classified if entry[2]]
+        trusted_states = {entry[0] for entry in trusted_hits}
+        trusted_sources_by_state = {}
+        for state, item, _ in trusted_hits:
+            trusted_sources_by_state.setdefault(state, set()).add(normalize(item.get("source", "")).lower())
+
+        if len(trusted_states) > 1:
+            court["verificationStatus"] = "conflicting-reports"
+            print("Conflicting trusted court reports found; refusing to auto-change confirmed legal status.")
+        elif len(trusted_states) == 1:
+            state = next(iter(trusted_states))
+            confirming_outlets = len(trusted_sources_by_state.get(state, set()))
+            lead_item = next(entry[1] for entry in trusted_hits if entry[0] == state)
+            if confirming_outlets >= 2:
+                active = state == "active"
+                court["active"] = active
+                court["lastVerified"] = now_dhaka
+                court["verificationStatus"] = "corroborated"
+                court["source"] = " / ".join(sorted({entry[1].get("source") for entry in trusted_hits if entry[1].get("source")})[:2])
+                court["sourceUrl"] = lead_item.get("link") or court.get("sourceUrl", "")
+                if active:
+                    court["label"] = "Admission test suspension remains in effect — Supreme Court appeal"
+                    court["shortLabel"] = "Admission test suspended — court order remains in effect"
+                    court["appealStatus"] = "Supreme Court appeal heard; multiple trusted outlets confirm suspension remains in effect"
+                else:
+                    court["label"] = "High Court suspension stayed by Appellate Division — admission tests may proceed"
+                    court["shortLabel"] = "Admission tests may proceed — Supreme Court stay"
+                    court["appealStatus"] = "Appellate Division stay confirmed by multiple trusted sources"
+                changed = active != old_active or court.get("appealStatus") != old_status
+                if changed:
+                    court["lastStatusChange"] = now_dhaka
+                    add_curated_notice({
+                        "university": "Admission Tracker",
+                        "title": (
+                            "Supreme Court updates the public-university admission-test suspension"
+                            if active else
+                            "Supreme Court stays High Court suspension — admission tests may proceed"
+                        ),
+                        "date": datetime.now(ZoneInfo("Asia/Dhaka")).date().isoformat(),
+                        "url": court["sourceUrl"],
+                        "source": court["source"],
+                        "sourceUrl": court["sourceUrl"],
+                        "notify": True,
+                        "generatedBy": "court-status-monitor",
+                        "summary": (
+                            "Corroborated court monitoring update: "
+                            + court["appealStatus"]
+                            + "."
+                        ),
+                    })
+                    print("CORROBORATED COURT STATUS UPDATE:", active, court["sourceUrl"])
             else:
-                court["label"] = "High Court admission-test suspension lifted/stayed by Supreme Court"
-                court["shortLabel"] = "Admission test suspension lifted by Supreme Court"
-                court["appealStatus"] = "Supreme Court has changed the effect of the High Court order"
-            changed = active != old_active or court.get("appealStatus") != old_status
-            if changed:
-                add_curated_notice({
-                    "university": "Admission Tracker",
-                    "title": (
-                        "Supreme Court updates the public-university admission-test suspension"
-                        if active else
-                        "Supreme Court changes the High Court admission-test suspension"
-                    ),
-                    "date": datetime.now(ZoneInfo("Asia/Dhaka")).date().isoformat(),
-                    "url": court["sourceUrl"],
-                    "source": court["source"],
-                    "sourceUrl": court["sourceUrl"],
-                    "notify": True,
-                    "generatedBy": "court-status-monitor",
-                    "summary": (
-                        "The Admission Tracker court monitor detected a new Supreme Court update. "
-                        + court["appealStatus"] + ". The tracker has updated its admission-test status automatically."
-                    ),
-                })
-                print("COURT STATUS UPDATE:", active, court["sourceUrl"])
+                court["verificationStatus"] = "unverified-single-source"
+                print("Single trusted court report found; awaiting second independent confirmation before publishing.")
+        elif classified:
+            court["verificationStatus"] = "unverified-source"
+            print("Only unverified court news reports found; retaining verified legal status.")
         else:
-            print("No new court outcome found; retaining the current court status.")
-            return False
+            court["verificationStatus"] = court.get("verificationStatus") or "verified"
+            print("No new court outcome found; updated lastChecked and retained verified court status.")
 
-        new_text = "window.ADMISSION_SYSTEM_STATUS = " + json.dumps(current, ensure_ascii=False, indent=2) + ";\n"
+        new_text = (
+            "/* Central admission-status controls. Updated only from corroborated court/institutional decisions. */\n"
+            + "window.ADMISSION_SYSTEM_STATUS = "
+            + json.dumps(current, ensure_ascii=False, indent=2)
+            + ";\n"
+        )
         if new_text != status_text:
             path.write_text(new_text, encoding="utf-8")
             print("Court status file updated.")

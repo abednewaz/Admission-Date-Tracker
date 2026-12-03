@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Compass, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 
 interface TourStep {
   id: string;
@@ -65,12 +66,12 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'exam-card',
     selectors: ['[data-tour="exam-card"]'],
-    titleEn: '6. Expand Details & Bookmark',
-    titleBn: '৬. বিস্তারিত তথ্য ও বুকমার্ক',
+    titleEn: '6. Expand, Share & Bookmark',
+    titleBn: '৬. বিস্তারিত তথ্য, শেয়ার ও বুকমার্ক',
     bodyEn:
-      'Click any university card to view full dates, time, venue, group eligibility requirements, and a shareable link. Click the bookmark icon to add it to your timer and calendar.',
+      'Tap any university card to view full dates, time, venue, and eligibility rules. Use Share to send a direct link, or tap the bookmark icon to add it to your timer and calendar.',
     bodyBn:
-      'যেকোনো কার্ডে ক্লিক করলে তারিখ, সময়, কেন্দ্র, বিভাগভিত্তিক যোগ্যতা ও শেয়ার লিংক দেখতে পাবেন। বুকমার্ক আইকনে ক্লিক করে আপনার ব্যক্তিগত টাইমার ও ক্যালেন্ডারে যোগ করুন।',
+      'যেকোনো কার্ডে ট্যাপ করলে তারিখ, সময়, কেন্দ্র ও যোগ্যতার নিয়ম দেখতে পাবেন। শেয়ার বাটনে সরাসরি লিংক পাঠান অথবা বুকমার্ক করে আপনার টাইমার ও ক্যালেন্ডারে যোগ করুন।',
   },
   {
     id: 'tools-btn',
@@ -109,10 +110,20 @@ export function WebsiteTour() {
   const [activeSteps, setActiveSteps] = useState<TourStep[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const [targetRect, setTargetRect] = useState<RectBox | null>(null);
+  const [viewport, setViewport] = useState<{ w: number; h: number }>(() =>
+    typeof window !== 'undefined'
+      ? { w: window.innerWidth, h: window.innerHeight }
+      : { w: 1024, h: 800 }
+  );
+  const [cardHeight, setCardHeight] = useState(260);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const discoverSteps = useCallback(() => {
     const visible = TOUR_STEPS.filter((step) => Boolean(findVisibleTarget(step.selectors)));
     setActiveSteps(visible.length > 0 ? visible : TOUR_STEPS);
+    if (typeof window !== 'undefined') {
+      setViewport({ w: window.innerWidth, h: window.innerHeight });
+    }
   }, []);
 
   // Discover visible targets AFTER mount/commit so initial first-visit tour always renders
@@ -127,11 +138,13 @@ export function WebsiteTour() {
     const raf = window.requestAnimationFrame(discoverSteps);
     const t = window.setTimeout(discoverSteps, 180);
     window.addEventListener('resize', discoverSteps);
+    window.addEventListener('orientationchange', discoverSteps);
 
     return () => {
       window.cancelAnimationFrame(raf);
       window.clearTimeout(t);
       window.removeEventListener('resize', discoverSteps);
+      window.removeEventListener('orientationchange', discoverSteps);
     };
   }, [tourOpen, discoverSteps]);
 
@@ -139,12 +152,12 @@ export function WebsiteTour() {
   const currentStep = activeSteps[safeIndex] || null;
   const totalSteps = activeSteps.length;
 
+  useDialogA11y(tourOpen, cardRef, closeTour);
+
   useEffect(() => {
     if (!tourOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        closeTour();
-      } else if (e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight') {
         if (safeIndex >= totalSteps - 1) {
           closeTour();
         } else {
@@ -165,6 +178,7 @@ export function WebsiteTour() {
     }
 
     const measure = () => {
+      setViewport({ w: window.innerWidth, h: window.innerHeight });
       const el = findVisibleTarget(currentStep.selectors);
       if (!el) {
         setTargetRect(null);
@@ -202,57 +216,75 @@ export function WebsiteTour() {
     };
   }, [tourOpen, currentStep]);
 
+  useLayoutEffect(() => {
+    if (!tourOpen || !cardRef.current) return;
+    const updateSize = () => {
+      if (cardRef.current) {
+        const h = cardRef.current.getBoundingClientRect().height;
+        if (h > 0) setCardHeight(h);
+      }
+    };
+    updateSize();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(updateSize);
+    ro.observe(cardRef.current);
+    return () => ro.disconnect();
+  }, [tourOpen, safeIndex, language, viewport.w, viewport.h]);
+
   if (!tourOpen || !currentStep) return null;
 
   const isLast = safeIndex >= totalSteps - 1;
   const isBn = language === 'bn';
 
-  const viewportW = typeof window !== 'undefined' ? window.innerWidth : 1024;
-  const viewportH = typeof window !== 'undefined' ? window.innerHeight : 800;
-  const cardWidth = Math.min(400, viewportW - 24);
-  const estimatedCardHeight = 250;
+  const margin = viewport.w < 420 ? 10 : 16;
+  const cardWidth = Math.max(240, Math.min(400, viewport.w - margin * 2));
+  const maxAllowedH = Math.max(180, viewport.h - margin * 2);
+  const effectiveH = Math.min(cardHeight, maxAllowedH);
 
-  let cardStyle: React.CSSProperties;
-  if (targetRect && viewportW >= 640) {
-    const spaceBelow = viewportH - (targetRect.top + targetRect.height + 16);
-    const spaceAbove = targetRect.top - 16;
-    let top: number;
-    if (spaceBelow >= estimatedCardHeight) {
-      top = targetRect.top + targetRect.height + 16;
-    } else if (spaceAbove >= estimatedCardHeight) {
-      top = Math.max(16, targetRect.top - estimatedCardHeight - 16);
+  let left: number;
+  let top: number;
+
+  const maxTop = Math.max(margin, viewport.h - effectiveH - margin);
+  const maxLeft = Math.max(margin, viewport.w - cardWidth - margin);
+
+  if (targetRect && viewport.w >= 640 && viewport.h >= 500) {
+    const spaceBelow = viewport.h - (targetRect.top + targetRect.height + 14) - margin;
+    const spaceAbove = targetRect.top - 14 - margin;
+    if (spaceBelow >= effectiveH) {
+      top = Math.min(maxTop, Math.max(margin, targetRect.top + targetRect.height + 14));
+    } else if (spaceAbove >= effectiveH) {
+      top = Math.min(maxTop, Math.max(margin, targetRect.top - effectiveH - 14));
     } else {
-      top = Math.max(16, viewportH - estimatedCardHeight - 16);
+      top = maxTop;
     }
-
-    const left = Math.min(
-      Math.max(16, targetRect.left),
-      Math.max(16, viewportW - cardWidth - 16)
-    );
-    cardStyle = { left, top, width: cardWidth };
+    left = Math.min(maxLeft, Math.max(margin, targetRect.left));
   } else if (targetRect) {
-    // Mobile: dock opposite the target so the spotlighted element stays visible
-    const targetInLowerHalf = targetRect.top + targetRect.height / 2 > viewportH / 2;
-    cardStyle = targetInLowerHalf
-      ? { left: '50%', top: 16, transform: 'translateX(-50%)', width: cardWidth }
-      : { left: '50%', bottom: 16, transform: 'translateX(-50%)', width: cardWidth };
+    // Mobile portrait or short landscape: horizontally centered using exact px (no CSS transform conflicts)
+    left = Math.min(maxLeft, Math.max(margin, Math.round((viewport.w - cardWidth) / 2)));
+    const targetCenterY = targetRect.top + targetRect.height / 2;
+    const targetInLowerHalf = targetCenterY > viewport.h / 2;
+    top = targetInLowerHalf ? margin : maxTop;
   } else {
-    cardStyle = {
-      left: '50%',
-      top: '50%',
-      transform: 'translate(-50%, -50%)',
-      width: cardWidth,
-    };
+    left = Math.min(maxLeft, Math.max(margin, Math.round((viewport.w - cardWidth) / 2)));
+    top = Math.min(maxTop, Math.max(margin, Math.round((viewport.h - effectiveH) / 2)));
   }
+
+  // Clamp spotlight ring cleanly inside viewport
+  const ringLeft = targetRect ? Math.max(4, targetRect.left - 6) : 0;
+  const ringTop = targetRect ? Math.max(4, targetRect.top - 6) : 0;
+  const ringRight = targetRect ? Math.min(viewport.w - 4, targetRect.left + targetRect.width + 6) : 0;
+  const ringBottom = targetRect ? Math.min(viewport.h - 4, targetRect.top + targetRect.height + 6) : 0;
+  const ringWidth = targetRect ? Math.max(0, ringRight - ringLeft) : 0;
+  const ringHeight = targetRect ? Math.max(0, ringBottom - ringTop) : 0;
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={isBn ? 'ওয়েবসাইট টিউটোরিয়াল' : 'Website Tutorial'}
-      className="fixed inset-0 z-50 pointer-events-none"
+      className="fixed inset-0 z-[70] pointer-events-none"
     >
-      {/* Click-outside scrim (uses spotlight shadow cutout when target is visible so highlighted UI stays bright) */}
+      {/* Click-outside scrim */}
       <div
         className={`fixed inset-0 pointer-events-auto transition-opacity ${
           targetRect ? 'bg-transparent' : 'bg-black/60'
@@ -261,29 +293,36 @@ export function WebsiteTour() {
       />
 
       {/* Glowing Spotlight Cutout Ring around Target Element */}
-      {targetRect && (
+      {targetRect && ringWidth > 0 && ringHeight > 0 && (
         <div
           aria-hidden="true"
           className="fixed rounded-2xl border-2 border-[var(--pri)] ring-4 ring-[var(--pri)]/35 bg-transparent pointer-events-none transition-all duration-300"
           style={{
-            top: Math.max(4, targetRect.top - 6),
-            left: Math.max(4, targetRect.left - 6),
-            width: targetRect.width + 12,
-            height: targetRect.height + 12,
+            top: ringTop,
+            left: ringLeft,
+            width: ringWidth,
+            height: ringHeight,
             boxShadow: '0 0 0 9999px rgba(6, 10, 22, 0.62)',
           }}
         />
       )}
 
-      {/* Tutorial Card */}
+      {/* Tutorial Card: flex-col with internal scrolling so header & navigation buttons are never clipped */}
       <div
-        className="fixed z-50 pointer-events-auto animate-modal max-h-[calc(100dvh-32px)] overflow-y-auto rounded-2xl border-2 border-[var(--pri)]/75 bg-[var(--surface)] p-5 shadow-2xl"
-        style={cardStyle}
+        ref={cardRef}
+        tabIndex={-1}
+        className="fixed z-[70] pointer-events-auto animate-modal flex flex-col overflow-hidden rounded-2xl border-2 border-[var(--pri)]/75 bg-[var(--surface)] shadow-2xl focus:outline-none"
+        style={{
+          left,
+          top,
+          width: cardWidth,
+          maxHeight: `calc(100dvh - ${margin * 2}px)`,
+        }}
       >
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--pri)]">
-            <Compass className="h-4 w-4" />
-            <span>
+        <div className="shrink-0 flex items-center justify-between gap-2 px-4 sm:px-5 pt-4 pb-2">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--pri)] min-w-0">
+            <Compass className="h-4 w-4 shrink-0" />
+            <span className="truncate">
               {isBn
                 ? `ধাপ ${safeIndex + 1} / ${totalSteps}`
                 : `Step ${safeIndex + 1} of ${totalSteps}`}
@@ -293,40 +332,50 @@ export function WebsiteTour() {
             type="button"
             onClick={closeTour}
             aria-label={isBn ? 'টিউটোরিয়াল বন্ধ করুন' : 'Close tutorial'}
-            className="h-8 w-8 flex items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] cursor-pointer"
+            className="h-8 w-8 shrink-0 flex items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <h3 className="mt-2 text-base font-extrabold text-[var(--text)]">
-          {isBn ? currentStep.titleBn : currentStep.titleEn}
-        </h3>
-        <p className="mt-1.5 text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
-          {isBn ? currentStep.bodyBn : currentStep.bodyEn}
-        </p>
+        <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-5 py-1.5 space-y-2">
+          <h3 className="text-sm sm:text-base font-extrabold text-[var(--text)] leading-snug">
+            {isBn ? currentStep.titleBn : currentStep.titleEn}
+          </h3>
+          <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+            {isBn ? currentStep.bodyBn : currentStep.bodyEn}
+          </p>
 
-        {/* Step Progress Dots */}
-        <div className="mt-3.5 flex items-center gap-1.5" aria-hidden="true">
-          {activeSteps.map((s, idx) => (
-            <span
-              key={s.id}
-              className={`h-1.5 rounded-full transition-all ${
-                idx === safeIndex
-                  ? 'w-5 bg-[var(--pri)]'
-                  : idx < safeIndex
-                    ? 'w-2 bg-[var(--pri)]/50'
-                    : 'w-2 bg-[var(--border)]'
-              }`}
-            />
-          ))}
+          {/* Interactive Step Progress Dots */}
+          <div className="pt-1.5 flex flex-wrap items-center gap-1.5">
+            {activeSteps.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setStepIndex(idx)}
+                aria-label={
+                  isBn
+                    ? `ধাপ ${idx + 1}: ${s.titleBn}`
+                    : `Go to step ${idx + 1}: ${s.titleEn}`
+                }
+                aria-current={idx === safeIndex ? 'step' : undefined}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  idx === safeIndex
+                    ? 'w-5 bg-[var(--pri)]'
+                    : idx < safeIndex
+                      ? 'w-2.5 bg-[var(--pri)]/50 hover:bg-[var(--pri)]/75'
+                      : 'w-2.5 bg-[var(--border)] hover:bg-[var(--muted)]'
+                }`}
+              />
+            ))}
+          </div>
         </div>
 
-        <div className="mt-3.5 flex items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-t border-[var(--border)] bg-[var(--surface)]">
           <button
             type="button"
             onClick={closeTour}
-            className="text-xs font-bold text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
+            className="text-xs font-bold text-[var(--muted)] hover:text-[var(--text)] py-1.5 px-1 cursor-pointer"
           >
             {isBn ? 'বাদ দিন' : 'Skip Tour'}
           </button>
@@ -352,7 +401,7 @@ export function WebsiteTour() {
                   setStepIndex((i) => Math.min(totalSteps - 1, i + 1));
                 }
               }}
-              className="h-9 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs font-bold hover:opacity-90 cursor-pointer flex items-center gap-1"
+              className="h-9 px-3.5 sm:px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs font-bold hover:opacity-90 cursor-pointer flex items-center gap-1"
             >
               <span>
                 {isLast ? (isBn ? 'শেষ করুন' : 'Finish') : isBn ? 'পরবর্তী' : 'Next'}

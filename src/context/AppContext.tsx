@@ -1,5 +1,4 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import snapshotData from '../data/snapshot.json';
 import { computeGapWarnings, normalizeExams } from '../lib/admission';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { usePushNotifications } from '../hooks/usePushNotifications';
@@ -21,6 +20,7 @@ import type {
   AppearanceMode,
   AppRoute,
   ColorTheme,
+  DataSyncStatus,
   ExamRecord,
   ExamSectionFilter,
   Language,
@@ -46,18 +46,8 @@ function parseRoute(pathname: string): AppRoute {
   return VALID_ROUTES.has(clean as AppRoute) ? (clean as AppRoute) : '/';
 }
 
-function readFiltersFromUrl() {
-  if (typeof window === 'undefined') {
-    return {
-      q: '',
-      status: 'upcoming' as ExamSectionFilter,
-      type: 'all' as AdmissionTypeFilter,
-      category: 'all',
-      view: 'grid' as ViewMode,
-      share: null as string | null,
-    };
-  }
-  const sp = new URLSearchParams(window.location.search);
+function readFiltersFromUrl(search: string = typeof window !== 'undefined' ? window.location.search : '') {
+  const sp = new URLSearchParams(search);
   const rawStatus = sp.get('status');
   const status: ExamSectionFilter =
     rawStatus === 'all' || rawStatus === 'finished' || rawStatus === 'upcoming' ? rawStatus : 'upcoming';
@@ -90,6 +80,43 @@ export function safeHttpUrl(url: string | null | undefined): string | null {
   }
 }
 
+interface CachedSnapshotRecord {
+  fetchedAt: string;
+  payload: LiveAdmissionPayload;
+}
+
+const EMPTY_PAYLOAD: LiveAdmissionPayload = {
+  exams: [],
+  notices: [],
+  medicalColleges: { public: [], private: [] },
+  systemStatus: {},
+};
+
+function loadCachedSnapshot(): CachedSnapshotRecord | null {
+  try {
+    const raw = readStorage(STORAGE_KEYS.cachedSnapshotMeta);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CachedSnapshotRecord> | null;
+    if (
+      !parsed ||
+      typeof parsed.fetchedAt !== 'string' ||
+      !parsed.payload ||
+      !Array.isArray(parsed.payload.exams) ||
+      parsed.payload.exams.length === 0
+    ) {
+      return null;
+    }
+    return { fetchedAt: parsed.fetchedAt, payload: parsed.payload };
+  } catch {
+    return null;
+  }
+}
+
+function persistCachedSnapshot(fetchedAt: string, data: LiveAdmissionPayload): void {
+  const entry: CachedSnapshotRecord = { fetchedAt, payload: data };
+  writeStorage(STORAGE_KEYS.cachedSnapshotMeta, JSON.stringify(entry));
+}
+
 interface AppContextValue {
   route: AppRoute;
   navigate: (to: AppRoute, options?: { replace?: boolean }) => void;
@@ -99,7 +126,11 @@ interface AppContextValue {
   systemStatus: SystemStatus;
   gapWarnings: Map<string, string>;
   dataSource: 'github' | 'snapshot';
+  dataStatus: DataSyncStatus;
+  lastSuccessfulUpdate: string | null;
+  dataFetchError: string | null;
   isRefreshingData: boolean;
+  refreshData: () => Promise<void>;
   appearance: AppearanceMode;
   setAppearance: (mode: AppearanceMode) => void;
   toggleAppearance: () => void;
@@ -138,13 +169,22 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const initialSnapshot = snapshotData as unknown as LiveAdmissionPayload;
-
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const initialCache = useMemo(() => loadCachedSnapshot(), []);
+
   const [route, setRoute] = useState<AppRoute>(() =>
     typeof window !== 'undefined' ? parseRoute(window.location.pathname) : '/'
   );
-  const [payload, setPayload] = useState<LiveAdmissionPayload>(initialSnapshot);
+  const [payload, setPayload] = useState<LiveAdmissionPayload>(
+    () => initialCache?.payload || EMPTY_PAYLOAD
+  );
+  const [dataStatus, setDataStatus] = useState<DataSyncStatus>(() =>
+    initialCache ? 'cached' : 'bundled-fallback'
+  );
+  const [lastSuccessfulUpdate, setLastSuccessfulUpdate] = useState<string | null>(
+    () => initialCache?.fetchedAt || null
+  );
+  const [dataFetchError, setDataFetchError] = useState<string | null>(null);
   const [isRefreshingData, setIsRefreshingData] = useState<boolean>(true);
 
   const [appearance, setAppearanceState] = useState<AppearanceMode>(() => getSavedAppearance());
@@ -152,7 +192,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => getSavedLanguage());
   const [marked, setMarked] = useState<string[]>(() => getSavedMarked());
   const pwa = usePWAInstall();
-  const push = usePushNotifications(marked);
+  const push = usePushNotifications(marked, language);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [swUpdateReady, setSwUpdateReady] = useState(false);
   const [updateNoticeOpen, setUpdateNoticeOpen] = useState<boolean>(() => {
@@ -201,49 +241,115 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [language]);
 
   useEffect(() => {
-    const onSwReady = () => setSwUpdateReady(true);
-    window.addEventListener('adt:sw-update-ready', onSwReady);
-
-    const onSwMessage = (event: MessageEvent) => {
-      if (event.data && event.data.type === 'ADT_SW_UPDATED') {
-        setSwUpdateReady(true);
-      }
-    };
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('message', onSwMessage);
-    }
-
-    return () => {
-      window.removeEventListener('adt:sw-update-ready', onSwReady);
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.removeEventListener('message', onSwMessage);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
     const id = window.setInterval(() => {
       setNowMs(Date.now());
     }, 1000);
     return () => window.clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    fetch('/data/snapshot.json', { cache: 'no-store' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: LiveAdmissionPayload | null) => {
-        if (!active || !data || !Array.isArray(data.exams) || data.exams.length === 0) return;
-        setPayload(data);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (active) setIsRefreshingData(false);
-      });
-    return () => {
-      active = false;
-    };
+  const refreshData = useCallback(async () => {
+    setIsRefreshingData(true);
+    try {
+      let fetched: LiveAdmissionPayload | null = null;
+      let isFreshLive = false;
+      let resolvedTimestamp: string | null = null;
+
+      try {
+        const apiRes = await fetch('/api/data', { cache: 'no-store' });
+        if (apiRes.ok) {
+          const apiData = (await apiRes.json()) as LiveAdmissionPayload | null;
+          if (apiData && Array.isArray(apiData.exams) && apiData.exams.length > 0) {
+            fetched = apiData;
+            resolvedTimestamp = apiData.fetchedAt || new Date().toISOString();
+            isFreshLive = apiData.source !== 'snapshot';
+          }
+        } else if (apiRes.status === 404) {
+          // Static deployments (e.g. Vercel without /api/data) serve /data/snapshot.json
+          const snapRes = await fetch('/data/snapshot.json', { cache: 'no-store' });
+          if (snapRes.ok) {
+            const snapData = (await snapRes.json()) as LiveAdmissionPayload | null;
+            if (snapData && Array.isArray(snapData.exams) && snapData.exams.length > 0) {
+              fetched = snapData;
+              resolvedTimestamp =
+                snapData.fetchedAt ||
+                snapRes.headers.get('last-modified') ||
+                new Date().toISOString();
+              isFreshLive = true;
+            }
+          }
+        }
+      } catch {
+        // Primary fetch failed; fall through to /data/snapshot.json attempt
+      }
+
+      if (!fetched) {
+        try {
+          const snapRes = await fetch('/data/snapshot.json', { cache: 'no-store' });
+          if (snapRes.ok) {
+            const snapData = (await snapRes.json()) as LiveAdmissionPayload | null;
+            if (snapData && Array.isArray(snapData.exams) && snapData.exams.length > 0) {
+              fetched = snapData;
+              resolvedTimestamp =
+                snapData.fetchedAt ||
+                snapRes.headers.get('last-modified') ||
+                new Date().toISOString();
+              isFreshLive = true;
+            }
+          }
+        } catch {
+          // Snapshot network fetch also failed
+        }
+      }
+
+      if (fetched) {
+        setPayload(fetched);
+        const ts = resolvedTimestamp || new Date().toISOString();
+        persistCachedSnapshot(ts, fetched);
+        setLastSuccessfulUpdate(ts);
+        if (isFreshLive) {
+          setDataStatus('live');
+          setDataFetchError(null);
+        } else {
+          setDataStatus('cached');
+          setDataFetchError('Live GitHub sync unavailable; serving latest cached snapshot.');
+        }
+        return;
+      }
+
+      // Network fetch failed completely: distinguish cached localStorage data vs offline bundle
+      const cached = loadCachedSnapshot();
+      if (cached) {
+        setPayload(cached.payload);
+        setDataStatus('cached');
+        setLastSuccessfulUpdate(cached.fetchedAt);
+        setDataFetchError('Could not fetch latest snapshot. Showing previously saved data.');
+        return;
+      }
+
+      const fallbackModule = await import('../data/snapshot.json');
+      const bundled = fallbackModule.default as unknown as LiveAdmissionPayload;
+      setPayload(bundled);
+      setDataStatus('bundled-fallback');
+      setLastSuccessfulUpdate(null);
+      setDataFetchError('Live server unreachable. Showing offline bundled fallback data.');
+    } catch {
+      const cached = loadCachedSnapshot();
+      if (cached) {
+        setPayload(cached.payload);
+        setDataStatus('cached');
+        setLastSuccessfulUpdate(cached.fetchedAt);
+      } else {
+        setDataStatus('bundled-fallback');
+      }
+      setDataFetchError('Could not refresh admission data. Please check your connection.');
+    } finally {
+      setIsRefreshingData(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void refreshData();
+  }, [refreshData]);
 
   const syncUrlParams = useCallback(
     (
@@ -315,6 +421,40 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     },
     [query, statusFilter, typeFilter, categoryFilter, viewMode, sharedExamId, syncUrlParams]
   );
+
+  useEffect(() => {
+    const onSwReady = () => setSwUpdateReady(true);
+    window.addEventListener('adt:sw-update-ready', onSwReady);
+
+    const onSwMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === 'ADT_SW_UPDATED') {
+        setSwUpdateReady(true);
+      } else if (event.data && event.data.type === 'ADT_NAVIGATE' && typeof event.data.url === 'string') {
+        try {
+          const parsed = new URL(event.data.url, window.location.origin);
+          if (parsed.origin !== window.location.origin) return;
+          const nextRoute = parseRoute(parsed.pathname);
+          const f = readFiltersFromUrl(parsed.search);
+          if (f.share) setSharedExamIdState(f.share);
+          setRoute(nextRoute);
+          window.history.replaceState(null, '', parsed.pathname + parsed.search + parsed.hash);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch {
+          // Ignore malformed navigation message
+        }
+      }
+    };
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', onSwMessage);
+    }
+
+    return () => {
+      window.removeEventListener('adt:sw-update-ready', onSwReady);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', onSwMessage);
+      }
+    };
+  }, []);
 
   const startTour = useCallback(() => {
     if (route !== '/') {
@@ -424,10 +564,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const gapWarnings = useMemo(() => computeGapWarnings(exams), [exams]);
 
   useEffect(() => {
-    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-      void syncPushPreferences(marked);
+    if (
+      typeof Notification !== 'undefined' &&
+      Notification.permission === 'granted' &&
+      readStorage(STORAGE_KEYS.pushUnsubscribed) !== '1' &&
+      Boolean(readStorage(STORAGE_KEYS.pushSyncedEndpoint))
+    ) {
+      void syncPushPreferences(marked, { language }).then(() => {
+        void push.refreshStatus();
+      });
     }
-  }, [marked]);
+  }, [marked, language, push.refreshStatus]);
 
   useEffect(() => {
     if (marked.length === 0 || exams.length === 0) return;
@@ -456,20 +603,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [exams]
   );
 
-  useEffect(() => {
-    const titles: Record<AppRoute, string> = {
-      '/': 'Admission Tracker — Bangladesh University Admission Dates & Schedules',
-      '/calendar': 'My Admission Calendar — Admission Tracker',
-      '/notices': 'Admission Notice Board — Admission Tracker',
-      '/tools': 'Student Tools — Board Result & PCM Rank Estimator | Admission Tracker',
-      '/about': 'About — Admission Tracker',
-      '/contact': 'Contact — Admission Tracker',
-      '/disclaimer': 'Disclaimer — Admission Tracker',
-      '/privacy': 'Privacy Policy — Admission Tracker',
-    };
-    document.title = titles[route] || titles['/'];
-  }, [route]);
-
   const t = useMemo(() => getTranslations(language), [language]);
 
   const value: AppContextValue = {
@@ -481,7 +614,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     systemStatus: payload.systemStatus || {},
     gapWarnings,
     dataSource: payload.source === 'github' ? 'github' : 'snapshot',
+    dataStatus,
+    lastSuccessfulUpdate,
+    dataFetchError,
     isRefreshingData,
+    refreshData,
     appearance,
     setAppearance,
     toggleAppearance,

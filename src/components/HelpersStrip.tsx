@@ -4,23 +4,23 @@ import { useApp } from '../context/AppContext';
 export function HelpersStrip() {
   const { push, pwa, startTour, openUpdateNotice, language, t } = useApp();
 
-  const isGranted = push.permission === 'granted';
+  const isGranted = push.subscribed;
 
   return (
     <section
       aria-label="Website alerts, install, and tutorial"
-      className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 px-3.5 sm:px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
     >
-      <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[var(--muted)]">
-        <Compass className="h-4 w-4 text-[var(--pri)] shrink-0" />
-        <span>
+      <div className="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-[var(--muted)] min-w-0">
+        <Compass className="h-4 w-4 text-[var(--pri)] shrink-0 mt-0.5 sm:mt-0" />
+        <span className="min-w-0 break-words">
           {language === 'bn'
             ? 'পরীক্ষার রিমাইন্ডার পেতে নোটিফিকেশন চালু করুন, অ্যাপ ইনস্টল করুন অথবা গাইড দেখুন।'
             : 'Turn on exam alerts, install for quick mobile access, or take the site tutorial.'}
         </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 shrink-0">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           disabled={push.busy}

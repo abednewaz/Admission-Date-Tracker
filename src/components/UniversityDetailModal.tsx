@@ -1,6 +1,8 @@
-import { useEffect } from 'react';
+import { useRef } from 'react';
 import { X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { useDialogA11y } from '../hooks/useDialogA11y';
 import type { ExamRecord } from '../types';
 import { UniversityDetailsBody } from './UniversityDetailsBody';
 import { UniversityLogo } from './UniversityLogo';
@@ -11,18 +13,22 @@ interface UniversityDetailModalProps {
 }
 
 export function UniversityDetailModal({ exam, onClose }: UniversityDetailModalProps) {
-  const { t } = useApp();
+  const { language, t } = useApp();
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!exam) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [exam, onClose]);
+  useBodyScrollLock(Boolean(exam));
+  useDialogA11y(Boolean(exam), dialogRef, onClose);
 
   if (!exam) return null;
+
+  const isBn = language === 'bn';
+  const typeLabel = isBn
+    ? exam.admissionType === 'Public'
+      ? t.publicType
+      : exam.admissionType === 'Private'
+        ? t.privateType
+        : exam.admissionType
+    : exam.admissionType;
 
   return (
     <div
@@ -33,20 +39,25 @@ export function UniversityDetailModal({ exam, onClose }: UniversityDetailModalPr
       onClick={onClose}
     >
       <div
-        className="animate-modal w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-2xl"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="animate-modal w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="shrink-0 flex items-start justify-between gap-3 px-4 sm:px-6 pt-4 sm:pt-6 pb-3 border-b border-[var(--border)]/60">
           <div className="flex items-start gap-3 min-w-0">
             <UniversityLogo exam={exam} size="lg" />
             <div className="min-w-0">
-              <div className="text-xs font-bold uppercase tracking-wider text-[var(--pri)]">
-                {exam.universityShortName} · {exam.admissionType}
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--pri)] break-words">
+                {exam.universityShortName} · {typeLabel}
               </div>
-              <h2 id="shared-exam-title" className="text-lg sm:text-xl font-extrabold text-[var(--text)] mt-0.5">
+              <h2
+                id="shared-exam-title"
+                className="text-base sm:text-xl font-extrabold text-[var(--text)] mt-0.5 break-words leading-snug"
+              >
                 {exam.universityName}
               </h2>
-              <p className="text-sm text-[var(--muted)] mt-0.5">{exam.unit}</p>
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5 break-words">{exam.unit}</p>
             </div>
           </div>
 
@@ -60,7 +71,9 @@ export function UniversityDetailModal({ exam, onClose }: UniversityDetailModalPr
           </button>
         </div>
 
-        <UniversityDetailsBody exam={exam} />
+        <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 pb-5 sm:pb-6">
+          <UniversityDetailsBody exam={exam} />
+        </div>
       </div>
     </div>
   );

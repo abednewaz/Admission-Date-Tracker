@@ -3,7 +3,7 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urlunparse
 
@@ -130,13 +130,16 @@ def parse_date(text):
         g = m.groups()
         try:
             if g[0]:
-                y, mo, d = int(g[3]), int(g[2]), int(g[1])
-                return f"{y:04d}-{mo:02d}-{d:02d}"
+                d, mo, y = int(g[0]), int(g[1]), int(g[2])
+                dt = datetime(y, mo, d)
+                return dt.date().isoformat()
             if g[3]:
                 y, mo, d = int(g[3]), int(g[4]), int(g[5])
-                return f"{y:04d}-{mo:02d}-{d:02d}"
+                dt = datetime(y, mo, d)
+                return dt.date().isoformat()
             if g[6]:
-                return f"{int(g[8]):04d}-{MONTHS[g[7].lower()]:02d}-{int(g[6]):02d}"
+                dt = datetime(int(g[8]), MONTHS[g[7].lower()], int(g[6]))
+                return dt.date().isoformat()
         except (ValueError, KeyError, TypeError):
             pass
     return ""
@@ -183,20 +186,17 @@ def source_label(university, url):
     return f"{university} official source"
 
 def fetch(url):
-    last = None
-    for verify in (True, False):
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"Unsupported URL scheme: {url}")
+    r = session.get(url, timeout=TIMEOUT, allow_redirects=True, verify=True)
+    r.raise_for_status()
+    if not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
         try:
-            r = session.get(url, timeout=TIMEOUT, allow_redirects=True, verify=verify)
-            r.raise_for_status()
-            if not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
-                try:
-                    r.encoding = r.apparent_encoding
-                except Exception:
-                    pass
-            return r
-        except requests.RequestException as exc:
-            last = exc
-    raise last or RuntimeError("request failed")
+            r.encoding = r.apparent_encoding
+        except Exception:
+            pass
+    return r
 
 def parse_pdf(content):
     try:
@@ -387,13 +387,23 @@ def extract_html_items(url, response, university, follow_links=True):
 def build_sources(rows):
     grouped = {}
     for row in rows:
-        if "Public" not in str(row.get("admissionType", "")):
+        admission_type = str(row.get("admissionType", "")).strip()
+        if not admission_type:
             continue
         url = row.get("officialUrl")
         if not url:
             continue
         key = origin(url).lower()
-        entry = grouped.setdefault(key, {"university": row.get("universityName", "Public University"), "seed": url})
+        entry = grouped.setdefault(
+            key,
+            {
+                "university": row.get("universityName", "University"),
+                "seed": url,
+                "institutionType": "Private" if "private" in admission_type.lower() else (
+                    "International" if "international" in admission_type.lower() else "Public"
+                ),
+            },
+        )
         name = str(row.get("universityName", ""))
         if name and len(name) < len(entry["university"]):
             entry["university"] = name
@@ -514,8 +524,9 @@ def main():
         healthy = fetched > 0 and (notice_pages > 0 or bool(source_items))
         return key, {
             "university": name,
+            "institutionType": source.get("institutionType", "Public"),
             "seed": seed,
-            "checkedAt": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+            "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
             "candidatePages": len(candidates),
             "pagesFetched": fetched,
             "noticePagesFound": notice_pages,
@@ -524,7 +535,7 @@ def main():
             "healthy": healthy,
         }, source_items
 
-    # Public universities are monitored concurrently so one slow/blocked
+    # Public and private universities are monitored concurrently so one slow/blocked
     # institution cannot starve the rest of the monitoring cycle.
     with ThreadPoolExecutor(max_workers=min(6, max(1, len(sources)))) as pool:
         futures = [pool.submit(check_source, source) for source in sources]
@@ -536,7 +547,7 @@ def main():
             all_items.extend(source_items[:MAX_ITEMS_PER_SOURCE])
 
     if failures:
-        print("PUBLIC SOURCE HEALTH WARNING (feed continues):")
+        print("SOURCE HEALTH WARNING (feed continues):")
         for item in failures:
             print(" -", item)
 
@@ -586,11 +597,13 @@ def main():
         "window.ADMISSION_NOTICES = " + json.dumps(merged, ensure_ascii=False, indent=2) + ";\n",
         encoding="utf-8",
     )
-    print(f"Public institutions monitored: {len(sources)}")
+    public_count = sum(1 for s in sources if s.get("institutionType") != "Private")
+    private_count = sum(1 for s in sources if s.get("institutionType") == "Private")
+    print(f"Institutions monitored: {len(sources)} ({public_count} public/international, {private_count} private)")
     print(f"Official notice candidates extracted: {len(all_items)}")
     print(f"Notice records saved: {len(merged)}")
     for key, value in health.items():
-        print(f"SOURCE {value['university']}: fetched={value['pagesFetched']}/{value['candidatePages']} notices={value['noticesExtracted']} healthy={value['healthy']}")
+        print(f"SOURCE [{value.get('institutionType','Public')}] {value['university']}: fetched={value['pagesFetched']}/{value['candidatePages']} notices={value['noticesExtracted']} healthy={value['healthy']}")
 
 if __name__ == "__main__":
     main()

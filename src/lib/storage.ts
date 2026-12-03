@@ -13,6 +13,9 @@ export const STORAGE_KEYS = {
   returningUser: 'adt_returning_user_v1',
   vapidVersion: 'adt_vapid_key_version',
   sentNotifications: 'adt_sent_notifications_v1',
+  pushSyncedEndpoint: 'adt_push_synced_endpoint_v1',
+  pushUnsubscribed: 'adt_push_unsubscribed_v1',
+  cachedSnapshotMeta: 'adt_cached_snapshot_meta_v1',
 } as const;
 
 export function hasPreviousVersionUsage(): boolean {

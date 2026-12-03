@@ -19,6 +19,7 @@ import {
   getLiveCountdown,
   requirementNeedsOfficialCheck,
 } from '../lib/admission';
+import { shareExam } from '../lib/share';
 import type { ExamRecord, RequirementGroupKey } from '../types';
 
 const GROUP_OPTIONS: { key: RequirementGroupKey; labelEn: string; labelBn: string }[] = [
@@ -43,42 +44,27 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
   const [medSector, setMedSector] = useState<'public' | 'private'>('public');
   const [copied, setCopied] = useState(false);
 
+  const isBn = language === 'bn';
   const marked = isMarked(exam.universityName);
-  const appStatus = getApplicationStatus(exam);
-  const cd = getCountdownStatus(exam.examDate);
+  const appStatus = getApplicationStatus(exam, undefined, language);
+  const cd = getCountdownStatus(exam.examDate, undefined, language);
   const live = getLiveCountdown(exam, nowMs);
   const gapWarning = gapWarnings.get(exam.id);
   const officialHref = safeHttpUrl(exam.officialUrl);
   const reqSourceHref = safeHttpUrl(exam.requirementsSource);
 
-  const shareUrl = useMemo(() => {
-    if (typeof window === 'undefined') return `https://www.admissiontracker.site/?share=${encodeURIComponent(exam.id)}`;
-    const u = new URL(window.location.href);
-    u.pathname = '/';
-    u.search = '';
-    u.searchParams.set('share', exam.id);
-    return u.toString();
-  }, [exam.id]);
+  const localizeFallback = (raw: string) => {
+    if (!isBn) return raw;
+    if (raw === 'Not published yet') return 'এখনো প্রকাশিত হয়নি';
+    if (raw === 'Better check Yourself') return 'অফিশিয়াল সাইটে যাচাই করুন';
+    return raw;
+  };
 
   const handleShare = async () => {
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({
-          title: `${exam.universityShortName} — ${exam.unit}`,
-          text: `${exam.universityName} (${exam.unit}) · ${fieldValue(exam, 'examDate')}`,
-          url: shareUrl,
-        });
-        return;
-      } catch {
-        // Fall back to clipboard copy
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(shareUrl);
+    const outcome = await shareExam(exam);
+    if (outcome === 'copied') {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      // Clipboard blocked
     }
   };
 
@@ -113,10 +99,14 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
             <div className="rounded-xl bg-[var(--warn-soft)] px-3.5 py-2.5 text-xs text-[var(--warn)] flex items-start gap-2 font-semibold">
               <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
               <div>
-                <span>{exam.courtStatusLabel || 'Admission test suspended — court order'}</span>
+                <span>
+                  {exam.courtStatusLabel ||
+                    (isBn ? 'ভর্তি পরীক্ষা স্থগিত — আদালতের আদেশ' : 'Admission test suspended — court order')}
+                </span>
                 {exam.scheduledExamDate && (
                   <span className="block font-normal text-[var(--text)] mt-0.5">
-                    Previously scheduled: {formatExamDate(exam.scheduledExamDate)}
+                    {isBn ? 'পূর্বনির্ধারিত তারিখ: ' : 'Previously scheduled: '}
+                    {formatExamDate(exam.scheduledExamDate)}
                     {exam.scheduledExamTime ? ` · ${exam.scheduledExamTime}` : ''}
                   </span>
                 )}
@@ -128,8 +118,9 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
             <div className="rounded-xl bg-[var(--warn-soft)] px-3.5 py-2 text-xs text-[var(--warn)] flex items-center gap-2 font-semibold">
               <AlertTriangle className="h-4 w-4 shrink-0" />
               <span>
-                {t.dateChanged}: moved from {formatExamDate(exam.previousExamDate)} to{' '}
-                {fieldValue(exam, 'examDate')}
+                {isBn
+                  ? `${t.dateChanged}: ${formatExamDate(exam.previousExamDate)} থেকে পরিবর্তিত হয়ে ${localizeFallback(fieldValue(exam, 'examDate'))}`
+                  : `${t.dateChanged}: moved from ${formatExamDate(exam.previousExamDate)} to ${fieldValue(exam, 'examDate')}`}
               </span>
             </div>
           )}
@@ -151,7 +142,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
           </dt>
           <dd className="mt-1 text-sm font-bold text-[var(--text)] flex items-center gap-1.5">
             <CalendarClock className="h-3.5 w-3.5 text-[var(--pri)] shrink-0" />
-            <span>{fieldValue(exam, 'examDate')}</span>
+            <span>{localizeFallback(fieldValue(exam, 'examDate'))}</span>
           </dd>
           {marked && live.state === 'active' ? (
             <dd className="mt-0.5 font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
@@ -170,7 +161,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
           </dt>
           <dd className="mt-1 text-sm font-semibold text-[var(--text)] flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 text-[var(--pri)] shrink-0" />
-            <span>{fieldValue(exam, 'examTime')}</span>
+            <span>{localizeFallback(fieldValue(exam, 'examTime'))}</span>
           </dd>
         </div>
 
@@ -180,7 +171,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
           </dt>
           <dd className="mt-1 text-sm font-semibold text-[var(--text)] flex items-start gap-1.5">
             <MapPin className="h-3.5 w-3.5 text-[var(--pri)] shrink-0 mt-0.5" />
-            <span className="break-words">{fieldValue(exam, 'examLocation')}</span>
+            <span className="break-words">{localizeFallback(fieldValue(exam, 'examLocation'))}</span>
           </dd>
         </div>
 
@@ -189,7 +180,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
             {t.deadline}
           </dt>
           <dd className="mt-1 text-sm font-semibold text-[var(--text)]">
-            {fieldValue(exam, 'applicationDeadline')}
+            {localizeFallback(fieldValue(exam, 'applicationDeadline'))}
           </dd>
           <dd
             className={`mt-0.5 text-xs font-bold ${
@@ -218,12 +209,12 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
             aria-label={t.selectGroup}
             value={selectedGroup}
             onChange={(e) => setSelectedGroup(e.target.value as RequirementGroupKey | '')}
-            className="h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs sm:text-sm font-semibold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
+            className="h-10 w-full sm:w-auto max-w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs sm:text-sm font-semibold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
           >
             <option value="">{t.selectGroup}…</option>
             {GROUP_OPTIONS.map((g) => (
               <option key={g.key} value={g.key}>
-                {language === 'bn' ? g.labelBn : g.labelEn}
+                {isBn ? g.labelBn : g.labelEn}
               </option>
             ))}
           </select>
@@ -232,15 +223,25 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
         {selectedGroup && (
           <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 text-xs sm:text-sm space-y-2">
             {reqEligible === true && (
-              <p className="font-bold text-[var(--good)]">Eligible group — verify exact GPA &amp; subjects below</p>
+              <p className="font-bold text-[var(--good)]">
+                {isBn
+                  ? 'যোগ্য বিভাগ — নিচে বিস্তারিত GPA ও বিষয়ভিত্তিক শর্ত যাচাই করুন'
+                  : 'Eligible group — verify exact GPA & subjects below'}
+              </p>
             )}
             {reqEligible === false && (
-              <p className="font-bold text-[var(--danger)]">May not be eligible for all programs in this unit</p>
+              <p className="font-bold text-[var(--danger)]">
+                {isBn
+                  ? 'এই ইউনিটের সব প্রোগ্রামের জন্য প্রযোজ্য নাও হতে পারে'
+                  : 'May not be eligible for all programs in this unit'}
+              </p>
             )}
 
             {needsOfficial || !reqText ? (
               <p className="text-[var(--muted)] leading-relaxed">
-                Detailed eligibility for this group is not verified in full here.{' '}
+                {isBn
+                  ? 'এই বিভাগের পূর্ণাঙ্গ যোগ্যতা এখানে যাচাইকৃত নয়। '
+                  : 'Detailed eligibility for this group is not verified in full here. '}
                 {officialHref && (
                   <a
                     href={officialHref}
@@ -248,7 +249,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
                     rel="noopener noreferrer"
                     className="font-bold text-[var(--pri)] hover:underline"
                   >
-                    Check the official admission circular →
+                    {isBn ? 'অফিশিয়াল ভর্তি বিজ্ঞপ্তি দেখুন →' : 'Check the official admission circular →'}
                   </a>
                 )}
               </p>
@@ -267,7 +268,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
                     rel="noopener noreferrer"
                     className="text-[var(--pri)] hover:underline font-semibold"
                   >
-                    Source ↗
+                    {isBn ? 'মূল সূত্র ↗' : 'Source ↗'}
                   </a>
                 </>
               )}
@@ -281,7 +282,9 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/40 p-3.5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text)]">
-              Participating Medical Colleges ({(exam.medicalColleges?.public.length || medicalColleges.public.length) + (exam.medicalColleges?.private.length || medicalColleges.private.length)})
+              {isBn
+                ? `অংশগ্রহণকারী মেডিকেল কলেজ (${(exam.medicalColleges?.public.length || medicalColleges.public.length) + (exam.medicalColleges?.private.length || medicalColleges.private.length)})`
+                : `Participating Medical Colleges (${(exam.medicalColleges?.public.length || medicalColleges.public.length) + (exam.medicalColleges?.private.length || medicalColleges.private.length)})`}
             </h4>
             <div className="flex items-center gap-1.5">
               <button
@@ -293,7 +296,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
                     : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)]'
                 }`}
               >
-                Public ({(exam.medicalColleges || medicalColleges).public.length})
+                {t.publicType} ({(exam.medicalColleges || medicalColleges).public.length})
               </button>
               <button
                 type="button"
@@ -304,7 +307,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
                     : 'bg-[var(--surface)] text-[var(--muted)] border border-[var(--border)]'
                 }`}
               >
-                Private ({(exam.medicalColleges || medicalColleges).private.length})
+                {t.privateType} ({(exam.medicalColleges || medicalColleges).private.length})
               </button>
             </div>
           </div>
@@ -313,7 +316,8 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
             type="search"
             value={medSearch}
             onChange={(e) => setMedSearch(e.target.value)}
-            placeholder="Filter medical colleges by name or district…"
+            aria-label={isBn ? 'মেডিকেল কলেজ খুঁজুন' : 'Filter medical colleges'}
+            placeholder={isBn ? 'নাম বা জেলা দিয়ে মেডিকেল কলেজ খুঁজুন…' : 'Filter medical colleges by name or district…'}
             className="w-full h-9 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-xs text-[var(--text)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--pri)]"
           />
 
@@ -321,7 +325,7 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
             {medPool.map((college) => (
               <li
                 key={college}
-                className="rounded-lg bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1.5 text-[var(--text)]"
+                className="min-w-0 break-words rounded-lg bg-[var(--surface)] border border-[var(--border)] px-2.5 py-1.5 text-[var(--text)]"
               >
                 {college}
               </li>

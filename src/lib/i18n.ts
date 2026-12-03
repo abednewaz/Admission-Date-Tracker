@@ -96,6 +96,7 @@ export interface Translations {
   copyright: string;
   copyLink: string;
   linkCopied: string;
+  copiedShort: string;
   close: string;
 }
 
@@ -196,6 +197,7 @@ const EN: Translations = {
   copyright: '© 2026 Admission Tracker. Built by Abed Newaz.',
   copyLink: 'Copy share link',
   linkCopied: 'Share link copied',
+  copiedShort: 'Copied',
   close: 'Close',
 };
 
@@ -296,6 +298,7 @@ const BN: Translations = {
   copyright: '© ২০২৬ Admission Tracker। নির্মাতা: Abed Newaz।',
   copyLink: 'শেয়ার লিংক কপি করুন',
   linkCopied: 'শেয়ার লিংক কপি হয়েছে',
+  copiedShort: 'কপি হয়েছে',
   close: 'বন্ধ করুন',
 };
 

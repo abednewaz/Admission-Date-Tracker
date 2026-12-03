@@ -73,8 +73,13 @@ export interface SystemStatus {
     sourceUrl: string;
     appealStatus?: string;
     lastVerified?: string;
+    lastChecked?: string;
+    lastStatusChange?: string;
+    verificationStatus?: string;
   };
 }
+
+export type DataSyncStatus = 'live' | 'cached' | 'bundled-fallback';
 
 export interface LiveAdmissionPayload {
   exams: ExamRecord[];

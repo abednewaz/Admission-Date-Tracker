@@ -25,7 +25,10 @@ interface SWNotificationEvent extends SWExtendableEvent {
 }
 
 interface SWClient {
+  url?: string;
   focus?: () => Promise<SWClient>;
+  navigate?: (url: string) => Promise<SWClient | null>;
+  postMessage?: (message: unknown) => void;
 }
 
 interface SWScope {
@@ -55,6 +58,18 @@ const PRECACHE_URLS = (self.__WB_MANIFEST || []).map((entry) =>
   typeof entry === 'string' ? entry : entry.url
 );
 
+function resolveSafeTargetUrl(rawUrl: unknown): URL {
+  try {
+    const parsed = new URL(typeof rawUrl === 'string' && rawUrl.trim() ? rawUrl.trim() : '/', self.location.origin);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed;
+    }
+  } catch {
+    // Fallback to home on malformed notification URL
+  }
+  return new URL('/', self.location.origin);
+}
+
 sw.addEventListener('install', (event) => {
   event.waitUntil(
     caches
@@ -78,7 +93,7 @@ sw.addEventListener('activate', (event) => {
           includeUncontrolled: true,
         });
         for (const client of clientList) {
-          (client as unknown as { postMessage?: (msg: unknown) => void }).postMessage?.({
+          client.postMessage?.({
             type: 'ADT_SW_UPDATED',
             version: CACHE_NAME,
           });
@@ -152,14 +167,44 @@ sw.addEventListener('push', (event) => {
 
 sw.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data as { url?: string } | undefined)?.url || '/';
+  const target = resolveSafeTargetUrl((event.notification.data as { url?: string } | undefined)?.url);
+  const sameOrigin = target.origin === self.location.origin;
+
   event.waitUntil(
-    sw.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-      for (const client of clientList) {
-        if (client.focus) return client.focus();
+    (async () => {
+      if (sameOrigin) {
+        const clientList = await sw.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        const sameOriginClient = clientList.find((c) => {
+          if (!c.url) return true;
+          try {
+            return new URL(c.url).origin === self.location.origin;
+          } catch {
+            return false;
+          }
+        });
+        if (sameOriginClient) {
+          let activeClient: SWClient | null = sameOriginClient;
+          if (sameOriginClient.url !== target.href && typeof sameOriginClient.navigate === 'function') {
+            try {
+              activeClient = (await sameOriginClient.navigate(target.href)) || sameOriginClient;
+            } catch {
+              activeClient = sameOriginClient;
+            }
+          }
+          activeClient?.postMessage?.({
+            type: 'ADT_NAVIGATE',
+            url: target.pathname + target.search + target.hash,
+          });
+          if (activeClient?.focus) {
+            return activeClient.focus();
+          }
+        }
       }
-      if (sw.clients.openWindow) return sw.clients.openWindow(targetUrl);
+
+      if (sw.clients.openWindow) {
+        return sw.clients.openWindow(target.href);
+      }
       return undefined;
-    })
+    })()
   );
 });

@@ -3,9 +3,8 @@ name: Daily Admission Reminders
 on:
   workflow_dispatch:
   schedule:
-    # Bangladesh local time: every day at 9:00 AM.
-    - cron: "0 9 * * *"
-      timezone: "Asia/Dhaka"
+    # UTC schedule: 03:00 UTC = 09:00 AM Asia/Dhaka (UTC+6).
+    - cron: "0 3 * * *"
 
 permissions:
   contents: read
@@ -19,12 +18,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependency
+        run: python -m pip install requests
+
       - name: Send personalized daily reminders
         run: |
           python - <<'PY'
           import json
           import os
-          import re
           import requests
 
           with open("public/data/snapshot.json", encoding="utf-8") as f:
@@ -65,4 +71,7 @@ jobs:
           print("Daily reminder response:", push_response.status_code)
           print(push_response.text)
           push_response.raise_for_status()
+          payload = push_response.json()
+          if payload.get("ok") is False:
+              raise SystemExit(f"Daily reminder API reported failure: {payload}")
           PY

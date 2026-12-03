@@ -130,20 +130,28 @@ export interface CountdownStatus {
 
 export function getCountdownStatus(
   examDate: string | null | undefined,
-  todayStr: string = todayBD()
+  todayStr: string = todayBD(),
+  language: 'en' | 'bn' = 'en'
 ): CountdownStatus {
+  const isBn = language === 'bn';
   if (!examDate || examDate === 'Not published yet' || examDate === 'Better check Yourself') {
-    return { s: 'unk', l: 'Not published yet', d: null };
+    return { s: 'unk', l: isBn ? 'এখনো প্রকাশিত হয়নি' : 'Not published yet', d: null };
   }
   const days = daysBetween(todayStr, examDate);
-  if (days === null) return { s: 'unk', l: 'Not published yet', d: null };
+  if (days === null) {
+    return { s: 'unk', l: isBn ? 'এখনো প্রকাশিত হয়নি' : 'Not published yet', d: null };
+  }
   const range = String(examDate).match(/^\d{4}-\d{2}-\d{2}\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
   const endDays = range ? daysBetween(todayStr, range[1]) : days;
-  if (endDays !== null && endDays < 0) return { s: 'fin', l: 'Exam finished', d: endDays };
-  if (days < 0 && endDays !== null && endDays >= 0) return { s: 'tod', l: 'Exam in progress', d: 0 };
-  if (days === 0) return { s: 'tod', l: 'Today', d: 0 };
-  if (days === 1) return { s: 'tom', l: 'Tomorrow', d: 1 };
-  return { s: 'up', l: `${days} days left`, d: days };
+  if (endDays !== null && endDays < 0) {
+    return { s: 'fin', l: isBn ? 'পরীক্ষা শেষ হয়েছে' : 'Exam finished', d: endDays };
+  }
+  if (days < 0 && endDays !== null && endDays >= 0) {
+    return { s: 'tod', l: isBn ? 'পরীক্ষা চলছে' : 'Exam in progress', d: 0 };
+  }
+  if (days === 0) return { s: 'tod', l: isBn ? 'আজ' : 'Today', d: 0 };
+  if (days === 1) return { s: 'tom', l: isBn ? 'আগামীকাল' : 'Tomorrow', d: 1 };
+  return { s: 'up', l: isBn ? `${days} দিন বাকি` : `${days} days left`, d: days };
 }
 
 export interface ApplicationStatus {
@@ -152,28 +160,61 @@ export interface ApplicationStatus {
   tone: 'closed' | 'ongoing' | 'unknown';
 }
 
+function isKnownDateValue(value: string | null | undefined): boolean {
+  return Boolean(
+    value &&
+      value !== 'Not published yet' &&
+      value !== 'Better check Yourself' &&
+      parseDateUTC(value) !== null
+  );
+}
+
 export function getApplicationStatus(
   e: Partial<ExamRecord> | null | undefined,
-  todayStr: string = todayBD()
+  todayStr: string = todayBD(),
+  language: 'en' | 'bn' = 'en'
 ): ApplicationStatus {
+  const isBn = language === 'bn';
   const dl = e?.applicationDeadline;
-  if (dl && dl !== 'Not published yet' && dl !== 'Better check Yourself') {
-    const days = daysBetween(todayStr, dl);
-    if (days !== null && days < 0) {
-      return { closed: true, label: 'Application closed', tone: 'closed' };
+  const open = e?.applicationOpenDate;
+
+  if (isKnownDateValue(dl)) {
+    const range = String(dl).match(/^\d{4}-\d{2}-\d{2}\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
+    const endDays = range ? daysBetween(todayStr, range[1]) : daysBetween(todayStr, dl);
+    if (endDays !== null) {
+      if (endDays < 0) {
+        return { closed: true, label: isBn ? 'আবেদন শেষ' : 'Application closed', tone: 'closed' };
+      }
+      if (isKnownDateValue(open)) {
+        const openDays = daysBetween(todayStr, open);
+        if (openDays !== null && openDays > 0) {
+          return {
+            closed: false,
+            label: isBn ? 'আবেদন শীঘ্রই শুরু' : 'Application opens soon',
+            tone: 'unknown',
+          };
+        }
+      }
+      return { closed: false, label: isBn ? 'আবেদন চলছে' : 'Application ongoing', tone: 'ongoing' };
     }
-    return { closed: false, label: 'Application ongoing', tone: 'ongoing' };
   }
-  if (
-    e &&
-    ((e.applicationOpenDate && e.applicationOpenDate !== 'Not published yet') ||
-      (e.examDate && e.examDate !== 'Not published yet') ||
-      e.requirementsStatus === 'verified' ||
-      Boolean(e.requirements))
-  ) {
-    return { closed: false, label: 'Application ongoing', tone: 'ongoing' };
+
+  if (isKnownDateValue(open)) {
+    const openDays = daysBetween(todayStr, open);
+    if (openDays !== null && openDays > 0) {
+      return {
+        closed: false,
+        label: isBn ? 'আবেদন শীঘ্রই শুরু' : 'Application opens soon',
+        tone: 'unknown',
+      };
+    }
   }
-  return { closed: false, label: 'Not published yet', tone: 'unknown' };
+
+  return {
+    closed: false,
+    label: isBn ? 'আবেদনের শেষ তারিখ যাচাইকৃত নয়' : 'Deadline not verified',
+    tone: 'unknown',
+  };
 }
 
 export function examMoment(e: Partial<ExamRecord> | null | undefined): Date | null {

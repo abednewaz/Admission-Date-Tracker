@@ -143,32 +143,44 @@ export interface PcmVerdict {
   text: string;
 }
 
-export function getPcmVerdict(estimate: { likely: number; worst: number }): PcmVerdict {
+export function getPcmVerdict(
+  estimate: { likely: number; worst: number },
+  language: 'en' | 'bn' = 'en'
+): PcmVerdict {
+  const isBn = language === 'bn';
   if (estimate.worst <= PCM_CAP) {
     return {
       tone: 'good',
-      label: 'Safe zone',
-      text: 'Even in the worst-case model you are inside the top 10,000.',
+      label: isBn ? 'নিরাপদ অবস্থান' : 'Safe zone',
+      text: isBn
+        ? 'সর্বনিম্ন সম্ভাব্য হিসাবেও আপনি শীর্ষ ১০,০০০ তালিকার ভেতরে রয়েছেন।'
+        : 'Even in the worst-case model you are inside the top 10,000.',
     };
   }
   if (estimate.likely <= PCM_CAP) {
     return {
       tone: 'warn',
-      label: 'Likely in, but borderline',
-      text: 'The likely estimate is inside the top 10,000, but the worst case is not.',
+      label: isBn ? 'সম্ভাবনা আছে, তবে ঝুঁকিপূর্ণ' : 'Likely in, but borderline',
+      text: isBn
+        ? 'সম্ভাব্য হিসাব শীর্ষ ১০,০০০-এর ভেতরে, তবে খারাপ ক্ষেত্রে তালিকা থেকে বাদ পড়তে পারেন।'
+        : 'The likely estimate is inside the top 10,000, but the worst case is not.',
     };
   }
   if (estimate.likely <= PCM_CAP * 1.1) {
     return {
       tone: 'warn',
-      label: 'At risk',
-      text: 'You are slightly outside the top 10,000 in the likely estimate. Check the official list.',
+      label: isBn ? 'ঝুঁকিপূর্ণ অবস্থান' : 'At risk',
+      text: isBn
+        ? 'সম্ভাব্য হিসাবে আপনি শীর্ষ ১০,০০০-এর সামান্য বাইরে রয়েছেন। অফিশিয়াল তালিকা যাচাই করুন।'
+        : 'You are slightly outside the top 10,000 in the likely estimate. Check the official list.',
     };
   }
   return {
     tone: 'bad',
-    label: 'Unlikely for the top 10,000',
-    text: 'This mark is probably outside the 10,000 shortlist if the cap applies in full.',
+    label: isBn ? 'শীর্ষ ১০,০০০-এ থাকার সম্ভাবনা কম' : 'Unlikely for the top 10,000',
+    text: isBn
+      ? '১০,০০০ শর্টলিস্টের সীমা পূর্ণভাবে কার্যকর হলে এই নম্বরে শর্টলিস্ট হওয়ার সম্ভাবনা কম।'
+      : 'This mark is probably outside the 10,000 shortlist if the cap applies in full.',
   };
 }
 

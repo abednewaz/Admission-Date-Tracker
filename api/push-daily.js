@@ -1,4 +1,6 @@
+import { timingSafeEqual } from 'node:crypto';
 import webpush from 'web-push';
+import { isSafeHttpsUrl, parseJsonBody } from './_rateLimit.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_KEY =
@@ -45,9 +47,17 @@ async function verifyGitHubOidcToken(token) {
   }
 }
 
+function safeSecretMatch(provided, expected) {
+  if (!expected) return false;
+  const a = Buffer.from(String(provided || ''), 'utf8');
+  const b = Buffer.from('Bearer ' + String(expected), 'utf8');
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
 async function isAuthorized(req) {
-  const authorization = req.headers.authorization || '';
-  if (BROADCAST_SECRET && authorization === 'Bearer ' + BROADCAST_SECRET) return true;
+  const authorization = String(req.headers.authorization || '');
+  if (safeSecretMatch(authorization, BROADCAST_SECRET)) return true;
 
   const prefix = 'Bearer ';
   if (!authorization.startsWith(prefix)) return false;
@@ -126,8 +136,14 @@ export default async function handler(req, res) {
     return json(res, 500, { error: 'Push environment variables are missing' });
   }
 
+  let body;
   try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    body = parseJsonBody(req);
+  } catch {
+    return json(res, 400, { error: 'Invalid JSON request body' });
+  }
+
+  try {
     const exams = Array.isArray(body?.exams) ? body.exams : [];
     const systemStatus = body?.systemStatus || {};
     if (!exams.length) return json(res, 400, { error: 'Exam data is required' });
@@ -158,7 +174,7 @@ export default async function handler(req, res) {
         keys: stored.keys
       };
 
-      if (!pushSubscription.endpoint || !pushSubscription.keys?.p256dh || !pushSubscription.keys?.auth) {
+      if (!isSafeHttpsUrl(pushSubscription.endpoint) || !pushSubscription.keys?.p256dh || !pushSubscription.keys?.auth) {
         skipped++;
         continue;
       }

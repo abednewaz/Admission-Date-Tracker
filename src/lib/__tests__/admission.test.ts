@@ -122,6 +122,35 @@ describe('admission date and filtering utilities', () => {
     expect(getApplicationStatus(SAMPLE_EXAMS[0], '2026-12-02').tone).toBe('ongoing');
     expect(getApplicationStatus(SAMPLE_EXAMS[1], '2026-12-02').tone).toBe('closed');
     expect(getApplicationStatus(SAMPLE_EXAMS[2], '2026-12-02').tone).toBe('unknown');
+
+    // Never claim Application ongoing when deadline is unverified, even if examDate/requirements exist
+    const missingDeadlineWithSignals: ExamRecord = {
+      ...SAMPLE_EXAMS[0],
+      applicationOpenDate: '2026-10-01',
+      applicationDeadline: 'Not published yet',
+      requirementsStatus: 'verified',
+      requirements: 'GPA 8.00 required',
+    };
+    const missingStatus = getApplicationStatus(missingDeadlineWithSignals, '2026-12-02');
+    expect(missingStatus.tone).toBe('unknown');
+    expect(missingStatus.label).toBe('Deadline not verified');
+
+    // Future application open date must not show Application ongoing prematurely
+    const preOpenExam: ExamRecord = {
+      ...SAMPLE_EXAMS[0],
+      applicationOpenDate: '2026-12-10',
+      applicationDeadline: '2026-12-25',
+    };
+    expect(getApplicationStatus(preOpenExam, '2026-12-02').tone).toBe('unknown');
+    expect(getApplicationStatus(preOpenExam, '2026-12-02').label).toBe('Application opens soon');
+
+    // Range deadlines remain ongoing through the end date
+    const rangeDeadlineExam: ExamRecord = {
+      ...SAMPLE_EXAMS[0],
+      applicationDeadline: '2026-12-01 to 2026-12-15',
+    };
+    expect(getApplicationStatus(rangeDeadlineExam, '2026-12-14').tone).toBe('ongoing');
+    expect(getApplicationStatus(rangeDeadlineExam, '2026-12-16').tone).toBe('closed');
   });
 
   it('formats live countdown in DDd HHh MMm SSs when exam time is known', () => {
@@ -201,5 +230,53 @@ describe('PCM ranking estimator', () => {
     expect(getPcmVerdict({ likely: 500, worst: 900 }).tone).toBe('good');
     expect(getPcmVerdict({ likely: PCM_CAP - 100, worst: PCM_CAP + 500 }).tone).toBe('warn');
     expect(getPcmVerdict({ likely: PCM_CAP + 4000, worst: PCM_CAP + 6000 }).tone).toBe('bad');
+  });
+});
+
+describe('API rate limiting, SSRF validation, and exam reminder scheduling', () => {
+  it('blocks insecure protocols and private/metadata hosts in isSafeHttpsUrl', async () => {
+    const { isSafeHttpsUrl } = await import('../../../api/_rateLimit.js');
+    expect(isSafeHttpsUrl('https://fcm.googleapis.com/fcm/send/abc123')).toBe(true);
+    expect(isSafeHttpsUrl('https://chrome.browserless.io/function', ['browserless.io'])).toBe(true);
+    expect(isSafeHttpsUrl('https://evil.example.com/hook', ['browserless.io'])).toBe(false);
+    expect(isSafeHttpsUrl('http://fcm.googleapis.com/fcm/send/abc')).toBe(false);
+    expect(isSafeHttpsUrl('https://127.0.0.1/admin')).toBe(false);
+    expect(isSafeHttpsUrl('https://169.254.169.254/latest/meta-data')).toBe(false);
+    expect(isSafeHttpsUrl('https://10.0.0.5/internal')).toBe(false);
+    expect(isSafeHttpsUrl('https://localhost:3000/api')).toBe(false);
+  });
+
+  it('enforces sliding-window request limits and emits rate-limit headers', async () => {
+    const { applyRateLimit } = await import('../../../api/_rateLimit.js');
+    const makeRes = () => {
+      const headers: Record<string, string> = {};
+      return {
+        headers,
+        setHeader(k: string, v: string) {
+          headers[k] = v;
+        },
+      };
+    };
+    const fakeReq = { headers: { 'x-forwarded-for': '203.0.113.42' } };
+    const scope = `vitest-rl-${Date.now()}`;
+
+    const r1 = await applyRateLimit(fakeReq, makeRes(), { scope, limit: 2, windowMs: 60000 });
+    const r2 = await applyRateLimit(fakeReq, makeRes(), { scope, limit: 2, windowMs: 60000 });
+    const blockedRes = makeRes();
+    const r3 = await applyRateLimit(fakeReq, blockedRes, { scope, limit: 2, windowMs: 60000 });
+
+    expect(r1.allowed).toBe(true);
+    expect(r2.allowed).toBe(true);
+    expect(r3.allowed).toBe(false);
+    expect(blockedRes.headers['X-RateLimit-Limit']).toBe('2');
+    expect(blockedRes.headers['X-RateLimit-Remaining']).toBe('0');
+    expect(Number(blockedRes.headers['Retry-After'])).toBeGreaterThanOrEqual(1);
+  });
+
+  it('parses examTime ranges like 10:00 AM–12:00 PM in Asia/Dhaka UTC-6 offset', async () => {
+    const { examDateTime } = await import('../../../api/push-exam-reminders.js');
+    const parsed = examDateTime({ examDate: '2026-12-20', examTime: '10:00 AM–12:00 PM' });
+    // 10:00 AM BDT = 04:00 AM UTC
+    expect(parsed?.toISOString()).toBe('2026-12-20T04:00:00.000Z');
   });
 });
