@@ -20,13 +20,14 @@
       "previousRequirements": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program.",
       "requirements": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-11-15T11:25:44+06:00",
+      "requirementsLastChecked": "2026-12-03T20:26:48+06:00",
       "requirementsSource": "https://study.aiub.edu/admission",
       "requirementsStatus": "check_official",
       "requirementsByGroup": {
         "science": {
           "eligible": false,
-          "text": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
+          "text": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
+          "previousText": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
         },
         "business": {
           "eligible": true,
@@ -35,7 +36,8 @@
         },
         "humanities": {
           "eligible": true,
-          "text": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
+          "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+          "previousText": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
         },
         "madrasa": {
           "eligible": null,
@@ -47,7 +49,8 @@
         },
         "oLevelALevel": {
           "eligible": null,
-          "text": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
+          "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+          "previousText": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
         },
         "others": {
           "eligible": null,
@@ -125,13 +128,14 @@
       "previousRequirements": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program.",
       "requirements": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-11-15T11:25:44+06:00",
+      "requirementsLastChecked": "2026-12-03T20:26:48+06:00",
       "requirementsSource": "https://study.aiub.edu/admission",
       "requirementsStatus": "check_official",
       "requirementsByGroup": {
         "science": {
           "eligible": false,
-          "text": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
+          "text": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
+          "previousText": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
         },
         "business": {
           "eligible": true,
@@ -140,7 +144,8 @@
         },
         "humanities": {
           "eligible": true,
-          "text": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
+          "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+          "previousText": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
         },
         "madrasa": {
           "eligible": null,
@@ -152,7 +157,8 @@
         },
         "oLevelALevel": {
           "eligible": null,
-          "text": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
+          "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+          "previousText": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program."
         },
         "others": {
           "eligible": null,
@@ -231,9 +237,9 @@
       "notes": "Auto-detected admission-test date from official source: https://admissions.ulab.edu.bd/",
       "cycle": "Spring 2027 / HSC Batch 2026",
       "requirements": "ULAB: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00; O-Level five subjects GPA 2.50 and A-Level two subjects GPA 2.00; IB/American High School Diploma accepted. Science background is required for science, technology and engineering programs. Admission test required unless eligible for the SAT waiver.",
-      "requirementsChanged": false,
-      "requirementsLastChecked": "2026-11-15T11:25:45+06:00",
-      "requirementsSource": "https://admissions.ulab.edu.bd/graduate-programs/admissions-requirements",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-03T20:26:51+06:00",
+      "requirementsSource": "https://admissions.ulab.edu.bd/",
       "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
@@ -258,7 +264,8 @@
         },
         "oLevelALevel": {
           "eligible": null,
-          "text": "ULAB: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00; O-Level five subjects GPA 2.50 and A-Level two subjects GPA 2.00; IB/American High School Diploma accepted. Science background is required for science, technology and engineering programs. Admission test required unless eligible for the SAT waiver."
+          "text": "Applicants with an undergraduate degree from any other discipline can apply for the MA in English 2-Year Program. To be eligible for EMBA a candidate must have at least two years’ work experience after completing Graduation in an executive position. Students taking remedial courses in Mathematics & English based on admission test results are to pay Taka 5000 for each course. Admission will be revoked at any time if any certificate or educational information submitted during the admission process is found to be false or incomplete. Transfer of credits from comparable educational institutions may be considered after admission",
+          "previousText": "ULAB: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00; O-Level five subjects GPA 2.50 and A-Level two subjects GPA 2.00; IB/American High School Diploma accepted. Science background is required for science, technology and engineering programs. Admission test required unless eligible for the SAT waiver."
         },
         "others": {
           "eligible": null,
@@ -283,15 +290,16 @@
       "previousExamDate": null,
       "notes": "Official page lists undergraduate admission test 4 Dec 2026 at 9:00 AM.",
       "cycle": "Spring 2027 / HSC Batch 2026",
-      "requirements": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs.",
-      "requirementsChanged": false,
-      "requirementsLastChecked": "2026-11-15T11:25:49+06:00",
+      "requirements": "Students completing undergraduate programs from UIU having a minimum CGPA of 2.00 will be eligible to get admission to any graduate programs without appearing at the Admission Test. 6. Different departments may have some additional requirements",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-03T20:26:56+06:00",
       "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
       "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
           "eligible": false,
-          "text": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+          "text": "Specifically, they must achieve a minimum GPA of 3.50 (out of 5) in the Science group in both examinations. 2. In HSC/Equivalent examination : Candidates must achieve a minimum GPA of 3.50 in Chemistry and Biology and 3.00 in Physics and Mathematics",
+          "previousText": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
         },
         "business": {
           "eligible": true,
@@ -318,7 +326,8 @@
           "eligible": null,
           "text": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
         }
-      }
+      },
+      "previousRequirements": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
     },
     {
       "id": "e8",
@@ -748,14 +757,14 @@
       "admissionType": "Public / Centralized",
       "applicationOpenDate": "2026-08-31",
       "applicationDeadline": null,
-      "examDate": "2027-01-22",
+      "examDate": "2027-01-02",
       "examTime": "Not published yet",
       "examLocation": "BUP Campus, Mirpur Cantonment, Dhaka",
       "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-      "status": "Officially updated",
+      "status": "Automatically updated from official source",
       "dateChanged": true,
-      "previousExamDate": "2027-01-08",
-      "notes": "BUP 2026-27 written admission tests: FST/FET/FMS on 22 Jan 2027 at 10:30 AM. Applications run 1 Dec 2026 to 5 Jan 2027.",
+      "previousExamDate": "2027-01-22",
+      "notes": "Auto-detected admission-test date from official source: https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "check_official",
       "requirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
@@ -1839,14 +1848,14 @@
       "admissionType": "Private",
       "applicationOpenDate": null,
       "applicationDeadline": "2026-12-11",
-      "examDate": "Not published yet",
+      "examDate": "2026-12-11",
       "examTime": "Not published yet",
       "examLocation": "Not published yet",
       "officialUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
-      "status": "Admission test date not published — application deadline 11 December 2026",
-      "dateChanged": false,
-      "previousExamDate": null,
-      "notes": "The official GUB undergraduate application portal lists application end dates through 11 December 2026. Its Admission Test Date column is blank; 11 December is an application deadline, not an exam date.",
+      "status": "Automatically updated from official source",
+      "dateChanged": true,
+      "previousExamDate": "Not published yet",
+      "notes": "Auto-detected admission-test date from official source: https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
       "cycle": "Spring 2027 / HSC Batch 2026",
       "requirements": "Green University: minimum GPA 2.50 in both SSC and HSC/equivalent, or if either examination GPA is 2.00 or above, combined GPA must be at least 6.00. O-Level/A-Level applicants have separate grade requirements. CSE, EEE and Textile Engineering require Physics, Chemistry and Mathematics at HSC/A-Level or equivalent.",
       "requirementsChanged": false,
@@ -1920,10 +1929,10 @@
       "previousExamDate": null,
       "notes": "CUET officially announced 23 Jan 2027 as the probable 2026-27 Level-1 undergraduate admission-test date. Recheck the official admission notice for the final schedule.",
       "cycle": "2026-27 / HSC Batch 2026",
-      "previousRequirements": "The current admission information could not be reliably verified from the available source. Please check CUET's official undergraduate admission page for the current eligibility criteria and schedule.",
-      "requirements": "At present, no admission test is scheduled for these programs. All official announcements regarding admission notices, eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions. The examination center will be decided according to the grade points and marks obtained by the candidate in the four subjects, namely Mathematics, Science, Chemistry and English in Higher Secondary or equivalent examination and the candidates preference. The university and the department for admission will be determined according to the merit rank obtained in the admission test by the candidate and his/her preference",
+      "previousRequirements": "At present, no admission test is scheduled for these programs. All official announcements regarding admission notices, eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions. The examination center will be decided according to the grade points and marks obtained by the candidate in the four subjects, namely Mathematics, Science, Chemistry and English in Higher Secondary or equivalent examination and the candidates preference. The university and the department for admission will be determined according to the merit rank obtained in the admission test by the candidate and his/her preference",
+      "requirements": "Admission for foreign students is conducted directly through the International Affairs Office of CUET. All required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs. Admission is based on previous academic performance in Mathematics, Physics, Chemistry, and English, along with overall academic merit. Selected applicants will receive an official offer letter along with instructions regarding visa processing, enrollment, and accommodation",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-11-16T11:44:41+06:00",
+      "requirementsLastChecked": "2026-12-03T20:27:53+06:00",
       "requirementsSource": "https://cuet.ac.bd/admission",
       "requirementsStatus": "check_official"
     },
@@ -2554,10 +2563,13 @@
       "previousExamDate": "2027-01-14",
       "cycle": "2026-27",
       "requirementsStatus": "check_official",
-      "requirementsSource": "https://admission.ruet.ac.bd/",
-      "requirements": "Check the official RUET admission circular for 2026-27 eligibility and group-specific requirements.",
+      "requirementsSource": "https://admission.ruet.ac.bd/notice.html",
+      "requirements": "17-February-2026 Notice for Bandarban & Tribal Students 17-February-2026 Notice of obtained departments for KA & KHA group. 17-February-2026 Notice for Admission Test Result 24-January-2026 Selected Candidates for KA Group 24-January-2026 Selected Candidates for KHA Group 24-January-2026 Selected Candidates for Tribal 24-January-2026 Selected Candidates for Bandarban 24-January-2026 Notice of Eligible Candidates List for RUET Admission Test 03-January-2026 Eligible Candidates List (Group-KA) for RUET Admission Test 03-January-2026 Eligible Candidates List (Group-KHA) for RUET Admission Test 03-January-2026 Application notice for RUET Admission Test (Session: 2025-2026) 25-November-2025",
       "requirementsByGroup": {},
-      "notes": "RUET revised the 2026-27 undergraduate admission test date from 14 Jan 2027 to 28 Jan 2027. The test will be held at RUET and BUET centres. Verify the official admission portal for the latest application and admit-card instructions."
+      "notes": "RUET revised the 2026-27 undergraduate admission test date from 14 Jan 2027 to 28 Jan 2027. The test will be held at RUET and BUET centres. Verify the official admission portal for the latest application and admit-card instructions.",
+      "previousRequirements": "Check the official RUET admission circular for 2026-27 eligibility and group-specific requirements.",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-03T20:28:15+06:00"
     },
     {
       "id": "sust-2026-27-a1",
@@ -2963,6 +2975,28 @@
     }
   ],
   "notices": [
+    {
+      "university": "BUP",
+      "title": "BUP admission test date updated to 2 January 2027",
+      "date": "2026-12-03",
+      "url": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+      "source": "Official admission source",
+      "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+      "notify": true,
+      "generatedBy": "admission-date-check",
+      "summary": "The official admission source changed the scheduled admission-test date from 2027-01-22 to 2027-01-02. Admission Tracker updated the exam record automatically."
+    },
+    {
+      "university": "GUB",
+      "title": "GUB admission test date updated to 11 December 2026",
+      "date": "2026-12-03",
+      "url": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
+      "source": "Official admission source",
+      "sourceUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
+      "notify": true,
+      "generatedBy": "admission-date-check",
+      "summary": "The official admission source changed the scheduled admission-test date from Not published yet to 2026-12-11. Admission Tracker updated the exam record automatically."
+    },
     {
       "university": "Medical Admission",
       "title": "2026–27 MBBS/BDS central admission test set for 18 December",
