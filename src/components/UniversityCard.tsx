@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { Bookmark, BookmarkCheck, ChevronDown, Check, Share2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
@@ -56,7 +56,7 @@ export function UniversityCard({
   const live = getLiveCountdown(exam, nowMs);
   const app = getApplicationStatus(exam);
 
-  const handleShare = async (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleShare = async (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     const shareUrl = new URL(window.location.href);
     shareUrl.pathname = '/';
