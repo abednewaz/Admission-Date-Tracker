@@ -140,7 +140,8 @@ export function Navbar() {
           data-tour="controls"
           className="flex items-center gap-1 sm:gap-2 whitespace-nowrap shrink-0"
         >
-          {/* Notification Bell Button — visible on all devices */}
+          {/* Notification Bell Button — shown only until notifications are enabled */}
+          {!notifGranted && (
           <button
             type="button"
             disabled={push.busy}
@@ -160,6 +161,9 @@ export function Navbar() {
                 className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--pri)]"
               />
             )}
+
+          )}
+
           </button>
 
           <button
@@ -311,6 +315,7 @@ export function Navbar() {
           })}
 
           <div className="pt-2 mt-2 border-t border-[var(--border)] space-y-1">
+            {!notifGranted && (
             <button
               type="button"
               disabled={push.busy}
@@ -328,6 +333,9 @@ export function Navbar() {
                 )}
                 <span>{notifGranted ? t.notifEnabled : t.enableNotif}</span>
               </span>
+
+            )}
+
             </button>
 
             {!pwa.isInstalled && (
