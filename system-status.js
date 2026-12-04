@@ -11,7 +11,7 @@ window.ADMISSION_SYSTEM_STATUS = {
     "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
     "appealStatus": "Appellate Division stay issued on 23 November 2026",
     "lastVerified": "2026-11-24T08:16:00+06:00",
-    "lastChecked": "2026-12-03T20:31:40+06:00",
+    "lastChecked": "2026-12-04T14:42:08+06:00",
     "lastStatusChange": "2026-11-24T08:16:00+06:00",
     "verificationStatus": "verified"
   }

@@ -1,27 +1,5 @@
 window.ADMISSION_NOTICES = [
   {
-    "university": "BUP",
-    "title": "BUP admission test date updated to 2 January 2027",
-    "date": "2026-12-03",
-    "url": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-    "source": "Official admission source",
-    "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-    "notify": true,
-    "generatedBy": "admission-date-check",
-    "summary": "The official admission source changed the scheduled admission-test date from 2027-01-22 to 2027-01-02. Admission Tracker updated the exam record automatically."
-  },
-  {
-    "university": "GUB",
-    "title": "GUB admission test date updated to 11 December 2026",
-    "date": "2026-12-03",
-    "url": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
-    "source": "Official admission source",
-    "sourceUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
-    "notify": true,
-    "generatedBy": "admission-date-check",
-    "summary": "The official admission source changed the scheduled admission-test date from Not published yet to 2026-12-11. Admission Tracker updated the exam record automatically."
-  },
-  {
     "university": "Medical Admission",
     "title": "2026–27 MBBS/BDS central admission test set for 18 December",
     "date": "2026-11-25",
