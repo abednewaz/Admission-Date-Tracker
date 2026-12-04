@@ -53,7 +53,7 @@ declare global {
 
 const sw = self as unknown as SWScope;
 
-const CACHE_NAME = 'adt-sw-v3';
+const CACHE_NAME = 'adt-sw-v4';
 const PRECACHE_URLS = (self.__WB_MANIFEST || []).map((entry) =>
   typeof entry === 'string' ? entry : entry.url
 );
@@ -117,18 +117,37 @@ sw.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for live API data, the admission snapshot, and HTML navigation
-  if (url.pathname.startsWith('/api/') || url.pathname === '/data/snapshot.json' || event.request.mode === 'navigate') {
+  // Network-first for live API data, snapshot, manifest updates, and HTML navigation
+  if (
+    url.pathname.startsWith('/api/') ||
+    url.pathname === '/data/snapshot.json' ||
+    url.pathname === '/manifest.webmanifest' ||
+    url.pathname === '/manifest.json' ||
+    event.request.mode === 'navigate'
+  ) {
     event.respondWith(
-      fetch(event.request).catch(async () => {
-        const cached = await caches.match(event.request);
-        if (cached) return cached;
-        if (event.request.mode === 'navigate') {
-          const root = await caches.match('/index.html');
-          if (root) return root;
-        }
-        return Response.error();
-      })
+      fetch(event.request)
+        .then((res) => {
+          if (
+            res &&
+            res.status === 200 &&
+            res.type === 'basic' &&
+            (url.pathname === '/manifest.webmanifest' || url.pathname === '/manifest.json')
+          ) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return res;
+        })
+        .catch(async () => {
+          const cached = await caches.match(event.request);
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') {
+            const root = await caches.match('/index.html');
+            if (root) return root;
+          }
+          return Response.error();
+        })
     );
     return;
   }

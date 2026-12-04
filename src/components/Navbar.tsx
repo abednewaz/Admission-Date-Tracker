@@ -1,24 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Bell,
   BellRing,
-  Check,
   Download,
   HelpCircle,
   Menu,
   Moon,
-  Palette,
   Sun,
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import type { AppRoute, ColorTheme } from '../types';
-
-const THEME_SWATCHES: { id: ColorTheme; swatches: [string, string] }[] = [
-  { id: 'ocean', swatches: ['oklch(0.68 0.20 248)', 'oklch(0.76 0.15 204)'] },
-  { id: 'sunset', swatches: ['oklch(0.68 0.22 26)', 'oklch(0.78 0.17 66)'] },
-  { id: 'emerald', swatches: ['oklch(0.70 0.17 160)', 'oklch(0.74 0.14 196)'] },
-];
+import type { AppRoute } from '../types';
 
 export function Navbar() {
   const {
@@ -26,8 +18,6 @@ export function Navbar() {
     navigate,
     appearance,
     toggleAppearance,
-    colorTheme,
-    setColorTheme,
     language,
     toggleLanguage,
     marked,
@@ -37,35 +27,19 @@ export function Navbar() {
     t,
   } = useApp();
 
-  const [paletteOpen, setPaletteOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const popoverRef = useRef<HTMLDivElement>(null);
-  const paletteButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onOutside = (e: MouseEvent) => {
-      if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) {
-        setPaletteOpen(false);
-      }
-    };
     const onEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (paletteOpen) {
-          setPaletteOpen(false);
-          paletteButtonRef.current?.focus();
-        }
-        if (mobileMenuOpen) {
-          setMobileMenuOpen(false);
-        }
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
       }
     };
-    document.addEventListener('mousedown', onOutside);
     document.addEventListener('keydown', onEsc);
     return () => {
-      document.removeEventListener('mousedown', onOutside);
       document.removeEventListener('keydown', onEsc);
     };
-  }, [paletteOpen, mobileMenuOpen]);
+  }, [mobileMenuOpen]);
 
   const navItems: { path: AppRoute; label: string; count?: number; lgOnly?: boolean }[] = [
     { path: '/', label: t.navExams },
@@ -141,7 +115,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right: Notifications, Tutorial, Language, Light/Dark, Colour Theme Picker & Mobile Menu */}
+        {/* Right: Notifications, Tutorial, Language, Light/Dark & Mobile Menu */}
         <div
           data-tour="controls"
           className="flex items-center gap-1 min-[380px]:gap-1.5 lg:gap-2 whitespace-nowrap shrink-0"
@@ -196,89 +170,6 @@ export function Navbar() {
           >
             {appearance === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-
-          <div className="relative" ref={popoverRef}>
-            <button
-              ref={paletteButtonRef}
-              type="button"
-              onClick={() => setPaletteOpen((v) => !v)}
-              aria-label={t.themeLabel}
-              aria-haspopup="menu"
-              aria-expanded={paletteOpen}
-              title={t.themeLabel}
-              className="h-8 w-8 min-[380px]:h-9 min-[380px]:w-9 lg:w-auto lg:px-3 flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
-            >
-              <Palette className="h-4 w-4 text-[var(--pri)]" />
-              <span className="hidden lg:inline text-xs font-semibold">{t.themes[colorTheme]}</span>
-            </button>
-
-            {paletteOpen && (
-              <div
-                role="menu"
-                aria-label={t.themeLabel}
-                onKeyDown={(e) => {
-                  const items = Array.from(
-                    e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]')
-                  );
-                  const idx = items.indexOf(document.activeElement as HTMLButtonElement);
-                  if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    items[(idx + 1) % items.length]?.focus();
-                  } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    items[(idx - 1 + items.length) % items.length]?.focus();
-                  } else if (e.key === 'Home') {
-                    e.preventDefault();
-                    items[0]?.focus();
-                  } else if (e.key === 'End') {
-                    e.preventDefault();
-                    items[items.length - 1]?.focus();
-                  }
-                }}
-                className="animate-modal absolute right-0 mt-2 w-48 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-xl z-50"
-              >
-                <div className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-                  {t.themeLabel}
-                </div>
-                {THEME_SWATCHES.map((item) => {
-                  const selected = colorTheme === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="menuitemradio"
-                      aria-checked={selected}
-                      onClick={() => {
-                        setColorTheme(item.id);
-                        setPaletteOpen(false);
-                        paletteButtonRef.current?.focus();
-                      }}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
-                        selected
-                          ? 'bg-[var(--pri-soft)] text-[var(--pri)]'
-                          : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
-                      }`}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="flex -space-x-1">
-                          <span
-                            className="h-3.5 w-3.5 rounded-full border border-black/15"
-                            style={{ background: item.swatches[0] }}
-                          />
-                          <span
-                            className="h-3.5 w-3.5 rounded-full border border-black/15"
-                            style={{ background: item.swatches[1] }}
-                          />
-                        </span>
-                        <span>{t.themes[item.id]}</span>
-                      </span>
-                      {selected && <Check className="h-4 w-4 shrink-0" />}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
 
           {/* Mobile Responsive Website Menu Button */}
           <button

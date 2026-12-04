@@ -58,7 +58,7 @@ async function startServer() {
   app.all('/api/push-subscribe', (req, res) => pushSubscribeHandler(req, res));
   app.all('/api/reviews', (req, res) => reviewsHandler(req, res));
 
-  // SEO headers for sitemap & robots
+  // SEO & PWA manifest/service-worker revalidation headers
   app.use((req, res, next) => {
     if (req.path === '/sitemap.xml') {
       res.setHeader('Content-Type', 'application/xml; charset=utf-8');
@@ -66,6 +66,12 @@ async function startServer() {
     } else if (req.path === '/robots.txt') {
       res.setHeader('Content-Type', 'text/plain; charset=utf-8');
       res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (req.path === '/manifest.webmanifest' || req.path === '/manifest.json') {
+      res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    } else if (req.path === '/sw.js') {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     }
     next();
   });

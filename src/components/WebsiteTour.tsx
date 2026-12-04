@@ -26,12 +26,12 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: 'controls',
     selectors: ['[data-tour="controls"]'],
-    titleEn: '2. Alerts, Language & Themes',
-    titleBn: '২. নোটিফিকেশন, ভাষা ও থিম',
+    titleEn: '2. Alerts, Language & Appearance',
+    titleBn: '২. নোটিফিকেশন, ভাষা ও মোড',
     bodyEn:
-      'Tap the bell to turn on exam alerts, switch between English and বাংলা, toggle Dark or Light mode, pick Ocean/Sunset/Emerald themes, or reopen this tutorial anytime.',
+      'Tap the bell to turn on exam alerts, switch between English and বাংলা, toggle Dark or Light mode, or reopen this tutorial anytime.',
     bodyBn:
-      'পরীক্ষার অ্যালার্ট চালু করতে ঘণ্টি আইকনে চাপুন, ইংরেজি/বাংলা ও ডার্ক/লাইট পরিবর্তন করুন, রঙের থিম বেছে নিন অথবা যেকোনো সময় এই টিউটোরিয়াল দেখুন।',
+      'পরীক্ষার অ্যালার্ট চালু করতে ঘণ্টি আইকনে চাপুন, ইংরেজি/বাংলা ও ডার্ক/লাইট মোড পরিবর্তন করুন অথবা যেকোনো সময় এই টিউটোরিয়াল দেখুন।',
   },
   {
     id: 'hero-timer',

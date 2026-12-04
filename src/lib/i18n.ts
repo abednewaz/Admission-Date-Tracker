@@ -7,12 +7,6 @@ export interface Translations {
   navCalendar: string;
   navNotices: string;
   navTools: string;
-  themeLabel: string;
-  themes: {
-    ocean: string;
-    sunset: string;
-    emerald: string;
-  };
   darkMode: string;
   lightMode: string;
   nextExamTitle: string;
@@ -107,12 +101,6 @@ const EN: Translations = {
   navCalendar: 'My Calendar',
   navNotices: 'Notices',
   navTools: 'Tools',
-  themeLabel: 'Colour theme',
-  themes: {
-    ocean: 'Ocean',
-    sunset: 'Sunset',
-    emerald: 'Emerald',
-  },
   darkMode: 'Dark',
   lightMode: 'Light',
   nextExamTitle: 'Next Upcoming Exam',
@@ -208,12 +196,6 @@ const BN: Translations = {
   navCalendar: 'ক্যালেন্ডার',
   navNotices: 'নোটিশ',
   navTools: 'টুলস',
-  themeLabel: 'রঙের থিম',
-  themes: {
-    ocean: 'ওশান',
-    sunset: 'সানসেট',
-    emerald: 'এমেরাল্ড',
-  },
   darkMode: 'ডার্ক',
   lightMode: 'লাইট',
   nextExamTitle: 'নিকটতম আসন্ন পরীক্ষা',

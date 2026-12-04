@@ -6,7 +6,6 @@ import { getTranslations, type Translations } from '../lib/i18n';
 import { checkLocalExamNotifications, syncPushPreferences } from '../lib/push';
 import {
   getSavedAppearance,
-  getSavedColorTheme,
   getSavedLanguage,
   getSavedMarked,
   hasPreviousVersionUsage,
@@ -19,7 +18,6 @@ import type {
   AdmissionTypeFilter,
   AppearanceMode,
   AppRoute,
-  ColorTheme,
   DataSyncStatus,
   ExamRecord,
   ExamSectionFilter,
@@ -134,8 +132,6 @@ interface AppContextValue {
   appearance: AppearanceMode;
   setAppearance: (mode: AppearanceMode) => void;
   toggleAppearance: () => void;
-  colorTheme: ColorTheme;
-  setColorTheme: (theme: ColorTheme) => void;
   language: Language;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
@@ -188,7 +184,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [isRefreshingData, setIsRefreshingData] = useState<boolean>(true);
 
   const [appearance, setAppearanceState] = useState<AppearanceMode>(() => getSavedAppearance());
-  const [colorTheme, setColorThemeState] = useState<ColorTheme>(() => getSavedColorTheme());
   const [language, setLanguageState] = useState<Language>(() => getSavedLanguage());
   const [marked, setMarked] = useState<string[]>(() => getSavedMarked());
   const pwa = usePWAInstall();
@@ -229,12 +224,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('dark', appearance === 'dark');
-    root.setAttribute('data-theme', colorTheme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
       meta.setAttribute('content', appearance === 'dark' ? '#0d1220' : '#f7f8fc');
     }
-  }, [appearance, colorTheme]);
+  }, [appearance]);
 
   useEffect(() => {
     document.documentElement.lang = language === 'bn' ? 'bn' : 'en';
@@ -542,11 +536,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const setColorTheme = useCallback((theme: ColorTheme) => {
-    setColorThemeState(theme);
-    writeStorage(STORAGE_KEYS.colorTheme, theme);
-  }, []);
-
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
     writeStorage(STORAGE_KEYS.language, lang);
@@ -622,8 +611,6 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     appearance,
     setAppearance,
     toggleAppearance,
-    colorTheme,
-    setColorTheme,
     language,
     setLanguage,
     toggleLanguage,

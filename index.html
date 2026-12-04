@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="ocean" class="dark">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -12,6 +12,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="application-name" content="Admission Tracker" />
     <meta name="apple-mobile-web-app-title" content="Admission Tracker" />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://www.admissiontracker.site/" />
@@ -54,7 +55,7 @@
       rel="stylesheet"
     />
 
-    <!-- Pre-paint theme & colour theme initializer to eliminate flashing -->
+    <!-- Pre-paint dark/light mode initializer to eliminate flashing -->
     <script>
       (function () {
         try {
@@ -62,12 +63,6 @@
           var isLight = mode === 'light';
           var root = document.documentElement;
           root.classList.toggle('dark', !isLight);
-          var theme = localStorage.getItem('adt_color_theme_v1');
-          if (theme === 'ocean' || theme === 'sunset' || theme === 'emerald') {
-            root.setAttribute('data-theme', theme);
-          } else {
-            root.setAttribute('data-theme', 'ocean');
-          }
           var metaTheme = document.querySelector('meta[name="theme-color"]');
           if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f7f8fc' : '#0d1220');
         } catch (e) {}

@@ -26,7 +26,7 @@ export default defineConfig({
       manifest: {
         id: '/',
         name: 'Admission Tracker',
-        short_name: 'Admission',
+        short_name: 'Admission Tracker',
         description:
           'Track Bangladesh undergraduate admission dates, exam schedules, deadlines, requirements and notices.',
         start_url: '/',

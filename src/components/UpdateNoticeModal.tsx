@@ -136,8 +136,8 @@ export function UpdateNoticeModal() {
               <ul className="space-y-2 text-xs sm:text-sm text-[var(--muted)]">
                 {[
                   isBn
-                    ? 'নতুন লোগো, Ocean / Sunset / Emerald থিম এবং ডার্ক ও লাইট মোড।'
-                    : 'Brand-new logo, Ocean / Sunset / Emerald colour themes, and Dark & Light modes.',
+                    ? 'নতুন লোগো এবং ডার্ক ও লাইট মোড।'
+                    : 'Brand-new logo with Dark & Light modes.',
                   isBn
                     ? 'শুধুমাত্র আপনার মার্ক করা বিশ্ববিদ্যালয়ের জন্য ব্যক্তিগত লাইভ কাউন্টডাউন টাইমার।'
                     : 'Personal live countdown timer active strictly for universities you bookmark.',

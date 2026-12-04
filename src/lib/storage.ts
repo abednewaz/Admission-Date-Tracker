@@ -1,8 +1,7 @@
-import type { AppearanceMode, ColorTheme, Language } from '../types';
+import type { AppearanceMode, Language } from '../types';
 
 export const STORAGE_KEYS = {
   themeMode: 'adt_theme_v1',
-  colorTheme: 'adt_color_theme_v1',
   markedUniversities: 'adt_marked_universities_v1',
   manualSeen: 'adt_manual_seen_v1',
   websiteTourSeen: 'adt_website_tour_seen_v2',
@@ -56,14 +55,6 @@ export function writeStorage(key: string, value: string): void {
 
 export function getSavedAppearance(): AppearanceMode {
   return readStorage(STORAGE_KEYS.themeMode) === 'light' ? 'light' : 'dark';
-}
-
-export function getSavedColorTheme(): ColorTheme {
-  const val = readStorage(STORAGE_KEYS.colorTheme);
-  if (val === 'ocean' || val === 'sunset' || val === 'emerald') {
-    return val;
-  }
-  return 'ocean';
 }
 
 export function getSavedLanguage(): Language {

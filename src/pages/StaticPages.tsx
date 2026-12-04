@@ -142,8 +142,8 @@ export function StaticPages() {
               </h2>
               <p className="text-sm text-[var(--muted)]">
                 {isBn
-                  ? 'আপনার সংরক্ষিত বিশ্ববিদ্যালয়, রঙের থিম, ডার্ক/লাইট মোড, ভাষা, টিউটোরিয়াল অবস্থা এবং সর্বশেষ সফল সিঙ্ক ক্যাশ আপনার ডিভাইসের localStorage ও PWA সার্ভিস ওয়ার্কার ক্যাশে সংরক্ষিত থাকে। ব্রাউজার ডাটা পরিষ্কার করে এগুলো যেকোনো সময় মুছে ফেলা যায়।'
-                  : 'Marked universities, colour themes, Dark/Light mode, language preference, tour/update flags, and your last synced offline snapshot are stored in browser localStorage and the PWA cache so the site remains fast offline. Clearing site data removes all local entries immediately.'}
+                  ? 'আপনার সংরক্ষিত বিশ্ববিদ্যালয়, ডার্ক/লাইট মোড, ভাষা, টিউটোরিয়াল অবস্থা এবং সর্বশেষ সফল সিঙ্ক ক্যাশ আপনার ডিভাইসের localStorage ও PWA সার্ভিস ওয়ার্কার ক্যাশে সংরক্ষিত থাকে। ব্রাউজার ডাটা পরিষ্কার করে এগুলো যেকোনো সময় মুছে ফেলা যায়।'
+                  : 'Marked universities, Dark/Light mode, language preference, tour/update flags, and your last synced offline snapshot are stored in browser localStorage and the PWA cache so the site remains fast offline. Clearing site data removes all local entries immediately.'}
               </p>
             </section>
           </>
