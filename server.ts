@@ -57,6 +57,9 @@ async function startServer() {
   app.all('/api/push-exam-reminders', (req, res) => pushExamRemindersHandler(req, res));
   app.all('/api/push-subscribe', (req, res) => pushSubscribeHandler(req, res));
   app.all('/api/reviews', (req, res) => reviewsHandler(req, res));
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API endpoint not found' });
+  });
 
   // SEO & PWA manifest/service-worker revalidation headers
   app.use((req, res, next) => {
@@ -76,23 +79,26 @@ async function startServer() {
     next();
   });
 
+  const spaPaths = new Set([
+    '/',
+    '/index.html',
+    '/calendar',
+    '/notices',
+    '/tools',
+    '/about',
+    '/contact',
+    '/disclaimer',
+    '/privacy',
+  ]);
+  const normalizeSpaPath = (pathname: string) =>
+    pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false },
       appType: 'spa',
     });
-    const spaPaths = new Set([
-      '/',
-      '/index.html',
-      '/calendar',
-      '/notices',
-      '/tools',
-      '/about',
-      '/contact',
-      '/disclaimer',
-      '/privacy',
-    ]);
 
     const viteClientShim = `
 const sheetsMap = new Map();
@@ -187,7 +193,7 @@ export class ErrorOverlay {}
           })
           .end(viteClientShim);
       }
-      if (req.method === 'GET' && spaPaths.has(req.path)) {
+      if (req.method === 'GET' && spaPaths.has(normalizeSpaPath(req.path))) {
         try {
           const rawHtml = await fs.readFile(path.join(__dirname, 'index.html'), 'utf8');
           const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
@@ -218,10 +224,13 @@ export class ErrorOverlay {}
       })
     );
 
-    // SPA fallback for client routes
+    // SPA fallback for valid client routes only; invalid paths & missing /api routes fall through to 404
     app.use(async (req, res, next) => {
       if (req.method !== 'GET' || req.path.startsWith('/api/')) {
         return next();
+      }
+      if (!spaPaths.has(normalizeSpaPath(req.path))) {
+        return res.status(404).type('text/plain').send('Not Found');
       }
       try {
         const html = await fs.readFile(path.join(distDir, 'index.html'), 'utf8');
