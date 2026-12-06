@@ -56,8 +56,6 @@ jobs:
           INPUT_URL: ${{ inputs.url }}
           INPUT_APP_ONLY: ${{ inputs.app_only }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
-          EVENT_NAME: ${{ github.event_name }}
-          RUN_ID: ${{ github.run_id }}
         run: |
           python - <<'PY'
           import json, os, time
@@ -79,20 +77,14 @@ jobs:
           if not id_token:
               raise SystemExit("GitHub Actions OIDC token was not returned")
 
-          is_smoke_test = os.environ.get("EVENT_NAME") == "push"
           payload = {
               "type": "admin",
-              "title": "Redis lock smoke test" if is_smoke_test else os.environ["INPUT_TITLE"],
-              "body": "No notification is delivered; this checks the production Redis lock only." if is_smoke_test else os.environ["INPUT_BODY"],
-              "url": "/",
-              "appOnly": False if is_smoke_test else os.environ.get("INPUT_APP_ONLY", "false").lower() == "true",
-              "dryRun": False if is_smoke_test else os.environ.get("INPUT_DRY_RUN", "true").lower() == "true",
+              "title": os.environ["INPUT_TITLE"],
+              "body": os.environ["INPUT_BODY"],
+              "url": os.environ.get("INPUT_URL") or "/",
+              "appOnly": os.environ.get("INPUT_APP_ONLY", "false").lower() == "true",
+              "dryRun": os.environ.get("INPUT_DRY_RUN", "true").lower() == "true",
           }
-          if is_smoke_test:
-              # A reserved .invalid endpoint guarantees zero push recipients.
-              # The API still claims and confirms the distributed Redis lock.
-              payload["testEndpoint"] = "https://redis-lock-probe.invalid/no-subscriber"
-              payload["idempotencyKey"] = "redis-lock-smoke-" + os.environ["RUN_ID"]
           resp = None
           for attempt in range(2):
               resp = requests.post(
