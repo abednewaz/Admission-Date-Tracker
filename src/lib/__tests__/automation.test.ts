@@ -112,7 +112,7 @@ describe('automation push & data reliability suites', () => {
       }
       if (target.includes('/rest/v1/push_subscriptions') && method === 'PATCH') {
         patchCalls.push({ url: target, body: JSON.parse(String(init?.body || '{}')) });
-        return new Response(null, { status: 204 });
+        return new Response(JSON.stringify([{ id: 'row-active' }]), { status: 200 });
       }
       if (target.includes('/rest/v1/push_subscriptions') && method === 'DELETE') {
         deleteCalls.push(target);
@@ -225,7 +225,7 @@ describe('automation push & data reliability suites', () => {
       if (method === 'GET') return new Response(JSON.stringify(rows), { status: 200 });
       if (method === 'PATCH') {
         patchedSubscription = JSON.parse(String(init?.body || '{}')).subscription;
-        return new Response(null, { status: 204 });
+        return new Response(JSON.stringify([{ id: 'sub-1' }]), { status: 200 });
       }
       return new Response(null, { status: 204 });
     }) as typeof fetch;
@@ -510,6 +510,7 @@ describe('automation push & data reliability suites', () => {
         if (failSupabase) return new Response('DB timeout', { status: 503 });
         return new Response(JSON.stringify(rows), { status: 200 });
       }
+      if (method === 'PATCH') return new Response(JSON.stringify([{ id: 'up-1' }]), { status: 200 });
       return new Response(null, { status: 204 });
     }) as typeof fetch;
     sendNotificationMock.mockResolvedValue({});
