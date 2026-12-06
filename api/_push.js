@@ -190,8 +190,26 @@ export async function deleteSubscriptionById(env, rowId) {
   return response.ok;
 }
 
+export function advanceUpdatedAt(prevUpdatedAt) {
+  const prevMs =
+    typeof prevUpdatedAt === 'string' && prevUpdatedAt
+      ? Date.parse(prevUpdatedAt)
+      : Number.NaN;
+  const nextMs = Number.isFinite(prevMs)
+    ? Math.max(Date.now(), prevMs + 1)
+    : Date.now();
+  return new Date(nextMs).toISOString();
+}
+
 export async function patchSubscriptionState(env, rowId, updatedSubscription) {
   const base = env.supabaseUrl.replace(/\/$/, '');
+  const subscriptionPayload =
+    updatedSubscription && typeof updatedSubscription === 'object'
+      ? {
+          ...updatedSubscription,
+          updatedAt: advanceUpdatedAt(updatedSubscription.updatedAt),
+        }
+      : updatedSubscription;
   const response = await fetchWithRetry(
     `${base}/rest/v1/push_subscriptions?id=eq.${encodeURIComponent(rowId)}`,
     {
@@ -202,14 +220,14 @@ export async function patchSubscriptionState(env, rowId, updatedSubscription) {
         'Content-Type': 'application/json',
         Prefer: 'return=minimal',
       },
-      body: JSON.stringify({ subscription: updatedSubscription }),
+      body: JSON.stringify({ subscription: subscriptionPayload }),
     },
     { attempts: 2, timeoutMs: 6000 }
   );
   return response.ok;
 }
 
-export async function mergeSubscriptionState(env, rowId, fallbackStored, mutateFn, { maxAttempts = 3 } = {}) {
+export async function mergeSubscriptionState(env, rowId, fallbackStored, mutateFn, { maxAttempts = 4 } = {}) {
   const base = env.supabaseUrl.replace(/\/$/, '');
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     let latest = null;
@@ -228,23 +246,33 @@ export async function mergeSubscriptionState(env, rowId, fallbackStored, mutateF
         return { ok: false, deleted: false, conflict: false };
       }
       const rows = await getRes.json().catch(() => null);
-      if (Array.isArray(rows)) {
-        if (rows.length === 0) {
-          return { ok: true, deleted: true, conflict: false };
-        }
-        const matched = rows.find((r) => String(r?.id) === String(rowId)) || rows[0];
-        latest = matched?.subscription && typeof matched.subscription === 'object' ? matched.subscription : null;
+      if (!Array.isArray(rows)) {
+        return { ok: false, deleted: false, conflict: false };
       }
+      if (rows.length === 0) {
+        return { ok: true, deleted: true, conflict: false };
+      }
+      const matched = rows.find((r) => String(r?.id) === String(rowId)) || rows[0];
+      latest = matched?.subscription && typeof matched.subscription === 'object' ? matched.subscription : null;
     } catch {
       return { ok: false, deleted: false, conflict: false };
     }
 
     const baseState = latest || fallbackStored || {};
-    const nextState = mutateFn(baseState, fallbackStored || {});
-    const prevUpdatedAt = typeof baseState.updatedAt === 'string' && baseState.updatedAt ? baseState.updatedAt : null;
+    const mutated = mutateFn(baseState, fallbackStored || {});
+    const mutatedObject = mutated && typeof mutated === 'object' ? mutated : {};
+    const nextUpdatedAt = advanceUpdatedAt(baseState.updatedAt);
+    const nextState = {
+      ...baseState,
+      ...mutatedObject,
+      updatedAt: nextUpdatedAt,
+    };
+    const dbUpdatedAtSource = latest ? latest.updatedAt : baseState.updatedAt;
+    const prevUpdatedAt =
+      typeof dbUpdatedAtSource === 'string' && dbUpdatedAtSource ? dbUpdatedAtSource : null;
     const filter = prevUpdatedAt
       ? `id=eq.${encodeURIComponent(rowId)}&subscription->>updatedAt=eq.${encodeURIComponent(prevUpdatedAt)}`
-      : `id=eq.${encodeURIComponent(rowId)}`;
+      : `id=eq.${encodeURIComponent(rowId)}&subscription->>updatedAt=is.null`;
 
     try {
       const patchRes = await fetchWithRetry(
@@ -265,17 +293,17 @@ export async function mergeSubscriptionState(env, rowId, fallbackStored, mutateF
         return { ok: false, deleted: false, conflict: false };
       }
       if (patchRes.status === 204) {
-        return { ok: true, deleted: false, conflict: false };
+        return { ok: true, deleted: false, conflict: false, subscription: nextState };
       }
       const updatedRows = await patchRes.json().catch(() => null);
       if (Array.isArray(updatedRows)) {
         if (updatedRows.length > 0) {
-          return { ok: true, deleted: false, conflict: false };
+          return { ok: true, deleted: false, conflict: false, subscription: nextState };
         }
         // Zero rows matched the optimistic updatedAt check; re-read fresh row and retry merge.
         continue;
       }
-      return { ok: true, deleted: false, conflict: false };
+      return { ok: false, deleted: false, conflict: false };
     } catch {
       return { ok: false, deleted: false, conflict: false };
     }

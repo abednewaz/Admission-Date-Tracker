@@ -9,6 +9,7 @@ export function authorizeAutomationRequest(
 ): Promise<{ ok: boolean; method: string | null }>;
 export function fetchWithRetry(url: string, options?: RequestInit, retryOptions?: Record<string, unknown>): Promise<Response>;
 export function loadAllSubscriptions(env?: Record<string, string>, options?: Record<string, unknown>): Promise<Array<{ id: string | number; endpoint?: string; subscription?: Record<string, unknown> }>>;
+export function advanceUpdatedAt(prevUpdatedAt?: string | null): string;
 export function deleteSubscriptionById(env: Record<string, string>, rowId: string | number): Promise<boolean>;
 export function patchSubscriptionState(env: Record<string, string>, rowId: string | number, updatedSubscription: Record<string, unknown>): Promise<boolean>;
 export function mergeSubscriptionState(
@@ -17,7 +18,7 @@ export function mergeSubscriptionState(
   fallbackStored: Record<string, unknown>,
   mutateFn: (latest: Record<string, unknown>, fallback: Record<string, unknown>) => Record<string, unknown>,
   options?: { maxAttempts?: number }
-): Promise<{ ok: boolean; deleted: boolean; conflict: boolean }>;
+): Promise<{ ok: boolean; deleted: boolean; conflict: boolean; subscription?: Record<string, unknown> }>;
 export function pruneStaleSentKeys(
   sentMap: Record<string, unknown> | null | undefined,
   nowMs?: number,

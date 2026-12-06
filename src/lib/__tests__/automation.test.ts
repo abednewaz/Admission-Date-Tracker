@@ -340,31 +340,42 @@ describe('automation push & data reliability suites', () => {
     expect((rAdmin.getBody() as { sent: number; skipped: number }).skipped).toBe(1);
   });
 
-  it('push-subscribe preserves sentExamNotifications, sentBroadcasts, and sentDailyDate across preference re-syncs', async () => {
+  it('push-subscribe preserves sentExamNotifications, sentBroadcasts, and sentDailyDate via CAS merge without merge-duplicates upsert', async () => {
     const { default: subscribeHandler } = await import('../../../api/push-subscribe.js');
-    let savedPayload: Array<{ endpoint: string; subscription: Record<string, unknown> }> = [];
+    const dbRow: { id: string; endpoint: string; subscription: Record<string, unknown> } = {
+      id: 'sub-existing-1',
+      endpoint: VALID_SUB.endpoint,
+      subscription: {
+        endpoint: VALID_SUB.endpoint,
+        keys: VALID_SUB.keys,
+        sentDailyDate: '2026-12-06',
+        sentExamNotifications: { 'brac-1-24h': '2026-12-05T10:00:00Z' },
+        sentBroadcasts: { 'broadcast:abc123': '2026-12-05T12:00:00Z' },
+        updatedAt: '2026-12-05T12:00:00.000Z',
+      },
+    };
+    let postCalls = 0;
+    let patchFilter = '';
 
-    globalThis.fetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+    globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const target = String(url);
       const method = init?.method || 'GET';
       if (method === 'GET') {
-        return new Response(
-          JSON.stringify([
-            {
-              subscription: {
-                endpoint: VALID_SUB.endpoint,
-                keys: VALID_SUB.keys,
-                sentDailyDate: '2026-12-06',
-                sentExamNotifications: { 'brac-1-24h': '2026-12-05T10:00:00Z' },
-                sentBroadcasts: { 'broadcast:abc123': '2026-12-05T12:00:00Z' },
-              },
-            },
-          ]),
-          { status: 200 }
-        );
+        return new Response(JSON.stringify([dbRow]), { status: 200 });
       }
       if (method === 'POST') {
-        savedPayload = JSON.parse(String(init?.body || '[]'));
+        postCalls++;
         return new Response('', { status: 201 });
+      }
+      if (method === 'PATCH') {
+        patchFilter = target;
+        const expectedUpdatedAt = new URL(target).searchParams.get('subscription->>updatedAt');
+        if (expectedUpdatedAt !== `eq.${String(dbRow.subscription.updatedAt)}`) {
+          return new Response(JSON.stringify([]), { status: 200 });
+        }
+        const payload = JSON.parse(String(init?.body || '{}')) as { subscription: Record<string, unknown> };
+        dbRow.subscription = payload.subscription;
+        return new Response(JSON.stringify([{ id: dbRow.id }]), { status: 200 });
       }
       return new Response('', { status: 404 });
     }) as typeof fetch;
@@ -386,15 +397,21 @@ describe('automation push & data reliability suites', () => {
     );
 
     expect(res.getStatus()).toBe(200);
-    expect(savedPayload.length).toBe(1);
-    expect(savedPayload[0].subscription.sentDailyDate).toBe('2026-12-06');
-    expect(savedPayload[0].subscription.sentExamNotifications).toEqual({
+    expect(postCalls).toBe(0);
+    expect(patchFilter).toContain('id=eq.sub-existing-1');
+    expect(dbRow.subscription.sentDailyDate).toBe('2026-12-06');
+    expect(dbRow.subscription.sentExamNotifications).toEqual({
       'brac-1-24h': '2026-12-05T10:00:00Z',
     });
-    expect(savedPayload[0].subscription.sentBroadcasts).toEqual({
+    expect(dbRow.subscription.sentBroadcasts).toEqual({
       'broadcast:abc123': '2026-12-05T12:00:00Z',
     });
-    expect(savedPayload[0].subscription.language).toBe('bn');
+    expect(dbRow.subscription.markedUniversities).toEqual(['BRAC University', 'BUET']);
+    expect(dbRow.subscription.language).toBe('bn');
+    expect(dbRow.subscription.isAppInstalled).toBe(true);
+    expect(Date.parse(String(dbRow.subscription.updatedAt))).toBeGreaterThan(
+      Date.parse('2026-12-05T12:00:00.000Z')
+    );
   });
 
   it('push-broadcast survives serverless cold start without Redis via Supabase sentBroadcasts and reports degraded batch lock', async () => {
@@ -798,11 +815,371 @@ describe('automation push & data reliability suites', () => {
     const body = res.getBody() as { ok: boolean; broadcastKey: string; persistenceFailed: number };
     expect(body.ok).toBe(true);
     expect(body.persistenceFailed).toBe(0);
-    // Concurrent preference updates MUST be preserved alongside new sentBroadcasts key
+    // Concurrent preference updates MUST be preserved alongside new sentBroadcasts key and monotonically newer updatedAt
     expect(dbState.markedUniversities).toEqual(['DU', 'BUET']);
     expect(dbState.language).toBe('bn');
-    expect(dbState.updatedAt).toBe('2026-12-06T01:00:05Z');
+    expect(Date.parse(String(dbState.updatedAt))).toBeGreaterThan(Date.parse('2026-12-06T01:00:05Z'));
     expect((dbState.sentBroadcasts as Record<string, string>)?.[body.broadcastKey]).toBeTruthy();
+  });
+
+  it('bidirectional race regression: broadcast-then-subscribe and subscribe-then-broadcast preserve all fields and advance updatedAt monotonically', async () => {
+    const dbRow: { id: string; endpoint: string; subscription: Record<string, unknown> } = {
+      id: 'bidir-1',
+      endpoint: VALID_SUB.endpoint,
+      subscription: {
+        endpoint: VALID_SUB.endpoint,
+        keys: VALID_SUB.keys,
+        markedUniversities: ['DU'],
+        language: 'en',
+        isAppInstalled: false,
+        updatedAt: '2026-12-06T00:00:00.000Z',
+      },
+    };
+
+    globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const target = String(url);
+      const method = init?.method || 'GET';
+      if (method === 'GET') {
+        return new Response(JSON.stringify([{ ...dbRow, subscription: { ...dbRow.subscription } }]), { status: 200 });
+      }
+      if (method === 'PATCH') {
+        const expectedUpdatedAt = new URL(target).searchParams.get('subscription->>updatedAt');
+        const curUpdatedAt = typeof dbRow.subscription.updatedAt === 'string' ? dbRow.subscription.updatedAt : null;
+        const okMatch = curUpdatedAt ? expectedUpdatedAt === `eq.${curUpdatedAt}` : expectedUpdatedAt === 'is.null';
+        if (!okMatch) {
+          return new Response(JSON.stringify([]), { status: 200 });
+        }
+        const payload = JSON.parse(String(init?.body || '{}')) as { subscription: Record<string, unknown> };
+        dbRow.subscription = payload.subscription;
+        return new Response(JSON.stringify([{ id: dbRow.id }]), { status: 200 });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+    sendNotificationMock.mockResolvedValue({});
+
+    const { default: broadcastHandler } = await import('../../../api/push-broadcast.js');
+    const { default: subscribeHandler } = await import('../../../api/push-subscribe.js');
+
+    // A) Broadcast first -> updatedAt becomes T1 > T0
+    const resB1 = makeMockRes();
+    await broadcastHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer super-secret-admin-token-123' },
+        body: {
+          university: 'KUET',
+          title: 'KUET 2026-27 Undergraduate Admission Schedule Notice',
+          date: '2026-12-06',
+          url: 'https://admission.kuet.ac.bd/',
+        },
+      },
+      resB1
+    );
+    expect(resB1.getStatus()).toBe(200);
+    const key1 = (resB1.getBody() as { broadcastKey: string }).broadcastKey;
+    const t1 = Date.parse(String(dbRow.subscription.updatedAt));
+    expect(t1).toBeGreaterThan(Date.parse('2026-12-06T00:00:00.000Z'));
+
+    // Subscribe second -> keeps broadcast key1 AND saves new prefs, updatedAt T2 > T1
+    const resS1 = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.10' },
+        body: {
+          endpoint: VALID_SUB.endpoint,
+          keys: VALID_SUB.keys,
+          markedUniversities: ['DU', 'KUET'],
+          language: 'bn',
+          isAppInstalled: true,
+        },
+      },
+      resS1
+    );
+    expect(resS1.getStatus()).toBe(200);
+    const t2 = Date.parse(String(dbRow.subscription.updatedAt));
+    expect(t2).toBeGreaterThan(t1);
+    expect((dbRow.subscription.sentBroadcasts as Record<string, string>)[key1]).toBeTruthy();
+    expect(dbRow.subscription.markedUniversities).toEqual(['DU', 'KUET']);
+    expect(dbRow.subscription.language).toBe('bn');
+
+    // B) Subscribe update first -> updatedAt becomes T3 > T2, then second broadcast -> updatedAt T4 > T3
+    const resS2 = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.10' },
+        body: {
+          endpoint: VALID_SUB.endpoint,
+          keys: VALID_SUB.keys,
+          markedUniversities: ['DU', 'KUET', 'RUET'],
+          language: 'en',
+          isAppInstalled: true,
+        },
+      },
+      resS2
+    );
+    expect(resS2.getStatus()).toBe(200);
+    const t3 = Date.parse(String(dbRow.subscription.updatedAt));
+    expect(t3).toBeGreaterThan(t2);
+
+    const resB2 = makeMockRes();
+    await broadcastHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer super-secret-admin-token-123' },
+        body: {
+          university: 'RUET',
+          title: 'RUET 2026-27 Undergraduate Admission Admit Card Notice',
+          date: '2026-12-07',
+          url: 'https://admission.ruet.ac.bd/',
+        },
+      },
+      resB2
+    );
+    expect(resB2.getStatus()).toBe(200);
+    const key2 = (resB2.getBody() as { broadcastKey: string }).broadcastKey;
+    const t4 = Date.parse(String(dbRow.subscription.updatedAt));
+    expect(t4).toBeGreaterThan(t3);
+    expect(dbRow.subscription.markedUniversities).toEqual(['DU', 'KUET', 'RUET']);
+    expect(dbRow.subscription.language).toBe('en');
+    expect((dbRow.subscription.sentBroadcasts as Record<string, string>)[key1]).toBeTruthy();
+    expect((dbRow.subscription.sentBroadcasts as Record<string, string>)[key2]).toBeTruthy();
+  });
+
+  it('reverse race regression: push-subscribe and push-broadcast starting from null updatedAt serialize via is.null CAS and retry without clobbering', async () => {
+    // Legacy row without initial updatedAt tests the subscription->>updatedAt=is.null CAS guard!
+    let dbState: Record<string, unknown> = {
+      endpoint: VALID_SUB.endpoint,
+      keys: VALID_SUB.keys,
+      markedUniversities: ['DU'],
+      language: 'en',
+      sentDailyDate: '2026-12-06',
+    };
+    let subscribePatchAttempt = 0;
+
+    const { default: broadcastHandler } = await import('../../../api/push-broadcast.js');
+    const { default: subscribeHandler } = await import('../../../api/push-subscribe.js');
+
+    let triggeredConcurrentBroadcast = false;
+    let broadcastRes: ReturnType<typeof makeMockRes> | null = null;
+
+    globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const target = String(url);
+      const method = init?.method || 'GET';
+      if (method === 'GET') {
+        return new Response(
+          JSON.stringify([{ id: 'race-row-1', endpoint: VALID_SUB.endpoint, subscription: { ...dbState } }]),
+          { status: 200 }
+        );
+      }
+      if (method === 'PATCH') {
+        const expectedUpdatedAt = new URL(target).searchParams.get('subscription->>updatedAt');
+        // On push-subscribe's very first PATCH attempt (with updatedAt=is.null), interleave broadcast completion before PATCH hits DB!
+        if (!triggeredConcurrentBroadcast && expectedUpdatedAt === 'is.null') {
+          triggeredConcurrentBroadcast = true;
+          broadcastRes = makeMockRes();
+          await broadcastHandler(
+            {
+              method: 'POST',
+              headers: { authorization: 'Bearer super-secret-admin-token-123' },
+              body: {
+                university: 'BUET',
+                title: 'BUET 2026-27 Undergraduate Admission Result Notice',
+                date: '2026-12-08',
+                url: 'https://ugadmission.buet.ac.bd/',
+              },
+            },
+            broadcastRes
+          );
+        }
+
+        const currentUpdatedAt = typeof dbState.updatedAt === 'string' && dbState.updatedAt ? dbState.updatedAt : null;
+        const matchesCas = currentUpdatedAt
+          ? expectedUpdatedAt === `eq.${currentUpdatedAt}`
+          : expectedUpdatedAt === 'is.null';
+        subscribePatchAttempt++;
+
+        if (!matchesCas) {
+          return new Response(JSON.stringify([]), { status: 200 });
+        }
+        const payload = JSON.parse(String(init?.body || '{}')) as { subscription: Record<string, unknown> };
+        dbState = payload.subscription;
+        return new Response(JSON.stringify([{ id: 'race-row-1' }]), { status: 200 });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+    sendNotificationMock.mockResolvedValue({});
+
+    const subRes = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.20' },
+        body: {
+          endpoint: VALID_SUB.endpoint,
+          keys: VALID_SUB.keys,
+          markedUniversities: ['DU', 'BUET', 'CKRUET'],
+          language: 'bn',
+          isAppInstalled: true,
+        },
+      },
+      subRes
+    );
+
+    expect(subRes.getStatus()).toBe(200);
+    expect(broadcastRes).not.toBeNull();
+    expect(broadcastRes!.getStatus()).toBe(200);
+    const broadcastKey = (broadcastRes!.getBody() as { broadcastKey: string }).broadcastKey;
+    // Broadcast won the first CAS (attempt 1: is.null), subscribe's first PATCH conflicted (attempt 2), retry succeeded (attempt 3)
+    expect(subscribePatchAttempt).toBe(3);
+    expect(dbState.markedUniversities).toEqual(['DU', 'BUET', 'CKRUET']);
+    expect(dbState.language).toBe('bn');
+    expect(dbState.sentDailyDate).toBe('2026-12-06');
+    expect((dbState.sentBroadcasts as Record<string, string>)?.[broadcastKey]).toBeTruthy();
+    expect(typeof dbState.updatedAt).toBe('string');
+  });
+
+  it('push-subscribe inserts new rows without merge-duplicates and recovers from 409 duplicate-endpoint race via CAS merge', async () => {
+    const { default: subscribeHandler } = await import('../../../api/push-subscribe.js');
+    let dbRow: { id: string; endpoint: string; subscription: Record<string, unknown> } | null = null;
+    let simulateDuplicatePostRace = true;
+    let seenPreferHeader = '';
+
+    globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const target = String(url);
+      const method = init?.method || 'GET';
+      if (method === 'GET') {
+        return new Response(
+          JSON.stringify(dbRow ? [{ ...dbRow, subscription: { ...dbRow.subscription } }] : []),
+          { status: 200 }
+        );
+      }
+      if (method === 'POST') {
+        const headers = (init?.headers || {}) as Record<string, string>;
+        seenPreferHeader = headers.Prefer || headers.prefer || '';
+        if (simulateDuplicatePostRace) {
+          simulateDuplicatePostRace = false;
+          // Another request created the row with server-side broadcast state right before our POST arrived
+          dbRow = {
+            id: 'raced-new-1',
+            endpoint: VALID_SUB.endpoint,
+            subscription: {
+              endpoint: VALID_SUB.endpoint,
+              keys: VALID_SUB.keys,
+              sentBroadcasts: { 'broadcast:raced1': '2026-12-06T03:00:00Z' },
+              updatedAt: '2026-12-06T03:00:00.000Z',
+            },
+          };
+          return new Response(
+            JSON.stringify({ code: '23505', message: 'duplicate key value violates unique constraint' }),
+            { status: 409 }
+          );
+        }
+        const rows = JSON.parse(String(init?.body || '[]')) as Array<{ endpoint: string; subscription: Record<string, unknown> }>;
+        dbRow = { id: 'brand-new-1', endpoint: rows[0].endpoint, subscription: rows[0].subscription };
+        return new Response('', { status: 201 });
+      }
+      if (method === 'PATCH' && dbRow) {
+        const expectedUpdatedAt = new URL(target).searchParams.get('subscription->>updatedAt');
+        if (expectedUpdatedAt !== `eq.${String(dbRow.subscription.updatedAt)}`) {
+          return new Response(JSON.stringify([]), { status: 200 });
+        }
+        const payload = JSON.parse(String(init?.body || '{}')) as { subscription: Record<string, unknown> };
+        dbRow.subscription = payload.subscription;
+        return new Response(JSON.stringify([{ id: dbRow.id }]), { status: 200 });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+
+    // 1) Concurrent duplicate-endpoint 409 recovery -> re-reads raced row and merges via CAS without losing sentBroadcasts
+    const resRace = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.30' },
+        body: {
+          endpoint: VALID_SUB.endpoint,
+          keys: VALID_SUB.keys,
+          markedUniversities: ['BUET'],
+          language: 'bn',
+        },
+      },
+      resRace
+    );
+    expect(resRace.getStatus()).toBe(200);
+    expect(seenPreferHeader).not.toContain('merge-duplicates');
+    expect((dbRow!.subscription.sentBroadcasts as Record<string, string>)['broadcast:raced1']).toBeTruthy();
+    expect(dbRow!.subscription.markedUniversities).toEqual(['BUET']);
+    expect(dbRow!.subscription.language).toBe('bn');
+
+    // 2) Clean brand-new insert -> POST without merge-duplicates succeeds with monotonic updatedAt
+    dbRow = null;
+    seenPreferHeader = '';
+    const resNew = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.31' },
+        body: {
+          endpoint: 'https://fcm.googleapis.com/fcm/send/brand-new-endpoint',
+          keys: VALID_SUB.keys,
+          markedUniversities: ['Dhaka University'],
+          language: 'en',
+        },
+      },
+      resNew
+    );
+    expect(resNew.getStatus()).toBe(200);
+    expect(seenPreferHeader).not.toContain('merge-duplicates');
+    expect(dbRow!.endpoint).toBe('https://fcm.googleapis.com/fcm/send/brand-new-endpoint');
+    expect(typeof dbRow!.subscription.updatedAt).toBe('string');
+  });
+
+  it('push-subscribe returns 502 on CAS conflict exhaustion or lookup failure instead of silently overwriting state', async () => {
+    const { default: subscribeHandler } = await import('../../../api/push-subscribe.js');
+    let counter = 0;
+
+    globalThis.fetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const method = init?.method || 'GET';
+      if (method === 'GET') {
+        counter++;
+        return new Response(
+          JSON.stringify([
+            {
+              id: 'conflict-forever',
+              endpoint: VALID_SUB.endpoint,
+              subscription: {
+                endpoint: VALID_SUB.endpoint,
+                keys: VALID_SUB.keys,
+                updatedAt: `2026-12-06T00:00:0${counter}.000Z`,
+              },
+            },
+          ]),
+          { status: 200 }
+        );
+      }
+      if (method === 'PATCH') {
+        // Always simulate someone else committing first
+        return new Response(JSON.stringify([]), { status: 200 });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+
+    const resConflict = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.40' },
+        body: {
+          endpoint: VALID_SUB.endpoint,
+          keys: VALID_SUB.keys,
+          markedUniversities: ['DU'],
+        },
+      },
+      resConflict
+    );
+    expect(resConflict.getStatus()).toBe(502);
   });
 
   it('dataService preserves snapshot timestamp instead of synthesizing fake current time on fallback', async () => {

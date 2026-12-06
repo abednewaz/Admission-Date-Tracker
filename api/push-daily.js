@@ -8,7 +8,7 @@ import {
   getPushEnv,
   hasRequiredPushEnv,
   loadAllSubscriptions,
-  patchSubscriptionState,
+  mergeSubscriptionState,
   redactEndpointHost,
   runWithConcurrency,
   sendWebPushWithRetry,
@@ -269,12 +269,18 @@ export default async function handler(req, res) {
       }
 
       if (!dryRun && rowDelivered > 0 && !rowFailed) {
-        const persisted = await patchSubscriptionState(env, row.id, {
-          ...stored,
+        const persistResult = await mergeSubscriptionState(env, row.id, stored, (latest) => ({
+          ...latest,
           sentDailyDate: todayStr,
-        });
-        if (!persisted) {
-          telemetry.recordError(`Could not persist sentDailyDate for ${row.id}`);
+        }));
+        if (!persistResult.ok) {
+          telemetry.failed++;
+          telemetry.persistenceFailed++;
+          telemetry.recordError(
+            persistResult.conflict
+              ? `Concurrent update conflict persisting sentDailyDate for ${row.id}`
+              : `Could not persist sentDailyDate for ${row.id}`
+          );
         }
       }
     });

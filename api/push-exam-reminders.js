@@ -8,7 +8,7 @@ import {
   getPushEnv,
   hasRequiredPushEnv,
   loadAllSubscriptions,
-  patchSubscriptionState,
+  mergeSubscriptionState,
   pruneStaleSentKeys,
   redactEndpointHost,
   runWithConcurrency,
@@ -153,6 +153,7 @@ export default async function handler(req, res) {
           ? stored.sentExamNotifications
           : {};
       const { pruned, next: sentMap } = pruneStaleSentKeys(rawSentMap, now);
+      const newlySentKeys = {};
       let changed = pruned;
       let expired = false;
 
@@ -198,7 +199,9 @@ export default async function handler(req, res) {
         });
 
         if (delivery.ok) {
-          sentMap[key] = new Date().toISOString();
+          const sentIso = new Date().toISOString();
+          sentMap[key] = sentIso;
+          newlySentKeys[key] = sentIso;
           changed = true;
           telemetry.notificationsDelivered++;
         } else if (delivery.expired) {
@@ -220,12 +223,29 @@ export default async function handler(req, res) {
       }
 
       if (!dryRun && changed && !expired) {
-        const persisted = await patchSubscriptionState(env, row.id, {
-          ...stored,
-          sentExamNotifications: sentMap,
+        const persistResult = await mergeSubscriptionState(env, row.id, stored, (latest) => {
+          const { next: latestExamMap } = pruneStaleSentKeys(
+            latest?.sentExamNotifications && typeof latest.sentExamNotifications === 'object'
+              ? latest.sentExamNotifications
+              : {},
+            now
+          );
+          return {
+            ...latest,
+            sentExamNotifications: {
+              ...latestExamMap,
+              ...newlySentKeys,
+            },
+          };
         });
-        if (!persisted) {
-          telemetry.recordError(`Could not persist exam notification state for ${row.id}`);
+        if (!persistResult.ok) {
+          telemetry.failed++;
+          telemetry.persistenceFailed++;
+          telemetry.recordError(
+            persistResult.conflict
+              ? `Concurrent update conflict persisting exam notification state for ${row.id}`
+              : `Could not persist exam notification state for ${row.id}`
+          );
         }
       }
     });
