@@ -73,7 +73,7 @@ window.ADMISSION_NOTICES = [
     "date": "",
     "url": "https://admission.bup.edu.bd/Admission/AdmssionCircular.aspx",
     "source": "Bangladesh University of Professionals (BUP) official source",
-    "summary": "Admission Advertisement (Session: 2026–2027) Admission Advertisement (Session: 2026–2027) Home FAQ Admission Advertisement (Session: 2026–2027) How To Apply MPhil/PhD Programs Home FAQ Admission Advertisement (Session: 2026–2027) How To Apply MPhil/PhD Programs",
+    "summary": "Official 2026–2027 undergraduate admission advertisement published on the BUP admission portal. Check the circular page for unit schedules, eligibility criteria, and online application steps.",
     "notify": false,
     "generatedBy": "official-notice-monitor",
     "important": false,

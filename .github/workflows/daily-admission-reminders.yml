@@ -2,9 +2,22 @@ name: Daily Admission Reminders
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run in dry-run mode without sending push notifications"
+        type: boolean
+        default: false
+      force:
+        description: "Bypass same-day deduplication guard"
+        type: boolean
+        default: false
   schedule:
     # UTC schedule: 03:00 UTC = 09:00 AM Asia/Dhaka (UTC+6).
     - cron: "0 3 * * *"
+
+concurrency:
+  group: daily-admission-reminders
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -18,6 +31,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate admission snapshot before reminder dispatch
+        run: node scripts/validate-admission-data.cjs
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -27,15 +48,16 @@ jobs:
         run: python -m pip install requests
 
       - name: Send personalized daily reminders
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          FORCE_RESEND: ${{ inputs.force || false }}
         run: |
           python - <<'PY'
-          import json
-          import os
+          import json, os, time
+          from pathlib import Path
           import requests
 
-          with open("public/data/snapshot.json", encoding="utf-8") as f:
-              snapshot = json.load(f)
-
+          snapshot = json.loads(Path("public/data/snapshot.json").read_text(encoding="utf-8"))
           exams = snapshot.get("exams", [])
           system_status = snapshot.get("systemStatus", {})
           if not exams:
@@ -48,10 +70,7 @@ jobs:
 
           response = requests.get(
               token_url + ("&" if "?" in token_url else "?") + "audience=https://admissiontracker.site",
-              headers={
-                  "Authorization": "Bearer " + token_request_token,
-                  "Accept": "application/json",
-              },
+              headers={"Authorization": "Bearer " + token_request_token, "Accept": "application/json"},
               timeout=30,
           )
           response.raise_for_status()
@@ -59,19 +78,54 @@ jobs:
           if not id_token:
               raise SystemExit("GitHub Actions OIDC token was not returned")
 
-          push_response = requests.post(
-              "https://www.admissiontracker.site/api/push-daily",
-              headers={
-                  "Authorization": "Bearer " + id_token,
-                  "Content-Type": "application/json",
-              },
-              json={"exams": exams, "systemStatus": system_status},
-              timeout=60,
-          )
+          payload_body = {
+              "exams": exams,
+              "systemStatus": system_status,
+              "dryRun": os.environ.get("DRY_RUN", "false").lower() == "true",
+              "force": os.environ.get("FORCE_RESEND", "false").lower() == "true",
+          }
+
+          push_response = None
+          for attempt in range(2):
+              push_response = requests.post(
+                  "https://www.admissiontracker.site/api/push-daily",
+                  headers={"Authorization": "Bearer " + id_token, "Content-Type": "application/json"},
+                  json=payload_body,
+                  timeout=65,
+              )
+              if push_response.status_code < 500:
+                  break
+              time.sleep(3 * (attempt + 1))
+
           print("Daily reminder response:", push_response.status_code)
           print(push_response.text)
+          Path("/tmp/daily-push-result.json").write_text(push_response.text, encoding="utf-8")
           push_response.raise_for_status()
-          payload = push_response.json()
-          if payload.get("ok") is False:
-              raise SystemExit(f"Daily reminder API reported failure: {payload}")
+          result = push_response.json()
+          if result.get("ok") is False:
+              raise SystemExit(f"Daily reminder API reported failure: {result}")
+          PY
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          res_path = Path("/tmp/daily-push-result.json")
+          lines = ["## Daily Admission Reminders Summary", ""]
+          if res_path.exists():
+              try:
+                  r = json.loads(res_path.read_text(encoding="utf-8"))
+                  lines.extend([
+                      f"- **Date (Asia/Dhaka)**: `{r.get('date')}` | **Dry run**: `{r.get('dryRun')}`",
+                      f"- **Subscribers checked**: {r.get('subscribers')}",
+                      f"- **Delivered**: {r.get('sent')} | **Duplicates skipped**: {r.get('duplicatesSkipped')} | **Skipped**: {r.get('skipped')}",
+                      f"- **Expired removed**: {r.get('removed')} | **Failed**: {r.get('failed')}",
+                  ])
+              except Exception:
+                  lines.append("- Raw response did not parse as JSON.")
+          summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY

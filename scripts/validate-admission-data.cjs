@@ -110,6 +110,7 @@ if (medical.length !== 1 || medical[0].id !== 'medical-2026-27-central') {
 }
 
 const postgraduate = /post\s*graduate|postgraduate|\bphd\b|\bm\.?\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)\b|\bmss\b|\bmba\b|\bemba\b|masters?|master of|মাস্টার্স|এম\.?\s*(?:এড|এসসি|এস|ফিল|ফার্ম)|পিএইচডি|স্নাতকোত্তর/i;
+const NAV_NOTICE_NOISE_RE = /\b(?:home\s+faq|how\s+to\s+apply\s+mphil\/phd|skip\s+to\s+(?:main\s+)?content)\b/i;
 const noticeKeys = new Set();
 for (const notice of notices) {
   if (!notice.title || !notice.university) throw new Error('Notice missing title or university');
@@ -125,6 +126,9 @@ for (const notice of notices) {
   }
   if (notice.notify !== false && postgraduate.test(notice.title)) {
     throw new Error('Postgraduate notice is marked for broadcast: ' + notice.title);
+  }
+  if (typeof notice.summary === 'string' && NAV_NOTICE_NOISE_RE.test(notice.summary)) {
+    throw new Error('Navigation chrome noise detected in notice summary: ' + notice.title);
   }
   const key = [notice.university, notice.title, notice.date || ''].join('|');
   if (noticeKeys.has(key)) throw new Error('Duplicate notice: ' + key);

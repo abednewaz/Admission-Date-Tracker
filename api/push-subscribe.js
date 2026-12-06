@@ -1,11 +1,5 @@
 import { applyRateLimit, isSafeHttpsUrl, parseJsonBody } from './_rateLimit.js';
-
-const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-const SUPABASE_KEY =
-  process.env.SUPABASE_SECRET_KEY ||
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  process.env.SUPABASE_SECRET ||
-  process.env.SUPABASE_SECRET_KEY_2;
+import { fetchWithRetry, getPushEnv } from './_push.js';
 
 const BASE64URL_RE = /^[A-Za-z0-9_-]{8,256}={0,2}$/;
 
@@ -15,24 +9,51 @@ function json(res, status, body) {
 
 const memorySubscriptions = globalThis.__adtMemorySubscriptions || (globalThis.__adtMemorySubscriptions = new Map());
 
-async function deleteSubscription(endpoint) {
-  if (!SUPABASE_URL || !SUPABASE_KEY) {
+async function loadExistingSubscriptionState(env, endpoint) {
+  if (!env.supabaseUrl || !env.supabaseKey) {
+    return memorySubscriptions.get(endpoint) || null;
+  }
+  try {
+    const target =
+      `${env.supabaseUrl.replace(/\/$/, '')}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(endpoint)}&select=subscription&limit=1`;
+    const res = await fetchWithRetry(
+      target,
+      {
+        headers: {
+          apikey: env.supabaseKey,
+          Authorization: `Bearer ${env.supabaseKey}`,
+        },
+      },
+      { attempts: 2, timeoutMs: 4000 }
+    );
+    if (!res.ok) return null;
+    const rows = await res.json().catch(() => []);
+    return Array.isArray(rows) && rows[0]?.subscription ? rows[0].subscription : null;
+  } catch {
+    return null;
+  }
+}
+
+async function deleteSubscription(env, endpoint) {
+  if (!env.supabaseUrl || !env.supabaseKey) {
     const deleted = memorySubscriptions.delete(endpoint);
     return { ok: true, removed: deleted ? 1 : 0, mode: 'memory' };
   }
 
   const target =
-    SUPABASE_URL.replace(/\/$/, '') +
-    '/rest/v1/push_subscriptions?endpoint=eq.' +
-    encodeURIComponent(endpoint);
-  const response = await fetch(target, {
-    method: 'DELETE',
-    headers: {
-      apikey: SUPABASE_KEY,
-      Authorization: 'Bearer ' + SUPABASE_KEY,
-      Prefer: 'return=representation',
+    `${env.supabaseUrl.replace(/\/$/, '')}/rest/v1/push_subscriptions?endpoint=eq.${encodeURIComponent(endpoint)}`;
+  const response = await fetchWithRetry(
+    target,
+    {
+      method: 'DELETE',
+      headers: {
+        apikey: env.supabaseKey,
+        Authorization: `Bearer ${env.supabaseKey}`,
+        Prefer: 'return=representation',
+      },
     },
-  });
+    { attempts: 2, timeoutMs: 6000 }
+  );
   if (!response.ok) {
     console.error('Supabase push unsubscribe error:', response.status);
     return { ok: false, status: 502 };
@@ -63,17 +84,24 @@ export default async function handler(req, res) {
     return json(res, 400, { error: 'Invalid JSON request body' });
   }
 
+  const env = getPushEnv();
+
   try {
     if (req.method === 'DELETE' || body?.action === 'unsubscribe') {
       const endpoint = String(body?.endpoint || req.query?.endpoint || '').trim();
       if (!isSafeHttpsUrl(endpoint) || endpoint.length > 2048) {
         return json(res, 400, { error: 'Valid push endpoint is required to unsubscribe' });
       }
-      const deleted = await deleteSubscription(endpoint);
+      const deleted = await deleteSubscription(env, endpoint);
       if (!deleted.ok) {
         return json(res, 502, { error: 'Could not remove subscription right now' });
       }
-      return json(res, 200, { ok: true, unsubscribed: true, removed: deleted.removed, ...(deleted.mode ? { mode: deleted.mode } : {}) });
+      return json(res, 200, {
+        ok: true,
+        unsubscribed: true,
+        removed: deleted.removed,
+        ...(deleted.mode ? { mode: deleted.mode } : {}),
+      });
     }
 
     const endpoint = String(body?.endpoint || '').trim();
@@ -87,7 +115,19 @@ export default async function handler(req, res) {
     const markedUniversities = Array.isArray(body.markedUniversities)
       ? [...new Set(body.markedUniversities.filter((x) => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim().slice(0, 120)))].slice(0, 100)
       : [];
+
+    // Preserve server-tracked delivery dedup state so preference syncs do not re-trigger sent reminders.
+    const existing = await loadExistingSubscriptionState(env, endpoint);
+    const preservedState = {};
+    if (existing?.sentExamNotifications && typeof existing.sentExamNotifications === 'object') {
+      preservedState.sentExamNotifications = existing.sentExamNotifications;
+    }
+    if (typeof existing?.sentDailyDate === 'string' && existing.sentDailyDate) {
+      preservedState.sentDailyDate = existing.sentDailyDate;
+    }
+
     const storedSubscription = {
+      ...preservedState,
       endpoint,
       expirationTime: typeof body.expirationTime === 'number' || body.expirationTime === null ? body.expirationTime : null,
       keys: { p256dh, auth },
@@ -97,21 +137,25 @@ export default async function handler(req, res) {
       updatedAt: new Date().toISOString(),
     };
 
-    if (!SUPABASE_URL || !SUPABASE_KEY) {
+    if (!env.supabaseUrl || !env.supabaseKey) {
       memorySubscriptions.set(endpoint, storedSubscription);
       return json(res, 200, { ok: true, mode: 'memory', markedCount: markedUniversities.length });
     }
 
-    const response = await fetch(SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/push_subscriptions', {
-      method: 'POST',
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: 'Bearer ' + SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        Prefer: 'resolution=merge-duplicates,return=minimal',
+    const response = await fetchWithRetry(
+      `${env.supabaseUrl.replace(/\/$/, '')}/rest/v1/push_subscriptions`,
+      {
+        method: 'POST',
+        headers: {
+          apikey: env.supabaseKey,
+          Authorization: `Bearer ${env.supabaseKey}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=minimal',
+        },
+        body: JSON.stringify([{ endpoint, subscription: storedSubscription }]),
       },
-      body: JSON.stringify([{ endpoint, subscription: storedSubscription }]),
-    });
+      { attempts: 2, timeoutMs: 6000 }
+    );
 
     if (!response.ok) {
       console.error('Supabase push subscribe error:', response.status);

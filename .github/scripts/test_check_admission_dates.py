@@ -1,11 +1,13 @@
 import importlib.util
-import inspect
 import json
+import os
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 from unittest import mock
+
+import requests
 
 CHECK_PATH = Path(__file__).with_name("check_admission_dates.py")
 CHECK_SPEC = importlib.util.spec_from_file_location("check_admission_dates", CHECK_PATH)
@@ -58,6 +60,23 @@ class ExamDateExtractionTests(unittest.TestCase):
         }
         self.assertIsNone(MODULE.choose_exam_date(row, [(text, row["officialUrl"])]))
 
+    def test_postponement_detection_ignores_postgrad_and_detects_undergrad_shift(self):
+        row = {
+            "universityName": "BUET",
+            "unit": "Undergraduate Engineering",
+            "examDate": "2027-02-01",
+            "officialUrl": "https://ugadmission.buet.ac.bd/",
+        }
+        ug_text = (
+            "Engineering Undergraduate 2026-27 notice: Admission test postponed until further notice due to unavoidable reasons."
+        )
+        alert = MODULE.detect_postponement_notice(row, [(ug_text, row["officialUrl"])])
+        self.assertIsNotNone(alert)
+        self.assertIn("postponed", alert["excerpt"].lower())
+
+        pg_text = "M.Sc. Engineering 2026-27 admission test postponed until further notice."
+        self.assertIsNone(MODULE.detect_postponement_notice(row, [(pg_text, row["officialUrl"])]))
+
 
 class SecurityAndValidationTests(unittest.TestCase):
     def test_tls_verification_cannot_be_disabled(self):
@@ -67,6 +86,24 @@ class SecurityAndValidationTests(unittest.TestCase):
             MODULE.request_source("file:///etc/passwd")
         with self.assertRaises(ValueError):
             NOTICE_MODULE.fetch("ftp://example.edu/notice")
+
+    def test_request_source_retries_transient_503_before_succeeding(self):
+        resp_503 = mock.Mock(status_code=503, url="https://example.edu/", headers={}, encoding="utf-8", text="")
+        resp_200 = mock.Mock(
+            status_code=200,
+            url="https://example.edu/",
+            headers={},
+            encoding="utf-8",
+            text="OK",
+        )
+        resp_200.raise_for_status = mock.Mock()
+
+        with mock.patch.object(MODULE.session, "get", side_effect=[resp_503, resp_200]) as mocked_get, mock.patch.object(
+            MODULE.time, "sleep"
+        ):
+            out = MODULE.request_source("https://example.edu/")
+        self.assertIs(out, resp_200)
+        self.assertEqual(mocked_get.call_count, 2)
 
     def test_requirement_candidates_reject_nav_and_postgrad_noise(self):
         noisy = (
@@ -105,6 +142,42 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
         self.assertEqual(NOTICE_MODULE.parse_date("Date: 2026-12-05"), "2026-12-05")
         self.assertEqual(NOTICE_MODULE.parse_date("15 November 2026"), "2026-11-15")
         self.assertEqual(NOTICE_MODULE.parse_date("31/02/2026"), "")
+
+    def test_extract_html_items_strips_nav_and_mphil_noise(self):
+        html = (
+            "<html><head><title>BUP Admission 2026-2027</title></head>"
+            "<body><nav>Home FAQ How To Apply MPhil/PhD Programs</nav>"
+            "<main><h1>Admission Advertisement (Session: 2026-2027)</h1>"
+            "<p>Undergraduate 1st year admission circular 2026-2027 schedule published.</p></main>"
+            "<footer>Skip to main content</footer></body></html>"
+        )
+        fake_resp = mock.Mock(url="https://admission.bup.edu.bd/notice", text=html, headers={})
+        items, has_notice = NOTICE_MODULE.extract_html_items(
+            "https://admission.bup.edu.bd/notice", fake_resp, "BUP", follow_links=False
+        )
+        self.assertTrue(has_notice)
+        self.assertEqual(len(items), 1)
+        self.assertNotIn("MPhil/PhD", items[0]["summary"])
+        self.assertNotIn("Home FAQ", items[0]["summary"])
+
+    def test_monitor_fails_loudly_on_total_source_outage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            data_js = tmp_path / "data.js"
+            data_js.write_text(
+                'window.ADMISSION_EXAMS = [{"id":"du-1","universityName":"DU","admissionType":"Public","officialUrl":"https://admission.eis.du.ac.bd/en/"}];\n',
+                encoding="utf-8",
+            )
+            (tmp_path / "notices.js").write_text("window.ADMISSION_NOTICES = [];\n", encoding="utf-8")
+            (tmp_path / "notice-state.json").write_text('{"knownUrls":[],"sourceHealth":{}}\n', encoding="utf-8")
+            orig_cwd = Path.cwd()
+            try:
+                os.chdir(tmp)
+                with mock.patch.object(NOTICE_MODULE, "fetch", side_effect=requests.exceptions.ConnectionError("down")):
+                    with self.assertRaises(SystemExit):
+                        NOTICE_MODULE.main([])
+            finally:
+                os.chdir(orig_cwd)
 
     def test_build_sources_covers_both_public_and_private_universities(self):
         rows = [
@@ -166,7 +239,6 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
             )
             orig_cwd = Path.cwd()
             try:
-                import os
                 os.chdir(tmp)
                 with mock.patch.object(MODULE, "_court_news_items", return_value=single_source_news):
                     MODULE.update_court_status()
@@ -179,6 +251,11 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
                 self.assertNotEqual(court["lastChecked"], "2026-11-24T08:16:00+06:00")
             finally:
                 os.chdir(orig_cwd)
+
+    def test_court_mode_fails_when_all_feeds_unreachable(self):
+        with mock.patch.object(MODULE, "_court_news_items", return_value=([], 0)):
+            with self.assertRaises(SystemExit):
+                MODULE.main(["--mode", "court"])
 
 
 if __name__ == "__main__":

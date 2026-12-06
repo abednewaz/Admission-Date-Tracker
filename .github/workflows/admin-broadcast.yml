@@ -1,0 +1,92 @@
+name: Admin Push Broadcast
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Notification title (max 140 chars)"
+        required: true
+        type: string
+      body:
+        description: "Notification message body (max 400 chars)"
+        required: true
+        type: string
+      url:
+        description: "Destination path or HTTPS URL (default: /)"
+        required: false
+        default: "/"
+        type: string
+      app_only:
+        description: "Send only to installed PWA app subscribers"
+        required: false
+        default: false
+        type: boolean
+      dry_run:
+        description: "Simulate broadcast without delivering real push notifications"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  admin-broadcast:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependency
+        run: python -m pip install requests
+
+      - name: Dispatch admin notification
+        env:
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_BODY: ${{ inputs.body }}
+          INPUT_URL: ${{ inputs.url }}
+          INPUT_APP_ONLY: ${{ inputs.app_only }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
+          token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+          if not url or not token:
+              raise SystemExit("GitHub Actions OIDC token endpoint is unavailable")
+
+          oidc = requests.get(
+              url + ("&" if "?" in url else "?") + "audience=https://admissiontracker.site",
+              headers={"Authorization": "Bearer " + token, "Accept": "application/json"},
+              timeout=30,
+          )
+          oidc.raise_for_status()
+          id_token = oidc.json().get("value")
+          if not id_token:
+              raise SystemExit("GitHub Actions OIDC token was not returned")
+
+          payload = {
+              "type": "admin",
+              "title": os.environ["INPUT_TITLE"],
+              "body": os.environ["INPUT_BODY"],
+              "url": os.environ.get("INPUT_URL") or "/",
+              "appOnly": os.environ.get("INPUT_APP_ONLY", "false").lower() == "true",
+              "dryRun": os.environ.get("INPUT_DRY_RUN", "true").lower() == "true",
+          }
+          resp = requests.post(
+              "https://www.admissiontracker.site/api/push-broadcast",
+              headers={"Authorization": "Bearer " + id_token, "Content-Type": "application/json"},
+              json=payload,
+              timeout=60,
+          )
+          print("Admin broadcast response:", resp.status_code)
+          print(resp.text)
+          resp.raise_for_status()
+          PY

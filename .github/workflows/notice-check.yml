@@ -2,6 +2,11 @@ name: Admission Notice Auto Checker
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run notification broadcasts in dry-run mode (no real push sent)"
+        type: boolean
+        default: false
   push:
     paths:
       - notices.js
@@ -47,95 +52,50 @@ jobs:
           pip install requests beautifulsoup4 pypdf
 
       - name: Monitor public and private university official notice sources
-        run: python .github/scripts/monitor_public_notices.py
+        run: python .github/scripts/monitor_public_notices.py --report-file /tmp/notice-report.json
 
       - name: Re-check Supreme Court / High Court status
-        run: python .github/scripts/check_admission_dates.py --mode court
+        run: python .github/scripts/check_admission_dates.py --mode court --report-file /tmp/court-report.json
 
       - name: Sync React app snapshot from monitored data
         run: node scripts/sync-snapshot.cjs
 
-      - name: Validate admission data integrity before broadcast or commit
+      - name: Validate admission data integrity before commit
         run: node scripts/validate-admission-data.cjs
 
-      - name: Notify subscribers about newly detected notices
-        if: success() && github.ref == 'refs/heads/main'
+      - name: Prepare newly detected notices for post-commit broadcast
         run: |
           python - <<'PY'
-          import json, os, re, subprocess
-          import requests
+          import json, re, subprocess
+          from pathlib import Path
 
           def parse_notices(text):
               match = re.search(r"window\.ADMISSION_NOTICES\s*=\s*(\[.*?\])\s*;?\s*$", text, re.S)
               return json.loads(match.group(1)) if match else []
+
+          def notice_identity(n):
+              url = (n.get("url") or "").strip().rstrip("/").lower()
+              return (url, n.get("university") or "", n.get("title") or "", n.get("date") or "")
 
           try:
               old_text = subprocess.check_output(["git", "show", "HEAD:notices.js"], text=True)
           except subprocess.CalledProcessError:
               old_text = "window.ADMISSION_NOTICES = [];"
 
-          with open("notices.js", encoding="utf-8") as f:
-              new_text = f.read()
-
-          old = parse_notices(old_text)
-          new = parse_notices(new_text)
-
-          def notice_identity(n):
-              url = (n.get("url") or "").strip().rstrip("/").lower()
-              return (
-                  url,
-                  n.get("university") or "",
-                  n.get("title") or "",
-                  n.get("date") or "",
-              )
-
-          old_keys = {notice_identity(n) for n in old}
+          new_text = Path("notices.js").read_text(encoding="utf-8")
+          old_keys = {notice_identity(n) for n in parse_notices(old_text)}
           fresh = [
-              n for n in new
+              n for n in parse_notices(new_text)
               if notice_identity(n) not in old_keys
               and n.get("title")
               and n.get("notify", True)
               and n.get("generatedBy") in ("official-notice-monitor", "court-status-monitor")
           ]
-
-          if not fresh:
-              print("No newly detected notices.")
-          else:
-              token_url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
-              token_request_token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
-              if not token_url or not token_request_token:
-                  raise SystemExit("GitHub Actions OIDC token endpoint is unavailable")
-
-              separator = "&" if "?" in token_url else "?"
-              response = requests.get(
-                  token_url + separator + "audience=https://admissiontracker.site",
-                  headers={
-                      "Authorization": "Bearer " + token_request_token,
-                      "Accept": "application/json",
-                  },
-                  timeout=30,
-              )
-              response.raise_for_status()
-              id_token = response.json().get("value")
-              if not id_token:
-                  raise SystemExit("GitHub Actions OIDC token was not returned")
-
-              for notice in fresh:
-                  response = requests.post(
-                      "https://www.admissiontracker.site/api/push-broadcast",
-                      headers={
-                          "Authorization": "Bearer " + id_token,
-                          "Content-Type": "application/json",
-                      },
-                      json=notice,
-                      timeout=30,
-                  )
-                  print("Broadcast:", notice.get("title"), response.status_code)
-                  print(response.text)
-                  response.raise_for_status()
+          Path("/tmp/new_notices.json").write_text(json.dumps(fresh, ensure_ascii=False), encoding="utf-8")
+          print(f"Prepared {len(fresh)} new notice(s) for post-commit broadcast.")
           PY
 
-      - name: Commit detected notice updates
+      - name: Commit and push detected notice updates
         run: |
           if git diff --quiet -- notices.js system-status.js notice-state.json src/data/snapshot.json public/data/snapshot.json; then
             echo "No notice-feed or court-status changes detected."
@@ -167,3 +127,86 @@ jobs:
             fi
           fi
           git push
+
+      - name: Notify subscribers about newly committed notices
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          python - <<'PY'
+          import json, os, time
+          from pathlib import Path
+          import requests
+
+          fresh_path = Path("/tmp/new_notices.json")
+          fresh = json.loads(fresh_path.read_text(encoding="utf-8")) if fresh_path.exists() else []
+          if not fresh:
+              print("No newly detected notices.")
+              Path("/tmp/notice-broadcast-report.json").write_text(json.dumps({"attempted": 0, "sent": 0, "failed": 0}), encoding="utf-8")
+          else:
+              token_url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
+              token_request_token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+              if not token_url or not token_request_token:
+                  raise SystemExit("GitHub Actions OIDC token endpoint is unavailable")
+
+              separator = "&" if "?" in token_url else "?"
+              response = requests.get(
+                  token_url + separator + "audience=https://admissiontracker.site",
+                  headers={"Authorization": "Bearer " + token_request_token, "Accept": "application/json"},
+                  timeout=30,
+              )
+              response.raise_for_status()
+              id_token = response.json().get("value")
+              if not id_token:
+                  raise SystemExit("GitHub Actions OIDC token was not returned")
+
+              dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
+              stats = {"attempted": len(fresh), "sent": 0, "failed": 0}
+              for notice in fresh:
+                  payload = dict(notice)
+                  if dry_run:
+                      payload["dryRun"] = True
+                  last_resp = None
+                  for attempt in range(2):
+                      last_resp = requests.post(
+                          "https://www.admissiontracker.site/api/push-broadcast",
+                          headers={"Authorization": "Bearer " + id_token, "Content-Type": "application/json"},
+                          json=payload,
+                          timeout=45,
+                      )
+                      if last_resp.status_code < 500:
+                          break
+                      time.sleep(2 * (attempt + 1))
+                  print("Broadcast:", notice.get("title"), last_resp.status_code, last_resp.text)
+                  if not last_resp.ok:
+                      stats["failed"] += 1
+                  else:
+                      body = last_resp.json()
+                      stats["sent"] += int(body.get("sent", 0))
+              Path("/tmp/notice-broadcast-report.json").write_text(json.dumps(stats), encoding="utf-8")
+              if stats["failed"] > 0:
+                  raise SystemExit(f"One or more notice broadcasts failed: {stats}")
+          PY
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          lines = ["## Admission Notice Auto Checker Summary", ""]
+          for label, p in [
+              ("Notice Monitor", Path("/tmp/notice-report.json")),
+              ("Court Monitor", Path("/tmp/court-report.json")),
+          ]:
+              if p.exists():
+                  r = json.loads(p.read_text(encoding="utf-8"))
+                  lines.append(f"- **{label}**: status=`{r.get('status')}`, duration={r.get('durationSec')}s")
+          b_path = Path("/tmp/notice-broadcast-report.json")
+          if b_path.exists():
+              b = json.loads(b_path.read_text(encoding="utf-8"))
+              lines.append(f"- **Broadcasts**: attempted={b.get('attempted')}, delivered={b.get('sent')}, failed={b.get('failed')}")
+          summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY

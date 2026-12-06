@@ -1,76 +1,34 @@
-import { timingSafeEqual } from 'node:crypto';
 import webpush from 'web-push';
+import { readFile } from 'node:fs/promises';
 import { isSafeHttpsUrl, parseJsonBody } from './_rateLimit.js';
+import {
+  authorizeAutomationRequest,
+  createRunTelemetry,
+  deleteSubscriptionById,
+  getPushEnv,
+  hasRequiredPushEnv,
+  loadAllSubscriptions,
+  patchSubscriptionState,
+  redactEndpointHost,
+  runWithConcurrency,
+  sendWebPushWithRetry,
+} from './_push.js';
 
-const SUPABASE_URL = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-const SUPABASE_KEY =
-  process.env.SUPABASE_SECRET_KEY ||
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  process.env.SUPABASE_SECRET ||
-  process.env.SUPABASE_SECRET_KEY_2;
-const VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY;
-const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY;
-const BROADCAST_SECRET = process.env.PUSH_BROADCAST_SECRET;
-const GITHUB_OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
-const GITHUB_OIDC_AUDIENCE = 'https://admissiontracker.site';
-const GITHUB_REPOSITORY = 'abednewaz/Admission-Date-Tracker';
+export const maxDuration = 60;
+
 const GITHUB_WORKFLOW_PATH = '.github/workflows/daily-admission-reminders.yml';
-const josePromise = import('jose');
-const githubJwksPromise = josePromise.then(({ createRemoteJWKSet }) =>
-  createRemoteJWKSet(new URL(GITHUB_OIDC_ISSUER + '/.well-known/jwks'))
-);
 
 function json(res, status, body) {
   res.status(status).json(body);
 }
 
-async function verifyGitHubOidcToken(token) {
-  try {
-    const { jwtVerify } = await josePromise;
-    const githubJwks = await githubJwksPromise;
-    const { payload } = await jwtVerify(token, githubJwks, {
-      issuer: GITHUB_OIDC_ISSUER,
-      audience: GITHUB_OIDC_AUDIENCE
-    });
-
-    if (payload.repository !== GITHUB_REPOSITORY) return false;
-    if (payload.ref !== 'refs/heads/main') return false;
-    if (payload.event_name !== 'schedule' && payload.event_name !== 'workflow_dispatch') return false;
-
-    const workflowRef = payload.workflow_ref || payload.job_workflow_ref || '';
-    const expectedWorkflowSuffix = GITHUB_WORKFLOW_PATH + '@refs/heads/main';
-    if (!String(workflowRef).endsWith(expectedWorkflowSuffix)) return false;
-
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function safeSecretMatch(provided, expected) {
-  if (!expected) return false;
-  const a = Buffer.from(String(provided || ''), 'utf8');
-  const b = Buffer.from('Bearer ' + String(expected), 'utf8');
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
-}
-
-async function isAuthorized(req) {
-  const authorization = String(req.headers.authorization || '');
-  if (safeSecretMatch(authorization, BROADCAST_SECRET)) return true;
-
-  const prefix = 'Bearer ';
-  if (!authorization.startsWith(prefix)) return false;
-  return verifyGitHubOidcToken(authorization.slice(prefix.length));
-}
-
-function dateOnlyInDhaka() {
+export function dateOnlyInDhaka(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Dhaka',
     year: 'numeric',
     month: '2-digit',
-    day: '2-digit'
-  }).format(new Date());
+    day: '2-digit',
+  }).format(now);
 }
 
 function parseDate(value) {
@@ -92,8 +50,7 @@ function isCourtSuspended(e, systemStatus) {
   if (!range) return false;
   const start = range[1];
   const end = range[2] || start;
-  return start <= String(s.through || '0000-00-00') &&
-    end >= String(s.effectiveFrom || '9999-99-99');
+  return start <= String(s.through || '0000-00-00') && end >= String(s.effectiveFrom || '9999-99-99');
 }
 
 function examStartDate(value) {
@@ -103,13 +60,14 @@ function examStartDate(value) {
 
 function chooseNextExam(exams, universityName, today, systemStatus) {
   const rows = exams
-    .filter((e) =>
-      e &&
-      e.universityName === universityName &&
-      e.examDate &&
-      e.examDate !== 'Not published yet' &&
-      e.examDate !== 'Better check Yourself' &&
-      !isCourtSuspended(e, systemStatus)
+    .filter(
+      (e) =>
+        e &&
+        e.universityName === universityName &&
+        e.examDate &&
+        e.examDate !== 'Not published yet' &&
+        e.examDate !== 'Better check Yourself' &&
+        !isCourtSuspended(e, systemStatus)
     )
     .map((e) => ({ e, date: examStartDate(e.examDate) }))
     .filter((x) => x.date && x.date.getTime() >= today.getTime())
@@ -123,16 +81,66 @@ function formatDate(dt) {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-    timeZone: 'UTC'
+    timeZone: 'UTC',
   });
+}
+
+function buildDailyNotifications(marked, exams, today, systemStatus) {
+  if (!marked.length) {
+    return [
+      {
+        title: 'Admission Tracker',
+        body: 'You haven’t marked any universities yet. Mark one to track it every day.',
+        tag: 'daily-mark-reminder',
+      },
+    ];
+  }
+
+  const notifications = [];
+  for (const universityName of marked) {
+    const next = chooseNextExam(exams, universityName, today, systemStatus);
+    if (!next) continue;
+
+    const days = daysBetween(today, next.date);
+    let bodyText;
+    if (days === 0) {
+      bodyText = `${universityName}: Your next admission exam is today (${next.e.unit || 'exam'}).`;
+    } else if (days === 1) {
+      bodyText = `${universityName}: Your next admission exam is tomorrow (${next.e.unit || 'exam'}).`;
+    } else {
+      bodyText = `${universityName}: Your next admission exam is in ${days} days (${next.e.unit || 'exam'}, ${formatDate(next.date)}).`;
+    }
+
+    notifications.push({
+      title: 'Admission Tracker',
+      body: bodyText,
+      tag: `daily-exam-${String(next.e.id || universityName).slice(0, 100)}`,
+    });
+  }
+
+  if (!notifications.length) {
+    notifications.push({
+      title: 'Admission Tracker',
+      body: 'Your marked universities do not have a published upcoming exam date yet.',
+      tag: 'daily-no-published-exam',
+    });
+  }
+  return notifications;
 }
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed' });
-  if (!(await isAuthorized(req))) {
+  const auth = await authorizeAutomationRequest(req, {
+    allowedWorkflowPaths: [GITHUB_WORKFLOW_PATH],
+    allowedEvents: ['schedule', 'workflow_dispatch'],
+    allowSecret: true,
+  });
+  if (!auth.ok) {
     return json(res, 401, { error: 'Unauthorized' });
   }
-  if (!SUPABASE_URL || !SUPABASE_KEY || !VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) {
+
+  const env = getPushEnv();
+  if (!hasRequiredPushEnv(env)) {
     return json(res, 500, { error: 'Push environment variables are missing' });
   }
 
@@ -143,130 +151,153 @@ export default async function handler(req, res) {
     return json(res, 400, { error: 'Invalid JSON request body' });
   }
 
+  const dryRun = body?.dryRun === true;
+  const force = body?.force === true;
+  const testEndpoint = typeof body?.testEndpoint === 'string' ? body.testEndpoint.trim() : '';
+  if (testEndpoint && !isSafeHttpsUrl(testEndpoint)) {
+    return json(res, 400, { error: 'Invalid testEndpoint URL' });
+  }
+
+  const telemetry = createRunTelemetry('daily-admission-reminders', { dryRun });
+
   try {
-    const exams = Array.isArray(body?.exams) ? body.exams : [];
-    const systemStatus = body?.systemStatus || {};
+    let exams = Array.isArray(body?.exams) ? body.exams : null;
+    let systemStatus = body?.systemStatus || {};
+
+    if (exams === null) {
+      const snapshotText = await readFile(new URL('../public/data/snapshot.json', import.meta.url), 'utf8');
+      const snapshot = JSON.parse(snapshotText);
+      exams = Array.isArray(snapshot.exams) ? snapshot.exams : [];
+      if (!body?.systemStatus) systemStatus = snapshot.systemStatus || {};
+    }
+
     if (!exams.length) return json(res, 400, { error: 'Exam data is required' });
 
-    webpush.setVapidDetails(
-      process.env.VAPID_SUBJECT || 'mailto:the.abednewaz@gmail.com',
-      VAPID_PUBLIC_KEY,
-      VAPID_PRIVATE_KEY
-    );
+    webpush.setVapidDetails(env.vapidSubject, env.vapidPublicKey, env.vapidPrivateKey);
 
-    const today = parseDate(dateOnlyInDhaka());
-    const base = SUPABASE_URL.replace(/\/$/, '');
-    const listResponse = await fetch(base + '/rest/v1/push_subscriptions?select=id,endpoint,subscription', {
-      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
-    });
-    if (!listResponse.ok) return json(res, 502, { error: 'Could not load subscriptions' });
+    const todayStr = dateOnlyInDhaka();
+    const today = parseDate(todayStr);
 
-    const subscriptions = await listResponse.json();
-    let sent = 0;
-    let removed = 0;
-    let skipped = 0;
-    let failed = 0;
+    let subscriptions;
+    try {
+      subscriptions = await loadAllSubscriptions(env);
+    } catch (loadErr) {
+      telemetry.recordError(loadErr?.message || 'Could not load subscriptions');
+      telemetry.finalize('failed');
+      return json(res, 502, { error: 'Could not load subscriptions', telemetry });
+    }
 
-    for (const row of subscriptions) {
+    const targets = testEndpoint
+      ? subscriptions.filter((row) => String(row.subscription?.endpoint || row.endpoint || '') === testEndpoint)
+      : subscriptions;
+    telemetry.recordsChecked = targets.length;
+
+    const previews = [];
+
+    await runWithConcurrency(targets, 8, async (row) => {
       const stored = row.subscription || {};
       const pushSubscription = {
         endpoint: stored.endpoint || row.endpoint,
-        keys: stored.keys
+        keys: stored.keys,
       };
 
       if (!isSafeHttpsUrl(pushSubscription.endpoint) || !pushSubscription.keys?.p256dh || !pushSubscription.keys?.auth) {
-        skipped++;
-        continue;
+        telemetry.skipped++;
+        return;
+      }
+
+      if (!force && stored.sentDailyDate === todayStr) {
+        telemetry.duplicatesSkipped++;
+        telemetry.skipped++;
+        return;
       }
 
       const marked = Array.isArray(stored.markedUniversities)
         ? [...new Set(stored.markedUniversities.filter((x) => typeof x === 'string'))]
         : [];
-
-      let notifications = [];
-
-      if (!marked.length) {
-        notifications.push({
-          title: 'Admission Tracker',
-          body: 'You haven’t marked any universities yet. Mark one to track it every day.',
-          tag: 'daily-mark-reminder'
-        });
-      } else {
-        for (const universityName of marked) {
-          const next = chooseNextExam(exams, universityName, today, systemStatus);
-          if (!next) continue;
-
-          const days = daysBetween(today, next.date);
-          let bodyText;
-          if (days === 0) {
-            bodyText = universityName + ': Your next admission exam is today (' + (next.e.unit || 'exam') + ').';
-          } else if (days === 1) {
-            bodyText = universityName + ': Your next admission exam is tomorrow (' + (next.e.unit || 'exam') + ').';
-          } else {
-            bodyText = universityName + ': Your next admission exam is in ' + days + ' days (' + (next.e.unit || 'exam') + ', ' + formatDate(next.date) + ').';
-          }
-
-          notifications.push({
-            title: 'Admission Tracker',
-            body: bodyText,
-            tag: 'daily-exam-' + String(next.e.id || universityName).slice(0, 100)
-          });
-        }
-
-        if (!notifications.length) {
-          notifications.push({
-            title: 'Admission Tracker',
-            body: 'Your marked universities do not have a published upcoming exam date yet.',
-            tag: 'daily-no-published-exam'
-          });
-        }
-      }
+      const notifications = buildDailyNotifications(marked, exams, today, systemStatus);
+      let rowFailed = false;
+      let rowDelivered = 0;
 
       for (const notification of notifications) {
-        try {
-          await webpush.sendNotification(
-            pushSubscription,
-            JSON.stringify({
+        telemetry.notificationsAttempted++;
+        if (dryRun) {
+          telemetry.notificationsDelivered++;
+          rowDelivered++;
+          if (previews.length < 5) {
+            previews.push({
+              host: redactEndpointHost(pushSubscription.endpoint),
+              tag: notification.tag,
               title: notification.title,
               body: notification.body,
-              url: './',
-              tag: notification.tag
-            }),
-            { TTL: 86400 }
-          );
-          sent++;
-        } catch (error) {
-          const status = error?.statusCode;
-          if (status === 404 || status === 410) {
-            const deleteResponse = await fetch(base + '/rest/v1/push_subscriptions?id=eq.' + encodeURIComponent(row.id), {
-              method: 'DELETE',
-              headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }
             });
-            if (deleteResponse.ok) removed++;
-            else {
-              failed++;
-              console.error('Could not remove rejected daily push subscription', deleteResponse.status);
-            }
-            break;
-          } else {
-            failed++;
-            console.error('Daily push delivery failed', status, error?.message || error);
           }
+          continue;
+        }
+
+        const delivery = await sendWebPushWithRetry(
+          pushSubscription,
+          JSON.stringify({
+            title: notification.title,
+            body: notification.body,
+            url: '/',
+            tag: notification.tag,
+          }),
+          { ttl: 86400, attempts: 2 }
+        );
+
+        if (delivery.ok) {
+          telemetry.notificationsDelivered++;
+          rowDelivered++;
+        } else if (delivery.expired) {
+          const deleted = await deleteSubscriptionById(env, row.id);
+          if (deleted) {
+            telemetry.removed++;
+          } else {
+            telemetry.failed++;
+            rowFailed = true;
+            telemetry.recordError(`Could not remove expired subscription ${row.id}`);
+          }
+          return;
+        } else {
+          telemetry.failed++;
+          rowFailed = true;
+          telemetry.recordError(
+            `Delivery failed (${delivery.status || 'network'}) for ${redactEndpointHost(pushSubscription.endpoint)}`
+          );
         }
       }
-    }
 
-    return json(res, failed > 0 ? 502 : 200, {
-      ok: failed === 0,
-      date: dateOnlyInDhaka(),
-      subscribers: subscriptions.length,
-      sent,
-      removed,
-      skipped,
-      failed
+      if (!dryRun && rowDelivered > 0 && !rowFailed) {
+        const persisted = await patchSubscriptionState(env, row.id, {
+          ...stored,
+          sentDailyDate: todayStr,
+        });
+        if (!persisted) {
+          telemetry.recordError(`Could not persist sentDailyDate for ${row.id}`);
+        }
+      }
+    });
+
+    telemetry.finalize();
+    const ok = telemetry.failed === 0;
+    return json(res, ok ? 200 : 502, {
+      ok,
+      date: todayStr,
+      dryRun,
+      subscribers: targets.length,
+      sent: telemetry.notificationsDelivered,
+      removed: telemetry.removed,
+      skipped: telemetry.skipped,
+      duplicatesSkipped: telemetry.duplicatesSkipped,
+      failed: telemetry.failed,
+      ...(dryRun ? { previews } : {}),
+      telemetry,
     });
   } catch (error) {
     console.error('Daily push failed', error);
-    return json(res, 500, { error: 'Daily push failed' });
+    telemetry.recordError(error?.message || 'Daily push failed');
+    telemetry.finalize('failed');
+    return json(res, 500, { error: 'Daily push failed', telemetry });
   }
 }

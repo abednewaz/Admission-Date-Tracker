@@ -1,3 +1,4 @@
+import argparse
 import io
 import json
 import re
@@ -13,11 +14,11 @@ from bs4 import BeautifulSoup
 DATA_FILE = Path("data.js")
 STATE_FILE = Path("notice-state.json")
 NOTICES_FILE = Path("notices.js")
-TIMEOUT = 8
+TIMEOUT = (8, 12)
 MAX_DISCOVERY_PAGES = 8
 MAX_ITEMS_PER_SOURCE = 12
 HEADERS = {
-    "User-Agent": "Admission-Tracker-Public-Notice-Monitor/2.0 (+https://www.admissiontracker.site/)",
+    "User-Agent": "Admission-Tracker-Public-Notice-Monitor/2.1 (+https://www.admissiontracker.site/)",
     "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
 }
 SOURCE_FALLBACKS = {
@@ -52,7 +53,7 @@ ADMISSION_ONLY = re.compile(
     re.I,
 )
 EXCLUDE_NON_UNDERGRAD = re.compile(
-    r"post\s*graduate|postgraduate|phd|\bm\.?\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)\b|"
+    r"post\s*graduate|postgraduate|phd|mphil/phd|\bm\.?\s*(?:phil|pharm|ed|sc|engg?|arch|com|ss)\b|"
     r"\bms\b|\bma\b|\bmds\b|\bmss\b|\bmba\b|\bemba\b|masters?|master of (?:science|education|pharmacy|arts|social science)|"
     r"মাস্টার\s+অব|মাস্টার্স|এম\.?\s*এড|এম\.?\s*এসসি|এম\.?\s*এস|এম\.?\s*এ(?:\s|$)|এমডিএস|এম\.?\s*ডিএস|এম\.?\s*ফিল|এম\.?\s*ফার্ম|এমফিল|এম\.ফিল|পিএইচডি|স্নাতকোত্তর|"
     r"scholarship|tender|procurement|recruitment|প্রকল্প\s+প্রস্তাব|প্রস্তাব\s+আহ্বান|ইউজিসি|দরপত্র|টেন্ডার|নিয়োগ|নিয়োগ|"
@@ -60,11 +61,14 @@ EXCLUDE_NON_UNDERGRAD = re.compile(
     re.I,
 )
 FOREIGN_ONLY = re.compile(r"foreign students?|international students?|foreign applicants?|international applicants?", re.I)
+NAV_NOISE_RE = re.compile(
+    r"\b(?:home\s+faq|how\s+to\s+apply\s+mphil/phd|skip\s+to\s+(?:main\s+)?content)\b",
+    re.I,
+)
 
 def is_relevant_notice(title, summary="", allow_summary_cycle=False):
     title_text = normalize(title)
     summary_text = normalize(summary)
-    blob = f"{title_text} {summary_text}"
     current_cycle = re.search(
         r"2026\s*[-–/]\s*2027|2026\s*[-–/]\s*27|২০২৬\s*[-–/]\s*২০২৭|২০২৬\s*[-–/]\s*২৭",
         title_text, re.I
@@ -108,15 +112,44 @@ DATE_RE = re.compile(
 MONTHS = {
     "january":1,"february":2,"march":3,"april":4,"may":5,"june":6,"july":7,
     "august":8,"september":9,"october":10,"november":11,"december":12,
+    "jan":1,"feb":2,"mar":3,"apr":4,"jun":6,"jul":7,"aug":8,"sep":9,"sept":9,"oct":10,"nov":11,"dec":12,
     "জানুয়ারি":1,"জানুয়ারি":1,"ফেব্রুয়ারি":2,"ফেব্রুয়ারি":2,"মার্চ":3,"এপ্রিল":4,
     "মে":5,"জুন":6,"জুলাই":7,"আগস্ট":8,"সেপ্টেম্বর":9,"অক্টোবর":10,"নভেম্বর":11,"ডিসেম্বর":12,
 }
 
-session = requests.Session()
-session.headers.update(HEADERS)
+def _build_session():
+    sess = requests.Session()
+    sess.headers.update(HEADERS)
+    try:
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
+        retry = Retry(
+            total=2,
+            connect=2,
+            read=2,
+            backoff_factor=0.5,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET", "HEAD"),
+            raise_on_status=False,
+        )
+        adapter = HTTPAdapter(max_retries=retry, pool_connections=12, pool_maxsize=12)
+        sess.mount("https://", adapter)
+        sess.mount("http://", adapter)
+    except Exception:
+        pass
+    return sess
+
+session = _build_session()
 
 def normalize(s):
     return re.sub(r"\s+", " ", str(s or "").replace("\u200c", " ").replace("\u200d", " ")).strip()
+
+def scrub_summary_noise(text, fallback=""):
+    cleaned = NAV_NOISE_RE.sub(" ", normalize(text))
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    if len(cleaned) < 25 and fallback:
+        return normalize(fallback)
+    return cleaned[:1200]
 
 def load_rows():
     text = DATA_FILE.read_text(encoding="utf-8")
@@ -156,7 +189,7 @@ def publication_date(soup, response):
         }:
             candidates.append(meta.get("content", ""))
     for tag in soup.find_all("time"):
-        candidates.append(tag.get("datetime") or tag.get_text(" ", strip=True))
+        candidates.append(tag.get("datetime") or tag.get("title") or tag.get_text(" ", strip=True))
     candidates.append(response.headers.get("Last-Modified", ""))
     for value in candidates:
         parsed = parse_date(value)
@@ -185,18 +218,35 @@ def source_label(university, url):
         return f"Third-party source: {host} — verify with the official university portal"
     return f"{university} official source"
 
-def fetch(url):
+def fetch(url, max_attempts=3):
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise ValueError(f"Unsupported URL scheme: {url}")
-    r = session.get(url, timeout=TIMEOUT, allow_redirects=True, verify=True)
-    r.raise_for_status()
-    if not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
+
+    last_exc = None
+    for attempt in range(max_attempts):
         try:
-            r.encoding = r.apparent_encoding
-        except Exception:
-            pass
-    return r
+            r = session.get(url, timeout=TIMEOUT, allow_redirects=True, verify=True)
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts - 1:
+                time.sleep(0.5 * (2 ** attempt))
+                continue
+            r.raise_for_status()
+            if not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
+                try:
+                    r.encoding = r.apparent_encoding
+                except Exception:
+                    pass
+            return r
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+            last_exc = exc
+            if attempt < max_attempts - 1:
+                time.sleep(0.5 * (2 ** attempt))
+                continue
+            raise
+        except requests.exceptions.RequestException as exc:
+            last_exc = exc
+            raise
+    raise last_exc or RuntimeError(f"Could not fetch {url}")
 
 def parse_pdf(content):
     try:
@@ -221,7 +271,7 @@ def extract_pdf_item(url, response, university):
     # Dates inside a PDF are commonly exam dates, not publication dates.
     # Use only the HTTP Last-Modified header; otherwise leave the date unknown.
     date = parse_date(response.headers.get("Last-Modified", ""))
-    summary = normalize(" ".join(lines[:35]))[:1200]
+    summary = scrub_summary_noise(" ".join(lines[:35]))
     if not is_relevant_notice(title, summary):
         return None
     source = source_label(university, url)
@@ -302,8 +352,15 @@ def candidate_urls(seed):
 
 def extract_html_items(url, response, university, follow_links=True):
     soup = BeautifulSoup(response.text, "html.parser")
-    page_text = normalize(soup.get_text(" ", strip=True))
     page_date = publication_date(soup, response)
+    anchors = list(soup.find_all("a", href=True))
+
+    # Remove navigation, footer, and chrome tags before extracting readable body text
+    # so menu items like "Home FAQ MPhil/PhD Programs" never contaminate notice summaries.
+    for tag in soup.find_all(["script", "style", "noscript", "nav", "footer", "header", "form", "aside"]):
+        tag.decompose()
+    main_node = soup.find("main") or soup.find("article") or soup.body or soup
+    page_text = scrub_summary_noise(main_node.get_text(" ", strip=True))
     items = []
 
     page_title = ""
@@ -328,7 +385,7 @@ def extract_html_items(url, response, university, follow_links=True):
     seen = set()
 
     pdf_budget = 4
-    for a in soup.find_all("a", href=True):
+    for a in anchors:
         href = clean_url(urljoin(response.url, a.get("href", "")))
         if urlparse(href).scheme not in ("http", "https"):
             continue
@@ -344,7 +401,7 @@ def extract_html_items(url, response, university, follow_links=True):
                 break
             context.append(normalize(node.get_text(" ", strip=True)))
             node = getattr(node, "parent", None)
-        context_text = " ".join(x for x in context if x)
+        context_text = scrub_summary_noise(" ".join(x for x in context if x))
         title = label
         if len(title) < 8:
             for parent in context:
@@ -367,8 +424,8 @@ def extract_html_items(url, response, university, follow_links=True):
                         item["date"] = date
                     items.append(item)
                     continue
-            except Exception:
-                pass
+            except Exception as exc:
+                print(f"PDF notice fetch failed for {href}: {exc}")
 
         if title and len(title) >= 8 and is_relevant_notice(title, context_text):
             items.append({
@@ -468,7 +525,12 @@ def valid_external_notice(n):
     significant = [x for x in re.split(r"[^a-z0-9অ-হ]+", name) if len(x) >= 4]
     return bool(significant and any(x in title for x in significant))
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--report-file", default="", help="Optional JSON path for structured run telemetry")
+    args = parser.parse_args(argv)
+
+    started_at = datetime.now(timezone.utc)
     rows = load_rows()
     sources = build_sources(rows)
     state = load_state()
@@ -546,10 +608,31 @@ def main():
                 failures.append(f'{report["university"]} ({report["seed"]})')
             all_items.extend(source_items[:MAX_ITEMS_PER_SOURCE])
 
+    healthy_sources = sum(1 for item in health.values() if item.get("healthy"))
     if failures:
         print("SOURCE HEALTH WARNING (feed continues):")
         for item in failures:
             print(" -", item)
+
+    if len(sources) > 0 and healthy_sources == 0:
+        completed_at = datetime.now(timezone.utc)
+        report_payload = {
+            "jobName": "notice-monitor",
+            "startedAt": started_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "completedAt": completed_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "durationSec": round((completed_at - started_at).total_seconds(), 2),
+            "status": "failed",
+            "sourcesChecked": len(sources),
+            "healthySources": 0,
+            "unhealthySources": len(failures),
+            "noticesExtracted": 0,
+            "noticesSaved": len(existing),
+            "errors": failures[:20],
+        }
+        if args.report_file:
+            Path(args.report_file).write_text(json.dumps(report_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("MONITOR_REPORT_JSON=" + json.dumps(report_payload, ensure_ascii=False))
+        raise SystemExit("All notice sources failed health checks; refusing to mark total outage as success.")
 
     # Never delete manual notices. Auto notices are keyed by canonical URL.
     manual = [
@@ -604,6 +687,25 @@ def main():
     print(f"Notice records saved: {len(merged)}")
     for key, value in health.items():
         print(f"SOURCE [{value.get('institutionType','Public')}] {value['university']}: fetched={value['pagesFetched']}/{value['candidatePages']} notices={value['noticesExtracted']} healthy={value['healthy']}")
+
+    completed_at = datetime.now(timezone.utc)
+    report_payload = {
+        "jobName": "notice-monitor",
+        "startedAt": started_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "completedAt": completed_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "durationSec": round((completed_at - started_at).total_seconds(), 2),
+        "status": "partial" if failures else "ok",
+        "sourcesChecked": len(sources),
+        "healthySources": healthy_sources,
+        "unhealthySources": len(failures),
+        "noticesExtracted": len(all_items),
+        "noticesSaved": len(merged),
+        "errors": failures[:20],
+    }
+    if args.report_file:
+        Path(args.report_file).write_text(json.dumps(report_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("MONITOR_REPORT_JSON=" + json.dumps(report_payload, ensure_ascii=False))
+    return report_payload
 
 if __name__ == "__main__":
     main()

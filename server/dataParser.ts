@@ -63,6 +63,9 @@ export interface SystemStatus {
     sourceUrl: string;
     appealStatus?: string;
     lastVerified?: string;
+    lastChecked?: string;
+    lastStatusChange?: string;
+    verificationStatus?: string;
   };
 }
 

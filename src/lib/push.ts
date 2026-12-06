@@ -295,9 +295,17 @@ export async function checkLocalExamNotifications(exams: ExamRecord[], markedUni
     { suffix: '1h', ms: 3600000, label: 'Exam in about 1 hour' },
   ];
 
+  const sentMaxAgeMs = 60 * 24 * 60 * 60 * 1000;
   let changed = false;
+  for (const [k, ts] of Object.entries(sent)) {
+    if (typeof ts !== 'number' || now - ts > sentMaxAgeMs) {
+      delete sent[k];
+      changed = true;
+    }
+  }
+
   for (const e of exams) {
-    if (!markedUniversities.includes(e.universityName)) continue;
+    if (!markedUniversities.includes(e.universityName) || e.courtSuspended) continue;
     const d = examMoment(e);
     if (!d) continue;
     const diff = d.getTime() - now;

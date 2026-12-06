@@ -36,18 +36,37 @@ let cachedPayload: LiveAdmissionPayload | null = null;
 let cacheExpiresAt = 0;
 let inflightPromise: Promise<LiveAdmissionPayload> | null = null;
 
-async function fetchTextWithTimeout(url: string, timeoutMs = 4500): Promise<string> {
-  const res = await fetch(url, {
-    headers: { 'User-Agent': 'AdmissionTracker-Server/2.0' },
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  if (!res.ok) {
-    throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
-  }
-  return res.text();
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function loadFromGitHub(): Promise<LiveAdmissionPayload> {
+async function fetchTextWithTimeout(url: string, timeoutMs = 4500, maxAttempts = 3): Promise<string> {
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { 'User-Agent': 'AdmissionTracker-Server/2.0' },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if ((res.status === 429 || res.status >= 500) && attempt < maxAttempts - 1) {
+        await sleep(250 * 2 ** attempt);
+        continue;
+      }
+      if (!res.ok) {
+        throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
+      }
+      return await res.text();
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts - 1) {
+        await sleep(250 * 2 ** attempt);
+      }
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(`Failed to fetch ${url}`);
+}
+
+export async function loadFromGitHub(): Promise<LiveAdmissionPayload> {
   const [examsRaw, noticesRaw, medicalRaw, statusRaw] = await Promise.all([
     fetchTextWithTimeout(`${GITHUB_RAW_BASE}/data.js`),
     fetchTextWithTimeout(`${GITHUB_RAW_BASE}/notices.js`),
@@ -78,27 +97,42 @@ async function loadFromGitHub(): Promise<LiveAdmissionPayload> {
   };
 }
 
-async function loadFromLocalSnapshot(): Promise<LiveAdmissionPayload> {
+export async function loadFromLocalSnapshot(): Promise<LiveAdmissionPayload> {
   try {
     const snapPath = path.join(ROOT_DIR, 'src', 'data', 'snapshot.json');
-    const raw = await fs.readFile(snapPath, 'utf8');
+    const [raw, stat] = await Promise.all([fs.readFile(snapPath, 'utf8'), fs.stat(snapPath)]);
     const parsed = JSON.parse(raw);
+    const snapshotTimestamp =
+      (typeof parsed.fetchedAt === 'string' && parsed.fetchedAt) ||
+      (typeof parsed.systemStatus?.courtAdmissionSuspension?.lastChecked === 'string' &&
+        parsed.systemStatus.courtAdmissionSuspension.lastChecked) ||
+      stat.mtime.toISOString();
+
     return {
       exams: Array.isArray(parsed.exams) ? parsed.exams : [],
       notices: Array.isArray(parsed.notices) ? parsed.notices : [],
       medicalColleges: parsed.medicalColleges || { public: [], private: [] },
       systemStatus: parsed.systemStatus || {},
       source: 'snapshot',
-      fetchedAt: new Date().toISOString(),
+      fetchedAt: snapshotTimestamp,
     };
   } catch {
-    const [examsRaw, noticesRaw, medicalRaw, statusRaw] = await Promise.all([
-      fs.readFile(path.join(ROOT_DIR, 'data.js'), 'utf8'),
+    const dataPath = path.join(ROOT_DIR, 'data.js');
+    const [examsRaw, noticesRaw, medicalRaw, statusRaw, stat] = await Promise.all([
+      fs.readFile(dataPath, 'utf8'),
       fs.readFile(path.join(ROOT_DIR, 'notices.js'), 'utf8'),
       fs.readFile(path.join(ROOT_DIR, 'medical-data.js'), 'utf8'),
       fs.readFile(path.join(ROOT_DIR, 'system-status.js'), 'utf8'),
+      fs.stat(dataPath),
     ]);
     const parsedMedical = parseMedicalDataJs(medicalRaw);
+    const systemStatus = parseSystemStatusJs(statusRaw);
+    const fallbackTimestamp =
+      (typeof (systemStatus.courtAdmissionSuspension as { lastChecked?: string } | undefined)?.lastChecked ===
+        'string' &&
+        (systemStatus.courtAdmissionSuspension as { lastChecked?: string }).lastChecked) ||
+      stat.mtime.toISOString();
+
     return {
       exams: mergeMedicalExam(parseExamsJs(examsRaw), parsedMedical),
       notices: parseNoticesJs(noticesRaw),
@@ -106,11 +140,17 @@ async function loadFromLocalSnapshot(): Promise<LiveAdmissionPayload> {
         public: parsedMedical.publicColleges,
         private: parsedMedical.privateColleges,
       },
-      systemStatus: parseSystemStatusJs(statusRaw),
+      systemStatus,
       source: 'snapshot',
-      fetchedAt: new Date().toISOString(),
+      fetchedAt: fallbackTimestamp,
     };
   }
+}
+
+export function resetDataServiceCache(): void {
+  cachedPayload = null;
+  cacheExpiresAt = 0;
+  inflightPromise = null;
 }
 
 export async function getAdmissionData(forceRefresh = false): Promise<LiveAdmissionPayload> {

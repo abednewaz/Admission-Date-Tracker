@@ -3,6 +3,8 @@ import io
 import json
 import re
 import hashlib
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, date, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -12,13 +14,13 @@ import requests
 from bs4 import BeautifulSoup
 
 DATA_FILE = Path("data.js")
-TIMEOUT = 30
+TIMEOUT = (10, 20)
 MAX_LINKED_PDFS = 12
 MAX_LINKED_REQUIREMENT_PAGES = 8
 CYCLE_START = date(2026, 11, 1)
 CYCLE_END = date(2027, 12, 31)
 HEADERS = {
-    "User-Agent": "Admission-Date-Tracker/1.0 (+https://admission-date-tracker.vercel.app/)"
+    "User-Agent": "Admission-Date-Tracker/2.0 (+https://www.admissiontracker.site/)"
 }
 
 MONTHS = {
@@ -76,6 +78,14 @@ POSTGRAD_CONTEXT_RE = re.compile(
     re.I,
 )
 
+POSTPONED_OR_CANCELLED_RE = re.compile(
+    r"(?:admission\s*(?:test|exam|examination|schedule)|ভর্তি\s*পরীক্ষা|পরীক্ষা)[^.!?।]{0,80}"
+    r"\b(?:postponed|deferred|rescheduled|cancelled|canceled|suspended\s+until\s+further\s+notice)\b|"
+    r"(?:admission\s*(?:test|exam|examination)|ভর্তি\s*পরীক্ষা)[^.!?।]{0,80}"
+    r"(?:স্থগিত\s+করা\s+হয়েছে|স্থগিত\s+করা\s+হয়েছে|পিছানো\s+হয়েছে|বাতিল\s+করা\s+হয়েছে|পুনঃনির্ধারিত)",
+    re.I,
+)
+
 DATE_PATTERNS = [
     re.compile(r"(?<!\d)(\d{1,2})[./-](\d{1,2})[./-](2026|2027)(?!\d)"),
     re.compile(r"(?<!\d)(2026|2027)[./-](\d{1,2})[./-](\d{1,2})(?!\d)"),
@@ -91,14 +101,35 @@ DATE_PATTERNS = [
     ),
 ]
 
-session = requests.Session()
-session.headers.update(HEADERS)
+def _build_session():
+    sess = requests.Session()
+    sess.headers.update(HEADERS)
+    try:
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
+        retry = Retry(
+            total=2,
+            connect=2,
+            read=2,
+            backoff_factor=0.5,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET", "HEAD"),
+            raise_on_status=False,
+        )
+        adapter = HTTPAdapter(max_retries=retry, pool_connections=12, pool_maxsize=12)
+        sess.mount("https://", adapter)
+        sess.mount("http://", adapter)
+    except Exception:
+        pass
+    return sess
+
+session = _build_session()
 
 
 def repair_mojibake(text):
     value = str(text or "")
     for _ in range(2):
-        suspicious = sum(value.count(ch) for ch in ("à", "â", "ã", "¤", "¦", "§", "©", "®", "°", "±", "²", "³", "´", "µ", "¶", "·", "¸", "¹", "º", "»", "¼", "½", "¾", "¿", "�"))
+        suspicious = sum(value.count(ch) for ch in ("à", "â", "ã", "¤", "¦", "§", "©", "®", "°", "±", "²", "³", "´", "µ", "¶", "·", "¸", "¹", "º", "»", "¼", "½", "¾", "¿", ""))
         if suspicious < 3:
             break
         best = value
@@ -108,7 +139,7 @@ def repair_mojibake(text):
                 candidate = value.encode(encoding).decode("utf-8")
             except (UnicodeEncodeError, UnicodeDecodeError):
                 continue
-            candidate_suspicious = sum(candidate.count(ch) for ch in ("à", "â", "ã", "¤", "¦", "§", "©", "®", "°", "±", "²", "³", "´", "µ", "¶", "·", "¸", "¹", "º", "»", "¼", "½", "¾", "¿", "�"))
+            candidate_suspicious = sum(candidate.count(ch) for ch in ("à", "â", "ã", "¤", "¦", "§", "©", "®", "°", "±", "²", "³", "´", "µ", "¶", "·", "¸", "¹", "º", "»", "¼", "½", "¾", "¿", ""))
             if candidate_suspicious < best_score:
                 best = candidate
                 best_score = candidate_suspicious
@@ -184,7 +215,7 @@ SOURCE_FALLBACKS = {
     ],
 }
 
-def request_source(url):
+def request_source(url, max_attempts=3):
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise ValueError(f"Unsupported URL scheme for source request: {url}")
@@ -204,27 +235,37 @@ def request_source(url):
     for candidate in list(dict.fromkeys(candidates)):
         if urlparse(candidate).scheme not in ("http", "https"):
             continue
-        try:
-            headers = dict(browser_headers)
-            headers["Referer"] = candidate
-            r = session.get(
-                candidate,
-                timeout=TIMEOUT,
-                allow_redirects=True,
-                verify=True,
-                headers=headers,
-            )
-            r.raise_for_status()
-            if "students.bd" in urlparse(r.url).netloc.lower():
-                r.encoding = "utf-8"
-            elif not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
-                try:
-                    r.encoding = r.apparent_encoding
-                except Exception:
-                    pass
-            return r
-        except requests.exceptions.RequestException as exc:
-            last_error = exc
+        for attempt in range(max_attempts):
+            try:
+                headers = dict(browser_headers)
+                headers["Referer"] = candidate
+                r = session.get(
+                    candidate,
+                    timeout=TIMEOUT,
+                    allow_redirects=True,
+                    verify=True,
+                    headers=headers,
+                )
+                if r.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts - 1:
+                    time.sleep(0.6 * (2 ** attempt))
+                    continue
+                r.raise_for_status()
+                if "students.bd" in urlparse(r.url).netloc.lower():
+                    r.encoding = "utf-8"
+                elif not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
+                    try:
+                        r.encoding = r.apparent_encoding
+                    except Exception:
+                        pass
+                return r
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+                last_error = exc
+                if attempt < max_attempts - 1:
+                    time.sleep(0.6 * (2 ** attempt))
+                    continue
+            except requests.exceptions.RequestException as exc:
+                last_error = exc
+                break
 
     raise last_error or RuntimeError(f"Could not fetch source: {url}")
 
@@ -1352,7 +1393,7 @@ def _load_system_status(status_text):
     }
 
 
-def update_court_status():
+def update_court_status_detailed():
     path = Path("system-status.js")
     try:
         feed_result = _court_news_items()
@@ -1363,7 +1404,7 @@ def update_court_status():
 
         if feeds_ok == 0:
             print("All court news feeds failed; retaining current status without updating check timestamp.")
-            return False
+            return {"updated": False, "feedsOk": 0, "error": "All court news feeds failed"}
 
         now = datetime.now(timezone.utc)
         now_dhaka = datetime.now(ZoneInfo("Asia/Dhaka")).isoformat(timespec="seconds")
@@ -1471,17 +1512,63 @@ def update_court_status():
             + json.dumps(current, ensure_ascii=False, indent=2)
             + ";\n"
         )
+        updated = False
         if new_text != status_text:
             path.write_text(new_text, encoding="utf-8")
             print("Court status file updated.")
-            return True
-        return False
+            updated = True
+        return {
+            "updated": updated,
+            "feedsOk": feeds_ok,
+            "verificationStatus": court.get("verificationStatus", "verified"),
+            "active": bool(court.get("active", False)),
+            "error": None,
+        }
     except Exception as exc:
         print(f"Court status monitor failed: {exc}")
-        return False
+        return {"updated": False, "feedsOk": 0, "error": str(exc)}
 
 
-def main():
+def update_court_status():
+    return bool(update_court_status_detailed().get("updated"))
+
+
+def detect_postponement_notice(row, texts):
+    unit_low = normalize(str(row.get("unit", ""))).lower()
+    keywords = row_keywords(row)
+    for text, source_url in texts:
+        for match in POSTPONED_OR_CANCELLED_RE.finditer(normalize(text)):
+            start = max(0, match.start() - 120)
+            end = min(len(text), match.end() + 120)
+            window = text[start:end]
+            if not re.search(r"2026|2027|২০২৬|২০২৭", window):
+                continue
+            if POSTGRAD_CONTEXT_RE.search(window) and not POSTGRAD_CONTEXT_RE.search(unit_low):
+                continue
+            if keywords and not any(w in window.lower() for w in keywords):
+                continue
+            return {
+                "excerpt": normalize_requirement_text(window)[:240],
+                "sourceUrl": source_url,
+            }
+    return None
+
+
+def _run_unified_notice_monitor(report_file=""):
+    try:
+        from monitor_public_notices import main as monitor_notices_main
+    except ImportError:
+        import importlib.util
+        monitor_path = Path(__file__).with_name("monitor_public_notices.py")
+        spec = importlib.util.spec_from_file_location("monitor_public_notices", monitor_path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        monitor_notices_main = mod.main
+    argv = ["--report-file", report_file] if report_file else []
+    return monitor_notices_main(argv)
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--mode",
@@ -1489,7 +1576,32 @@ def main():
         default="all",
         help="Run admission/requirements, notice feed, court-status monitoring, or all checks.",
     )
-    mode = parser.parse_args().mode
+    parser.add_argument(
+        "--report-file",
+        default="",
+        help="Optional JSON path to write structured automation run telemetry.",
+    )
+    args = parser.parse_args(argv)
+    mode = args.mode
+    started_at = datetime.now(timezone.utc)
+
+    report = {
+        "jobName": f"admission-checker-{mode}",
+        "mode": mode,
+        "startedAt": started_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "completedAt": None,
+        "durationSec": 0.0,
+        "status": "ok",
+        "recordsChecked": 0,
+        "uniqueSources": 0,
+        "sourceSuccesses": 0,
+        "sourceFailures": 0,
+        "dateChanges": 0,
+        "requirementChanges": 0,
+        "postponementAlerts": [],
+        "courtStatus": None,
+        "errors": [],
+    }
 
     if mode in ("admission", "all"):
         rows = load_data()
@@ -1497,20 +1609,56 @@ def main():
         requirement_changed = []
         failures = []
         source_cache = {}
+        source_errors = {}
+
+        unique_urls = list(dict.fromkeys(
+            row.get("officialUrl")
+            for row in rows
+            if row.get("officialUrl") and row.get("autoDateCheck") is not False
+        ))
+        report["recordsChecked"] = len(rows)
+        report["uniqueSources"] = len(unique_urls)
+
+        def _fetch_unique(target_url):
+            return target_url, source_text(target_url)
+
+        if unique_urls:
+            with ThreadPoolExecutor(max_workers=min(6, len(unique_urls))) as pool:
+                future_map = {pool.submit(_fetch_unique, u): u for u in unique_urls}
+                for future in as_completed(future_map):
+                    u = future_map[future]
+                    try:
+                        _, texts = future.result()
+                        source_cache[u] = texts
+                    except Exception as exc:
+                        source_errors[u] = str(exc)
+
+        report["sourceSuccesses"] = len(source_cache)
+        report["sourceFailures"] = len(source_errors)
+
+        if unique_urls and not source_cache:
+            completed_at = datetime.now(timezone.utc)
+            report["completedAt"] = completed_at.isoformat(timespec="seconds").replace("+00:00", "Z")
+            report["durationSec"] = round((completed_at - started_at).total_seconds(), 2)
+            report["status"] = "failed"
+            report["errors"] = [f"{u}: {err}" for u, err in list(source_errors.items())[:20]]
+            if args.report_file:
+                Path(args.report_file).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print("AUTOMATION_REPORT_JSON=" + json.dumps(report, ensure_ascii=False))
+            raise SystemExit("All official admission sources failed; refusing to report success.")
 
         for row in rows:
             url = row.get("officialUrl")
-            if not url:
+            if not url or row.get("autoDateCheck") is False:
                 continue
-            if row.get("autoDateCheck") is False:
-                # Manual/court-controlled records must not be overwritten by
-                # the source scraper. They are updated only after a verified review.
+            if url in source_errors:
+                failures.append((row.get("universityShortName"), url, source_errors[url]))
                 continue
-            try:
-                if url not in source_cache:
-                    source_cache[url] = source_text(url)
-                texts = source_cache[url]
+            texts = source_cache.get(url, [])
+            if not texts:
+                continue
 
+            try:
                 # -------------------------
                 # Admission-test date check
                 # -------------------------
@@ -1549,6 +1697,15 @@ def main():
                                 + ". Admission Tracker updated the exam record automatically."
                             ),
                         })
+                else:
+                    postponement = detect_postponement_notice(row, texts)
+                    if postponement:
+                        report["postponementAlerts"].append({
+                            "university": row.get("universityShortName") or row.get("universityName"),
+                            "unit": row.get("unit"),
+                            "sourceUrl": postponement["sourceUrl"],
+                            "excerpt": postponement["excerpt"],
+                        })
 
                 # -------------------------
                 # Requirements check
@@ -1568,8 +1725,6 @@ def main():
                         (row["universityShortName"], "general", req_source)
                     )
 
-                # Group-wise eligibility is updated only when the source explicitly
-                # names the applicant group and gives requirement/eligibility text.
                 group_updates = choose_group_requirements(row, texts)
                 if group_updates:
                     for group, value in group_updates.items():
@@ -1591,6 +1746,10 @@ def main():
         if changed or requirement_changed:
             save_data(rows)
 
+        report["dateChanges"] = len(changed)
+        report["requirementChanges"] = len(requirement_changed)
+        report["errors"] = [f"{s} ({u}): {e}" for s, u, e in failures[:20]]
+
         print(f"Checked {len(rows)} admission records from {len(source_cache)} unique official sources.")
         print(
             "Safety mode: only future 2026-27-cycle dates with explicit admission-test "
@@ -1608,16 +1767,40 @@ def main():
         for item in requirement_changed:
             print("REQUIREMENT UPDATE:", item)
 
+        if report["postponementAlerts"]:
+            print(f"Postponement/schedule alerts: {len(report['postponementAlerts'])}")
+            for alert in report["postponementAlerts"]:
+                print("POSTPONEMENT ALERT:", alert)
+
         if failures:
             print(f"Source failures: {len(failures)}")
             for item in failures:
                 print("FAIL:", item)
 
     if mode in ("notices", "all"):
-        update_notice_feed()
+        _run_unified_notice_monitor(args.report_file if mode == "notices" else "")
 
     if mode in ("court", "notices", "all"):
-        update_court_status()
+        court_res = update_court_status_detailed()
+        report["courtStatus"] = court_res
+        if court_res.get("error"):
+            report["errors"].append(f"court-status: {court_res['error']}")
+
+    completed_at = datetime.now(timezone.utc)
+    report["completedAt"] = completed_at.isoformat(timespec="seconds").replace("+00:00", "Z")
+    report["durationSec"] = round((completed_at - started_at).total_seconds(), 2)
+    if mode == "court" and report["courtStatus"] and report["courtStatus"].get("feedsOk", 0) == 0:
+        report["status"] = "failed"
+    elif report["errors"]:
+        report["status"] = "partial"
+
+    if args.report_file:
+        Path(args.report_file).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("AUTOMATION_REPORT_JSON=" + json.dumps(report, ensure_ascii=False))
+
+    if report["status"] == "failed":
+        raise SystemExit("Court monitoring check failed: all upstream feeds unreachable.")
+    return report
 
 
 if __name__ == "__main__":
