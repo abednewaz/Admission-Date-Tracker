@@ -1,5 +1,16 @@
 window.ADMISSION_NOTICES = [
   {
+    "university": "ULAB",
+    "title": "ULAB admission test date updated to 8 January 2027",
+    "date": "2026-12-06",
+    "url": "https://admissions.ulab.edu.bd/",
+    "source": "Official admission source",
+    "sourceUrl": "https://admissions.ulab.edu.bd/",
+    "notify": true,
+    "generatedBy": "admission-date-check",
+    "summary": "The official admission source changed the scheduled admission-test date from 2026-12-04 to 2027-01-08. Admission Tracker updated the exam record automatically."
+  },
+  {
     "university": "Medical Admission",
     "title": "2026–27 MBBS/BDS central admission test set for 18 December",
     "date": "2026-11-25",

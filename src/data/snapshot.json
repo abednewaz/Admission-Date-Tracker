@@ -227,13 +227,13 @@
       "admissionType": "Private",
       "applicationOpenDate": null,
       "applicationDeadline": null,
-      "examDate": "2026-12-04",
+      "examDate": "2027-01-08",
       "examTime": "Not published yet",
       "examLocation": "Not published yet",
       "officialUrl": "https://admissions.ulab.edu.bd/",
       "status": "Automatically updated from official source",
       "dateChanged": true,
-      "previousExamDate": "2026-12-03",
+      "previousExamDate": "2026-12-04",
       "notes": "Auto-detected admission-test date from official source: https://admissions.ulab.edu.bd/",
       "cycle": "Spring 2027 / HSC Batch 2026",
       "requirements": "ULAB: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00; O-Level five subjects GPA 2.50 and A-Level two subjects GPA 2.00; IB/American High School Diploma accepted. Science background is required for science, technology and engineering programs. Admission test required unless eligible for the SAT waiver.",
@@ -2975,6 +2975,17 @@
     }
   ],
   "notices": [
+    {
+      "university": "ULAB",
+      "title": "ULAB admission test date updated to 8 January 2027",
+      "date": "2026-12-06",
+      "url": "https://admissions.ulab.edu.bd/",
+      "source": "Official admission source",
+      "sourceUrl": "https://admissions.ulab.edu.bd/",
+      "notify": true,
+      "generatedBy": "admission-date-check",
+      "summary": "The official admission source changed the scheduled admission-test date from 2026-12-04 to 2027-01-08. Admission Tracker updated the exam record automatically."
+    },
     {
       "university": "Medical Admission",
       "title": "2026–27 MBBS/BDS central admission test set for 18 December",
