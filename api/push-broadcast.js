@@ -10,7 +10,7 @@ import {
   getPushEnv,
   hasRequiredPushEnv,
   loadAllSubscriptions,
-  patchSubscriptionState,
+  mergeSubscriptionState,
   pruneStaleSentKeys,
   redactEndpointHost,
   releaseBroadcastIdempotencyKey,
@@ -211,15 +211,27 @@ export default async function handler(req, res) {
       const delivery = await sendWebPushWithRetry(pushSubscription, payloadJson, { ttl: 86400, attempts: 2 });
       if (delivery.ok) {
         telemetry.notificationsDelivered++;
-        const persisted = await patchSubscriptionState(env, row.id, {
-          ...stored,
-          sentBroadcasts: {
-            ...sentBroadcasts,
-            [broadcastKey]: sentAtIso,
-          },
+        const persistResult = await mergeSubscriptionState(env, row.id, stored, (latest) => {
+          const { next: latestBroadcasts } = pruneStaleSentKeys(
+            latest?.sentBroadcasts && typeof latest.sentBroadcasts === 'object' ? latest.sentBroadcasts : {},
+            nowMs
+          );
+          return {
+            ...latest,
+            sentBroadcasts: {
+              ...latestBroadcasts,
+              [broadcastKey]: sentAtIso,
+            },
+          };
         });
-        if (!persisted) {
-          telemetry.recordError(`Could not persist broadcast dedup state for ${row.id}`);
+        if (!persistResult.ok) {
+          telemetry.failed++;
+          telemetry.persistenceFailed++;
+          telemetry.recordError(
+            persistResult.conflict
+              ? `Concurrent update conflict persisting broadcast dedup state for ${row.id}`
+              : `Could not persist broadcast dedup state for ${row.id}`
+          );
         }
       } else if (delivery.expired) {
         const deleted = await deleteSubscriptionById(env, row.id);
@@ -259,6 +271,7 @@ export default async function handler(req, res) {
         skippedCount: telemetry.skipped,
         duplicatesSkipped: telemetry.duplicatesSkipped,
         failed: telemetry.failed,
+        persistenceFailed: telemetry.persistenceFailed,
         telemetry,
       });
     }
@@ -275,6 +288,7 @@ export default async function handler(req, res) {
       skipped: telemetry.skipped,
       duplicatesSkipped: telemetry.duplicatesSkipped,
       failed: telemetry.failed,
+      persistenceFailed: telemetry.persistenceFailed,
       telemetry,
     });
   } catch (error) {

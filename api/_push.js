@@ -209,6 +209,80 @@ export async function patchSubscriptionState(env, rowId, updatedSubscription) {
   return response.ok;
 }
 
+export async function mergeSubscriptionState(env, rowId, fallbackStored, mutateFn, { maxAttempts = 3 } = {}) {
+  const base = env.supabaseUrl.replace(/\/$/, '');
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    let latest = null;
+    try {
+      const getRes = await fetchWithRetry(
+        `${base}/rest/v1/push_subscriptions?id=eq.${encodeURIComponent(rowId)}&select=id,subscription&limit=1`,
+        {
+          headers: {
+            apikey: env.supabaseKey,
+            Authorization: `Bearer ${env.supabaseKey}`,
+          },
+        },
+        { attempts: 2, timeoutMs: 5000 }
+      );
+      if (!getRes.ok) {
+        return { ok: false, deleted: false, conflict: false };
+      }
+      const rows = await getRes.json().catch(() => null);
+      if (Array.isArray(rows)) {
+        if (rows.length === 0) {
+          return { ok: true, deleted: true, conflict: false };
+        }
+        const matched = rows.find((r) => String(r?.id) === String(rowId)) || rows[0];
+        latest = matched?.subscription && typeof matched.subscription === 'object' ? matched.subscription : null;
+      }
+    } catch {
+      return { ok: false, deleted: false, conflict: false };
+    }
+
+    const baseState = latest || fallbackStored || {};
+    const nextState = mutateFn(baseState, fallbackStored || {});
+    const prevUpdatedAt = typeof baseState.updatedAt === 'string' && baseState.updatedAt ? baseState.updatedAt : null;
+    const filter = prevUpdatedAt
+      ? `id=eq.${encodeURIComponent(rowId)}&subscription->>updatedAt=eq.${encodeURIComponent(prevUpdatedAt)}`
+      : `id=eq.${encodeURIComponent(rowId)}`;
+
+    try {
+      const patchRes = await fetchWithRetry(
+        `${base}/rest/v1/push_subscriptions?${filter}`,
+        {
+          method: 'PATCH',
+          headers: {
+            apikey: env.supabaseKey,
+            Authorization: `Bearer ${env.supabaseKey}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=representation',
+          },
+          body: JSON.stringify({ subscription: nextState }),
+        },
+        { attempts: 2, timeoutMs: 6000 }
+      );
+      if (!patchRes.ok) {
+        return { ok: false, deleted: false, conflict: false };
+      }
+      if (patchRes.status === 204) {
+        return { ok: true, deleted: false, conflict: false };
+      }
+      const updatedRows = await patchRes.json().catch(() => null);
+      if (Array.isArray(updatedRows)) {
+        if (updatedRows.length > 0) {
+          return { ok: true, deleted: false, conflict: false };
+        }
+        // Zero rows matched the optimistic updatedAt check; re-read fresh row and retry merge.
+        continue;
+      }
+      return { ok: true, deleted: false, conflict: false };
+    } catch {
+      return { ok: false, deleted: false, conflict: false };
+    }
+  }
+  return { ok: false, deleted: false, conflict: true };
+}
+
 export function pruneStaleSentKeys(sentMap, nowMs = Date.now(), maxAgeMs = 45 * 24 * 60 * 60 * 1000) {
   if (!sentMap || typeof sentMap !== 'object' || Array.isArray(sentMap)) {
     return { pruned: false, next: {} };
@@ -441,6 +515,7 @@ export function createRunTelemetry(jobName, { dryRun = false, startedAt = Date.n
     removed: 0,
     skipped: 0,
     failed: 0,
+    persistenceFailed: 0,
     duplicatesSkipped: 0,
     idempotency: null,
     errors: [],

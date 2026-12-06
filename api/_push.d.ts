@@ -11,6 +11,13 @@ export function fetchWithRetry(url: string, options?: RequestInit, retryOptions?
 export function loadAllSubscriptions(env?: Record<string, string>, options?: Record<string, unknown>): Promise<Array<{ id: string | number; endpoint?: string; subscription?: Record<string, unknown> }>>;
 export function deleteSubscriptionById(env: Record<string, string>, rowId: string | number): Promise<boolean>;
 export function patchSubscriptionState(env: Record<string, string>, rowId: string | number, updatedSubscription: Record<string, unknown>): Promise<boolean>;
+export function mergeSubscriptionState(
+  env: Record<string, string>,
+  rowId: string | number,
+  fallbackStored: Record<string, unknown>,
+  mutateFn: (latest: Record<string, unknown>, fallback: Record<string, unknown>) => Record<string, unknown>,
+  options?: { maxAttempts?: number }
+): Promise<{ ok: boolean; deleted: boolean; conflict: boolean }>;
 export function pruneStaleSentKeys(
   sentMap: Record<string, unknown> | null | undefined,
   nowMs?: number,
