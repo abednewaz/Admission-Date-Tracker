@@ -4,12 +4,16 @@ import {
   authorizeAutomationRequest,
   buildBroadcastKey,
   claimBroadcastIdempotencyKey,
+  confirmBroadcastIdempotencyKey,
   createRunTelemetry,
   deleteSubscriptionById,
   getPushEnv,
   hasRequiredPushEnv,
   loadAllSubscriptions,
+  patchSubscriptionState,
+  pruneStaleSentKeys,
   redactEndpointHost,
+  releaseBroadcastIdempotencyKey,
   runWithConcurrency,
   sendWebPushWithRetry,
 } from './_push.js';
@@ -81,6 +85,8 @@ export default async function handler(req, res) {
   }
 
   const telemetry = createRunTelemetry(isAdminBroadcast ? 'admin-broadcast' : 'notice-broadcast', { dryRun });
+  let claimedKey = null;
+  let lockToken = null;
 
   try {
     if (!notice?.title || typeof notice.title !== 'string' || !notice.title.trim()) {
@@ -99,8 +105,25 @@ export default async function handler(req, res) {
     }
 
     const broadcastKey = buildBroadcastKey(notice);
+    let idempotency = {
+      store: dryRun || force ? 'bypassed' : 'memory',
+      durableBatchLock: false,
+      perSubscriberDurable: !dryRun && !force,
+      degraded: false,
+      reason: dryRun ? 'dry_run' : force ? 'forced' : null,
+    };
+
     if (!dryRun && !force) {
       const claim = await claimBroadcastIdempotencyKey(broadcastKey);
+      idempotency = {
+        store: claim.store,
+        durableBatchLock: claim.durable,
+        perSubscriberDurable: true,
+        degraded: claim.degraded,
+        ...(claim.reason ? { reason: claim.reason } : {}),
+      };
+      telemetry.idempotency = idempotency;
+
       if (!claim.claimed) {
         telemetry.duplicatesSkipped++;
         telemetry.finalize('skipped');
@@ -110,9 +133,14 @@ export default async function handler(req, res) {
           duplicate: true,
           reason: 'Broadcast notice was already processed',
           broadcastKey,
+          idempotency,
           telemetry,
         });
       }
+      claimedKey = broadcastKey;
+      lockToken = claim.lockToken;
+    } else {
+      telemetry.idempotency = idempotency;
     }
 
     const appOnly = notice.appOnly === true;
@@ -136,15 +164,21 @@ export default async function handler(req, res) {
     try {
       subscriptions = await loadAllSubscriptions(env);
     } catch (loadErr) {
+      if (claimedKey && lockToken) {
+        await releaseBroadcastIdempotencyKey(claimedKey, lockToken);
+        claimedKey = null;
+      }
       telemetry.recordError(loadErr?.message || 'Could not load subscriptions');
       telemetry.finalize('failed');
-      return json(res, 502, { error: 'Could not load subscriptions', telemetry });
+      return json(res, 502, { error: 'Could not load subscriptions', idempotency, telemetry });
     }
 
     const targets = testEndpoint
       ? subscriptions.filter((row) => String(row.subscription?.endpoint || row.endpoint || '') === testEndpoint)
       : subscriptions;
     telemetry.recordsChecked = targets.length;
+    const nowMs = Date.now();
+    const sentAtIso = new Date(nowMs).toISOString();
 
     await runWithConcurrency(targets, 8, async (row) => {
       const stored = row.subscription || {};
@@ -158,6 +192,16 @@ export default async function handler(req, res) {
         return;
       }
 
+      const { next: sentBroadcasts } = pruneStaleSentKeys(
+        stored.sentBroadcasts && typeof stored.sentBroadcasts === 'object' ? stored.sentBroadcasts : {},
+        nowMs
+      );
+      if (!force && sentBroadcasts[broadcastKey]) {
+        telemetry.duplicatesSkipped++;
+        telemetry.skipped++;
+        return;
+      }
+
       telemetry.notificationsAttempted++;
       if (dryRun) {
         telemetry.notificationsDelivered++;
@@ -167,6 +211,16 @@ export default async function handler(req, res) {
       const delivery = await sendWebPushWithRetry(pushSubscription, payloadJson, { ttl: 86400, attempts: 2 });
       if (delivery.ok) {
         telemetry.notificationsDelivered++;
+        const persisted = await patchSubscriptionState(env, row.id, {
+          ...stored,
+          sentBroadcasts: {
+            ...sentBroadcasts,
+            [broadcastKey]: sentAtIso,
+          },
+        });
+        if (!persisted) {
+          telemetry.recordError(`Could not persist broadcast dedup state for ${row.id}`);
+        }
       } else if (delivery.expired) {
         const deleted = await deleteSubscriptionById(env, row.id);
         if (deleted) telemetry.removed++;
@@ -182,19 +236,51 @@ export default async function handler(req, res) {
       }
     });
 
+    if (claimedKey && lockToken) {
+      if (telemetry.failed > 0) {
+        await releaseBroadcastIdempotencyKey(claimedKey, lockToken);
+      } else {
+        await confirmBroadcastIdempotencyKey(claimedKey, lockToken);
+      }
+      claimedKey = null;
+    }
+
+    if (!dryRun && !force && targets.length > 0 && telemetry.notificationsAttempted === 0 && telemetry.duplicatesSkipped > 0) {
+      telemetry.finalize('skipped');
+      return json(res, 200, {
+        ok: true,
+        skipped: true,
+        duplicate: true,
+        reason: 'All target subscribers already received this broadcast',
+        broadcastKey,
+        idempotency,
+        sent: 0,
+        removed: telemetry.removed,
+        skippedCount: telemetry.skipped,
+        duplicatesSkipped: telemetry.duplicatesSkipped,
+        failed: telemetry.failed,
+        telemetry,
+      });
+    }
+
     telemetry.finalize();
     const ok = telemetry.failed === 0;
     return json(res, ok ? 200 : 502, {
       ok,
       dryRun,
       broadcastKey,
+      idempotency,
       sent: telemetry.notificationsDelivered,
       removed: telemetry.removed,
       skipped: telemetry.skipped,
+      duplicatesSkipped: telemetry.duplicatesSkipped,
       failed: telemetry.failed,
       telemetry,
     });
   } catch (error) {
+    if (claimedKey && lockToken) {
+      await releaseBroadcastIdempotencyKey(claimedKey, lockToken).catch(() => {});
+    }
     console.error('Broadcast failed', error);
     telemetry.recordError(error?.message || 'Broadcast failed');
     telemetry.finalize('failed');

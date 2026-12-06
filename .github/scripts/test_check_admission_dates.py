@@ -257,6 +257,31 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 MODULE.main(["--mode", "court"])
 
+    def test_robots_sitemaps_short_circuits_when_host_times_out(self):
+        with mock.patch.object(NOTICE_MODULE, "fetch", side_effect=requests.exceptions.Timeout("slow")):
+            sitemaps = NOTICE_MODULE.robots_sitemaps("https://slow-university.ac.bd/")
+        self.assertEqual(sitemaps, [])
+
+    def test_source_text_stops_fetching_linked_pages_when_deadline_expired(self):
+        expired_deadline = MODULE.time.monotonic() - 1.0
+        with mock.patch.object(
+            MODULE,
+            "fetch",
+            return_value=("Main admission text", "https://example.edu/", ["https://example.edu/a.pdf"], ["https://example.edu/req"]),
+        ) as mocked_fetch:
+            texts = MODULE.source_text("https://example.edu/", deadline=expired_deadline)
+        self.assertEqual(len(texts), 1)
+        self.assertEqual(mocked_fetch.call_count, 1)
+
+    def test_workflows_do_not_share_blocking_concurrency_group_and_keep_crons_enabled(self):
+        wf_dir = Path(__file__).resolve().parents[1] / "workflows"
+        date_wf = (wf_dir / "admission-date-check.yml").read_text(encoding="utf-8")
+        notice_wf = (wf_dir / "notice-check.yml").read_text(encoding="utf-8")
+        self.assertIn("group: admission-date-check", date_wf)
+        self.assertIn("group: notice-check", notice_wf)
+        self.assertIn('cron: "17 * * * *"', date_wf)
+        self.assertIn('cron: "34 * * * *"', notice_wf)
+
 
 if __name__ == "__main__":
     unittest.main()

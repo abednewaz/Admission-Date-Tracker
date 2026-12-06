@@ -16,7 +16,7 @@ on:
     - cron: "17 * * * *"
 
 concurrency:
-  group: admission-data-sync
+  group: admission-date-check
   cancel-in-progress: false
 
 permissions:
@@ -44,8 +44,8 @@ jobs:
 
       - name: Install OCR support
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ben poppler-utils
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -qq
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -qq tesseract-ocr tesseract-ocr-ben poppler-utils
 
       - name: Install Python dependencies
         run: |
@@ -53,7 +53,7 @@ jobs:
           pip install requests beautifulsoup4 pypdf pymupdf pytesseract
 
       - name: Check official admission dates and requirements
-        run: python .github/scripts/check_admission_dates.py --mode admission --report-file /tmp/admission-report.json
+        run: python .github/scripts/check_admission_dates.py --mode admission --max-runtime 720 --report-file /tmp/admission-report.json
 
       - name: Sync React app snapshot from monitored data
         run: node scripts/sync-snapshot.cjs
@@ -104,29 +104,37 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.js notices.js src/data/snapshot.json public/data/snapshot.json
           git commit -m "Auto-update admission dates, requirements and notices"
-          git fetch origin main
-          if ! git rebase origin/main; then
-            conflicts="$(git diff --name-only --diff-filter=U)"
-            other_conflict=0
-            while IFS= read -r file; do
-              case "$file" in
-                src/data/snapshot.json|public/data/snapshot.json) ;;
-                *) other_conflict=1 ;;
-              esac
-            done <<< "$conflicts"
-            if [[ -n "$conflicts" && "$other_conflict" -eq 0 ]]; then
-              git checkout --ours -- src/data/snapshot.json public/data/snapshot.json
-              node scripts/sync-snapshot.cjs
-              git add src/data/snapshot.json public/data/snapshot.json
-              GIT_EDITOR=true git rebase --continue
-            else
-              git rebase --abort
-              echo "Non-snapshot merge conflict; refusing to overwrite source data."
-              exit 1
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              conflicts="$(git diff --name-only --diff-filter=U)"
+              other_conflict=0
+              while IFS= read -r file; do
+                case "$file" in
+                  src/data/snapshot.json|public/data/snapshot.json) ;;
+                  *) other_conflict=1 ;;
+                esac
+              done <<< "$conflicts"
+              if [[ -n "$conflicts" && "$other_conflict" -eq 0 ]]; then
+                git checkout --ours -- src/data/snapshot.json public/data/snapshot.json
+                node scripts/sync-snapshot.cjs
+                git add src/data/snapshot.json public/data/snapshot.json
+                GIT_EDITOR=true git rebase --continue
+              else
+                git rebase --abort
+                echo "Non-snapshot merge conflict; refusing to overwrite source data."
+                exit 1
+              fi
             fi
-          fi
-          git push
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
+            if git push; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "git push attempt ${attempt} hit remote update; rebasing and retrying..."
+            sleep $((attempt * 2))
+          done
+          echo "Failed to push admission updates after 3 attempts."
+          exit 1
 
       - name: Broadcast automatically generated date-change notices after push
         if: success() && github.ref == 'refs/heads/main'
@@ -161,7 +169,7 @@ jobs:
                   raise SystemExit("GitHub Actions OIDC token was not returned")
 
               dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
-              stats = {"attempted": len(fresh), "sent": 0, "failed": 0}
+              stats = {"attempted": len(fresh), "sent": 0, "failed": 0, "degradedIdempotency": False}
               for notice in fresh:
                   payload = dict(notice)
                   if dry_run:
@@ -183,6 +191,8 @@ jobs:
                   else:
                       body = last_resp.json()
                       stats["sent"] += int(body.get("sent", 0))
+                      if (body.get("idempotency") or {}).get("degraded"):
+                          stats["degradedIdempotency"] = True
               Path("/tmp/broadcast-report.json").write_text(json.dumps(stats), encoding="utf-8")
               if stats["failed"] > 0:
                   raise SystemExit(f"One or more date-change broadcasts failed: {stats}")
@@ -190,6 +200,8 @@ jobs:
 
       - name: Write workflow summary
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           python - <<'PY'
           import json, os
@@ -198,18 +210,22 @@ jobs:
           summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
           report_path = Path("/tmp/admission-report.json")
           b_path = Path("/tmp/broadcast-report.json")
-          lines = ["## Admission Date Auto Checker Summary", ""]
+          lines = ["## Admission Date Auto Checker Summary", "", f"- **Job status**: `{os.environ.get('JOB_STATUS', 'unknown')}`"]
           if report_path.exists():
               r = json.loads(report_path.read_text(encoding="utf-8"))
               lines.extend([
-                  f"- **Status**: `{r.get('status')}`",
+                  f"- **Scraper status**: `{r.get('status')}` (budgetExceeded=`{r.get('budgetExceeded', False)}`)",
                   f"- **Records checked**: {r.get('recordsChecked')} ({r.get('sourceSuccesses')}/{r.get('uniqueSources')} unique portals reachable)",
                   f"- **Date updates**: {r.get('dateChanges')} | **Requirement updates**: {r.get('requirementChanges')}",
                   f"- **Postponement alerts**: {len(r.get('postponementAlerts') or [])}",
                   f"- **Duration**: {r.get('durationSec')}s",
               ])
+          else:
+              lines.append("- **Scraper report**: not generated before termination/failure")
           if b_path.exists():
               b = json.loads(b_path.read_text(encoding="utf-8"))
               lines.append(f"- **Broadcasts**: attempted={b.get('attempted')}, delivered={b.get('sent')}, failed={b.get('failed')}")
+              if b.get("degradedIdempotency"):
+                  lines.append("- **Warning**: Redis batch lock was degraded (`UPSTASH_REDIS_REST_*` missing or unavailable); per-subscriber Supabase dedup was used.")
           summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY

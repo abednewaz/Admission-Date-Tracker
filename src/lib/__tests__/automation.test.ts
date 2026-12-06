@@ -340,7 +340,7 @@ describe('automation push & data reliability suites', () => {
     expect((rAdmin.getBody() as { sent: number; skipped: number }).skipped).toBe(1);
   });
 
-  it('push-subscribe preserves sentExamNotifications and sentDailyDate across preference re-syncs', async () => {
+  it('push-subscribe preserves sentExamNotifications, sentBroadcasts, and sentDailyDate across preference re-syncs', async () => {
     const { default: subscribeHandler } = await import('../../../api/push-subscribe.js');
     let savedPayload: Array<{ endpoint: string; subscription: Record<string, unknown> }> = [];
 
@@ -355,6 +355,7 @@ describe('automation push & data reliability suites', () => {
                 keys: VALID_SUB.keys,
                 sentDailyDate: '2026-12-06',
                 sentExamNotifications: { 'brac-1-24h': '2026-12-05T10:00:00Z' },
+                sentBroadcasts: { 'broadcast:abc123': '2026-12-05T12:00:00Z' },
               },
             },
           ]),
@@ -390,7 +391,147 @@ describe('automation push & data reliability suites', () => {
     expect(savedPayload[0].subscription.sentExamNotifications).toEqual({
       'brac-1-24h': '2026-12-05T10:00:00Z',
     });
+    expect(savedPayload[0].subscription.sentBroadcasts).toEqual({
+      'broadcast:abc123': '2026-12-05T12:00:00Z',
+    });
     expect(savedPayload[0].subscription.language).toBe('bn');
+  });
+
+  it('push-broadcast survives serverless cold start without Redis via Supabase sentBroadcasts and reports degraded batch lock', async () => {
+    const dbRows = [
+      {
+        id: 'sub-cold-1',
+        endpoint: VALID_SUB.endpoint,
+        subscription: { endpoint: VALID_SUB.endpoint, keys: VALID_SUB.keys } as Record<string, unknown>,
+      },
+    ];
+
+    globalThis.fetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const method = init?.method || 'GET';
+      if (method === 'GET') {
+        return new Response(JSON.stringify(dbRows), { status: 200 });
+      }
+      if (method === 'PATCH') {
+        const body = JSON.parse(String(init?.body || '{}')) as { subscription: Record<string, unknown> };
+        dbRows[0].subscription = body.subscription;
+        return new Response(null, { status: 204 });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+    sendNotificationMock.mockResolvedValue({});
+
+    const notice = {
+      university: 'DU',
+      title: 'DU 2026-27 Undergraduate Admission Admit Card Notice',
+      date: '2026-12-06',
+      url: 'https://admission.eis.du.ac.bd/',
+    };
+
+    const { default: broadcastHandler1 } = await import('../../../api/push-broadcast.js');
+    const res1 = makeMockRes();
+    await broadcastHandler1(
+      { method: 'POST', headers: { authorization: 'Bearer super-secret-admin-token-123' }, body: notice },
+      res1
+    );
+    expect(res1.getStatus()).toBe(200);
+    const body1 = res1.getBody() as {
+      sent: number;
+      idempotency: { store: string; durableBatchLock: boolean; perSubscriberDurable: boolean; degraded: boolean; reason?: string };
+    };
+    expect(body1.sent).toBe(1);
+    expect(body1.idempotency).toEqual({
+      store: 'memory',
+      durableBatchLock: false,
+      perSubscriberDurable: true,
+      degraded: true,
+      reason: 'upstash_not_configured',
+    });
+    expect(dbRows[0].subscription.sentBroadcasts).toBeTruthy();
+
+    // Simulate a cold start on a completely new serverless instance with empty in-memory Map
+    (globalThis as Record<string, unknown>).__adtBroadcastDedup = new Map();
+    vi.resetModules();
+    const { default: broadcastHandler2 } = await import('../../../api/push-broadcast.js');
+    const res2 = makeMockRes();
+    await broadcastHandler2(
+      { method: 'POST', headers: { authorization: 'Bearer super-secret-admin-token-123' }, body: notice },
+      res2
+    );
+    expect(res2.getStatus()).toBe(200);
+    const body2 = res2.getBody() as { duplicate?: boolean; sent: number; duplicatesSkipped?: number };
+    expect(body2.duplicate).toBe(true);
+    expect(body2.sent).toBe(0);
+    expect(body2.duplicatesSkipped).toBe(1);
+    expect(sendNotificationMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('push-broadcast releases idempotency lock on 502 load failure and uses Upstash atomic SET/EVAL when configured', async () => {
+    process.env.UPSTASH_REDIS_REST_URL = 'https://upstash.example.com';
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'upstash-test-token';
+
+    const upstashCommands: string[][] = [];
+    let failSupabase = true;
+    const rows = [
+      {
+        id: 'up-1',
+        endpoint: VALID_SUB.endpoint,
+        subscription: { endpoint: VALID_SUB.endpoint, keys: VALID_SUB.keys },
+      },
+    ];
+
+    globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const target = String(url);
+      if (target.startsWith('https://upstash.example.com')) {
+        const cmd = JSON.parse(String(init?.body || '[]')) as string[];
+        upstashCommands.push(cmd);
+        if (cmd[0] === 'SET') return new Response(JSON.stringify({ result: 'OK' }), { status: 200 });
+        if (cmd[0] === 'EVAL') return new Response(JSON.stringify({ result: 1 }), { status: 200 });
+        return new Response(JSON.stringify({ result: null }), { status: 200 });
+      }
+      const method = init?.method || 'GET';
+      if (method === 'GET') {
+        if (failSupabase) return new Response('DB timeout', { status: 503 });
+        return new Response(JSON.stringify(rows), { status: 200 });
+      }
+      return new Response(null, { status: 204 });
+    }) as typeof fetch;
+    sendNotificationMock.mockResolvedValue({});
+
+    const { default: broadcastHandler } = await import('../../../api/push-broadcast.js');
+    const notice = {
+      university: 'RU',
+      title: 'RU 2026-27 Undergraduate Admission Schedule Notice',
+      date: '2026-12-06',
+      url: 'https://admission.ru.ac.bd/',
+    };
+
+    // First attempt fails loading subscriptions -> lock must be released via Lua DEL
+    const resErr = makeMockRes();
+    await broadcastHandler(
+      { method: 'POST', headers: { authorization: 'Bearer super-secret-admin-token-123' }, body: notice },
+      resErr
+    );
+    expect(resErr.getStatus()).toBe(502);
+    expect(upstashCommands.some((cmd) => cmd[0] === 'EVAL' && cmd[1].includes("call('del'"))).toBe(true);
+
+    // Retry succeeds -> lock claimed via SET NX and extended via Lua PSETEX with durableBatchLock=true
+    failSupabase = false;
+    (globalThis as Record<string, unknown>).__adtBroadcastDedup = new Map();
+    const resOk = makeMockRes();
+    await broadcastHandler(
+      { method: 'POST', headers: { authorization: 'Bearer super-secret-admin-token-123' }, body: notice },
+      resOk
+    );
+    expect(resOk.getStatus()).toBe(200);
+    const bodyOk = resOk.getBody() as {
+      sent: number;
+      idempotency: { store: string; durableBatchLock: boolean; degraded: boolean };
+    };
+    expect(bodyOk.sent).toBe(1);
+    expect(bodyOk.idempotency.store).toBe('upstash');
+    expect(bodyOk.idempotency.durableBatchLock).toBe(true);
+    expect(bodyOk.idempotency.degraded).toBe(false);
+    expect(upstashCommands.some((cmd) => cmd[0] === 'EVAL' && cmd[1].includes("call('psetex'"))).toBe(true);
   });
 
   it('dataService preserves snapshot timestamp instead of synthesizing fake current time on fallback', async () => {

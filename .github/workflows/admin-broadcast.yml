@@ -27,6 +27,10 @@ on:
         default: true
         type: boolean
 
+concurrency:
+  group: admin-broadcast
+  cancel-in-progress: false
+
 permissions:
   contents: read
   id-token: write
@@ -54,7 +58,8 @@ jobs:
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
           python - <<'PY'
-          import os
+          import json, os, time
+          from pathlib import Path
           import requests
 
           url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
@@ -80,13 +85,46 @@ jobs:
               "appOnly": os.environ.get("INPUT_APP_ONLY", "false").lower() == "true",
               "dryRun": os.environ.get("INPUT_DRY_RUN", "true").lower() == "true",
           }
-          resp = requests.post(
-              "https://www.admissiontracker.site/api/push-broadcast",
-              headers={"Authorization": "Bearer " + id_token, "Content-Type": "application/json"},
-              json=payload,
-              timeout=60,
-          )
+          resp = None
+          for attempt in range(2):
+              resp = requests.post(
+                  "https://www.admissiontracker.site/api/push-broadcast",
+                  headers={"Authorization": "Bearer " + id_token, "Content-Type": "application/json"},
+                  json=payload,
+                  timeout=60,
+              )
+              if resp.status_code < 500:
+                  break
+              time.sleep(2 * (attempt + 1))
+
           print("Admin broadcast response:", resp.status_code)
           print(resp.text)
+          Path("/tmp/admin-broadcast-result.json").write_text(resp.text, encoding="utf-8")
           resp.raise_for_status()
+          PY
+
+      - name: Write workflow summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          res_path = Path("/tmp/admin-broadcast-result.json")
+          lines = ["## Admin Push Broadcast Summary", ""]
+          if res_path.exists():
+              try:
+                  r = json.loads(res_path.read_text(encoding="utf-8"))
+                  idem = r.get("idempotency") or {}
+                  lines.extend([
+                      f"- **Dry run**: `{r.get('dryRun')}` | **Duplicate skipped**: `{r.get('duplicate', False)}`",
+                      f"- **Delivered**: {r.get('sent')} | **Skipped**: {r.get('skipped')} | **Failed**: {r.get('failed')}",
+                      f"- **Idempotency store**: `{idem.get('store')}` (durableBatchLock=`{idem.get('durableBatchLock')}`, perSubscriberDurable=`{idem.get('perSubscriberDurable')}`)",
+                  ])
+                  if idem.get("degraded"):
+                      lines.append(f"- **Warning**: Redis batch lock is degraded (`{idem.get('reason')}`); per-subscriber Supabase dedup remained active.")
+              except Exception:
+                  lines.append("- Raw response did not parse as JSON.")
+          summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY

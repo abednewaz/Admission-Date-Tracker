@@ -15,8 +15,12 @@ from bs4 import BeautifulSoup
 
 DATA_FILE = Path("data.js")
 TIMEOUT = (10, 20)
-MAX_LINKED_PDFS = 12
-MAX_LINKED_REQUIREMENT_PAGES = 8
+MAX_LINKED_PDFS = 8
+MAX_LINKED_REQUIREMENT_PAGES = 5
+MAX_FETCHES_PER_SOURCE = 18
+SOURCE_TIME_BUDGET_SEC = 60.0
+DEFAULT_MAX_RUNTIME_SEC = 720.0
+MAX_RESPONSE_BYTES = 10 * 1024 * 1024
 CYCLE_START = date(2026, 11, 1)
 CYCLE_END = date(2027, 12, 31)
 HEADERS = {
@@ -107,15 +111,8 @@ def _build_session():
     try:
         from requests.adapters import HTTPAdapter
         from urllib3.util.retry import Retry
-        retry = Retry(
-            total=2,
-            connect=2,
-            read=2,
-            backoff_factor=0.5,
-            status_forcelist=(429, 500, 502, 503, 504),
-            allowed_methods=("GET", "HEAD"),
-            raise_on_status=False,
-        )
+        # Retry budget is managed explicitly in request_source() so retries never multiply.
+        retry = Retry(total=0, raise_on_status=False)
         adapter = HTTPAdapter(max_retries=retry, pool_connections=12, pool_maxsize=12)
         sess.mount("https://", adapter)
         sess.mount("http://", adapter)
@@ -186,7 +183,7 @@ def parse_pdf(content):
         import pytesseract
         doc = fitz.open(stream=content, filetype="pdf")
         pages = []
-        for page in doc[:8]:
+        for page in doc[:5]:
             pix = page.get_pixmap(matrix=fitz.Matrix(2.0, 2.0), alpha=False)
             image = pix.tobytes("png")
             pages.append(pytesseract.image_to_string(image, lang="eng+ben"))
@@ -215,7 +212,7 @@ SOURCE_FALLBACKS = {
     ],
 }
 
-def request_source(url, max_attempts=3):
+def request_source(url, max_attempts=2, deadline=None):
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise ValueError(f"Unsupported URL scheme for source request: {url}")
@@ -235,7 +232,11 @@ def request_source(url, max_attempts=3):
     for candidate in list(dict.fromkeys(candidates)):
         if urlparse(candidate).scheme not in ("http", "https"):
             continue
+        if deadline is not None and time.monotonic() >= deadline:
+            break
         for attempt in range(max_attempts):
+            if deadline is not None and time.monotonic() >= deadline:
+                break
             try:
                 headers = dict(browser_headers)
                 headers["Referer"] = candidate
@@ -250,6 +251,12 @@ def request_source(url, max_attempts=3):
                     time.sleep(0.6 * (2 ** attempt))
                     continue
                 r.raise_for_status()
+                try:
+                    content_len = int(r.headers.get("content-length") or 0)
+                except (TypeError, ValueError):
+                    content_len = 0
+                if content_len > MAX_RESPONSE_BYTES:
+                    raise ValueError(f"Response too large ({content_len} bytes) for {candidate}")
                 if "students.bd" in urlparse(r.url).netloc.lower():
                     r.encoding = "utf-8"
                 elif not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
@@ -270,8 +277,8 @@ def request_source(url, max_attempts=3):
     raise last_error or RuntimeError(f"Could not fetch source: {url}")
 
 
-def fetch(url):
-    r = request_source(url)
+def fetch(url, deadline=None):
+    r = request_source(url, deadline=deadline)
     ctype = r.headers.get("content-type", "").lower()
     final_url = r.url
     if "pdf" in ctype or final_url.lower().split("?")[0].endswith(".pdf"):
@@ -367,27 +374,31 @@ def extract_dates(text):
     return [(d, s, c) for d, (s, c) in unique.items()]
 
 
-def source_text(url):
-    page_text, final_url, pdf_links, requirement_links = fetch(url)
+def source_text(url, deadline=None):
+    source_deadline = deadline if deadline is not None else (time.monotonic() + SOURCE_TIME_BUDGET_SEC)
+    page_text, final_url, pdf_links, requirement_links = fetch(url, deadline=source_deadline)
     texts = [(page_text, final_url)]
     seen = {final_url}
+    fetches_used = 1
 
     # Follow explicit official requirement/eligibility links. This is important
     # for sites such as NSU where dates and requirements live on separate pages.
     for req_url in requirement_links:
-        if req_url in seen:
+        if req_url in seen or fetches_used >= MAX_FETCHES_PER_SOURCE or time.monotonic() >= source_deadline:
             continue
         seen.add(req_url)
         try:
-            req_text, req_final, req_pdfs, _ = fetch(req_url)
+            fetches_used += 1
+            req_text, req_final, req_pdfs, _ = fetch(req_url, deadline=source_deadline)
             if req_text.strip():
                 texts.append((req_text, req_final))
             for pdf_url in req_pdfs:
-                if pdf_url in seen:
+                if pdf_url in seen or fetches_used >= MAX_FETCHES_PER_SOURCE or time.monotonic() >= source_deadline:
                     continue
                 seen.add(pdf_url)
                 try:
-                    pdf_text, pdf_final, _, _ = fetch(pdf_url)
+                    fetches_used += 1
+                    pdf_text, pdf_final, _, _ = fetch(pdf_url, deadline=source_deadline)
                     if pdf_text.strip():
                         texts.append((pdf_text, pdf_final))
                 except Exception:
@@ -396,11 +407,12 @@ def source_text(url):
             continue
 
     for pdf_url in pdf_links:
-        if pdf_url in seen:
+        if pdf_url in seen or fetches_used >= MAX_FETCHES_PER_SOURCE or time.monotonic() >= source_deadline:
             continue
         seen.add(pdf_url)
         try:
-            pdf_text, pdf_final, _, _ = fetch(pdf_url)
+            fetches_used += 1
+            pdf_text, pdf_final, _, _ = fetch(pdf_url, deadline=source_deadline)
             if pdf_text.strip():
                 texts.append((pdf_text, pdf_final))
         except Exception:
@@ -1581,9 +1593,16 @@ def main(argv=None):
         default="",
         help="Optional JSON path to write structured automation run telemetry.",
     )
+    parser.add_argument(
+        "--max-runtime",
+        type=float,
+        default=DEFAULT_MAX_RUNTIME_SEC,
+        help="Soft overall wall-clock budget in seconds before finishing cleanly.",
+    )
     args = parser.parse_args(argv)
     mode = args.mode
     started_at = datetime.now(timezone.utc)
+    overall_deadline = time.monotonic() + max(20.0, float(args.max_runtime))
 
     report = {
         "jobName": f"admission-checker-{mode}",
@@ -1592,6 +1611,7 @@ def main(argv=None):
         "completedAt": None,
         "durationSec": 0.0,
         "status": "ok",
+        "budgetExceeded": False,
         "recordsChecked": 0,
         "uniqueSources": 0,
         "sourceSuccesses": 0,
@@ -1620,18 +1640,29 @@ def main(argv=None):
         report["uniqueSources"] = len(unique_urls)
 
         def _fetch_unique(target_url):
-            return target_url, source_text(target_url)
+            src_deadline = min(overall_deadline, time.monotonic() + SOURCE_TIME_BUDGET_SEC)
+            return target_url, source_text(target_url, deadline=src_deadline)
 
         if unique_urls:
-            with ThreadPoolExecutor(max_workers=min(6, len(unique_urls))) as pool:
-                future_map = {pool.submit(_fetch_unique, u): u for u in unique_urls}
-                for future in as_completed(future_map):
+            pool = ThreadPoolExecutor(max_workers=min(6, len(unique_urls)))
+            future_map = {pool.submit(_fetch_unique, u): u for u in unique_urls}
+            try:
+                remaining = max(1.0, overall_deadline - time.monotonic())
+                for future in as_completed(future_map, timeout=remaining):
                     u = future_map[future]
                     try:
                         _, texts = future.result()
                         source_cache[u] = texts
                     except Exception as exc:
                         source_errors[u] = str(exc)
+            except TimeoutError:
+                report["budgetExceeded"] = True
+                for future, u in future_map.items():
+                    if not future.done():
+                        future.cancel()
+                        source_errors[u] = "Source fetch exceeded runtime budget"
+            finally:
+                pool.shutdown(wait=False, cancel_futures=True)
 
         report["sourceSuccesses"] = len(source_cache)
         report["sourceFailures"] = len(source_errors)

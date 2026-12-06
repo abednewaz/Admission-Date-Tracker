@@ -116,11 +116,14 @@ export default async function handler(req, res) {
       ? [...new Set(body.markedUniversities.filter((x) => typeof x === 'string' && x.trim().length > 0).map((x) => x.trim().slice(0, 120)))].slice(0, 100)
       : [];
 
-    // Preserve server-tracked delivery dedup state so preference syncs do not re-trigger sent reminders.
+    // Preserve server-tracked delivery dedup state so preference syncs do not re-trigger sent reminders or broadcasts.
     const existing = await loadExistingSubscriptionState(env, endpoint);
     const preservedState = {};
     if (existing?.sentExamNotifications && typeof existing.sentExamNotifications === 'object') {
       preservedState.sentExamNotifications = existing.sentExamNotifications;
+    }
+    if (existing?.sentBroadcasts && typeof existing.sentBroadcasts === 'object') {
+      preservedState.sentBroadcasts = existing.sentBroadcasts;
     }
     if (typeof existing?.sentDailyDate === 'string' && existing.sentDailyDate) {
       preservedState.sentDailyDate = existing.sentDailyDate;

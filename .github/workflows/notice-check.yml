@@ -20,7 +20,7 @@ on:
     - cron: "34 * * * *"
 
 concurrency:
-  group: admission-data-sync
+  group: notice-check
   cancel-in-progress: false
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
           pip install requests beautifulsoup4 pypdf
 
       - name: Monitor public and private university official notice sources
-        run: python .github/scripts/monitor_public_notices.py --report-file /tmp/notice-report.json
+        run: python .github/scripts/monitor_public_notices.py --max-runtime 540 --report-file /tmp/notice-report.json
 
       - name: Re-check Supreme Court / High Court status
         run: python .github/scripts/check_admission_dates.py --mode court --report-file /tmp/court-report.json
@@ -105,28 +105,36 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add notices.js system-status.js notice-state.json src/data/snapshot.json public/data/snapshot.json
           git commit -m "Auto-update admission notices and court status"
-          git fetch origin main
-          if ! git rebase origin/main; then
-            conflicts="$(git diff --name-only --diff-filter=U)"
-            other_conflict=0
-            while IFS= read -r file; do
-              case "$file" in
-                src/data/snapshot.json|public/data/snapshot.json) ;;
-                *) other_conflict=1 ;;
-              esac
-            done <<< "$conflicts"
-            if [[ -n "$conflicts" && "$other_conflict" -eq 0 ]]; then
-              git checkout --ours -- src/data/snapshot.json public/data/snapshot.json
-              node scripts/sync-snapshot.cjs
-              git add src/data/snapshot.json public/data/snapshot.json
-              GIT_EDITOR=true git rebase --continue
-            else
-              git rebase --abort
-              echo "Non-snapshot merge conflict; refusing to overwrite source data."
-              exit 1
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              conflicts="$(git diff --name-only --diff-filter=U)"
+              other_conflict=0
+              while IFS= read -r file; do
+                case "$file" in
+                  src/data/snapshot.json|public/data/snapshot.json) ;;
+                  *) other_conflict=1 ;;
+                esac
+              done <<< "$conflicts"
+              if [[ -n "$conflicts" && "$other_conflict" -eq 0 ]]; then
+                git checkout --ours -- src/data/snapshot.json public/data/snapshot.json
+                node scripts/sync-snapshot.cjs
+                git add src/data/snapshot.json public/data/snapshot.json
+                GIT_EDITOR=true git rebase --continue
+              else
+                git rebase --abort
+                echo "Non-snapshot merge conflict; refusing to overwrite source data."
+                exit 1
+              fi
             fi
-          fi
-          git push
+            if git push; then
+              exit 0
+            fi
+            echo "git push attempt ${attempt} hit remote update; rebasing and retrying..."
+            sleep $((attempt * 2))
+          done
+          echo "Failed to push notice updates after 3 attempts."
+          exit 1
 
       - name: Notify subscribers about newly committed notices
         if: success() && github.ref == 'refs/heads/main'
@@ -161,7 +169,7 @@ jobs:
                   raise SystemExit("GitHub Actions OIDC token was not returned")
 
               dry_run = os.environ.get("DRY_RUN", "false").lower() == "true"
-              stats = {"attempted": len(fresh), "sent": 0, "failed": 0}
+              stats = {"attempted": len(fresh), "sent": 0, "failed": 0, "degradedIdempotency": False}
               for notice in fresh:
                   payload = dict(notice)
                   if dry_run:
@@ -183,6 +191,8 @@ jobs:
                   else:
                       body = last_resp.json()
                       stats["sent"] += int(body.get("sent", 0))
+                      if (body.get("idempotency") or {}).get("degraded"):
+                          stats["degradedIdempotency"] = True
               Path("/tmp/notice-broadcast-report.json").write_text(json.dumps(stats), encoding="utf-8")
               if stats["failed"] > 0:
                   raise SystemExit(f"One or more notice broadcasts failed: {stats}")
@@ -190,23 +200,29 @@ jobs:
 
       - name: Write workflow summary
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
 
           summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
-          lines = ["## Admission Notice Auto Checker Summary", ""]
+          lines = ["## Admission Notice Auto Checker Summary", "", f"- **Job status**: `{os.environ.get('JOB_STATUS', 'unknown')}`"]
           for label, p in [
               ("Notice Monitor", Path("/tmp/notice-report.json")),
               ("Court Monitor", Path("/tmp/court-report.json")),
           ]:
               if p.exists():
                   r = json.loads(p.read_text(encoding="utf-8"))
-                  lines.append(f"- **{label}**: status=`{r.get('status')}`, duration={r.get('durationSec')}s")
+                  lines.append(
+                      f"- **{label}**: status=`{r.get('status')}`, duration={r.get('durationSec')}s, budgetExceeded=`{r.get('budgetExceeded', False)}`"
+                  )
           b_path = Path("/tmp/notice-broadcast-report.json")
           if b_path.exists():
               b = json.loads(b_path.read_text(encoding="utf-8"))
               lines.append(f"- **Broadcasts**: attempted={b.get('attempted')}, delivered={b.get('sent')}, failed={b.get('failed')}")
+              if b.get("degradedIdempotency"):
+                  lines.append("- **Warning**: Redis batch lock was degraded (`UPSTASH_REDIS_REST_*` missing or unavailable); per-subscriber Supabase dedup was used.")
           summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY

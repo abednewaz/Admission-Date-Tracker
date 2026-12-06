@@ -15,8 +15,12 @@ DATA_FILE = Path("data.js")
 STATE_FILE = Path("notice-state.json")
 NOTICES_FILE = Path("notices.js")
 TIMEOUT = (8, 12)
+PROBE_TIMEOUT = (4, 6)
 MAX_DISCOVERY_PAGES = 8
 MAX_ITEMS_PER_SOURCE = 12
+SOURCE_TIME_BUDGET_SEC = 45.0
+DEFAULT_MAX_RUNTIME_SEC = 540.0
+MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 HEADERS = {
     "User-Agent": "Admission-Tracker-Public-Notice-Monitor/2.1 (+https://www.admissiontracker.site/)",
     "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
@@ -123,15 +127,8 @@ def _build_session():
     try:
         from requests.adapters import HTTPAdapter
         from urllib3.util.retry import Retry
-        retry = Retry(
-            total=2,
-            connect=2,
-            read=2,
-            backoff_factor=0.5,
-            status_forcelist=(429, 500, 502, 503, 504),
-            allowed_methods=("GET", "HEAD"),
-            raise_on_status=False,
-        )
+        # Retry budget is managed explicitly in fetch() so urllib3 and Python retries never multiply.
+        retry = Retry(total=0, raise_on_status=False)
         adapter = HTTPAdapter(max_retries=retry, pool_connections=12, pool_maxsize=12)
         sess.mount("https://", adapter)
         sess.mount("http://", adapter)
@@ -218,7 +215,7 @@ def source_label(university, url):
         return f"Third-party source: {host} — verify with the official university portal"
     return f"{university} official source"
 
-def fetch(url, max_attempts=3):
+def fetch(url, max_attempts=2, timeout=TIMEOUT):
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
         raise ValueError(f"Unsupported URL scheme: {url}")
@@ -226,11 +223,17 @@ def fetch(url, max_attempts=3):
     last_exc = None
     for attempt in range(max_attempts):
         try:
-            r = session.get(url, timeout=TIMEOUT, allow_redirects=True, verify=True)
+            r = session.get(url, timeout=timeout, allow_redirects=True, verify=True)
             if r.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts - 1:
                 time.sleep(0.5 * (2 ** attempt))
                 continue
             r.raise_for_status()
+            try:
+                content_len = int(r.headers.get("content-length") or 0)
+            except (TypeError, ValueError):
+                content_len = 0
+            if content_len > MAX_RESPONSE_BYTES:
+                raise ValueError(f"Response too large ({content_len} bytes) for {url}")
             if not r.encoding or r.encoding.lower() in ("iso-8859-1", "latin-1"):
                 try:
                     r.encoding = r.apparent_encoding
@@ -286,36 +289,44 @@ def extract_pdf_item(url, response, university):
         "generatedBy": "official-notice-monitor",
     }
 
-def robots_sitemaps(base):
+def robots_sitemaps(base, deadline=None):
     urls = []
+    robots_reachable = True
     try:
-        r = fetch(origin(base) + "/robots.txt")
+        r = fetch(origin(base) + "/robots.txt", max_attempts=1, timeout=PROBE_TIMEOUT)
         for line in r.text.splitlines():
             if line.lower().startswith("sitemap:"):
                 urls.append(line.split(":", 1)[1].strip())
+    except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+        robots_reachable = False
     except Exception:
         pass
+    if urls:
+        return list(dict.fromkeys(clean_url(x) for x in urls if x))[:2]
+    if not robots_reachable or (deadline is not None and time.monotonic() >= deadline - 10):
+        return []
     urls += [
         origin(base) + "/sitemap.xml",
         origin(base) + "/sitemap_index.xml",
-        origin(base) + "/wp-sitemap.xml",
     ]
     return list(dict.fromkeys(clean_url(x) for x in urls if x))
 
-def sitemap_urls(url, limit=40):
+def sitemap_urls(url, limit=40, deadline=None):
     found = []
     try:
-        r = fetch(url)
+        if deadline is not None and time.monotonic() >= deadline - 6:
+            return []
+        r = fetch(url, max_attempts=1, timeout=PROBE_TIMEOUT)
         soup = BeautifulSoup(r.text, "xml")
         locs = [normalize(x.get_text()) for x in soup.find_all("loc")]
         nested = [x for x in locs if x.lower().endswith((".xml", ".xml.gz")) or "sitemap" in x.lower()]
         direct = [x for x in locs if x not in nested]
         found.extend(direct[:limit])
-        # One nested sitemap level is enough for university notice sitemaps and
-        # prevents a malformed sitemap index from consuming the whole run.
-        for child in nested[:6]:
+        for child in nested[:2]:
+            if deadline is not None and time.monotonic() >= deadline - 6:
+                break
             try:
-                cr = fetch(child)
+                cr = fetch(child, max_attempts=1, timeout=PROBE_TIMEOUT)
                 csoup = BeautifulSoup(cr.text, "xml")
                 found.extend(
                     normalize(x.get_text())
@@ -327,7 +338,7 @@ def sitemap_urls(url, limit=40):
         pass
     return list(dict.fromkeys(clean_url(x) for x in found if x))[:limit]
 
-def candidate_urls(seed):
+def candidate_urls(seed, deadline=None):
     base = origin(seed)
     p = urlparse(seed)
     candidates = [seed, base]
@@ -341,8 +352,11 @@ def candidate_urls(seed):
         common += [p.path, p.path.rstrip("/") + "/notices", p.path.rstrip("/") + "/notice"]
     for path in common:
         candidates.append(base + path)
-    for sm in robots_sitemaps(seed):
-        candidates.extend(sitemap_urls(sm, 100))
+    if deadline is None or time.monotonic() < deadline - 12:
+        for sm in robots_sitemaps(seed, deadline=deadline):
+            if deadline is not None and time.monotonic() >= deadline - 8:
+                break
+            candidates.extend(sitemap_urls(sm, 60, deadline=deadline))
     filtered = []
     for u in dict.fromkeys(clean_url(x) for x in candidates):
         low = u.lower()
@@ -528,9 +542,16 @@ def valid_external_notice(n):
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--report-file", default="", help="Optional JSON path for structured run telemetry")
+    parser.add_argument(
+        "--max-runtime",
+        type=float,
+        default=DEFAULT_MAX_RUNTIME_SEC,
+        help="Soft overall wall-clock budget in seconds before finishing cleanly",
+    )
     args = parser.parse_args(argv)
 
     started_at = datetime.now(timezone.utc)
+    overall_deadline = time.monotonic() + max(15.0, float(args.max_runtime))
     rows = load_rows()
     sources = build_sources(rows)
     state = load_state()
@@ -539,14 +560,19 @@ def main(argv=None):
     all_items = []
     health = {}
     failures = []
+    timed_out_sources = []
+    budget_exceeded = False
 
     def check_source(source):
         name, seed = source["university"], source["seed"]
         key = origin(seed).lower()
+        source_deadline = min(overall_deadline, time.monotonic() + SOURCE_TIME_BUDGET_SEC)
         seeds = [seed] + SOURCE_FALLBACKS.get(urlparse(seed).netloc.lower(), [])
         candidates = []
         primary_origin = origin(seed).lower()
         for seed_url in seeds:
+            if time.monotonic() >= source_deadline:
+                break
             # Cross-domain fallbacks (for example a public archive used when a
             # university blocks automated requests) are checked only at the
             # exact URL supplied. Never crawl the fallback site's unrelated
@@ -554,13 +580,15 @@ def main(argv=None):
             if origin(seed_url).lower() != primary_origin:
                 candidates.append(clean_url(seed_url))
             else:
-                candidates.extend(candidate_urls(seed_url))
+                candidates.extend(candidate_urls(seed_url, deadline=source_deadline))
         candidates = list(dict.fromkeys(candidates))[:MAX_DISCOVERY_PAGES * max(1, len(seeds))]
         source_items = []
         fetched = 0
         notice_pages = 0
         errors = 0
         for url in candidates:
+            if time.monotonic() >= source_deadline:
+                break
             try:
                 r = fetch(url)
                 fetched += 1
@@ -599,14 +627,26 @@ def main(argv=None):
 
     # Public and private universities are monitored concurrently so one slow/blocked
     # institution cannot starve the rest of the monitoring cycle.
-    with ThreadPoolExecutor(max_workers=min(6, max(1, len(sources)))) as pool:
-        futures = [pool.submit(check_source, source) for source in sources]
-        for future in as_completed(futures):
+    pool = ThreadPoolExecutor(max_workers=min(6, max(1, len(sources))))
+    future_map = {pool.submit(check_source, source): source for source in sources}
+    try:
+        remaining = max(1.0, overall_deadline - time.monotonic())
+        for future in as_completed(future_map, timeout=remaining):
             key, report, source_items = future.result()
             health[key] = report
             if not report["healthy"]:
                 failures.append(f'{report["university"]} ({report["seed"]})')
             all_items.extend(source_items[:MAX_ITEMS_PER_SOURCE])
+    except TimeoutError:
+        budget_exceeded = True
+        for future, src in future_map.items():
+            if not future.done():
+                future.cancel()
+                label = f'{src["university"]} ({src["seed"]})'
+                timed_out_sources.append(label)
+                failures.append(f"{label} [budget timeout]")
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)
 
     healthy_sources = sum(1 for item in health.values() if item.get("healthy"))
     if failures:
@@ -622,6 +662,8 @@ def main(argv=None):
             "completedAt": completed_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
             "durationSec": round((completed_at - started_at).total_seconds(), 2),
             "status": "failed",
+            "budgetExceeded": budget_exceeded,
+            "timedOutSources": len(timed_out_sources),
             "sourcesChecked": len(sources),
             "healthySources": 0,
             "unhealthySources": len(failures),
@@ -695,6 +737,8 @@ def main(argv=None):
         "completedAt": completed_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "durationSec": round((completed_at - started_at).total_seconds(), 2),
         "status": "partial" if failures else "ok",
+        "budgetExceeded": budget_exceeded,
+        "timedOutSources": len(timed_out_sources),
         "sourcesChecked": len(sources),
         "healthySources": healthy_sources,
         "unhealthySources": len(failures),

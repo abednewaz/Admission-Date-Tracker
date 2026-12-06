@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import webpush from 'web-push';
 
 const DEFAULT_GITHUB_REPOSITORY = 'abednewaz/Admission-Date-Tracker';
@@ -209,6 +209,23 @@ export async function patchSubscriptionState(env, rowId, updatedSubscription) {
   return response.ok;
 }
 
+export function pruneStaleSentKeys(sentMap, nowMs = Date.now(), maxAgeMs = 45 * 24 * 60 * 60 * 1000) {
+  if (!sentMap || typeof sentMap !== 'object' || Array.isArray(sentMap)) {
+    return { pruned: false, next: {} };
+  }
+  const next = {};
+  let pruned = false;
+  for (const [key, value] of Object.entries(sentMap)) {
+    const ts = typeof value === 'string' ? Date.parse(value) : Number(value);
+    if (Number.isFinite(ts) && nowMs - ts > maxAgeMs) {
+      pruned = true;
+      continue;
+    }
+    next[key] = value;
+  }
+  return { pruned, next };
+}
+
 export async function sendWebPushWithRetry(
   pushSubscription,
   payloadJson,
@@ -268,45 +285,146 @@ export function buildBroadcastKey(notice) {
   return `broadcast:${createHash('sha256').update(raw).digest('hex').slice(0, 40)}`;
 }
 
-export async function claimBroadcastIdempotencyKey(key, { ttlMs = 30 * 24 * 60 * 60 * 1000 } = {}) {
+async function runUpstashCommand(env, commandParts, { attempts = 2, timeoutMs = 2500 } = {}) {
+  const base = env.upstashUrl.replace(/\/$/, '');
+  const res = await fetchWithRetry(
+    base,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.upstashToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(commandParts),
+    },
+    { attempts, timeoutMs }
+  );
+  if (!res.ok) {
+    throw new Error(`Upstash REST returned HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+export async function claimBroadcastIdempotencyKey(
+  key,
+  { inFlightTtlMs = 120 * 1000 } = {}
+) {
   const env = getPushEnv();
   const now = Date.now();
+  const lockToken = randomUUID();
+  let degradedReason = null;
 
   if (env.upstashUrl && env.upstashToken) {
     try {
-      const base = env.upstashUrl.replace(/\/$/, '');
-      const res = await fetchWithRetry(
-        `${base}/set/${encodeURIComponent(key)}/1/PX/${String(ttlMs)}/NX`,
-        {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${env.upstashToken}` },
-        },
-        { attempts: 2, timeoutMs: 2500 }
-      );
-      if (res.ok) {
-        const data = await res.json().catch(() => null);
-        if (data?.result === 'OK') {
-          memoryBroadcastCache.set(key, now + ttlMs);
-          return { claimed: true, store: 'upstash' };
-        }
-        if (data?.result === null) {
-          return { claimed: false, store: 'upstash' };
-        }
+      const data = await runUpstashCommand(env, ['SET', key, lockToken, 'PX', String(inFlightTtlMs), 'NX']);
+      if (data?.result === 'OK') {
+        memoryBroadcastCache.set(key, { expiresAt: now + inFlightTtlMs, lockToken });
+        return {
+          claimed: true,
+          store: 'upstash',
+          durable: true,
+          degraded: false,
+          reason: null,
+          lockToken,
+        };
       }
-    } catch {
-      // Fall through to in-memory dedup if Upstash is temporarily unreachable
+      if (data?.result === null) {
+        return {
+          claimed: false,
+          store: 'upstash',
+          durable: true,
+          degraded: false,
+          reason: null,
+          lockToken: null,
+        };
+      }
+      degradedReason = 'upstash_unexpected_response';
+    } catch (err) {
+      degradedReason = 'upstash_unavailable';
+      console.warn(
+        `[push-idempotency] Upstash Redis unavailable (${err?.message || 'error'}); falling back to per-subscriber Supabase dedup and volatile in-memory batch lock.`
+      );
     }
+  } else {
+    degradedReason = 'upstash_not_configured';
+    console.warn(
+      '[push-idempotency] UPSTASH_REDIS_REST_URL/UPSTASH_REDIS_REST_TOKEN missing; cross-instance batch lock is degraded (per-subscriber Supabase dedup remains active).'
+    );
   }
 
-  for (const [entryKey, expiresAt] of memoryBroadcastCache.entries()) {
+  for (const [entryKey, entry] of memoryBroadcastCache.entries()) {
+    const expiresAt = typeof entry === 'number' ? entry : entry?.expiresAt || 0;
     if (expiresAt <= now) memoryBroadcastCache.delete(entryKey);
   }
   const existing = memoryBroadcastCache.get(key);
-  if (existing && existing > now) {
-    return { claimed: false, store: 'memory' };
+  const existingExpires = typeof existing === 'number' ? existing : existing?.expiresAt || 0;
+  if (existingExpires > now) {
+    return {
+      claimed: false,
+      store: 'memory',
+      durable: false,
+      degraded: true,
+      reason: degradedReason,
+      lockToken: null,
+    };
   }
-  memoryBroadcastCache.set(key, now + ttlMs);
-  return { claimed: true, store: 'memory' };
+  memoryBroadcastCache.set(key, { expiresAt: now + inFlightTtlMs, lockToken });
+  return {
+    claimed: true,
+    store: 'memory',
+    durable: false,
+    degraded: true,
+    reason: degradedReason,
+    lockToken,
+  };
+}
+
+export async function confirmBroadcastIdempotencyKey(
+  key,
+  lockToken,
+  { ttlMs = 30 * 24 * 60 * 60 * 1000 } = {}
+) {
+  if (!key || !lockToken) return false;
+  const cached = memoryBroadcastCache.get(key);
+  if (cached && typeof cached === 'object' && cached.lockToken === lockToken) {
+    memoryBroadcastCache.set(key, { expiresAt: Date.now() + ttlMs, lockToken });
+  }
+
+  const env = getPushEnv();
+  if (!env.upstashUrl || !env.upstashToken) return false;
+  try {
+    const script =
+      "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('psetex', KEYS[1], ARGV[2], 'sent') else return 0 end";
+    const data = await runUpstashCommand(env, ['EVAL', script, '1', key, lockToken, String(ttlMs)], {
+      attempts: 2,
+      timeoutMs: 2500,
+    });
+    return Boolean(data?.result);
+  } catch {
+    return false;
+  }
+}
+
+export async function releaseBroadcastIdempotencyKey(key, lockToken) {
+  if (!key || !lockToken) return false;
+  const cached = memoryBroadcastCache.get(key);
+  if (cached && (typeof cached === 'number' || cached.lockToken === lockToken)) {
+    memoryBroadcastCache.delete(key);
+  }
+
+  const env = getPushEnv();
+  if (!env.upstashUrl || !env.upstashToken) return true;
+  try {
+    const script =
+      "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end";
+    await runUpstashCommand(env, ['EVAL', script, '1', key, lockToken], {
+      attempts: 2,
+      timeoutMs: 2500,
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function createRunTelemetry(jobName, { dryRun = false, startedAt = Date.now() } = {}) {
@@ -324,6 +442,7 @@ export function createRunTelemetry(jobName, { dryRun = false, startedAt = Date.n
     skipped: 0,
     failed: 0,
     duplicatesSkipped: 0,
+    idempotency: null,
     errors: [],
     finalize(explicitStatus) {
       const end = Date.now();

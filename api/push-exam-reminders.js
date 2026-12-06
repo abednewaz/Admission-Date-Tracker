@@ -9,6 +9,7 @@ import {
   hasRequiredPushEnv,
   loadAllSubscriptions,
   patchSubscriptionState,
+  pruneStaleSentKeys,
   redactEndpointHost,
   runWithConcurrency,
   sendWebPushWithRetry,
@@ -61,21 +62,6 @@ function dhakaDateTime(date) {
     hour: 'numeric',
     minute: '2-digit',
   }).format(date);
-}
-
-function pruneStaleSentKeys(sentMap, nowMs) {
-  const maxAgeMs = 45 * 24 * 60 * 60 * 1000;
-  const next = {};
-  let pruned = false;
-  for (const [k, value] of Object.entries(sentMap)) {
-    const ts = typeof value === 'string' ? Date.parse(value) : Number(value);
-    if (Number.isFinite(ts) && nowMs - ts > maxAgeMs) {
-      pruned = true;
-      continue;
-    }
-    next[k] = value;
-  }
-  return { pruned, next };
 }
 
 export default async function handler(req, res) {
