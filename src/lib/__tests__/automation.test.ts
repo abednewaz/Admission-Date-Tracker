@@ -112,7 +112,7 @@ describe('automation push & data reliability suites', () => {
       }
       if (target.includes('/rest/v1/push_subscriptions') && method === 'PATCH') {
         patchCalls.push({ url: target, body: JSON.parse(String(init?.body || '{}')) });
-        return new Response(null, { status: 204 });
+        return new Response(JSON.stringify([{ id: 'row-active' }]), { status: 200 });
       }
       if (target.includes('/rest/v1/push_subscriptions') && method === 'DELETE') {
         deleteCalls.push(target);
@@ -225,7 +225,7 @@ describe('automation push & data reliability suites', () => {
       if (method === 'GET') return new Response(JSON.stringify(rows), { status: 200 });
       if (method === 'PATCH') {
         patchedSubscription = JSON.parse(String(init?.body || '{}')).subscription;
-        return new Response(null, { status: 204 });
+        return new Response(JSON.stringify([{ id: 'sub-1' }]), { status: 200 });
       }
       return new Response(null, { status: 204 });
     }) as typeof fetch;
@@ -510,6 +510,7 @@ describe('automation push & data reliability suites', () => {
         if (failSupabase) return new Response('DB timeout', { status: 503 });
         return new Response(JSON.stringify(rows), { status: 200 });
       }
+      if (method === 'PATCH') return new Response(JSON.stringify([{ id: 'up-1' }]), { status: 200 });
       return new Response(null, { status: 204 });
     }) as typeof fetch;
     sendNotificationMock.mockResolvedValue({});
@@ -1180,6 +1181,98 @@ describe('automation push & data reliability suites', () => {
       resConflict
     );
     expect(resConflict.getStatus()).toBe(502);
+  });
+
+  it('mergeSubscriptionState verifies 204 CAS responses and retries when no row was updated', async () => {
+    let dbState: Record<string, unknown> = {
+      endpoint: VALID_SUB.endpoint,
+      keys: VALID_SUB.keys,
+      language: 'en',
+      updatedAt: '2026-12-06T01:00:00.000Z',
+    };
+    let patchCount = 0;
+    let getCount = 0;
+
+    globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const method = init?.method || 'GET';
+      if (method === 'GET') {
+        getCount++;
+        return new Response(JSON.stringify([{ id: 'cas-204', subscription: { ...dbState } }]), {
+          status: 200,
+        });
+      }
+      if (method === 'PATCH') {
+        patchCount++;
+        if (patchCount === 1) {
+          // Simulate a zero-row CAS miss incorrectly surfaced as 204/no representation.
+          return new Response(null, { status: 204 });
+        }
+        const payload = JSON.parse(String(init?.body || '{}')) as {
+          subscription: Record<string, unknown>;
+        };
+        dbState = payload.subscription;
+        return new Response(JSON.stringify([{ id: 'cas-204' }]), { status: 200 });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+
+    const { mergeSubscriptionState } = await import('../../../api/_push.js');
+    const result = await mergeSubscriptionState(
+      {
+        supabaseUrl: 'https://example.supabase.co',
+        supabaseKey: 'test-service-role-key',
+      } as Parameters<typeof mergeSubscriptionState>[0],
+      'cas-204',
+      dbState,
+      (state) => ({ ...state, sentDailyDate: '2026-12-06' })
+    );
+
+    expect(result.ok).toBe(true);
+    expect(result.subscription?.sentDailyDate).toBe('2026-12-06');
+    expect(patchCount).toBe(2);
+    // Initial read + verification read after 204 + fresh read for the retry.
+    expect(getCount).toBe(3);
+    expect(dbState.sentDailyDate).toBe('2026-12-06');
+  });
+
+  it('mergeSubscriptionState confirms a 204 CAS response only after reading back its updatedAt marker', async () => {
+    let dbState: Record<string, unknown> = {
+      endpoint: VALID_SUB.endpoint,
+      keys: VALID_SUB.keys,
+      updatedAt: '2026-12-06T01:00:00.000Z',
+    };
+
+    globalThis.fetch = vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+      const method = init?.method || 'GET';
+      if (method === 'GET') {
+        return new Response(JSON.stringify([{ id: 'cas-204-ok', subscription: { ...dbState } }]), {
+          status: 200,
+        });
+      }
+      if (method === 'PATCH') {
+        const payload = JSON.parse(String(init?.body || '{}')) as {
+          subscription: Record<string, unknown>;
+        };
+        dbState = payload.subscription;
+        return new Response(null, { status: 204 });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+
+    const { mergeSubscriptionState } = await import('../../../api/_push.js');
+    const result = await mergeSubscriptionState(
+      {
+        supabaseUrl: 'https://example.supabase.co',
+        supabaseKey: 'test-service-role-key',
+      } as Parameters<typeof mergeSubscriptionState>[0],
+      'cas-204-ok',
+      dbState,
+      (state) => ({ ...state, sentDailyDate: '2026-12-06' })
+    );
+
+    expect(result.ok).toBe(true);
+    expect(result.subscription?.sentDailyDate).toBe('2026-12-06');
+    expect(dbState.sentDailyDate).toBe('2026-12-06');
   });
 
   it('dataService preserves snapshot timestamp instead of synthesizing fake current time on fallback', async () => {

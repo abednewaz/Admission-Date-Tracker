@@ -293,7 +293,34 @@ export async function mergeSubscriptionState(env, rowId, fallbackStored, mutateF
         return { ok: false, deleted: false, conflict: false };
       }
       if (patchRes.status === 204) {
-        return { ok: true, deleted: false, conflict: false, subscription: nextState };
+        // A 204 has no representation, so it cannot prove that the CAS filter matched.
+        // Re-read the row and only accept the write if our unique updatedAt marker is present.
+        const verifyRes = await fetchWithRetry(
+          `${base}/rest/v1/push_subscriptions?id=eq.${encodeURIComponent(rowId)}&select=id,subscription&limit=1`,
+          {
+            headers: {
+              apikey: env.supabaseKey,
+              Authorization: `Bearer ${env.supabaseKey}`,
+            },
+          },
+          { attempts: 2, timeoutMs: 5000 }
+        );
+        if (!verifyRes.ok) {
+          return { ok: false, deleted: false, conflict: false };
+        }
+        const verifyRows = await verifyRes.json().catch(() => null);
+        if (!Array.isArray(verifyRows)) {
+          return { ok: false, deleted: false, conflict: false };
+        }
+        if (verifyRows.length === 0) {
+          return { ok: true, deleted: true, conflict: false };
+        }
+        const verifiedState = verifyRows[0]?.subscription;
+        if (verifiedState?.updatedAt === nextUpdatedAt) {
+          return { ok: true, deleted: false, conflict: false, subscription: verifiedState };
+        }
+        // The write was not confirmed; treat this as a CAS miss and retry from fresh state.
+        continue;
       }
       const updatedRows = await patchRes.json().catch(() => null);
       if (Array.isArray(updatedRows)) {
