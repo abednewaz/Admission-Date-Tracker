@@ -1,10 +1,6 @@
 name: Admin Push Broadcast
 
 on:
-  # A push to this workflow file runs a no-delivery Redis lock smoke test.
-  push:
-    paths:
-      - ".github/workflows/admin-broadcast.yml"
   workflow_dispatch:
     inputs:
       title:
