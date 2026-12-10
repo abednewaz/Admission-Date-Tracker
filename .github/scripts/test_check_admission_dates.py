@@ -33,6 +33,28 @@ class ExamDateExtractionTests(unittest.TestCase):
         }
         self.assertIsNone(MODULE.choose_exam_date(row, [(text, row["officialUrl"])]))
 
+    def test_exam_date_before_application_deadline_is_rejected(self):
+        text = "Undergraduate Admission Test Date: 10 December 2026"
+        row = {
+            "unit": "B.Sc. in Textile Engineering — Level 1",
+            "examDate": "2027-01-29",
+            "applicationDeadline": "2027-01-10",
+            "officialUrl": "https://www.butex.edu.bd/",
+        }
+        self.assertIsNone(MODULE.choose_exam_date(row, [(text, row["officialUrl"])]))
+
+    def test_exam_date_after_application_deadline_is_still_accepted(self):
+        text = "Undergraduate Admission Test Date: 29 January 2027"
+        row = {
+            "unit": "B.Sc. in Textile Engineering — Level 1",
+            "examDate": "2027-02-05",
+            "applicationDeadline": "2027-01-10",
+            "officialUrl": "https://www.butex.edu.bd/",
+        }
+        selected = MODULE.choose_exam_date(row, [(text, row["officialUrl"])])
+        self.assertIsNotNone(selected)
+        self.assertEqual(selected[0], "2027-01-29")
+
     def test_written_exam_date_is_selected_but_result_date_is_not(self):
         text = (
             "Admission Written Examination (On Campus) Thursday, 10 December 2026 "
