@@ -267,6 +267,11 @@ export async function mergeSubscriptionState(env, rowId, fallbackStored, mutateF
       ...mutatedObject,
       updatedAt: nextUpdatedAt,
     };
+    for (const key of Object.keys(nextState)) {
+      if (nextState[key] === undefined) {
+        delete nextState[key];
+      }
+    }
     const dbUpdatedAtSource = latest ? latest.updatedAt : baseState.updatedAt;
     const prevUpdatedAt =
       typeof dbUpdatedAtSource === 'string' && dbUpdatedAtSource ? dbUpdatedAtSource : null;

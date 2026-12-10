@@ -8,8 +8,8 @@ on:
         type: boolean
         default: false
   schedule:
-    # Check exam countdowns hourly at minute 55 UTC (minute 55 Asia/Dhaka), after refresh jobs.
-    - cron: "55 * * * *"
+    # Check exam countdowns every 30 minutes so 1h countdown notifications are delivered on time.
+    - cron: "*/30 * * * *"
 
 concurrency:
   group: exam-countdown-reminders
@@ -27,6 +27,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate admission snapshot before reminder dispatch
+        run: node scripts/validate-admission-data.cjs
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -43,6 +51,12 @@ jobs:
           import json, os, time
           from pathlib import Path
           import requests
+
+          snapshot = json.loads(Path("public/data/snapshot.json").read_text(encoding="utf-8"))
+          exams = snapshot.get("exams", [])
+          system_status = snapshot.get("systemStatus", {})
+          if not exams:
+              raise SystemExit("Snapshot contains no admission exams")
 
           url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
           token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
@@ -65,7 +79,7 @@ jobs:
               response = requests.post(
                   "https://www.admissiontracker.site/api/push-exam-reminders",
                   headers={"Authorization": "Bearer " + id_token, "Content-Type": "application/json"},
-                  json={"dryRun": dry_run},
+                  json={"exams": exams, "systemStatus": system_status, "dryRun": dry_run},
                   timeout=65,
               )
               if response.status_code < 500:

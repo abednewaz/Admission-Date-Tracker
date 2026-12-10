@@ -74,8 +74,8 @@ function valid(v) {
 }
 
 async function sessionKey() {
-  const raw = process.env.BROWSERLESS_TOKEN;
-  if (!raw) throw new Error('Browserless API token is not configured.');
+  const raw = process.env.BOARD_SESSION_SECRET || process.env.BROWSERLESS_TOKEN;
+  if (!raw) throw new Error('Browserless session secret is not configured.');
   return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)));
 }
 
@@ -104,7 +104,7 @@ async function createBrowserlessSession() {
   const r = await fetch(`${BROWSERLESS_SESSION}?token=${encodeURIComponent(token)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ttl: 600000, processKeepAlive: 300000, stealth: true, browser: 'chromium' }),
+    body: JSON.stringify({ ttl: 180000, processKeepAlive: 150000, stealth: true, browser: 'chromium' }),
     signal: AbortSignal.timeout(15000),
   });
   const raw = await r.text();

@@ -18,12 +18,20 @@ const exams = (sandbox.window.ADMISSION_EXAMS || []).map((exam) => {
   return record;
 });
 
+const systemStatus = sandbox.window.ADMISSION_SYSTEM_STATUS || current.systemStatus || {};
+const fetchedAt =
+  (systemStatus.courtAdmissionSuspension &&
+    typeof systemStatus.courtAdmissionSuspension.lastChecked === 'string' &&
+    systemStatus.courtAdmissionSuspension.lastChecked) ||
+  (typeof current.fetchedAt === 'string' ? current.fetchedAt : null);
+
 const payload = {
   exams,
   notices: sandbox.window.ADMISSION_NOTICES || [],
   medicalColleges: current.medicalColleges || { public: [], private: [] },
-  systemStatus: sandbox.window.ADMISSION_SYSTEM_STATUS || current.systemStatus || {},
-  source: 'github',
+  systemStatus,
+  source: 'snapshot',
+  ...(fetchedAt ? { fetchedAt } : {}),
 };
 
 if (!payload.exams.length) throw new Error('Refusing to publish an empty admission dataset');

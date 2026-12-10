@@ -27,6 +27,10 @@ function makeMockRes() {
       body = payload;
       return res;
     },
+    end(chunk?: unknown) {
+      if (chunk !== undefined) body = chunk;
+      return res;
+    },
     getStatus: () => statusCode,
     getBody: () => body,
     getHeaders: () => headers,
@@ -1290,5 +1294,372 @@ describe('automation push & data reliability suites', () => {
       | { lastChecked?: string }
       | undefined;
     expect(payload.fetchedAt).toBe(courtStatus?.lastChecked);
+  });
+
+  it('api/data handler serves snapshot fallback cleanly, supports HEAD/GET, rejects POST, and parses GitHub live data', async () => {
+    const { default: dataHandler } = await import('../../../api/data.js');
+    const { resetDataServiceCache } = await import('../../../api/_admissionData.js');
+    resetDataServiceCache();
+
+    // 1) Method guard
+    const postRes = makeMockRes();
+    await dataHandler({ method: 'POST', headers: {} }, postRes);
+    expect(postRes.getStatus()).toBe(405);
+
+    // 2) Upstream outage falls back to snapshot with source='snapshot'
+    globalThis.fetch = vi.fn(async () => new Response('Unavailable', { status: 503 })) as typeof fetch;
+    const snapRes = makeMockRes();
+    await dataHandler({ method: 'GET', headers: {} }, snapRes);
+    expect(snapRes.getStatus()).toBe(200);
+    const snapBody = snapRes.getBody() as { source: string; exams: unknown[]; fetchedAt: string };
+    expect(snapBody.source).toBe('snapshot');
+    expect(snapBody.exams.length).toBeGreaterThan(0);
+
+    // 3) Live GitHub fetch returns source='github'
+    resetDataServiceCache();
+    globalThis.fetch = vi.fn(async (url: string | URL | Request) => {
+      const target = String(url);
+      if (target.endsWith('/data.js')) {
+        return new Response(
+          `window.ADMISSION_EXAMS = ${JSON.stringify([{ id: 'du-a', universityName: 'Dhaka University', unit: 'A Unit', admissionType: 'Public', examDate: '2027-01-10', examTime: '11:00 AM' }])};`,
+          { status: 200 }
+        );
+      }
+      if (target.endsWith('/notices.js')) {
+        return new Response(
+          `window.ADMISSION_NOTICES = ${JSON.stringify([{ id: 'n1', university: 'DU', title: 'Notice 1', date: '2026-12-09', url: 'https://admission.eis.du.ac.bd/' }])};`,
+          { status: 200 }
+        );
+      }
+      if (target.endsWith('/system-status.js')) {
+        return new Response(
+          `window.ADMISSION_SYSTEM_STATUS = { courtAdmissionSuspension: { active: false } };`,
+          { status: 200 }
+        );
+      }
+      if (target.endsWith('/medical-data.js')) {
+        return new Response(`var publicColleges = []; var privateColleges = [];`, { status: 200 });
+      }
+      return new Response('', { status: 404 });
+    }) as typeof fetch;
+
+    const liveRes = makeMockRes();
+    await dataHandler({ method: 'GET', headers: {} }, liveRes);
+    expect(liveRes.getStatus()).toBe(200);
+    const liveBody = liveRes.getBody() as { source: string; exams: Array<{ id: string }>; notices: Array<{ id: string }> };
+    expect(liveBody.source).toBe('github');
+    expect(liveBody.exams[0]?.id).toBe('du-a');
+    expect(liveBody.notices[0]?.id).toBe('n1');
+
+    // 4) HEAD request succeeds with empty body
+    const headRes = makeMockRes();
+    await dataHandler({ method: 'HEAD', headers: {} }, headRes);
+    expect(headRes.getStatus()).toBe(200);
+  });
+
+  it('push-subscribe and reviews fail closed with 503 in production runtime when Supabase credentials are absent', async () => {
+    delete process.env.SUPABASE_URL;
+    delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    delete process.env.SUPABASE_SECRET_KEY;
+    delete process.env.SUPABASE_SECRET;
+    process.env.FORCE_PROD_RUNTIME = 'true';
+
+    const { default: subscribeHandler } = await import('../../../api/push-subscribe.js');
+    const { default: reviewsHandler } = await import('../../../api/reviews.js');
+
+    const subPost = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.55' },
+        body: { endpoint: VALID_SUB.endpoint, keys: VALID_SUB.keys, markedUniversities: ['BUET'] },
+      },
+      subPost
+    );
+    expect(subPost.getStatus()).toBe(503);
+    expect((subPost.getBody() as { ok: boolean; durable: boolean }).durable).toBe(false);
+
+    const subReconcile = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.56' },
+        body: { action: 'reconcile', endpoint: VALID_SUB.endpoint, keys: VALID_SUB.keys },
+      },
+      subReconcile
+    );
+    expect(subReconcile.getStatus()).toBe(503);
+
+    const subDelete = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'DELETE',
+        headers: { 'x-forwarded-for': '203.0.113.57' },
+        body: { endpoint: VALID_SUB.endpoint },
+      },
+      subDelete
+    );
+    expect(subDelete.getStatus()).toBe(503);
+
+    const revGet = makeMockRes();
+    await reviewsHandler({ method: 'GET', headers: { 'x-forwarded-for': '203.0.113.58' } }, revGet);
+    expect(revGet.getStatus()).toBe(503);
+
+    const revPost = makeMockRes();
+    await reviewsHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.59' },
+        body: { rating: 5, review: 'Very helpful schedule tool!', name: 'Tester' },
+      },
+      revPost
+    );
+    expect(revPost.getStatus()).toBe(503);
+  });
+
+  it('push-subscribe reconcile verifies subscription keys before returning saved markedUniversities', async () => {
+    const { default: subscribeHandler } = await import('../../../api/push-subscribe.js');
+    const dbRow = {
+      id: 'reconcile-1',
+      endpoint: VALID_SUB.endpoint,
+      subscription: {
+        endpoint: VALID_SUB.endpoint,
+        keys: VALID_SUB.keys,
+        markedUniversities: ['BUET', 'Dhaka University'],
+        language: 'bn',
+        preferencesSyncedAt: '2026-12-08T10:00:00.000Z',
+      },
+    };
+
+    globalThis.fetch = vi.fn(async () => new Response(JSON.stringify([dbRow]), { status: 200 })) as typeof fetch;
+
+    const mismatchRes = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.60' },
+        body: {
+          action: 'reconcile',
+          endpoint: VALID_SUB.endpoint,
+          keys: { p256dh: VALID_SUB.keys.p256dh, auth: 'WrongAuthKey9999' },
+        },
+      },
+      mismatchRes
+    );
+    expect(mismatchRes.getStatus()).toBe(200);
+    expect((mismatchRes.getBody() as { found: boolean; markedUniversities?: unknown }).found).toBe(false);
+    expect((mismatchRes.getBody() as { markedUniversities?: unknown }).markedUniversities).toBeUndefined();
+
+    const matchRes = makeMockRes();
+    await subscribeHandler(
+      {
+        method: 'POST',
+        headers: { 'x-forwarded-for': '203.0.113.61' },
+        body: {
+          action: 'reconcile',
+          endpoint: VALID_SUB.endpoint,
+          keys: VALID_SUB.keys,
+        },
+      },
+      matchRes
+    );
+    expect(matchRes.getStatus()).toBe(200);
+    expect(matchRes.getBody()).toMatchObject({
+      ok: true,
+      found: true,
+      markedUniversities: ['BUET', 'Dhaka University'],
+      language: 'bn',
+      preferencesSyncedAt: '2026-12-08T10:00:00.000Z',
+    });
+  });
+
+  it('push-daily classifies missing/unconfirmed preferences safely and resumes partial multi-notification delivery without duplicates', async () => {
+    const { default: pushDailyHandler, dateOnlyInDhaka } = await import('../../../api/push-daily.js');
+    const todayStr = dateOnlyInDhaka();
+
+    const dbRows = new Map<string, Record<string, unknown>>([
+      [
+        'unknown-prefs',
+        {
+          endpoint: 'https://fcm.googleapis.com/fcm/send/unknown-prefs',
+          keys: VALID_SUB.keys,
+          // Missing markedUniversities and missing preferencesSyncedAt
+        },
+      ],
+      [
+        'confirmed-empty',
+        {
+          endpoint: 'https://fcm.googleapis.com/fcm/send/confirmed-empty',
+          keys: VALID_SUB.keys,
+          markedUniversities: [],
+          preferencesSyncedAt: '2026-12-08T10:00:00.000Z',
+        },
+      ],
+      [
+        'multi-uni',
+        {
+          endpoint: 'https://fcm.googleapis.com/fcm/send/multi-uni',
+          keys: VALID_SUB.keys,
+          markedUniversities: ['DU', 'BUET'],
+          preferencesSyncedAt: '2026-12-08T10:00:00.000Z',
+        },
+      ],
+    ]);
+
+    globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const target = String(url);
+      const method = init?.method || 'GET';
+      const idMatch = target.match(/id=eq\.([^&]+)/);
+      const rowId = idMatch ? decodeURIComponent(idMatch[1]) : null;
+      if (method === 'GET') {
+        if (rowId) {
+          const s = dbRows.get(rowId);
+          return new Response(JSON.stringify(s ? [{ id: rowId, subscription: s }] : []), { status: 200 });
+        }
+        const all = [...dbRows.entries()].map(([id, subscription]) => ({
+          id,
+          endpoint: subscription.endpoint,
+          subscription,
+        }));
+        return new Response(JSON.stringify(all), { status: 200 });
+      }
+      if (method === 'PATCH' && rowId) {
+        const body = JSON.parse(String(init?.body || '{}')) as { subscription: Record<string, unknown> };
+        dbRows.set(rowId, body.subscription);
+        return new Response(JSON.stringify([{ id: rowId }]), { status: 200 });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+
+    const sentPayloads: Array<{ endpoint: string; tag: string; title: string; body: string }> = [];
+    let failSecondMultiTag = true;
+    sendNotificationMock.mockImplementation(async (sub: { endpoint: string }, rawPayload: string) => {
+      const parsed = JSON.parse(rawPayload) as { tag: string; title: string; body: string };
+      if (sub.endpoint.includes('multi-uni') && failSecondMultiTag && sentPayloads.some((p) => p.endpoint === sub.endpoint)) {
+        const err = new Error('Temporary push gateway failure') as Error & { statusCode?: number };
+        err.statusCode = 503;
+        throw err;
+      }
+      sentPayloads.push({ endpoint: sub.endpoint, ...parsed });
+      return {};
+    });
+
+    const exams = [
+      {
+        id: 'du-1',
+        universityName: 'DU',
+        unit: 'A Unit',
+        admissionType: 'Public',
+        examDate: '2027-03-01',
+      },
+      {
+        id: 'buet-1',
+        universityName: 'BUET',
+        unit: 'Engineering',
+        admissionType: 'Public',
+        examDate: '2027-03-05',
+      },
+    ];
+
+    const res1 = makeMockRes();
+    await pushDailyHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer super-secret-admin-token-123' },
+        body: { exams },
+      },
+      res1
+    );
+    expect(res1.getStatus()).toBe(502);
+    const body1 = res1.getBody() as { failed: number; telemetry: { unknownPreferences: number } };
+    expect(body1.failed).toBe(1);
+    expect(body1.telemetry.unknownPreferences).toBe(1);
+
+    // unknown-prefs got sync prompt, NOT "haven't marked any universities"
+    const unknownNotif = sentPayloads.find((p) => p.endpoint.includes('unknown-prefs'));
+    expect(unknownNotif?.tag).toBe('daily-sync-preferences');
+    expect(unknownNotif?.body).not.toContain("haven't marked");
+
+    // confirmed-empty got genuine daily-mark-reminder
+    const emptyNotif = sentPayloads.find((p) => p.endpoint.includes('confirmed-empty'));
+    expect(emptyNotif?.tag).toBe('daily-mark-reminder');
+
+    // multi-uni had partial failure: sentDailyDate MUST NOT be stamped yet; sentDailyPartial records the delivered tag
+    const multiStateAfter1 = dbRows.get('multi-uni') as {
+      sentDailyDate?: string;
+      sentDailyPartial?: { date: string; tags: string[] };
+    };
+    expect(multiStateAfter1.sentDailyDate).toBeUndefined();
+    expect(multiStateAfter1.sentDailyPartial?.date).toBe(todayStr);
+    expect(multiStateAfter1.sentDailyPartial?.tags.length).toBe(1);
+
+    // Attempt 2: only the remaining failed tag for multi-uni is sent, then sentDailyDate is finalized
+    failSecondMultiTag = false;
+    sentPayloads.length = 0;
+    const res2 = makeMockRes();
+    await pushDailyHandler(
+      {
+        method: 'POST',
+        headers: { authorization: 'Bearer super-secret-admin-token-123' },
+        body: { exams },
+      },
+      res2
+    );
+    expect(res2.getStatus()).toBe(200);
+    const body2 = res2.getBody() as { ok: boolean; sent: number; failed: number };
+    expect(body2.ok).toBe(true);
+    expect(body2.sent).toBe(1);
+    expect(body2.failed).toBe(0);
+    expect(sentPayloads.length).toBe(1);
+    expect(sentPayloads[0].endpoint).toContain('multi-uni');
+    const multiStateAfter2 = dbRows.get('multi-uni') as {
+      sentDailyDate?: string;
+      sentDailyPartial?: unknown;
+    };
+    expect(multiStateAfter2.sentDailyDate).toBe(todayStr);
+    expect(multiStateAfter2.sentDailyPartial).toBeUndefined();
+  });
+
+  it('applyRateLimit executes single atomic Upstash Lua EVAL command without separate PEXPIRE calls', async () => {
+    process.env.UPSTASH_REDIS_REST_URL = 'https://upstash.example.com';
+    process.env.UPSTASH_REDIS_REST_TOKEN = 'upstash-test-token';
+
+    const upstashCalls: unknown[][] = [];
+    globalThis.fetch = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      const target = String(url);
+      expect(target).toBe('https://upstash.example.com');
+      const command = JSON.parse(String(init?.body || '[]')) as unknown[];
+      upstashCalls.push(command);
+      return new Response(JSON.stringify({ result: [1, 60000] }), { status: 200 });
+    }) as typeof fetch;
+
+    const { applyRateLimit } = await import('../../../api/_rateLimit.js');
+    const res = makeMockRes();
+    const out = await applyRateLimit(
+      { headers: { 'x-vercel-forwarded-for': '198.51.100.88' } },
+      res,
+      { scope: 'test-scope', limit: 10, windowMs: 60000 }
+    );
+
+    expect(out.allowed).toBe(true);
+    expect(out.remaining).toBe(9);
+    expect(out.store).toBe('upstash');
+    expect(upstashCalls.length).toBe(1);
+    expect(upstashCalls[0][0]).toBe('EVAL');
+    expect(String(upstashCalls[0][1])).toContain('PEXPIRE');
+  });
+
+  it('prerender-routes generates route-specific HTML titles, canonicals, and OpenGraph URLs', async () => {
+    const { renderRouteHtml } = await import('../../../scripts/prerender-routes.cjs');
+    const sampleHtml = `<!doctype html><html><head><title>Home</title><meta name="description" content="Home desc" /><link rel="canonical" href="https://www.admissiontracker.site/" /><meta property="og:title" content="Home OG" /><meta property="og:description" content="Home OG Desc" /><meta property="og:url" content="https://www.admissiontracker.site/" /><meta name="twitter:title" content="Home TW" /><meta name="twitter:description" content="Home TW Desc" /><script type="application/ld+json">{"url":"https://www.admissiontracker.site/"}</script></head><body></body></html>`;
+    const rendered = renderRouteHtml(sampleHtml, '/calendar', {
+      title: 'University Admission Calendar 2026–27 | Admission Tracker',
+      description: 'Calendar description test.',
+    });
+    expect(rendered).toContain('<title>University Admission Calendar 2026–27 | Admission Tracker</title>');
+    expect(rendered).toContain('href="https://www.admissiontracker.site/calendar"');
+    expect(rendered).toContain('property="og:url" content="https://www.admissiontracker.site/calendar"');
+    expect(rendered).toContain('"https://www.admissiontracker.site/calendar"');
   });
 });

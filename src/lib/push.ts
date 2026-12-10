@@ -23,6 +23,12 @@ export interface PushSubscriptionStatus {
   permission: NotificationPermission;
   subscribed: boolean;
   endpoint: string | null;
+  needsReconcile: boolean;
+}
+
+export interface PushReconcileResult extends PushSyncResult {
+  restoredMarked?: string[];
+  restoredLanguage?: 'en' | 'bn';
 }
 
 function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
@@ -92,7 +98,15 @@ async function getCurrentVapidSubscription(reg: ServiceWorkerRegistration): Prom
   const expectedKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
   let sub = await reg.pushManager.getSubscription();
   if (sub && !subscriptionMatchesVapidKey(sub)) {
-    await sub.unsubscribe();
+    const oldEndpoint = sub.endpoint;
+    if (oldEndpoint) {
+      await fetch('/api/push-subscribe', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ endpoint: oldEndpoint }),
+      }).catch(() => {});
+    }
+    await sub.unsubscribe().catch(() => {});
     sub = null;
   }
   if (!sub) {
@@ -122,7 +136,12 @@ async function postSubscription(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
-  const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; markedCount?: number } | null;
+  const data = (await res.json().catch(() => null)) as {
+    ok?: boolean;
+    error?: string;
+    markedCount?: number;
+    durable?: boolean;
+  } | null;
   if (!res.ok || data?.ok === false) {
     return {
       ok: false,
@@ -146,30 +165,96 @@ export async function getPushSubscriptionStatus(): Promise<PushSubscriptionStatu
     typeof window !== 'undefined' && 'Notification' in window ? Notification.permission : 'default';
 
   if (!supported || permission !== 'granted') {
-    return { supported, permission, subscribed: false, endpoint: null };
+    return { supported, permission, subscribed: false, endpoint: null, needsReconcile: false };
   }
   if (readStorage(STORAGE_KEYS.pushUnsubscribed) === '1') {
-    return { supported, permission, subscribed: false, endpoint: null };
+    return { supported, permission, subscribed: false, endpoint: null, needsReconcile: false };
   }
 
   try {
     const reg = await navigator.serviceWorker.getRegistration();
     if (!reg) {
-      return { supported, permission, subscribed: false, endpoint: null };
+      return { supported, permission, subscribed: false, endpoint: null, needsReconcile: false };
     }
     const sub = await reg.pushManager.getSubscription();
     if (!sub || !subscriptionMatchesVapidKey(sub)) {
-      return { supported, permission, subscribed: false, endpoint: null };
+      return { supported, permission, subscribed: false, endpoint: null, needsReconcile: false };
     }
     const syncedEndpoint = readStorage(STORAGE_KEYS.pushSyncedEndpoint);
     return {
       supported,
       permission,
-      subscribed: Boolean(syncedEndpoint && syncedEndpoint === sub.endpoint),
+      subscribed: true,
       endpoint: sub.endpoint,
+      needsReconcile: syncedEndpoint !== sub.endpoint,
     };
   } catch {
-    return { supported, permission, subscribed: false, endpoint: null };
+    return { supported, permission, subscribed: false, endpoint: null, needsReconcile: false };
+  }
+}
+
+export async function reconcilePushPreferences(
+  markedUniversities: string[],
+  language?: string
+): Promise<PushReconcileResult> {
+  try {
+    if (!isPushSupported() || Notification.permission !== 'granted') {
+      return { ok: false, error: 'Notification permission is not granted.' };
+    }
+    if (readStorage(STORAGE_KEYS.pushUnsubscribed) === '1') {
+      return { ok: false, error: 'Notifications are unsubscribed on this device.' };
+    }
+
+    const reg = await getReadyRegistration();
+    const { sub } = await getCurrentVapidSubscription(reg);
+    const serialized = sub.toJSON();
+    const res = await fetch('/api/push-subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'reconcile',
+        ...serialized,
+      }),
+    });
+    const data = (await res.json().catch(() => null)) as {
+      ok?: boolean;
+      found?: boolean;
+      markedUniversities?: string[] | null;
+      language?: 'en' | 'bn';
+      error?: string;
+    } | null;
+
+    if (!res.ok || data?.ok === false) {
+      return {
+        ok: false,
+        error: data?.error || `Server rejected reconcile check (HTTP ${res.status}).`,
+      };
+    }
+
+    if (
+      data?.found === true &&
+      Array.isArray(data.markedUniversities) &&
+      data.markedUniversities.length > 0 &&
+      markedUniversities.length === 0
+    ) {
+      const restoredLang = data.language === 'bn' ? 'bn' : 'en';
+      const syncBack = await postSubscription(sub, data.markedUniversities, restoredLang);
+      if (!syncBack.ok) {
+        return syncBack;
+      }
+      return {
+        ...syncBack,
+        restoredMarked: data.markedUniversities,
+        restoredLanguage: restoredLang,
+      };
+    }
+
+    return await postSubscription(sub, markedUniversities, language);
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Could not reconcile notification preferences.',
+    };
   }
 }
 

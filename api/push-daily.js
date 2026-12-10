@@ -85,8 +85,33 @@ function formatDate(dt) {
   });
 }
 
-function buildDailyNotifications(marked, exams, today, systemStatus) {
-  if (!marked.length) {
+function classifyMarkedPreferences(stored) {
+  const raw = stored?.markedUniversities;
+  if (!Array.isArray(raw)) {
+    return { status: 'unknown', marked: [] };
+  }
+  const marked = [...new Set(raw.filter((x) => typeof x === 'string' && x.trim().length > 0))];
+  if (marked.length > 0) {
+    return { status: 'marked', marked };
+  }
+  if (typeof stored?.preferencesSyncedAt === 'string' && stored.preferencesSyncedAt.length > 0) {
+    return { status: 'confirmed_empty', marked: [] };
+  }
+  return { status: 'unconfirmed_empty', marked: [] };
+}
+
+function buildDailyNotifications(prefState, exams, today, systemStatus) {
+  if (prefState.status === 'unknown' || prefState.status === 'unconfirmed_empty') {
+    return [
+      {
+        title: 'Admission Tracker',
+        body: 'Open Admission Tracker to sync your tracked universities for daily exam countdowns.',
+        tag: 'daily-sync-preferences',
+      },
+    ];
+  }
+
+  if (prefState.status === 'confirmed_empty') {
     return [
       {
         title: 'Admission Tracker',
@@ -97,7 +122,7 @@ function buildDailyNotifications(marked, exams, today, systemStatus) {
   }
 
   const notifications = [];
-  for (const universityName of marked) {
+  for (const universityName of prefState.marked) {
     const next = chooseNextExam(exams, universityName, today, systemStatus);
     if (!next) continue;
 
@@ -159,6 +184,7 @@ export default async function handler(req, res) {
   }
 
   const telemetry = createRunTelemetry('daily-admission-reminders', { dryRun });
+  telemetry.unknownPreferences = 0;
 
   try {
     let exams = Array.isArray(body?.exams) ? body.exams : null;
@@ -212,18 +238,31 @@ export default async function handler(req, res) {
         return;
       }
 
-      const marked = Array.isArray(stored.markedUniversities)
-        ? [...new Set(stored.markedUniversities.filter((x) => typeof x === 'string'))]
-        : [];
-      const notifications = buildDailyNotifications(marked, exams, today, systemStatus);
+      const prefState = classifyMarkedPreferences(stored);
+      if (prefState.status === 'unknown' || prefState.status === 'unconfirmed_empty') {
+        telemetry.unknownPreferences++;
+      }
+
+      const alreadySentTodayTags = new Set(
+        stored.sentDailyPartial?.date === todayStr && Array.isArray(stored.sentDailyPartial.tags)
+          ? stored.sentDailyPartial.tags
+          : []
+      );
+
+      const notifications = buildDailyNotifications(prefState, exams, today, systemStatus);
       let rowFailed = false;
-      let rowDelivered = 0;
+      const deliveredTags = [];
 
       for (const notification of notifications) {
+        if (!force && alreadySentTodayTags.has(notification.tag)) {
+          telemetry.duplicatesSkipped++;
+          continue;
+        }
+
         telemetry.notificationsAttempted++;
         if (dryRun) {
           telemetry.notificationsDelivered++;
-          rowDelivered++;
+          deliveredTags.push(notification.tag);
           if (previews.length < 5) {
             previews.push({
               host: redactEndpointHost(pushSubscription.endpoint),
@@ -248,7 +287,7 @@ export default async function handler(req, res) {
 
         if (delivery.ok) {
           telemetry.notificationsDelivered++;
-          rowDelivered++;
+          deliveredTags.push(notification.tag);
         } else if (delivery.expired) {
           const deleted = await deleteSubscriptionById(env, row.id);
           if (deleted) {
@@ -268,11 +307,18 @@ export default async function handler(req, res) {
         }
       }
 
-      if (!dryRun && rowDelivered > 0 && !rowFailed) {
-        const persistResult = await mergeSubscriptionState(env, row.id, stored, (latest) => ({
-          ...latest,
-          sentDailyDate: todayStr,
-        }));
+      if (!dryRun && deliveredTags.length > 0) {
+        const mergedTags = [...new Set([...alreadySentTodayTags, ...deliveredTags])];
+        const persistResult = await mergeSubscriptionState(env, row.id, stored, (latest) => {
+          const next = { ...latest };
+          if (!rowFailed) {
+            next.sentDailyDate = todayStr;
+            next.sentDailyPartial = undefined;
+          } else {
+            next.sentDailyPartial = { date: todayStr, tags: mergedTags };
+          }
+          return next;
+        });
         if (!persistResult.ok) {
           telemetry.failed++;
           telemetry.persistenceFailed++;
@@ -296,6 +342,7 @@ export default async function handler(req, res) {
       removed: telemetry.removed,
       skipped: telemetry.skipped,
       duplicatesSkipped: telemetry.duplicatesSkipped,
+      unknownPreferences: telemetry.unknownPreferences,
       failed: telemetry.failed,
       ...(dryRun ? { previews } : {}),
       telemetry,

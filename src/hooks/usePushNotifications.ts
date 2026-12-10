@@ -110,7 +110,9 @@ export function usePushNotifications(marked: string[], language: Language = 'en'
           : `Synced notifications for ${marked.length} marked universities.`
       );
     } else {
-      setSubscribed(false);
+      const currentStatus = await getPushSubscriptionStatus();
+      setSubscribed(currentStatus.subscribed);
+      setEndpoint(currentStatus.endpoint);
       showStatus(
         'err',
         res.error ||

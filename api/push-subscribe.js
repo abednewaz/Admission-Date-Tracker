@@ -1,4 +1,5 @@
-import { applyRateLimit, isSafeHttpsUrl, parseJsonBody } from './_rateLimit.js';
+import { timingSafeEqual } from 'node:crypto';
+import { applyRateLimit, isProductionRuntime, isSafeHttpsUrl, parseJsonBody } from './_rateLimit.js';
 import { advanceUpdatedAt, fetchWithRetry, getPushEnv, mergeSubscriptionState } from './_push.js';
 
 const BASE64URL_RE = /^[A-Za-z0-9_-]{8,256}={0,2}$/;
@@ -8,6 +9,13 @@ function json(res, status, body) {
 }
 
 const memorySubscriptions = globalThis.__adtMemorySubscriptions || (globalThis.__adtMemorySubscriptions = new Map());
+
+function safeValueMatch(aValue, bValue) {
+  const a = Buffer.from(String(aValue || ''), 'utf8');
+  const b = Buffer.from(String(bValue || ''), 'utf8');
+  if (a.length === 0 || a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
 
 function buildMergedSubscription(latest, userUpdate) {
   const base = latest && typeof latest === 'object' ? latest : {};
@@ -19,6 +27,7 @@ function buildMergedSubscription(latest, userUpdate) {
     markedUniversities: userUpdate.markedUniversities,
     isAppInstalled: userUpdate.isAppInstalled,
     language: userUpdate.language,
+    preferencesSyncedAt: new Date().toISOString(),
   };
   if (base.sentExamNotifications && typeof base.sentExamNotifications === 'object') {
     merged.sentExamNotifications = base.sentExamNotifications;
@@ -28,6 +37,9 @@ function buildMergedSubscription(latest, userUpdate) {
   }
   if (typeof base.sentDailyDate === 'string' && base.sentDailyDate) {
     merged.sentDailyDate = base.sentDailyDate;
+  }
+  if (base.sentDailyPartial && typeof base.sentDailyPartial === 'object') {
+    merged.sentDailyPartial = base.sentDailyPartial;
   }
   return merged;
 }
@@ -144,8 +156,11 @@ async function saveSubscriptionWithCas(env, userUpdate) {
 
 async function deleteSubscription(env, endpoint) {
   if (!env.supabaseUrl || !env.supabaseKey) {
+    if (isProductionRuntime()) {
+      return { ok: false, status: 503, error: 'Durable subscription storage is unavailable.' };
+    }
     const deleted = memorySubscriptions.delete(endpoint);
-    return { ok: true, removed: deleted ? 1 : 0, mode: 'memory' };
+    return { ok: true, removed: deleted ? 1 : 0, mode: 'memory', durable: false };
   }
 
   const target =
@@ -167,7 +182,29 @@ async function deleteSubscription(env, endpoint) {
     return { ok: false, status: 502 };
   }
   const rows = await response.json().catch(() => []);
-  return { ok: true, removed: Array.isArray(rows) ? rows.length : 1 };
+  return { ok: true, removed: Array.isArray(rows) ? rows.length : 1, durable: true };
+}
+
+function buildReconcileResponse(stored, keys) {
+  const keysMatch =
+    safeValueMatch(stored?.keys?.p256dh, keys.p256dh) &&
+    safeValueMatch(stored?.keys?.auth, keys.auth);
+  if (!keysMatch) {
+    return { ok: true, found: false };
+  }
+  const markedUniversities = Array.isArray(stored.markedUniversities)
+    ? [...new Set(stored.markedUniversities.filter((x) => typeof x === 'string' && x.trim().length > 0))]
+    : null;
+  return {
+    ok: true,
+    found: true,
+    markedUniversities,
+    language: stored.language === 'bn' ? 'bn' : 'en',
+    preferencesSyncedAt:
+      typeof stored.preferencesSyncedAt === 'string' && stored.preferencesSyncedAt
+        ? stored.preferencesSyncedAt
+        : null,
+  };
 }
 
 export default async function handler(req, res) {
@@ -193,6 +230,7 @@ export default async function handler(req, res) {
   }
 
   const env = getPushEnv();
+  const hasSupabase = Boolean(env.supabaseUrl && env.supabaseKey);
 
   try {
     if (req.method === 'DELETE' || body?.action === 'unsubscribe') {
@@ -202,12 +240,17 @@ export default async function handler(req, res) {
       }
       const deleted = await deleteSubscription(env, endpoint);
       if (!deleted.ok) {
-        return json(res, 502, { error: 'Could not remove subscription right now' });
+        return json(res, deleted.status || 502, {
+          ok: false,
+          durable: false,
+          error: deleted.error || 'Could not remove subscription right now',
+        });
       }
       return json(res, 200, {
         ok: true,
         unsubscribed: true,
         removed: deleted.removed,
+        durable: deleted.durable,
         ...(deleted.mode ? { mode: deleted.mode } : {}),
       });
     }
@@ -218,6 +261,37 @@ export default async function handler(req, res) {
 
     if (!isSafeHttpsUrl(endpoint) || endpoint.length > 2048 || !BASE64URL_RE.test(p256dh) || !BASE64URL_RE.test(auth)) {
       return json(res, 400, { error: 'Invalid push subscription' });
+    }
+
+    if (body?.action === 'reconcile') {
+      if (!hasSupabase) {
+        if (isProductionRuntime()) {
+          return json(res, 503, {
+            ok: false,
+            durable: false,
+            error: 'Push subscription storage is unavailable right now.',
+          });
+        }
+        const existing = memorySubscriptions.get(endpoint) || null;
+        if (!existing) return json(res, 200, { ok: true, found: false, durable: false, mode: 'memory' });
+        return json(res, 200, {
+          ...buildReconcileResponse(existing, { p256dh, auth }),
+          durable: false,
+          mode: 'memory',
+        });
+      }
+
+      const lookup = await findExistingSubscriptionRow(env, endpoint);
+      if (!lookup.ok) {
+        return json(res, 502, { ok: false, error: 'Could not look up subscription state' });
+      }
+      if (!lookup.found) {
+        return json(res, 200, { ok: true, found: false, durable: true });
+      }
+      return json(res, 200, {
+        ...buildReconcileResponse(lookup.row.subscription, { p256dh, auth }),
+        durable: true,
+      });
     }
 
     const markedUniversities = Array.isArray(body.markedUniversities)
@@ -233,21 +307,33 @@ export default async function handler(req, res) {
       language: body.language === 'bn' ? 'bn' : 'en',
     };
 
-    if (!env.supabaseUrl || !env.supabaseKey) {
+    if (!hasSupabase) {
+      if (isProductionRuntime()) {
+        return json(res, 503, {
+          ok: false,
+          durable: false,
+          error: 'Durable push subscription storage is unavailable. Please try again later.',
+        });
+      }
       const existing = memorySubscriptions.get(endpoint) || null;
       const merged = buildMergedSubscription(existing, userUpdate);
       merged.updatedAt = advanceUpdatedAt(existing?.updatedAt);
       memorySubscriptions.set(endpoint, merged);
-      return json(res, 200, { ok: true, mode: 'memory', markedCount: markedUniversities.length });
+      return json(res, 200, {
+        ok: true,
+        mode: 'memory',
+        durable: false,
+        markedCount: markedUniversities.length,
+      });
     }
 
     const saved = await saveSubscriptionWithCas(env, userUpdate);
     if (!saved.ok) {
-      return json(res, saved.status || 502, { error: 'Could not save subscription' });
+      return json(res, saved.status || 502, { ok: false, error: 'Could not save subscription' });
     }
-    return json(res, 200, { ok: true, markedCount: markedUniversities.length });
+    return json(res, 200, { ok: true, durable: true, markedCount: markedUniversities.length });
   } catch (error) {
     console.error('Push subscription handler error:', error);
-    return json(res, 500, { error: 'Subscription failed' });
+    return json(res, 500, { ok: false, error: 'Subscription failed' });
   }
 }

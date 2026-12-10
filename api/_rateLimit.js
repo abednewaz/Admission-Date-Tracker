@@ -4,12 +4,37 @@ import net from 'node:net';
 const memoryStore = globalThis.__adtRateLimiterStore || (globalThis.__adtRateLimiterStore = new Map());
 const MAX_KEYS = 5000;
 
+const ATOMIC_RATE_LIMIT_LUA = `
+local count = redis.call('INCR', KEYS[1])
+local ttl = redis.call('PTTL', KEYS[1])
+if count == 1 or ttl < 0 then
+  redis.call('PEXPIRE', KEYS[1], tonumber(ARGV[1]))
+  ttl = tonumber(ARGV[1])
+end
+return {count, ttl}
+`;
+
+export function isProductionRuntime() {
+  if (process.env.FORCE_PROD_RUNTIME === 'true') return true;
+  if (process.env.VITEST === 'true') return false;
+  return process.env.VERCEL === '1' || process.env.NODE_ENV === 'production';
+}
+
 function extractClientIp(req) {
-  const cfIp = req?.headers?.['cf-connecting-ip'];
   const vercelIp = req?.headers?.['x-vercel-forwarded-for'];
   const realIp = req?.headers?.['x-real-ip'];
+  const expressIp = req?.ip;
   const forwarded = req?.headers?.['x-forwarded-for'];
-  const candidate = cfIp || vercelIp || (forwarded ? String(forwarded).split(',')[0] : '') || realIp || req?.ip || req?.socket?.remoteAddress || 'unknown';
+  const cfIp = req?.headers?.['cf-connecting-ip'];
+  const firstForwarded = forwarded ? String(forwarded).split(',')[0] : '';
+  const candidate =
+    vercelIp ||
+    realIp ||
+    expressIp ||
+    firstForwarded ||
+    cfIp ||
+    req?.socket?.remoteAddress ||
+    'unknown';
   return String(candidate).trim().slice(0, 100);
 }
 
@@ -24,30 +49,25 @@ async function checkUpstash(key, limit, windowMs) {
 
   try {
     const base = url.replace(/\/$/, '');
-    const r = await fetch(base + '/pipeline', {
+    const r = await fetch(base, {
       method: 'POST',
       headers: {
         Authorization: 'Bearer ' + token,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify([
-        ['INCR', key],
-        ['PTTL', key],
-      ]),
+      body: JSON.stringify(['EVAL', ATOMIC_RATE_LIMIT_LUA, '1', key, String(windowMs)]),
       signal: AbortSignal.timeout(1500),
     });
     if (!r.ok) return null;
-    const results = await r.json();
-    const count = Number(results?.[0]?.result ?? 0);
-    let ttl = Number(results?.[1]?.result ?? -1);
-    if (ttl < 0) {
-      await fetch(base + '/pexpire/' + encodeURIComponent(key) + '/' + String(windowMs), {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + token },
-        signal: AbortSignal.timeout(1000),
-      }).catch(() => {});
-      ttl = windowMs;
-    }
+    const data = await r.json();
+    const pair = Array.isArray(data?.result) ? data.result : null;
+    if (!pair || pair.length < 2) return null;
+
+    const count = Number(pair[0] ?? 0);
+    let ttl = Number(pair[1] ?? windowMs);
+    if (!Number.isFinite(count) || count <= 0) return null;
+    if (!Number.isFinite(ttl) || ttl <= 0) ttl = windowMs;
+
     const resetAt = Date.now() + Math.max(1000, ttl);
     return {
       allowed: count <= limit,
@@ -55,6 +75,7 @@ async function checkUpstash(key, limit, windowMs) {
       remaining: Math.max(0, limit - count),
       resetSeconds: Math.max(1, Math.ceil(ttl / 1000)),
       resetAt,
+      store: 'upstash',
     };
   } catch {
     return null;
@@ -87,6 +108,7 @@ function checkMemory(key, limit, windowMs) {
     remaining: Math.max(0, limit - timestamps.length),
     resetSeconds: Math.max(1, Math.ceil(resetMs / 1000)),
     resetAt: now + resetMs,
+    store: 'memory',
   };
 }
 
@@ -135,7 +157,13 @@ export function isSafeHttpsUrl(rawUrl, allowedHosts = null) {
         return false;
       }
     } else if (ipType === 6) {
-      if (host === '::' || host === '::1' || host.startsWith('fc') || host.startsWith('fd') || host.startsWith('fe80')) {
+      if (
+        host === '::' ||
+        host === '::1' ||
+        host.startsWith('fc') ||
+        host.startsWith('fd') ||
+        host.startsWith('fe80')
+      ) {
         return false;
       }
     }

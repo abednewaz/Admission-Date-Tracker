@@ -3,6 +3,7 @@ import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { AppProvider, useApp } from './context/AppContext';
+import seoRoutes from './data/seoRoutes.json';
 import { HomePage } from './pages/HomePage';
 
 const CalendarPage = lazy(() =>
@@ -27,48 +28,7 @@ const WebsiteTour = lazy(() =>
   import('./components/WebsiteTour').then((m) => ({ default: m.WebsiteTour }))
 );
 
-const PAGE_SEO: Record<string, { title: string; description: string }> = {
-  '/': {
-    title: 'Bangladesh University Admission Tracker 2026–27 | Exam Dates & Notices',
-    description:
-      'Track 2026–27 Bangladesh undergraduate admission dates, application deadlines, exam schedules, eligibility requirements and official university notices.',
-  },
-  '/calendar': {
-    title: 'University Admission Calendar 2026–27 | Admission Tracker',
-    description:
-      'View your bookmarked Bangladesh university admission tests on a calendar, with exam dates and countdowns.',
-  },
-  '/notices': {
-    title: 'Latest University Admission Notices 2026–27 | Admission Tracker',
-    description:
-      'Browse Bangladesh undergraduate admission circulars, schedule changes and official university notices for 2026–27.',
-  },
-  '/tools': {
-    title: 'Student Admission Tools | Board Result & Eligibility | Admission Tracker',
-    description:
-      'Use student tools for SSC and HSC result lookup, PCM marks-based ranking estimates and university admission requirements.',
-  },
-  '/about': {
-    title: 'About Admission Tracker | Bangladesh University Admissions',
-    description:
-      'Learn how Admission Tracker organizes Bangladesh university admission schedules, eligibility information and notices.',
-  },
-  '/contact': {
-    title: 'Contact Admission Tracker',
-    description:
-      'Contact the Admission Tracker team about admission information, corrections and website support.',
-  },
-  '/privacy': {
-    title: 'Privacy Policy | Admission Tracker',
-    description:
-      'Read the Admission Tracker privacy policy and learn how browser preferences and push notification subscriptions are handled.',
-  },
-  '/disclaimer': {
-    title: 'Disclaimer | Admission Tracker',
-    description:
-      'Read important accuracy, verification and independence information about Admission Tracker.',
-  },
-};
+const PAGE_SEO: Record<string, { title: string; description: string }> = seoRoutes;
 
 function setMeta(name: string, content: string, property = false) {
   const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`;

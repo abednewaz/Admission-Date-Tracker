@@ -31,6 +31,10 @@ interface SWClient {
   postMessage?: (message: unknown) => void;
 }
 
+interface SWMessageEvent extends Event {
+  data?: unknown;
+}
+
 interface SWScope {
   skipWaiting(): Promise<void>;
   clients: {
@@ -41,6 +45,7 @@ interface SWScope {
   registration: ServiceWorkerRegistration;
   addEventListener(type: 'install' | 'activate', listener: (event: SWExtendableEvent) => void): void;
   addEventListener(type: 'fetch', listener: (event: SWFetchEvent) => void): void;
+  addEventListener(type: 'message', listener: (event: SWMessageEvent) => void): void;
   addEventListener(type: 'push', listener: (event: SWPushEvent) => void): void;
   addEventListener(type: 'notificationclick', listener: (event: SWNotificationEvent) => void): void;
 }
@@ -53,9 +58,14 @@ declare global {
 
 const sw = self as unknown as SWScope;
 
-const CACHE_NAME = 'adt-sw-v4';
-const PRECACHE_URLS = (self.__WB_MANIFEST || []).map((entry) =>
-  typeof entry === 'string' ? entry : entry.url
+const CACHE_NAME = 'adt-sw-v5';
+const PRECACHE_URLS = Array.from(
+  new Set(
+    (self.__WB_MANIFEST || [])
+      .map((entry) => (typeof entry === 'string' ? entry : entry.url))
+      .filter(Boolean)
+      .map((url) => (url.startsWith('/') ? url : `/${url}`))
+  )
 );
 
 function resolveSafeTargetUrl(rawUrl: unknown): URL {
@@ -72,11 +82,32 @@ function resolveSafeTargetUrl(rawUrl: unknown): URL {
 
 sw.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => sw.skipWaiting())
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      await Promise.allSettled(
+        PRECACHE_URLS.map(async (url) => {
+          const response = await fetch(new Request(url, { cache: 'reload' }));
+          if (response.ok) {
+            await cache.put(url, response);
+          }
+        })
+      );
+      const clientList = await sw.clients.matchAll({
+        type: 'window',
+        includeUncontrolled: true,
+      });
+      if (!sw.registration.active || clientList.length === 0) {
+        await sw.skipWaiting();
+      }
+    })()
   );
+});
+
+sw.addEventListener('message', (event) => {
+  const payload = event.data as { type?: unknown } | null;
+  if (payload && payload.type === 'SKIP_WAITING') {
+    void sw.skipWaiting();
+  }
 });
 
 sw.addEventListener('activate', (event) => {
@@ -118,22 +149,18 @@ sw.addEventListener('fetch', (event) => {
   }
 
   // Network-first for live API data, snapshot, manifest updates, and HTML navigation
-  if (
-    url.pathname.startsWith('/api/') ||
+  const isApi = url.pathname.startsWith('/api/');
+  const isCacheableNetworkFirst =
     url.pathname === '/data/snapshot.json' ||
     url.pathname === '/manifest.webmanifest' ||
     url.pathname === '/manifest.json' ||
-    event.request.mode === 'navigate'
-  ) {
+    event.request.mode === 'navigate';
+
+  if (isApi || isCacheableNetworkFirst) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          if (
-            res &&
-            res.status === 200 &&
-            res.type === 'basic' &&
-            (url.pathname === '/manifest.webmanifest' || url.pathname === '/manifest.json')
-          ) {
+          if (!isApi && res && res.status === 200 && res.type === 'basic') {
             const clone = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
           }
@@ -143,8 +170,13 @@ sw.addEventListener('fetch', (event) => {
           const cached = await caches.match(event.request);
           if (cached) return cached;
           if (event.request.mode === 'navigate') {
-            const root = await caches.match('/index.html');
-            if (root) return root;
+            const normalized = url.pathname.replace(/\/+$/, '') || '/';
+            if (normalized !== '/') {
+              const routeHtml = await caches.match(`${normalized}/index.html`);
+              if (routeHtml) return routeHtml;
+            }
+            const rootHtml = (await caches.match('/index.html')) || (await caches.match('/'));
+            if (rootHtml) return rootHtml;
           }
           return Response.error();
         })
@@ -152,16 +184,37 @@ sw.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Immutable Vite hashed build chunks under /assets/ can be served strictly cache-first
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // Unhashed static assets (icons, logos, favicons) use Stale-While-Revalidate and respect query versions
   event.respondWith(
-    caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return res;
-      });
+    caches.match(event.request).then((cached) => {
+      const networkPromise = fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return res;
+        })
+        .catch(() => cached || Response.error());
+
+      return cached || networkPromise;
     })
   );
 });

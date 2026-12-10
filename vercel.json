@@ -1,6 +1,88 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/data/snapshot.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/sitemap.xml",
       "headers": [
         {
@@ -30,59 +112,59 @@
   "rewrites": [
     {
       "source": "/calendar",
-      "destination": "/index.html"
+      "destination": "/calendar/index.html"
     },
     {
       "source": "/calendar/",
-      "destination": "/index.html"
+      "destination": "/calendar/index.html"
     },
     {
       "source": "/notices",
-      "destination": "/index.html"
+      "destination": "/notices/index.html"
     },
     {
       "source": "/notices/",
-      "destination": "/index.html"
+      "destination": "/notices/index.html"
     },
     {
       "source": "/tools",
-      "destination": "/index.html"
+      "destination": "/tools/index.html"
     },
     {
       "source": "/tools/",
-      "destination": "/index.html"
+      "destination": "/tools/index.html"
     },
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/about/index.html"
     },
     {
       "source": "/about/",
-      "destination": "/index.html"
+      "destination": "/about/index.html"
     },
     {
       "source": "/privacy",
-      "destination": "/index.html"
+      "destination": "/privacy/index.html"
     },
     {
       "source": "/privacy/",
-      "destination": "/index.html"
+      "destination": "/privacy/index.html"
     },
     {
       "source": "/disclaimer",
-      "destination": "/index.html"
+      "destination": "/disclaimer/index.html"
     },
     {
       "source": "/disclaimer/",
-      "destination": "/index.html"
+      "destination": "/disclaimer/index.html"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/contact/index.html"
     },
     {
       "source": "/contact/",
-      "destination": "/index.html"
+      "destination": "/contact/index.html"
     }
   ]
 }

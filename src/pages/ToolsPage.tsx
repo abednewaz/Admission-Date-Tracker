@@ -36,7 +36,8 @@ const EDUCATION_BOARDS = [
   { value: 'tec', labelEn: 'Technical', labelBn: 'কারিগরি' },
 ];
 
-const YEARS = Array.from({ length: 18 }, (_, i) => String(2026 - i));
+const CURRENT_TOOL_YEAR = Math.max(2026, new Date().getFullYear());
+const YEARS = Array.from({ length: 18 }, (_, i) => String(CURRENT_TOOL_YEAR - i));
 
 interface BoardResultData {
   roll: string;
@@ -73,7 +74,7 @@ export function ToolsPage() {
 
   // --- Board Result Checker State ---
   const [examLevel, setExamLevel] = useState<'hsc' | 'ssc'>('hsc');
-  const [year, setYear] = useState('2026');
+  const [year, setYear] = useState(() => String(CURRENT_TOOL_YEAR));
   const [board, setBoard] = useState('dhaka');
   const [roll, setRoll] = useState('');
   const [reg, setReg] = useState('');

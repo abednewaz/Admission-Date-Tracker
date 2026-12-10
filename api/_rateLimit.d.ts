@@ -4,6 +4,7 @@ export interface RateLimitResult {
   remaining: number;
   resetSeconds: number;
   resetAt: number;
+  store?: 'upstash' | 'memory';
 }
 
 export interface RateLimitOptions {
@@ -11,6 +12,8 @@ export interface RateLimitOptions {
   limit: number;
   windowMs: number;
 }
+
+export function isProductionRuntime(): boolean;
 
 export function applyRateLimit(
   req: { headers?: Record<string, string | string[] | undefined>; ip?: string; socket?: { remoteAddress?: string } },

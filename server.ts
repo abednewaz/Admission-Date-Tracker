@@ -229,11 +229,21 @@ export class ErrorOverlay {}
       if (req.method !== 'GET' || req.path.startsWith('/api/')) {
         return next();
       }
-      if (!spaPaths.has(normalizeSpaPath(req.path))) {
+      const normalized = normalizeSpaPath(req.path);
+      if (!spaPaths.has(normalized)) {
         return res.status(404).type('text/plain').send('Not Found');
       }
       try {
-        const html = await fs.readFile(path.join(distDir, 'index.html'), 'utf8');
+        const routeIndexPath =
+          normalized === '/' || normalized === '/index.html'
+            ? path.join(distDir, 'index.html')
+            : path.join(distDir, normalized.slice(1), 'index.html');
+        let html: string;
+        try {
+          html = await fs.readFile(routeIndexPath, 'utf8');
+        } catch {
+          html = await fs.readFile(path.join(distDir, 'index.html'), 'utf8');
+        }
         res.status(200).type('html').send(html);
       } catch (err) {
         next(err);

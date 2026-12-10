@@ -1,9 +1,14 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { computeGapWarnings, normalizeExams } from '../lib/admission';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { usePushNotifications } from '../hooks/usePushNotifications';
 import { getTranslations, type Translations } from '../lib/i18n';
-import { checkLocalExamNotifications, syncPushPreferences } from '../lib/push';
+import {
+  checkLocalExamNotifications,
+  getPushSubscriptionStatus,
+  reconcilePushPreferences,
+  syncPushPreferences,
+} from '../lib/push';
 import {
   getSavedAppearance,
   getSavedLanguage,
@@ -79,7 +84,7 @@ export function safeHttpUrl(url: string | null | undefined): string | null {
 }
 
 interface CachedSnapshotRecord {
-  fetchedAt: string;
+  fetchedAt: string | null;
   payload: LiveAdmissionPayload;
 }
 
@@ -97,20 +102,23 @@ function loadCachedSnapshot(): CachedSnapshotRecord | null {
     const parsed = JSON.parse(raw) as Partial<CachedSnapshotRecord> | null;
     if (
       !parsed ||
-      typeof parsed.fetchedAt !== 'string' ||
+      (typeof parsed.fetchedAt !== 'string' && parsed.fetchedAt !== null && parsed.fetchedAt !== undefined) ||
       !parsed.payload ||
       !Array.isArray(parsed.payload.exams) ||
       parsed.payload.exams.length === 0
     ) {
       return null;
     }
-    return { fetchedAt: parsed.fetchedAt, payload: parsed.payload };
+    return {
+      fetchedAt: typeof parsed.fetchedAt === 'string' && parsed.fetchedAt ? parsed.fetchedAt : null,
+      payload: parsed.payload,
+    };
   } catch {
     return null;
   }
 }
 
-function persistCachedSnapshot(fetchedAt: string, data: LiveAdmissionPayload): void {
+function persistCachedSnapshot(fetchedAt: string | null, data: LiveAdmissionPayload): void {
   const entry: CachedSnapshotRecord = { fetchedAt, payload: data };
   writeStorage(STORAGE_KEYS.cachedSnapshotMeta, JSON.stringify(entry));
 }
@@ -248,27 +256,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       let isFreshLive = false;
       let resolvedTimestamp: string | null = null;
 
+      const extractSnapshotTimestamp = (data: LiveAdmissionPayload, headers?: Headers | null): string | null => {
+        if (typeof data.fetchedAt === 'string' && data.fetchedAt) return data.fetchedAt;
+        const lastChecked = (
+          data.systemStatus?.courtAdmissionSuspension as { lastChecked?: unknown } | undefined
+        )?.lastChecked;
+        if (typeof lastChecked === 'string' && lastChecked) return lastChecked;
+        const headerMod = headers?.get('last-modified');
+        return headerMod || null;
+      };
+
       try {
         const apiRes = await fetch('/api/data', { cache: 'no-store' });
         if (apiRes.ok) {
           const apiData = (await apiRes.json()) as LiveAdmissionPayload | null;
           if (apiData && Array.isArray(apiData.exams) && apiData.exams.length > 0) {
             fetched = apiData;
-            resolvedTimestamp = apiData.fetchedAt || new Date().toISOString();
-            isFreshLive = apiData.source !== 'snapshot';
+            resolvedTimestamp = extractSnapshotTimestamp(apiData, apiRes.headers);
+            isFreshLive = apiData.source === 'github';
           }
         } else if (apiRes.status === 404) {
-          // Static deployments (e.g. Vercel without /api/data) serve /data/snapshot.json
           const snapRes = await fetch('/data/snapshot.json', { cache: 'no-store' });
           if (snapRes.ok) {
             const snapData = (await snapRes.json()) as LiveAdmissionPayload | null;
             if (snapData && Array.isArray(snapData.exams) && snapData.exams.length > 0) {
               fetched = snapData;
-              resolvedTimestamp =
-                snapData.fetchedAt ||
-                snapRes.headers.get('last-modified') ||
-                new Date().toISOString();
-              isFreshLive = true;
+              resolvedTimestamp = extractSnapshotTimestamp(snapData, snapRes.headers);
+              isFreshLive = false;
             }
           }
         }
@@ -283,11 +297,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             const snapData = (await snapRes.json()) as LiveAdmissionPayload | null;
             if (snapData && Array.isArray(snapData.exams) && snapData.exams.length > 0) {
               fetched = snapData;
-              resolvedTimestamp =
-                snapData.fetchedAt ||
-                snapRes.headers.get('last-modified') ||
-                new Date().toISOString();
-              isFreshLive = true;
+              resolvedTimestamp = extractSnapshotTimestamp(snapData, snapRes.headers);
+              isFreshLive = false;
             }
           }
         } catch {
@@ -297,7 +308,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
       if (fetched) {
         setPayload(fetched);
-        const ts = resolvedTimestamp || new Date().toISOString();
+        const ts = resolvedTimestamp;
         persistCachedSnapshot(ts, fetched);
         setLastSuccessfulUpdate(ts);
         if (isFreshLive) {
@@ -305,7 +316,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setDataFetchError(null);
         } else {
           setDataStatus('cached');
-          setDataFetchError('Live GitHub sync unavailable; serving latest cached snapshot.');
+          setDataFetchError('Live server sync unavailable; showing latest snapshot schedule.');
         }
         return;
       }
@@ -552,18 +563,48 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const exams = useMemo(() => normalizeExams(payload.exams || [], payload.systemStatus), [payload]);
   const gapWarnings = useMemo(() => computeGapWarnings(exams), [exams]);
 
+  const didReconcilePushRef = useRef(false);
+  const skipNextDebouncedSyncRef = useRef(false);
+
   useEffect(() => {
-    if (
-      typeof Notification !== 'undefined' &&
-      Notification.permission === 'granted' &&
-      readStorage(STORAGE_KEYS.pushUnsubscribed) !== '1' &&
-      Boolean(readStorage(STORAGE_KEYS.pushSyncedEndpoint))
-    ) {
-      void syncPushPreferences(marked, { language }).then(() => {
-        void push.refreshStatus();
-      });
+    if (didReconcilePushRef.current) return;
+    if (!push.supported || push.permission !== 'granted') return;
+    if (readStorage(STORAGE_KEYS.pushUnsubscribed) === '1') return;
+    didReconcilePushRef.current = true;
+
+    void (async () => {
+      const status = await getPushSubscriptionStatus();
+      if (!status.subscribed || !status.needsReconcile) return;
+      const result = await reconcilePushPreferences(marked, language);
+      if (result.restoredMarked && result.restoredMarked.length > 0) {
+        skipNextDebouncedSyncRef.current = true;
+        saveMarked(result.restoredMarked);
+        setMarked(result.restoredMarked);
+      }
+      if (result.restoredLanguage && result.restoredLanguage !== language) {
+        skipNextDebouncedSyncRef.current = true;
+        writeStorage(STORAGE_KEYS.language, result.restoredLanguage);
+        setLanguageState(result.restoredLanguage);
+      }
+      await push.refreshStatus();
+    })();
+  }, [push.supported, push.permission, push.refreshStatus, marked, language]);
+
+  useEffect(() => {
+    if (!push.subscribed || readStorage(STORAGE_KEYS.pushUnsubscribed) === '1') return;
+    if (skipNextDebouncedSyncRef.current) {
+      skipNextDebouncedSyncRef.current = false;
+      return;
     }
-  }, [marked, language, push.refreshStatus]);
+    const timer = window.setTimeout(() => {
+      void syncPushPreferences(marked, { language }).then((res) => {
+        if (res.ok) {
+          void push.refreshStatus();
+        }
+      });
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [marked, language, push.subscribed, push.refreshStatus]);
 
   useEffect(() => {
     if (marked.length === 0 || exams.length === 0) return;

@@ -137,12 +137,17 @@ for (const notice of notices) {
 
 const srcSnapshot = JSON.parse(fs.readFileSync('src/data/snapshot.json', 'utf8'));
 const publicSnapshot = JSON.parse(fs.readFileSync('public/data/snapshot.json', 'utf8'));
+const expectedFetchedAt =
+  (typeof systemStatus?.courtAdmissionSuspension?.lastChecked === 'string' &&
+    systemStatus.courtAdmissionSuspension.lastChecked) ||
+  (typeof srcSnapshot.fetchedAt === 'string' ? srcSnapshot.fetchedAt : null);
 const expected = {
   exams,
   notices,
   medicalColleges: srcSnapshot.medicalColleges,
   systemStatus,
-  source: 'github',
+  source: 'snapshot',
+  ...(expectedFetchedAt ? { fetchedAt: expectedFetchedAt } : {}),
 };
 if (JSON.stringify(srcSnapshot) !== JSON.stringify(expected)) {
   throw new Error('src/data/snapshot.json is not synchronized with source data');

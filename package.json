@@ -6,9 +6,9 @@
   },
   "scripts": {
     "dev": "tsx watch server.ts",
-    "build": "tsc --noEmit && vitest run && vite build",
+    "build": "tsc --noEmit && vitest run && vite build && node scripts/prerender-routes.cjs",
     "start": "node server.ts",
-    "lint": "tsc --noEmit && node --check api/_push.js api/_rateLimit.js api/board-result.js api/push-broadcast.js api/push-daily.js api/push-subscribe.js api/push-exam-reminders.js api/reviews.js",
+    "lint": "tsc --noEmit && node --check api/_admissionData.js api/_push.js api/_rateLimit.js api/board-result.js api/data.js api/push-broadcast.js api/push-daily.js api/push-subscribe.js api/push-exam-reminders.js api/reviews.js scripts/prerender-routes.cjs scripts/sync-snapshot.cjs scripts/validate-admission-data.cjs",
     "test": "vitest run"
   },
   "dependencies": {
