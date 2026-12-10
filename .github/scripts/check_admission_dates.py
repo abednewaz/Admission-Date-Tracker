@@ -681,6 +681,19 @@ def choose_exam_date(row, texts):
     current = row.get("examDate")
     keywords = row_keywords(row)
 
+    # A scheduled admission test cannot precede the application closing date.
+    # Some official homepages contain multiple date labels in nearby text; this
+    # guard prevents an application/deadline date from replacing the exam date.
+    deadline_dates = re.findall(r"\\d{4}-\\d{2}-\\d{2}", str(row.get("applicationDeadline") or ""))
+    application_deadline = None
+    if deadline_dates:
+        try:
+            application_deadline = max(
+                datetime.strptime(value, "%Y-%m-%d").date() for value in deadline_dates
+            )
+        except ValueError:
+            application_deadline = None
+
     for text, source_url in texts:
         source_domain = urlparse(source_url).netloc.lower().removeprefix("www.")
         official_domain = urlparse(row.get("officialUrl", "")).netloc.lower().removeprefix("www.")
@@ -705,6 +718,11 @@ def choose_exam_date(row, texts):
             # Never auto-publish a date outside the current admission cycle
             # or a date that has already passed when the checker is running.
             if candidate_date < today or candidate_date < CYCLE_START or candidate_date > CYCLE_END:
+                continue
+
+            # Keep the existing application window intact: do not accept an
+            # exam date that falls before the final application deadline.
+            if application_deadline and candidate_date < application_deadline:
                 continue
 
             # Automatic replacement requires explicit admission-test context.
