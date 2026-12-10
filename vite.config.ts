@@ -19,6 +19,7 @@ export default defineConfig({
         'favicon.svg',
         'apple-touch-icon.png',
         'icon.svg',
+        'icon-light.svg',
         'icon-192.png',
         'icon-512.png',
         'Abed_Newaz_Profile.png',
@@ -39,13 +40,13 @@ export default defineConfig({
         categories: ['education', 'productivity'],
         icons: [
           {
-            src: '/icon-192.png',
+            src: '/icon-192.png?v=8',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: '/icon-512.png',
+            src: '/icon-512.png?v=8',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',

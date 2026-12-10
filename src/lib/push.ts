@@ -403,8 +403,8 @@ export async function checkLocalExamNotifications(exams: ExamRecord[], markedUni
         try {
           await reg.showNotification('Admission Tracker', {
             body: `${t.label}: ${e.universityName} — ${e.unit}`,
-            icon: '/icon-192.png',
-            badge: '/icon-192.png',
+            icon: '/icon-192.png?v=8',
+            badge: '/icon-192.png?v=8',
             tag: key,
             data: { url: '/calendar' },
           });

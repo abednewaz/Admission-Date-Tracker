@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react';
+import { CreatorSection } from './components/CreatorSection';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
@@ -44,9 +45,9 @@ function setMeta(name: string, content: string, property = false) {
 
 function PageFallback() {
   return (
-    <div className="space-y-4 py-4" aria-busy="true" aria-label="Loading section">
+    <div className="space-y-4 py-8" aria-busy="true" aria-label="Loading section">
       <div className="h-8 w-56 rounded-xl bg-[var(--surface-2)] animate-pulse" />
-      <div className="h-44 rounded-3xl bg-[var(--surface-2)] animate-pulse" />
+      <div className="h-44 rounded-3xl bg-[var(--surface)] border border-[var(--border)] animate-pulse" />
     </div>
   );
 }
@@ -92,15 +93,21 @@ function AppShell() {
 
       <main id="main-content" className="flex-1 mx-auto w-full max-w-6xl px-3 sm:px-6 py-4 sm:py-8 min-w-0">
         <Suspense fallback={<PageFallback />}>
-          {route === '/' && <HomePage />}
-          {route === '/calendar' && <CalendarPage />}
-          {route === '/notices' && <NoticesPage />}
-          {route === '/tools' && <ToolsPage />}
-          {(route === '/about' ||
-            route === '/contact' ||
-            route === '/disclaimer' ||
-            route === '/privacy') && <StaticPages />}
+          <div key={route} className="animate-section">
+            {route === '/' && <HomePage />}
+            {route === '/calendar' && <CalendarPage />}
+            {route === '/notices' && <NoticesPage />}
+            {route === '/tools' && <ToolsPage />}
+            {(route === '/about' ||
+              route === '/contact' ||
+              route === '/disclaimer' ||
+              route === '/privacy') && <StaticPages />}
+          </div>
         </Suspense>
+
+        <div className="mt-7 sm:mt-10">
+          <CreatorSection />
+        </div>
       </main>
 
       <Footer />

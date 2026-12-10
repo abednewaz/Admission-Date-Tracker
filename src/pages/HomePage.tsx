@@ -18,10 +18,6 @@ import { HelpersStrip } from '../components/HelpersStrip';
 import { ReviewsSection } from '../components/ReviewsSection';
 import { UniversityCard } from '../components/UniversityCard';
 import { UniversityLogo } from '../components/UniversityLogo';
-
-const UniversityDetailModal = lazy(() =>
-  import('../components/UniversityDetailModal').then((m) => ({ default: m.UniversityDetailModal }))
-);
 import { safeHttpUrl, useApp } from '../context/AppContext';
 import {
   compareExamRecords,
@@ -34,6 +30,10 @@ import {
   todayBD,
 } from '../lib/admission';
 import type { AdmissionTypeFilter, ExamRecord, ExamSectionFilter } from '../types';
+
+const UniversityDetailModal = lazy(() =>
+  import('../components/UniversityDetailModal').then((m) => ({ default: m.UniversityDetailModal }))
+);
 
 const INITIAL_VISIBLE_LIMIT = 24;
 
@@ -50,7 +50,6 @@ export function HomePage() {
     language,
     nowMs,
     marked,
-    isMarked,
     toggleMarked,
     navigate,
     query,
@@ -69,12 +68,14 @@ export function HomePage() {
   const [selectedExam, setSelectedExam] = useState<ExamRecord | null>(null);
   const [showAllRows, setShowAllRows] = useState(false);
 
+  const isBn = language === 'bn';
+
   const formattedLastUpdate = useMemo(() => {
     if (!lastSuccessfulUpdate) return null;
     try {
       const dt = new Date(lastSuccessfulUpdate);
       if (Number.isNaN(dt.getTime())) return null;
-      return dt.toLocaleString(language === 'bn' ? 'bn-BD' : 'en-GB', {
+      return dt.toLocaleString(isBn ? 'bn-BD' : 'en-GB', {
         timeZone: 'Asia/Dhaka',
         day: 'numeric',
         month: 'short',
@@ -85,11 +86,10 @@ export function HomePage() {
     } catch {
       return null;
     }
-  }, [lastSuccessfulUpdate, language]);
+  }, [lastSuccessfulUpdate, isBn]);
 
   const todayStr = todayBD(new Date(nowMs));
 
-  // Personal exam timer applies ONLY when the user has marked at least one university
   const markedNextExam = useMemo(() => {
     if (marked.length === 0) return null;
     const markedList = exams.filter((e) => marked.includes(e.universityName));
@@ -153,8 +153,8 @@ export function HomePage() {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Editorial Website Hero Banner */}
+    <div className="space-y-7 sm:space-y-10">
+      {/* Hero Banner with Custom Artwork & Marked-Only Countdown Timer */}
       <section
         aria-label="Admission Tracker overview"
         className="theme-surface relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)]"
@@ -163,38 +163,32 @@ export function HomePage() {
           <img
             src={appearance === 'dark' ? '/assets/banner-dark.webp' : '/assets/banner-light.webp'}
             alt=""
-            className="h-full w-full object-cover object-center opacity-35 dark:opacity-45 transition-opacity duration-500 scale-105"
+            className="hero-bg-motion h-full w-full object-cover object-center opacity-35 dark:opacity-45"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(105deg, var(--surface) 18%, color-mix(in oklch, var(--surface) 78%, transparent) 62%, color-mix(in oklch, var(--bg) 82%, transparent) 100%)',
+                appearance === 'dark'
+                  ? 'linear-gradient(105deg, var(--bg) 15%, transparent 75%)'
+                  : 'linear-gradient(105deg, var(--surface) 18%, transparent 72%)',
             }}
           />
-          <div
-            className="absolute inset-x-0 bottom-0 h-28"
-            style={{
-              background: 'linear-gradient(to top, var(--surface), transparent)',
-            }}
-          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-transparent to-transparent" />
         </div>
 
-        <div className="relative z-10 p-4 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center">
-          {/* Left Column: Website Hero Copy & Actions */}
+        <div className="relative z-10 p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div className="lg:col-span-7 min-w-0 space-y-5">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
-                {language === 'bn'
-                  ? 'বাংলাদেশ স্নাতক ভর্তি · ২০২৬–২৭ শিক্ষাবর্ষ'
-                  : 'Bangladesh Undergraduate Admissions · 2026–27'}
+            <div className="space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-widest text-[var(--pri)]">
+                {isBn ? 'বাংলাদেশ স্নাতক ভর্তি · ২০২৬–২৭' : 'Bangladesh Undergraduate Admissions · 2026–27'}
               </p>
-              <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)] leading-[1.15]">
-                {language === 'bn'
-                  ? 'সব বিশ্ববিদ্যালয়ের পরীক্ষার তারিখ, যোগ্যতা ও নোটিশ এক ওয়েবসাইটে।'
+              <h1 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-[var(--text)] leading-[1.14]">
+                {isBn
+                  ? 'সব বিশ্ববিদ্যালয়ের পরীক্ষার তারিখ, যোগ্যতা ও নোটিশ এক জায়গায়।'
                   : 'Every University Exam Date, Requirement & Circular in One Place.'}
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--muted)] max-w-xl leading-relaxed">
                 {t.tagline}
               </p>
             </div>
@@ -203,7 +197,7 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={scrollToCatalog}
-                className="h-11 px-5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold inline-flex items-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
+                className="btn-press h-11 px-5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold flex items-center gap-2 hover:opacity-90 cursor-pointer shadow-sm"
               >
                 <span>{t.browseExams}</span>
                 <ArrowDownRight className="h-4 w-4" />
@@ -213,7 +207,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => navigate('/notices')}
-                  className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="btn-press h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] flex items-center gap-2 cursor-pointer"
                 >
                   <Bell className="h-4 w-4 text-[var(--accent)]" />
                   <span>{t.navNotices}</span>
@@ -222,7 +216,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={() => navigate('/tools')}
-                  className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="btn-press h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-md text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] flex items-center gap-2 cursor-pointer"
                 >
                   <Wrench className="h-4 w-4 text-[var(--pri)]" />
                   <span>{t.navTools}</span>
@@ -232,49 +226,43 @@ export function HomePage() {
 
             <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-2 border-t border-[var(--border)]/70">
               <div>
-                <span className="font-mono text-xl font-extrabold text-[var(--text)] tabular-nums">
+                <div className="font-mono text-xl sm:text-2xl font-extrabold text-[var(--text)] tabular-nums">
                   {stats.upcomingCount}
-                </span>
-                <span className="ml-1.5 text-xs font-semibold text-[var(--muted)]">
-                  {t.upcomingExamsStat}
-                </span>
+                </div>
+                <div className="text-xs font-semibold text-[var(--muted)]">{t.upcomingExamsStat}</div>
               </div>
               <div>
-                <span className="font-mono text-xl font-extrabold text-[var(--text)] tabular-nums">
+                <div className="font-mono text-xl sm:text-2xl font-extrabold text-[var(--text)] tabular-nums">
                   {stats.universitiesCount}
-                </span>
-                <span className="ml-1.5 text-xs font-semibold text-[var(--muted)]">
-                  {t.universitiesStat}
-                </span>
+                </div>
+                <div className="text-xs font-semibold text-[var(--muted)]">{t.universitiesStat}</div>
               </div>
               <div>
-                <span className="font-mono text-xl font-extrabold text-[var(--text)] tabular-nums">
+                <div className="font-mono text-xl sm:text-2xl font-extrabold text-[var(--accent)] tabular-nums">
                   {stats.datedCount}
-                </span>
-                <span className="ml-1.5 text-xs font-semibold text-[var(--muted)]">
-                  {t.withExamDateStat}
-                </span>
+                </div>
+                <div className="text-xs font-semibold text-[var(--muted)]">{t.withExamDateStat}</div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Marked-Only Timer OR Default Writing */}
+          {/* Right Column: Personal Marked-Only Live Countdown Panel */}
           <div className="lg:col-span-5 min-w-0" data-tour="hero-timer">
             {markedNextExam ? (
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-4 sm:p-5 shadow-lg space-y-4">
+              <div className="interactive-card rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-5 shadow-xl space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
                     <CalendarClock className="h-3.5 w-3.5" />
                     <span>
-                      {language === 'bn' ? 'আপনার পরবর্তী সংরক্ষিত পরীক্ষা' : 'Your Next Marked Exam'}
+                      {isBn ? 'আপনার পরবর্তী সংরক্ষিত পরীক্ষা' : 'Your Next Marked Exam'}
                     </span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedExam(markedNextExam)}
-                    className="text-xs font-bold text-[var(--pri)] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                    className="text-xs font-bold text-[var(--pri)] hover:underline inline-flex items-center gap-0.5 cursor-pointer shrink-0"
                   >
-                    <span>{language === 'bn' ? 'বিস্তারিত' : 'Details'}</span>
+                    <span>{isBn ? 'বিস্তারিত' : 'Details'}</span>
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -295,7 +283,7 @@ export function HomePage() {
                   </div>
                 </button>
 
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/80 px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
                   <div className="min-w-0">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] break-words">
                       {fieldValue(markedNextExam, 'examDate')}
@@ -315,7 +303,7 @@ export function HomePage() {
                   <button
                     type="button"
                     onClick={() => navigate('/calendar')}
-                    className="flex-1 min-w-[140px] h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
+                    className="btn-press flex-1 min-w-[140px] h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 cursor-pointer"
                   >
                     <BookmarkCheck className="h-4 w-4 shrink-0" />
                     <span>{t.navCalendar} ({marked.length})</span>
@@ -323,41 +311,40 @@ export function HomePage() {
                   <button
                     type="button"
                     onClick={() => toggleMarked(markedNextExam.universityName)}
-                    className="h-10 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--muted)] hover:text-[var(--danger)] transition-colors cursor-pointer"
+                    className="btn-press h-10 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--muted)] hover:text-[var(--danger)] cursor-pointer"
                   >
                     {t.unmark}
                   </button>
                 </div>
               </div>
             ) : (
-              /* Default writing when user has NOT marked any university (no countdown timer shown) */
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-4 sm:p-6 shadow-lg space-y-4">
+              <div className="interactive-card rounded-2xl border border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-xl p-5 sm:p-6 shadow-xl space-y-4">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
                   <Bookmark className="h-4 w-4" />
-                  <span>{language === 'bn' ? 'ব্যক্তিগত পরীক্ষার টাইমার' : 'Personal Exam Timer'}</span>
+                  <span>{isBn ? 'ব্যক্তিগত পরীক্ষার টাইমার' : 'Personal Exam Timer'}</span>
                 </div>
 
-                <div className="space-y-2">
-                  <h2 className="text-lg sm:text-xl font-extrabold text-[var(--text)] leading-snug">
-                    {language === 'bn'
+                <div className="space-y-1.5">
+                  <h2 className="text-lg font-extrabold text-[var(--text)] leading-snug">
+                    {isBn
                       ? 'কাউন্টডাউন দেখতে একটি বিশ্ববিদ্যালয় মার্ক করুন'
                       : 'Mark a University to Start Your Countdown'}
                   </h2>
                   <p className="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
-                    {language === 'bn'
+                    {isBn
                       ? 'এখনো কোনো বিশ্ববিদ্যালয় সংরক্ষিত নেই। নিচের তালিকা থেকে আপনার পছন্দের বিশ্ববিদ্যালয় বুকমার্ক করলে এখানে লাইভ টাইমার ও আপনার ব্যক্তিগত ভর্তি ক্যালেন্ডার চালু হবে।'
-                      : 'No universities are marked yet. Bookmark any target university from the directory below to activate its live countdown timer here and track it on My Calendar.'}
+                      : 'No universities are marked yet. Bookmark any target university below to activate its live countdown timer and build your personal exam calendar.'}
                   </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={scrollToCatalog}
-                  className="w-full h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity cursor-pointer"
+                  className="btn-press w-full h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 hover:opacity-92 cursor-pointer"
                 >
                   <Bookmark className="h-4 w-4" />
                   <span>
-                    {language === 'bn' ? 'তালিকা থেকে মার্ক করুন' : 'Browse & Mark Universities'}
+                    {isBn ? 'তালিকা থেকে মার্ক করুন' : 'Browse & Mark Universities'}
                   </span>
                 </button>
               </div>
@@ -367,7 +354,7 @@ export function HomePage() {
 
         {/* Court Status Banner — rendered ONLY when active === true */}
         {court?.active === true && (
-          <div className="relative z-10 mx-4 sm:mx-8 lg:mx-10 mb-5 sm:mb-6 rounded-2xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="relative z-10 mx-5 sm:mx-8 lg:mx-10 mb-6 rounded-2xl border border-[var(--warn)]/45 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-start gap-2.5">
               <AlertTriangle className="h-4 w-4 text-[var(--warn)] shrink-0 mt-0.5" />
               <div>
@@ -394,34 +381,34 @@ export function HomePage() {
         )}
       </section>
 
-      {/* Subtle Website Guide & Alert Strip */}
+      {/* Dismissible Helpers, Alerts, PWA Install & What's New Strip */}
       <HelpersStrip />
 
       {/* Explicit Stale / Cached / Bundled Fallback Data Notice */}
       {!isRefreshingData && dataStatus !== 'live' && (
         <div
           role="status"
-          className="rounded-2xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+          className="animate-settle rounded-2xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] px-4 py-3 text-xs sm:text-sm text-[var(--text)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
         >
           <div className="flex items-start gap-2.5 min-w-0">
             <AlertTriangle className="h-4 w-4 text-[var(--warn)] shrink-0 mt-0.5" />
             <div className="min-w-0 space-y-0.5">
               <p className="font-bold text-[var(--warn)]">
                 {dataStatus === 'cached'
-                  ? language === 'bn'
+                  ? isBn
                     ? 'ক্যাশ করা তথ্য দেখানো হচ্ছে (সর্বশেষ লাইভ ফিড পাওয়া যায়নি)'
                     : 'Showing cached schedule data (latest live feed unavailable)'
-                  : language === 'bn'
+                  : isBn
                     ? 'অফলাইন বান্ডেলড তথ্য দেখানো হচ্ছে'
                     : 'Showing offline bundled fallback data'}
               </p>
               <p className="text-xs text-[var(--muted)] break-words">
                 {formattedLastUpdate
-                  ? language === 'bn'
+                  ? isBn
                     ? `সর্বশেষ সফল আপডেট: ${formattedLastUpdate} (বাংলাদেশ সময়)`
                     : `Last successful update: ${formattedLastUpdate} (BDT)`
                   : dataFetchError ||
-                    (language === 'bn'
+                    (isBn
                       ? 'তথ্যগুলো বর্তমান কিনা তা নিশ্চিত নয় — অফিশিয়াল ওয়েবসাইটে যাচাই করুন।'
                       : 'Live sync has not succeeded yet — verify critical dates on official portals.')}
               </p>
@@ -430,23 +417,23 @@ export function HomePage() {
           <button
             type="button"
             onClick={() => void refreshData()}
-            className="h-9 px-3.5 shrink-0 rounded-xl border border-[var(--warn)]/40 bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
+            className="btn-press h-9 px-3.5 shrink-0 rounded-xl border border-[var(--warn)]/40 bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center gap-1.5 cursor-pointer self-start sm:self-center"
           >
             <RefreshCw className="h-3.5 w-3.5" />
-            <span>{language === 'bn' ? 'পুনরায় চেষ্টা করুন' : 'Retry Sync'}</span>
+            <span>{isBn ? 'পুনরায় চেষ্টা করুন' : 'Retry Sync'}</span>
           </button>
         </div>
       )}
 
-      {/* Universities Directory with High-Visibility Highlighted Search Bar */}
+      {/* Search Spotlight, Filters & Admission Exam Directory */}
       <section id="exams-catalog" aria-labelledby="catalog-heading" className="space-y-4 scroll-mt-20">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 id="catalog-heading" className="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text)]">
-              {language === 'bn' ? 'বিশ্ববিদ্যালয় ভর্তি পরীক্ষার তালিকা' : 'Admission Exam Directory'}
+              {isBn ? 'বিশ্ববিদ্যালয় ভর্তি পরীক্ষার তালিকা' : 'Admission Exam Directory'}
             </h2>
             <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
-              {language === 'bn'
+              {isBn
                 ? 'তারিখ, স্থান, বিভাগভিত্তিক যোগ্যতা ও শেয়ার লিংক দেখতে যেকোনো কার্ডে ক্লিক করুন।'
                 : 'Click any university card to view dates, location, applicant requirements, and shareable links.'}
             </p>
@@ -458,7 +445,7 @@ export function HomePage() {
               onClick={() => setViewMode('grid')}
               aria-label={t.gridView}
               aria-pressed={viewMode === 'grid'}
-              className={`h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`btn-press h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold cursor-pointer whitespace-nowrap ${
                 viewMode === 'grid'
                   ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
@@ -472,7 +459,7 @@ export function HomePage() {
               onClick={() => setViewMode('list')}
               aria-label={t.listView}
               aria-pressed={viewMode === 'list'}
-              className={`h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`btn-press h-8 px-2.5 rounded-lg flex items-center gap-1.5 text-xs font-bold cursor-pointer whitespace-nowrap ${
                 viewMode === 'list'
                   ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
@@ -484,20 +471,19 @@ export function HomePage() {
           </div>
         </div>
 
-        {/* Highlighted Search Bar + Filters */}
-        <div className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-5 space-y-4 shadow-[var(--shadow-card)]">
-          {/* Unmistakable High-Contrast Search Input in both Light and Dark mode */}
+        {/* Highlighted Search Spotlight + Filters */}
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 p-3.5 sm:p-5 shadow-[var(--shadow-card)] space-y-3.5">
           <div data-tour="search-bar" className="space-y-1.5 min-w-0">
             <label
               htmlFor="university-search-input"
               className="block text-xs font-extrabold uppercase tracking-wider text-[var(--pri)]"
             >
-              {language === 'bn'
+              {isBn
                 ? 'বিশ্ববিদ্যালয়, ইউনিট বা তারিখ খুঁজুন'
                 : 'Search Universities, Units & Exam Dates'}
             </label>
             <div
-              className="relative flex items-center min-w-0 rounded-2xl border-2 border-[var(--pri)]/70 bg-white dark:bg-[var(--bg)] shadow-[0_8px_28px_-10px_color-mix(in_oklch,var(--pri)_45%,transparent)] focus-within:border-[var(--pri)] focus-within:ring-4 focus-within:ring-[var(--pri)]/20 transition-all"
+              className="relative flex items-center min-w-0 rounded-2xl border-2 border-[var(--pri)]/65 bg-white dark:bg-[var(--bg)] shadow-[0_10px_28px_-12px_color-mix(in_oklch,var(--pri)_45%,transparent)] focus-within:border-[var(--pri)] focus-within:ring-4 focus-within:ring-[var(--pri)]/20 transition-all"
             >
               <span className="ml-2 sm:ml-2.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--pri)] text-[var(--pri-fg)]">
                 <Search className="h-4 w-4" />
@@ -516,7 +502,7 @@ export function HomePage() {
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label={t.clearSearch}
-                  className="mr-2 h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
+                  className="btn-press mr-2 h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -524,8 +510,7 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Filter Chips Row */}
-          <div data-tour="filters" className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <div data-tour="filters" className="flex flex-wrap items-center justify-between gap-2.5 pt-0.5">
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Exam timing filter">
               {(
                 [
@@ -541,7 +526,7 @@ export function HomePage() {
                     type="button"
                     onClick={() => setStatusFilter(chip.id)}
                     aria-pressed={active}
-                    className={`h-9 px-3 sm:px-3.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                    className={`btn-press h-9 px-3.5 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap ${
                       active
                         ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                         : 'bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--text)]'
@@ -569,9 +554,9 @@ export function HomePage() {
                       type="button"
                       onClick={() => setTypeFilter(chip.id)}
                       aria-pressed={active}
-                      className={`h-9 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                      className={`btn-press h-9 px-3 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap ${
                         active
-                          ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40'
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/45'
                           : 'border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--text)]'
                       }`}
                     >
@@ -585,7 +570,7 @@ export function HomePage() {
                 aria-label={t.allCategories}
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="h-9 w-full sm:w-auto max-w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
+                className="h-9 w-full sm:w-auto max-w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold text-[var(--text)] focus:outline-none focus:border-[var(--pri)] transition-colors"
               >
                 {EXAM_CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -599,7 +584,7 @@ export function HomePage() {
 
         {/* University Cards Grid / List */}
         {displayedExams.length === 0 ? (
-          <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface)]/50 p-10 text-center space-y-3">
+          <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--surface)]/50 p-10 text-center space-y-3 animate-settle">
             <p className="text-sm font-semibold text-[var(--muted)]">
               {isFiltering ? t.noMatchingUniversities : t.noExamsInSection}
             </p>
@@ -612,7 +597,7 @@ export function HomePage() {
                   setCategoryFilter('all');
                   setStatusFilter('all');
                 }}
-                className="h-10 px-4 rounded-xl bg-[var(--pri-soft)] text-[var(--pri)] text-xs font-bold hover:bg-[var(--pri)] hover:text-[var(--pri-fg)] transition-colors cursor-pointer"
+                className="btn-press h-10 px-4 rounded-xl bg-[var(--pri-soft)] text-[var(--pri)] text-xs font-bold hover:bg-[var(--pri)] hover:text-[var(--pri-fg)] cursor-pointer"
               >
                 {t.all}
               </button>
@@ -621,7 +606,7 @@ export function HomePage() {
         ) : (
           <div
             key={filterKey}
-            className={`animate-settle grid gap-2.5 sm:gap-4 ${
+            className={`animate-settle grid gap-3 sm:gap-4 ${
               viewMode === 'grid'
                 ? 'grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3'
                 : 'grid-cols-1'
@@ -640,20 +625,21 @@ export function HomePage() {
         )}
 
         {(hasMore || (showAllRows && filteredExams.length > INITIAL_VISIBLE_LIMIT && !isFiltering)) && (
-          <div className="mt-5 flex justify-center">
+          <div className="flex justify-center pt-2">
             <button
               type="button"
               onClick={() => setShowAllRows((v) => !v)}
-              className="h-11 px-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)] transition-colors cursor-pointer"
+              className="btn-press h-11 px-6 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)] cursor-pointer shadow-xs"
             >
               {showAllRows
                 ? t.showLess
-                : `${t.seeMore} (${filteredExams.length - INITIAL_VISIBLE_LIMIT}+)`}
+                : `${t.seeMore} (${filteredExams.length - INITIAL_VISIBLE_LIMIT} ${isBn ? 'টি আরও' : 'more'})`}
             </button>
           </div>
         )}
       </section>
 
+      {/* Reviews & Ratings */}
       <ReviewsSection />
 
       {selectedExam && (

@@ -36,14 +36,12 @@ export function UpdateNoticeModal() {
           <aside
             role="status"
             aria-live="polite"
-            className="pointer-events-auto w-full max-w-lg animate-modal rounded-2xl border-2 border-[var(--pri)] bg-[var(--surface)] px-3.5 sm:px-4 py-3 shadow-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
+            className="pointer-events-auto w-full max-w-lg animate-modal rounded-2xl border border-[var(--pri)]/45 bg-[var(--surface)]/95 backdrop-blur-xl px-3.5 sm:px-4 py-3 shadow-2xl flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 sm:gap-3"
           >
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <img
-                src="/icon-192.png?v=4"
-                alt="Admission Tracker"
-                className="h-9 w-9 rounded-xl shrink-0 object-cover"
-              />
+              <div className="h-9 w-9 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] shrink-0">
+                <img src="/icon-192.png?v=8" alt="" className="h-full w-full object-cover" />
+              </div>
               <div className="min-w-0">
                 <div className="text-xs sm:text-sm font-extrabold text-[var(--text)] truncate">
                   {isBn ? 'অ্যাপের নতুন আপডেট প্রস্তুত!' : 'New Mobile App Update Ready'}
@@ -60,7 +58,7 @@ export function UpdateNoticeModal() {
               type="button"
               disabled={refreshing}
               onClick={() => void handleRefreshApp()}
-              className="h-9 px-3.5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs font-bold shrink-0 inline-flex items-center gap-1.5 hover:opacity-90 cursor-pointer disabled:opacity-60"
+              className="btn-press h-9 px-3.5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs font-bold shrink-0 inline-flex items-center gap-1.5 hover:opacity-90 cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span>{isBn ? 'আপডেট করুন' : 'Update Now'}</span>
@@ -75,22 +73,20 @@ export function UpdateNoticeModal() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="v2-update-notice-title"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-xs p-0 sm:p-4"
+          className="animate-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/65 backdrop-blur-xs p-0 sm:p-4"
           onClick={closeUpdateNotice}
         >
           <div
             ref={dialogRef}
             tabIndex={-1}
-            className="animate-modal w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border-2 border-[var(--pri)]/60 bg-[var(--surface)] shadow-2xl focus:outline-none"
+            className="animate-modal w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="shrink-0 flex items-start justify-between gap-3 px-4 sm:px-6 pt-4 sm:pt-6 pb-3 border-b border-[var(--border)]/60">
               <div className="flex items-center gap-3 min-w-0">
-                <img
-                  src="/icon-192.png?v=4"
-                  alt="Admission Tracker"
-                  className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl border border-[var(--border)] shrink-0 object-cover shadow-md"
-                />
+                <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] shrink-0 shadow-xs">
+                  <img src="/icon-192.png?v=8" alt="" className="h-full w-full object-cover" />
+                </div>
                 <div className="min-w-0">
                   <div className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider text-[var(--pri)]">
                     <Sparkles className="h-3.5 w-3.5 shrink-0" />
@@ -113,7 +109,7 @@ export function UpdateNoticeModal() {
                 type="button"
                 onClick={closeUpdateNotice}
                 aria-label={isBn ? 'বন্ধ করুন' : 'Close notice'}
-                className="h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
+                className="btn-press h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -161,7 +157,7 @@ export function UpdateNoticeModal() {
                 type="button"
                 disabled={refreshing}
                 onClick={() => void handleRefreshApp()}
-                className="h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-90 cursor-pointer disabled:opacity-60"
+                className="btn-press h-10 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 hover:opacity-90 cursor-pointer disabled:opacity-60"
               >
                 <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
                 <span>{isBn ? 'অ্যাপ রিফ্রেশ করুন' : 'Refresh Mobile App'}</span>
@@ -174,7 +170,7 @@ export function UpdateNoticeModal() {
                     closeUpdateNotice();
                     void pwa.install();
                   }}
-                  className="h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-xs sm:text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="btn-press h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-xs sm:text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Download className="h-4 w-4 text-[var(--accent)]" />
                   <span>{isBn ? 'মোবাইল অ্যাপ ইনস্টল' : 'Install Updated App'}</span>
@@ -187,7 +183,7 @@ export function UpdateNoticeModal() {
                   closeUpdateNotice();
                   startTour();
                 }}
-                className="h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs sm:text-sm font-bold text-[var(--pri)] hover:border-[var(--pri)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="btn-press h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs sm:text-sm font-bold text-[var(--pri)] hover:border-[var(--pri)] inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Compass className="h-4 w-4" />
                 <span>{isBn ? 'টিউটোরিয়াল দেখুন' : 'Take Quick Tour'}</span>

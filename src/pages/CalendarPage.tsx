@@ -8,10 +8,6 @@ import {
   Trash2,
 } from 'lucide-react';
 import { UniversityLogo } from '../components/UniversityLogo';
-
-const UniversityDetailModal = lazy(() =>
-  import('../components/UniversityDetailModal').then((m) => ({ default: m.UniversityDetailModal }))
-);
 import { safeHttpUrl, useApp } from '../context/AppContext';
 import {
   compareExamRecords,
@@ -23,6 +19,10 @@ import {
   todayBD,
 } from '../lib/admission';
 import type { ExamRecord } from '../types';
+
+const UniversityDetailModal = lazy(() =>
+  import('../components/UniversityDetailModal').then((m) => ({ default: m.UniversityDetailModal }))
+);
 
 const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const WEEKDAYS_BN = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'];
@@ -134,7 +134,7 @@ export function CalendarPage() {
             setViewMonth({ year: y, month: m - 1 });
             setSelectedDay(todayStr);
           }}
-          className="self-start sm:self-auto h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] transition-colors cursor-pointer"
+          className="btn-press self-start sm:self-auto h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--text)] hover:border-[var(--pri)] cursor-pointer"
         >
           {isBn ? 'আজ' : 'Today'} ({formatExamDate(todayStr)})
         </button>
@@ -144,14 +144,14 @@ export function CalendarPage() {
         {/* Month View Calendar */}
         <section
           aria-label={isBn ? 'মাসভিত্তিক ক্যালেন্ডার' : 'Month calendar'}
-          className="lg:col-span-5 min-w-0 theme-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-3.5 sm:p-5 shadow-[var(--shadow-card)]"
+          className="lg:col-span-5 min-w-0 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 shadow-[var(--shadow-card)]"
         >
           <div className="flex items-center justify-between mb-4">
             <button
               type="button"
               onClick={() => shiftMonth(-1)}
               aria-label={isBn ? 'পূর্ববর্তী মাস' : 'Previous month'}
-              className="h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] cursor-pointer"
+              className="btn-press h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -160,7 +160,7 @@ export function CalendarPage() {
               type="button"
               onClick={() => shiftMonth(1)}
               aria-label={isBn ? 'পরবর্তী মাস' : 'Next month'}
-              className="h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] cursor-pointer"
+              className="btn-press h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -194,11 +194,11 @@ export function CalendarPage() {
                       ? `${formatExamDate(cell.dateStr)}${hasExam ? `, ${examsOnDay.length}টি পরীক্ষা` : ''}`
                       : `${formatExamDate(cell.dateStr)}${hasExam ? `, ${examsOnDay.length} marked exam(s)` : ''}`
                   }
-                  className={`relative h-10 sm:h-11 rounded-xl flex flex-col items-center justify-center font-mono text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                  className={`btn-press relative h-10 sm:h-11 rounded-xl flex flex-col items-center justify-center font-mono text-xs sm:text-sm font-bold cursor-pointer tabular-nums ${
                     isSelected
                       ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                       : hasExam
-                        ? 'bg-[var(--pri-soft)] text-[var(--pri)] border border-[var(--pri)]/40'
+                        ? 'bg-[var(--pri-soft)] text-[var(--pri)] border border-[var(--pri)]/45'
                         : isToday
                           ? 'border border-[var(--accent)] text-[var(--accent)]'
                           : 'text-[var(--text)] hover:bg-[var(--surface-2)]'
@@ -217,9 +217,8 @@ export function CalendarPage() {
             })}
           </div>
 
-          {/* Selected day details */}
           {selectedDay && (
-            <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-2">
+            <div className="mt-4 pt-4 border-t border-[var(--border)] space-y-2 animate-settle">
               <div className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
                 {formatExamDate(selectedDay)}
               </div>
@@ -234,7 +233,7 @@ export function CalendarPage() {
                       key={e.id}
                       type="button"
                       onClick={() => setSelectedExam(e)}
-                      className="w-full text-left rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 hover:border-[var(--pri)] transition-colors cursor-pointer"
+                      className="interactive-card w-full text-left rounded-xl border border-[var(--border)] bg-[var(--bg)]/85 p-3 hover:border-[var(--pri)] cursor-pointer"
                     >
                       <div className="text-sm font-bold text-[var(--text)]">
                         {e.universityShortName} — {e.unit}
@@ -253,14 +252,14 @@ export function CalendarPage() {
         {/* Marked Universities List */}
         <section
           aria-label={t.markedHeading}
-          className="lg:col-span-7 min-w-0 space-y-3"
+          className="lg:col-span-7 min-w-0 space-y-3.5"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-extrabold text-[var(--text)] flex items-center gap-2">
               <Bookmark className="h-4 w-4 text-[var(--pri)]" />
               <span>{t.markedHeading}</span>
             </h2>
-            <span className="font-mono text-xs font-bold text-[var(--muted)]">
+            <span className="font-mono text-xs font-bold text-[var(--muted)] tabular-nums">
               {markedPrimaryByUni.length}
             </span>
           </div>
@@ -274,7 +273,7 @@ export function CalendarPage() {
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="h-11 px-5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                className="btn-press h-11 px-5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold hover:opacity-90 cursor-pointer"
               >
                 {t.browseExams}
               </button>
@@ -287,7 +286,7 @@ export function CalendarPage() {
                 return (
                   <article
                     key={uni}
-                    className="theme-surface rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="interactive-card rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs"
                   >
                     <button
                       type="button"
@@ -318,7 +317,7 @@ export function CalendarPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${exam.universityShortName} ${t.officialSite}`}
-                          className="h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] transition-colors"
+                          className="btn-press h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)]"
                         >
                           <ExternalLink className="h-4 w-4" />
                         </a>
@@ -327,7 +326,7 @@ export function CalendarPage() {
                         type="button"
                         onClick={() => toggleMarked(uni)}
                         aria-label={`${t.unmark} ${uni}`}
-                        className="h-10 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-xs font-bold text-[var(--muted)] hover:text-[var(--danger)] hover:border-[var(--danger)]/50 transition-colors cursor-pointer flex items-center gap-1.5"
+                        className="btn-press h-10 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-xs font-bold text-[var(--muted)] hover:text-[var(--danger)] hover:border-[var(--danger)]/50 cursor-pointer flex items-center gap-1.5"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>{t.unmark}</span>

@@ -49,7 +49,7 @@ export function PWAInstallBanner() {
         <div className="fixed top-18 inset-x-3 z-40 flex justify-center pointer-events-none">
           <div
             role="status"
-            className="pointer-events-auto max-w-md flex items-center gap-2 rounded-xl border border-[var(--warn)]/40 bg-[var(--surface)] px-3.5 py-2 text-xs font-bold text-[var(--warn)] shadow-lg"
+            className="animate-modal pointer-events-auto max-w-md flex items-center gap-2 rounded-xl border border-[var(--warn)]/40 bg-[var(--surface)] px-3.5 py-2 text-xs font-bold text-[var(--warn)] shadow-lg"
           >
             <WifiOff className="h-3.5 w-3.5 shrink-0" />
             <span>
@@ -79,12 +79,12 @@ export function PWAInstallBanner() {
         <aside
           aria-label={t.installTitle}
           style={{ bottom: 'max(12px, env(safe-area-inset-bottom))' }}
-          className="fixed left-3 right-3 sm:left-auto sm:right-5 sm:w-[390px] z-30 max-h-[calc(100dvh-5rem)] overflow-y-auto animate-modal rounded-2xl border-2 border-[var(--pri)]/55 bg-[var(--surface)] p-3.5 sm:p-4 shadow-2xl"
+          className="fixed left-3 right-3 sm:left-auto sm:right-5 sm:w-[390px] z-30 max-h-[calc(100dvh-5rem)] overflow-y-auto animate-modal rounded-2xl border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-xl p-3.5 sm:p-4 shadow-2xl"
         >
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-[var(--pri)]/40">
-              <img src="/icon-192.png?v=4" alt="Admission Tracker" className="h-full w-full object-cover" />
-            </span>
+            <div className="h-10 w-10 sm:h-11 sm:w-11 rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface-2)] shrink-0 shadow-xs">
+              <img src="/icon-192.png?v=8" alt="" className="h-full w-full object-cover" />
+            </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex items-start justify-between gap-2">
@@ -95,7 +95,7 @@ export function PWAInstallBanner() {
                   type="button"
                   onClick={pwa.dismiss}
                   aria-label={t.close}
-                  className="h-7 w-7 -mt-1 -mr-1 shrink-0 flex items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] cursor-pointer"
+                  className="btn-press h-7 w-7 -mt-1 -mr-1 shrink-0 flex items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -109,7 +109,7 @@ export function PWAInstallBanner() {
                 <button
                   type="button"
                   onClick={() => void pwa.install()}
-                  className="h-9 px-3.5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer"
+                  className="btn-press h-9 px-3.5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 cursor-pointer"
                 >
                   {pwa.isIOS ? <Share className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
                   <span>
@@ -124,7 +124,7 @@ export function PWAInstallBanner() {
                 <button
                   type="button"
                   onClick={pwa.dismiss}
-                  className="h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
+                  className="btn-press h-9 px-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs font-semibold text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
                 >
                   {isBn ? 'পরে' : 'Not now'}
                 </button>
@@ -140,7 +140,7 @@ export function PWAInstallBanner() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="install-guide-title"
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
+          className="animate-backdrop fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
           onClick={() => pwa.setGuideOpen(false)}
         >
           <div
@@ -167,7 +167,7 @@ export function PWAInstallBanner() {
                 type="button"
                 onClick={() => pwa.setGuideOpen(false)}
                 aria-label={t.close}
-                className="h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
+                className="btn-press h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -206,7 +206,7 @@ export function PWAInstallBanner() {
               <button
                 type="button"
                 onClick={() => pwa.setGuideOpen(false)}
-                className="w-full h-10 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold hover:opacity-90 cursor-pointer"
+                className="btn-press w-full h-10 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold hover:opacity-90 cursor-pointer"
               >
                 {t.dismiss}
               </button>
@@ -221,7 +221,7 @@ export function PWAInstallBanner() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="notif-manage-title"
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
+          className="animate-backdrop fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
           onClick={() => push.setManageOpen(false)}
         >
           <div
@@ -248,7 +248,7 @@ export function PWAInstallBanner() {
                 type="button"
                 onClick={() => push.setManageOpen(false)}
                 aria-label={t.close}
-                className="h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
+                className="btn-press h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -283,7 +283,7 @@ export function PWAInstallBanner() {
                 type="button"
                 disabled={push.busy}
                 onClick={() => void push.syncNow()}
-                className="flex-1 h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs sm:text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                className="btn-press flex-1 h-10 px-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] text-xs sm:text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 <RefreshCw className={`h-4 w-4 ${push.busy ? 'animate-spin' : ''}`} />
                 <span>{isBn ? 'পুনরায় সিঙ্ক করুন' : 'Sync Now'}</span>
@@ -292,7 +292,7 @@ export function PWAInstallBanner() {
                 type="button"
                 disabled={push.busy}
                 onClick={() => void push.unsubscribe()}
-                className="flex-1 h-10 px-4 rounded-xl bg-[var(--danger)] text-white text-xs sm:text-sm font-bold hover:opacity-90 inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                className="btn-press flex-1 h-10 px-4 rounded-xl bg-[var(--danger)] text-white text-xs sm:text-sm font-bold hover:opacity-90 inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
               >
                 <BellOff className="h-4 w-4" />
                 <span>{isBn ? 'আনসাবস্ক্রাইব করুন' : 'Unsubscribe'}</span>
@@ -308,7 +308,7 @@ export function PWAInstallBanner() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="notif-help-title"
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
+          className="animate-backdrop fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
           onClick={() => push.setHelpOpen(false)}
         >
           <div
@@ -333,7 +333,7 @@ export function PWAInstallBanner() {
                 type="button"
                 onClick={() => push.setHelpOpen(false)}
                 aria-label={t.close}
-                className="h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
+                className="btn-press h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -367,7 +367,7 @@ export function PWAInstallBanner() {
               <button
                 type="button"
                 onClick={() => push.setHelpOpen(false)}
-                className="w-full h-10 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold hover:opacity-90 cursor-pointer"
+                className="btn-press w-full h-10 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold hover:opacity-90 cursor-pointer"
               >
                 {t.dismiss}
               </button>

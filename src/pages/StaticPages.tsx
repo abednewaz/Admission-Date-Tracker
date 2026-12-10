@@ -14,8 +14,7 @@ export function StaticPages() {
   ];
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
-      {/* Sub-navigation across info pages */}
+    <div className="max-w-3xl mx-auto space-y-6">
       <nav aria-label={isBn ? 'তথ্য পাতাসমূহ' : 'Information pages'} className="flex flex-wrap items-center gap-2">
         {pageNav.map((item) => {
           const active = route === item.path;
@@ -25,7 +24,7 @@ export function StaticPages() {
               type="button"
               onClick={() => navigate(item.path)}
               aria-current={active ? 'page' : undefined}
-              className={`h-9 px-3.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+              className={`btn-press h-9 px-3.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer ${
                 active
                   ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                   : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]'
@@ -37,7 +36,7 @@ export function StaticPages() {
         })}
       </nav>
 
-      <article className="theme-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-8 shadow-[var(--shadow-card)] space-y-5 leading-relaxed">
+      <article className="rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 p-5 sm:p-8 shadow-[var(--shadow-card)] space-y-5 leading-relaxed">
         {route === '/about' && (
           <>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)]">
@@ -203,7 +202,7 @@ export function StaticPages() {
               </div>
               <a
                 href="mailto:the.abednewaz@gmail.com?subject=Admission%20Tracker%20%E2%80%93%20Report%20an%20Issue"
-                className="h-11 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shrink-0"
+                className="btn-press h-11 px-4 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold inline-flex items-center justify-center gap-2 hover:opacity-90 shrink-0"
               >
                 <Mail className="h-4 w-4" />
                 <span>{isBn ? 'ইমেইল পাঠান' : 'Send Email'}</span>

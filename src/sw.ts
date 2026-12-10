@@ -58,7 +58,7 @@ declare global {
 
 const sw = self as unknown as SWScope;
 
-const CACHE_NAME = 'adt-sw-v5';
+const CACHE_NAME = 'adt-sw-v9';
 const PRECACHE_URLS = Array.from(
   new Set(
     (self.__WB_MANIFEST || [])
@@ -229,8 +229,8 @@ sw.addEventListener('push', (event) => {
   const title = data.title || 'Admission Tracker';
   const options: NotificationOptions = {
     body: data.body || 'A new admission notice is available.',
-    icon: '/icon-192.png',
-    badge: '/icon-192.png',
+    icon: '/icon-192.png?v=8',
+    badge: '/icon-192.png?v=8',
     tag: data.tag || 'admission-notice',
     data: { url: data.url || '/' },
   };

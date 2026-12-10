@@ -1,20 +1,11 @@
-import { useEffect, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
-import {
-  Award,
-  Building2,
-  FileCheck2,
-  GraduationCap,
-  Printer,
-  RefreshCw,
-  ShieldCheck,
-} from 'lucide-react';
+import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { Award, Building2, FileCheck2, GraduationCap, RefreshCw, ShieldCheck } from 'lucide-react';
 import { safeHttpUrl, useApp } from '../context/AppContext';
 import { requirementNeedsOfficialCheck } from '../lib/admission';
 import {
   estimatePcmRank,
   getPcmCutoffs,
   getPcmVerdict,
-  PCM_CAP,
   PCM_FLOOR,
   roundRank10,
 } from '../lib/ranking';
@@ -22,38 +13,25 @@ import type { RequirementGroupKey } from '../types';
 
 type ToolTab = 'board' | 'ranking' | 'requirements';
 
-const EDUCATION_BOARDS = [
-  { value: 'dhaka', labelEn: 'Dhaka', labelBn: 'ঢাকা' },
-  { value: 'rajshahi', labelEn: 'Rajshahi', labelBn: 'রাজশাহী' },
-  { value: 'chittagong', labelEn: 'Chittagong', labelBn: 'চট্টগ্রাম' },
-  { value: 'comilla', labelEn: 'Comilla', labelBn: 'কুমিল্লা' },
-  { value: 'barisal', labelEn: 'Barisal', labelBn: 'বরিশাল' },
-  { value: 'sylhet', labelEn: 'Sylhet', labelBn: 'সিলেট' },
-  { value: 'jessore', labelEn: 'Jessore', labelBn: 'যশোর' },
-  { value: 'dinajpur', labelEn: 'Dinajpur', labelBn: 'দিনাজপুর' },
-  { value: 'mymensingh', labelEn: 'Mymensingh', labelBn: 'ময়মনসিংহ' },
-  { value: 'madrasah', labelEn: 'Madrasah', labelBn: 'মাদ্রাসা' },
-  { value: 'tec', labelEn: 'Technical', labelBn: 'কারিগরি' },
+const BOARD_NAMES = [
+  'Dhaka',
+  'Rajshahi',
+  'Chattogram',
+  'Comilla',
+  'Barisal',
+  'Sylhet',
+  'Jessore',
+  'Dinajpur',
+  'Mymensingh',
+  'Madrasah',
+  'Technical',
 ];
 
 const CURRENT_TOOL_YEAR = Math.max(2026, new Date().getFullYear());
-const YEARS = Array.from({ length: 18 }, (_, i) => String(CURRENT_TOOL_YEAR - i));
-
-interface BoardResultData {
-  roll: string;
-  reg: string;
-  name: string;
-  fatherName: string;
-  motherName: string;
-  board: string;
-  group: string;
-  examType: string;
-  dob: string;
-  institute: string;
-  result: string;
-  gpa: string;
-  grades: { code: string; subject: string; grade: string; marks: string }[];
-}
+const TOOL_YEAR_OPTIONS = Array.from(
+  { length: CURRENT_TOOL_YEAR - 2005 + 1 },
+  (_, idx) => String(CURRENT_TOOL_YEAR - idx)
+);
 
 const REQ_GROUPS: { key: RequirementGroupKey; labelEn: string; labelBn: string }[] = [
   { key: 'science', labelEn: 'Science', labelBn: 'বিজ্ঞান' },
@@ -65,147 +43,57 @@ const REQ_GROUPS: { key: RequirementGroupKey; labelEn: string; labelBn: string }
   { key: 'others', labelEn: 'Other / Equivalent', labelBn: 'অন্যান্য / সমমান' },
 ];
 
-const TAB_ORDER: ToolTab[] = ['board', 'ranking', 'requirements'];
+interface BoardResultData {
+  name?: string;
+  roll?: string;
+  reg?: string;
+  board?: string;
+  group?: string;
+  institute?: string;
+  result?: string;
+  gpa?: string;
+  grades?: { code: string; subject: string; marks: string; grade: string }[];
+}
 
 export function ToolsPage() {
   const { exams, medicalColleges, language, t } = useApp();
   const isBn = language === 'bn';
   const [activeTab, setActiveTab] = useState<ToolTab>('board');
 
-  // --- Board Result Checker State ---
+  // --- Board Result State ---
   const [examLevel, setExamLevel] = useState<'hsc' | 'ssc'>('hsc');
-  const [year, setYear] = useState(() => String(CURRENT_TOOL_YEAR));
-  const [board, setBoard] = useState('dhaka');
+  const [year, setYear] = useState(String(CURRENT_TOOL_YEAR - 1));
+  const [board, setBoard] = useState('Dhaka');
   const [roll, setRoll] = useState('');
   const [reg, setReg] = useState('');
   const [captchaSession, setCaptchaSession] = useState<string | null>(null);
-  const [captchaImage, setCaptchaImage] = useState<string | null>(null);
-  const [captchaInput, setCaptchaInput] = useState('');
-  const [captchaSecondsLeft, setCaptchaSecondsLeft] = useState(0);
-  const [boardLoading, setBoardLoading] = useState(false);
-  const [boardError, setBoardError] = useState<string | null>(null);
+  const [captchaImg, setCaptchaImg] = useState<string | null>(null);
+  const [captchaCode, setCaptchaCode] = useState('');
+  const [boardBusy, setBoardBusy] = useState(false);
+  const [boardErr, setBoardErr] = useState<string | null>(null);
   const [boardResult, setBoardResult] = useState<BoardResultData | null>(null);
-  const [boardSource, setBoardSource] = useState<string>('');
 
-  useEffect(() => {
-    if (captchaSecondsLeft <= 0) return;
-    const id = window.setInterval(() => {
-      setCaptchaSecondsLeft((s) => (s <= 1 ? 0 : s - 1));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [captchaSecondsLeft]);
+  // --- PCM Ranking State ---
+  const [physics, setPhysics] = useState('185');
+  const [chemistry, setChemistry] = useState('182');
+  const [math, setMath] = useState('188');
 
-  const requestCaptcha = async () => {
-    setBoardError(null);
-    setBoardResult(null);
-    if (!/^\d{1,10}$/.test(roll.trim())) {
-      setBoardError(isBn ? 'সঠিক রোল নম্বর লিখুন।' : 'Enter a valid roll number.');
-      return;
-    }
-    if (!/^\d{1,15}$/.test(reg.trim())) {
-      setBoardError(isBn ? 'সঠিক রেজিস্ট্রেশন নম্বর লিখুন।' : 'Enter a valid registration number.');
-      return;
-    }
-    setBoardLoading(true);
-    try {
-      const res = await fetch('/api/board-result', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'captcha',
-          exam: examLevel,
-          year,
-          board,
-          roll: roll.trim(),
-          reg: reg.trim(),
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data?.image || !data?.session) {
-        setBoardError(
-          data?.error ||
-            (isBn ? 'অফিশিয়াল ক্যাপচা ছবি লোড করা যায়নি।' : 'Could not load the official security image.')
-        );
-        setCaptchaSession(null);
-        setCaptchaImage(null);
-        return;
-      }
-      setCaptchaSession(data.session);
-      setCaptchaImage(data.image);
-      setCaptchaInput('');
-      setCaptchaSecondsLeft(Number(data.expiresIn || 110));
-    } catch {
-      setBoardError(
-        isBn
-          ? 'বোর্ড রেজাল্ট সেবার সাথে সংযোগে সমস্যা হয়েছে।'
-          : 'Network error while contacting the board result service.'
-      );
-    } finally {
-      setBoardLoading(false);
-    }
-  };
-
-  const submitBoardResult = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!captchaSession || !captchaInput.trim()) {
-      await requestCaptcha();
-      return;
-    }
-    setBoardError(null);
-    setBoardLoading(true);
-    try {
-      const res = await fetch('/api/board-result', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'result',
-          exam: examLevel,
-          year,
-          board,
-          roll: roll.trim(),
-          reg: reg.trim(),
-          session: captchaSession,
-          captcha: captchaInput.trim(),
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data?.result) {
-        setBoardError(
-          data?.error ||
-            (isBn
-              ? 'ফলাফল পাওয়া যায়নি। ক্যাপচা কোড যাচাই করে আবার চেষ্টা করুন।'
-              : 'Could not fetch result. Verify the security code and retry.')
-        );
-        return;
-      }
-      setBoardResult(data.result);
-      setBoardSource(data.source || 'Official Education Board Results');
-      setCaptchaSession(null);
-      setCaptchaImage(null);
-      setCaptchaSecondsLeft(0);
-    } catch {
-      setBoardError(
-        isBn ? 'ফলাফল আনার সময় নেটওয়ার্ক সমস্যা হয়েছে।' : 'Network error while fetching result.'
-      );
-    } finally {
-      setBoardLoading(false);
-    }
-  };
-
-  // --- PCM Ranking Estimator State ---
-  const [pcmMark, setPcmMark] = useState(545);
-  const [selectedBoardName, setSelectedBoardName] = useState('Dhaka');
-
-  const safeMark = Math.min(600, Math.max(0, Number.isFinite(pcmMark) ? pcmMark : 0));
-  const pcmEstimate = useMemo(() => estimatePcmRank(safeMark), [safeMark]);
-  const pcmCutoffs = useMemo(() => getPcmCutoffs(), []);
-  const pcmVerdict = useMemo(() => getPcmVerdict(pcmEstimate, language), [pcmEstimate, language]);
-
-  // --- Requirements & Medical Directory State ---
+  // --- Requirements Explorer State ---
   const [selectedExamId, setSelectedExamId] = useState<string>(() => exams[0]?.id || '');
   const [selectedGroup, setSelectedGroup] = useState<RequirementGroupKey>('science');
   const [medSector, setMedSector] = useState<'public' | 'private'>('public');
   const [medQuery, setMedQuery] = useState('');
+
+  const pcmCutoffs = useMemo(() => getPcmCutoffs(), []);
+  const pcmScore = useMemo(() => {
+    const p = Number(physics) || 0;
+    const c = Number(chemistry) || 0;
+    const m = Number(math) || 0;
+    return Math.max(0, Math.min(600, p + c + m));
+  }, [physics, chemistry, math]);
+
+  const pcmEstimate = useMemo(() => estimatePcmRank(pcmScore), [pcmScore]);
+  const pcmVerdict = useMemo(() => getPcmVerdict(pcmEstimate, language), [pcmEstimate, language]);
 
   const selectedExam = useMemo(
     () => exams.find((e) => e.id === selectedExamId) || exams[0] || null,
@@ -226,6 +114,80 @@ export function ToolsPage() {
     return list.filter((c) => c.toLowerCase().includes(q));
   }, [medicalColleges, medSector, medQuery]);
 
+  const requestCaptcha = async () => {
+    setBoardErr(null);
+    setBoardResult(null);
+    if (!roll.trim() || !reg.trim()) {
+      setBoardErr(
+        isBn ? 'অনুগ্রহ করে রোল ও রেজিস্ট্রেশন নম্বর লিখুন।' : 'Please enter both Roll and Registration numbers.'
+      );
+      return;
+    }
+    setBoardBusy(true);
+    try {
+      const res = await fetch('/api/board-result', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'captcha', exam: examLevel, year, board, roll: roll.trim(), reg: reg.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.session || !data?.image) {
+        setBoardErr(data?.error || 'Could not load CAPTCHA from Education Board server.');
+        return;
+      }
+      setCaptchaSession(data.session);
+      setCaptchaImg(data.image);
+      setCaptchaCode('');
+    } catch {
+      setBoardErr('Network error while connecting to official result proxy.');
+    } finally {
+      setBoardBusy(false);
+    }
+  };
+
+  const handleBoardSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!captchaSession || !captchaImg) {
+      await requestCaptcha();
+      return;
+    }
+    if (!captchaCode.trim()) {
+      setBoardErr(isBn ? 'নিরাপত্তা কোড লিখুন।' : 'Please enter the security code shown in the image.');
+      return;
+    }
+    setBoardBusy(true);
+    setBoardErr(null);
+    try {
+      const res = await fetch('/api/board-result', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'result',
+          exam: examLevel,
+          year,
+          board,
+          roll: roll.trim(),
+          reg: reg.trim(),
+          session: captchaSession,
+          captcha: captchaCode.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data?.result) {
+        setBoardErr(data?.error || 'Could not fetch result. Refresh the CAPTCHA and try again.');
+        setCaptchaSession(null);
+        setCaptchaImg(null);
+        return;
+      }
+      setBoardResult(data.result);
+    } catch {
+      setBoardErr('Network error while retrieving result.');
+    } finally {
+      setBoardBusy(false);
+    }
+  };
+
+  const TAB_ORDER: ToolTab[] = ['board', 'ranking', 'requirements'];
   const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, currentId: ToolTab) => {
     const idx = TAB_ORDER.indexOf(currentId);
     if (e.key === 'ArrowRight') {
@@ -261,7 +223,7 @@ export function ToolsPage() {
 
       {/* Tool Tabs */}
       <div
-        className="flex flex-wrap gap-2"
+        className="inline-flex flex-wrap gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5"
         role="tablist"
         aria-label={isBn ? 'শিক্ষার্থী টুলস' : 'Student tools'}
       >
@@ -285,10 +247,10 @@ export function ToolsPage() {
               tabIndex={active ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               onKeyDown={(e) => handleTabKeyDown(e, tab.id)}
-              className={`h-11 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer ${
+              className={`btn-press h-10 px-4 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer whitespace-nowrap ${
                 active
-                  ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
-                  : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]'
+                  ? 'bg-[var(--pri)] text-[var(--pri-fg)] shadow-xs'
+                  : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -304,270 +266,201 @@ export function ToolsPage() {
           id="tool-panel-board"
           role="tabpanel"
           aria-labelledby="tool-tab-board"
-          className="min-w-0 theme-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-7 shadow-[var(--shadow-card)] space-y-6"
+          className="animate-settle min-w-0 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-7 shadow-[var(--shadow-card)] space-y-6"
         >
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-lg font-extrabold text-[var(--text)]">
-                {isBn ? 'শিক্ষা বোর্ড ফলাফল যাচাই' : 'Education Board Result Check'}
+                {isBn ? 'অফিশিয়াল শিক্ষা বোর্ড ফলাফল' : 'Official Education Board Result'}
               </h2>
               <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
                 {isBn
-                  ? 'সরাসরি educationboardresults.gov.bd থেকে আপনার অফিশিয়াল SSC/HSC মার্কশিট সংগ্রহ করে দেখায়।'
-                  : 'Fetches your official SSC/HSC marksheet directly from educationboardresults.gov.bd.'}
+                  ? 'সরাসরি educationboardresults.gov.bd থেকে নম্বরপত্রসহ ফলাফল দেখুন।'
+                  : 'Queries educationboardresults.gov.bd directly with live security CAPTCHA verification.'}
               </p>
             </div>
-            <ShieldCheck className="h-6 w-6 text-[var(--accent)] shrink-0" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--good)]">
+              <ShieldCheck className="h-4 w-4" />
+              <span>{isBn ? 'লাইভ সার্ভার যাচাইকৃত' : 'Official Live Lookup'}</span>
+            </span>
           </div>
 
-          <form onSubmit={submitBoardResult} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <div>
-                <label htmlFor="board-exam-select" className="block text-xs font-bold text-[var(--muted)] mb-1">
-                  {isBn ? 'পরীক্ষা' : 'Examination'}
-                </label>
-                <select
-                  id="board-exam-select"
-                  value={examLevel}
-                  onChange={(e) => {
-                    setExamLevel(e.target.value as 'hsc' | 'ssc');
-                    setCaptchaSession(null);
-                    setCaptchaImage(null);
-                  }}
-                  className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)]"
-                >
-                  <option value="hsc">{isBn ? 'HSC / আলিম / সমমান' : 'HSC / Alim / Equivalent'}</option>
-                  <option value="ssc">{isBn ? 'SSC / দাখিল / সমমান' : 'SSC / Dakhil / Equivalent'}</option>
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="board-year-select" className="block text-xs font-bold text-[var(--muted)] mb-1">
-                  {isBn ? 'পাসের সাল' : 'Year'}
-                </label>
-                <select
-                  id="board-year-select"
-                  value={year}
-                  onChange={(e) => {
-                    setYear(e.target.value);
-                    setCaptchaSession(null);
-                    setCaptchaImage(null);
-                  }}
-                  className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)]"
-                >
-                  {YEARS.map((y) => (
-                    <option key={y} value={y}>
-                      {y}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="board-name-select" className="block text-xs font-bold text-[var(--muted)] mb-1">
-                  {isBn ? 'শিক্ষা বোর্ড' : 'Board'}
-                </label>
-                <select
-                  id="board-name-select"
-                  value={board}
-                  onChange={(e) => {
-                    setBoard(e.target.value);
-                    setCaptchaSession(null);
-                    setCaptchaImage(null);
-                  }}
-                  className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)]"
-                >
-                  {EDUCATION_BOARDS.map((b) => (
-                    <option key={b.value} value={b.value}>
-                      {isBn ? b.labelBn : b.labelEn}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="board-roll-input" className="block text-xs font-bold text-[var(--muted)] mb-1">
-                  {isBn ? 'রোল নম্বর' : 'Roll No.'}
-                </label>
-                <input
-                  id="board-roll-input"
-                  type="text"
-                  inputMode="numeric"
-                  value={roll}
-                  onChange={(e) => setRoll(e.target.value.replace(/\D/g, ''))}
-                  placeholder={isBn ? 'যেমন: 123456' : 'e.g. 123456'}
-                  maxLength={10}
-                  className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 font-mono text-sm text-[var(--text)]"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="board-reg-input" className="block text-xs font-bold text-[var(--muted)] mb-1">
-                  {isBn ? 'রেজিস্ট্রেশন নম্বর' : 'Registration No.'}
-                </label>
-                <input
-                  id="board-reg-input"
-                  type="text"
-                  inputMode="numeric"
-                  value={reg}
-                  onChange={(e) => setReg(e.target.value.replace(/\D/g, ''))}
-                  placeholder={isBn ? 'যেমন: 1910123456' : 'e.g. 1910123456'}
-                  maxLength={15}
-                  className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 font-mono text-sm text-[var(--text)]"
-                />
-              </div>
+          <form onSubmit={handleBoardSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label htmlFor="br-exam" className="block text-xs font-bold text-[var(--muted)] mb-1">
+                {isBn ? 'পরীক্ষা' : 'Examination'}
+              </label>
+              <select
+                id="br-exam"
+                value={examLevel}
+                onChange={(e) => {
+                  setExamLevel(e.target.value as 'hsc' | 'ssc');
+                  setCaptchaSession(null);
+                  setCaptchaImg(null);
+                }}
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
+              >
+                <option value="hsc">HSC / Alim / Equivalent</option>
+                <option value="ssc">SSC / Dakhil / Equivalent</option>
+              </select>
             </div>
 
-            {captchaImage && captchaSession && (
-              <div className="rounded-2xl border border-[var(--pri)]/40 bg-[var(--bg)] p-4 flex flex-col sm:flex-row sm:items-center gap-4">
-                <div className="flex items-center gap-3">
-                  <img
-                    src={captchaImage}
-                    alt={isBn ? 'অফিশিয়াল শিক্ষা বোর্ড নিরাপত্তা কোড' : 'Official education board security code'}
-                    className="h-12 rounded-lg border border-[var(--border)] bg-white px-2"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => void requestCaptcha()}
-                    disabled={boardLoading}
-                    aria-label={isBn ? 'নিরাপত্তা ছবি রিফ্রেশ করুন' : 'Refresh security image'}
-                    className="h-10 w-10 flex items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--pri)] cursor-pointer"
-                  >
-                    <RefreshCw className={`h-4 w-4 ${boardLoading ? 'animate-spin' : ''}`} />
-                  </button>
-                </div>
+            <div>
+              <label htmlFor="br-year" className="block text-xs font-bold text-[var(--muted)] mb-1">
+                {isBn ? 'সাল' : 'Year'}
+              </label>
+              <select
+                id="br-year"
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
+              >
+                {TOOL_YEAR_OPTIONS.map((y) => (
+                  <option key={y} value={y}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-                <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-2.5">
-                  <label htmlFor="board-captcha-input" className="sr-only">
-                    {isBn ? 'নিরাপত্তা কোড' : 'Security code'}
+            <div>
+              <label htmlFor="br-board" className="block text-xs font-bold text-[var(--muted)] mb-1">
+                {isBn ? 'বোর্ড' : 'Board'}
+              </label>
+              <select
+                id="br-board"
+                value={board}
+                onChange={(e) => setBoard(e.target.value)}
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
+              >
+                {BOARD_NAMES.map((b) => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="br-roll" className="block text-xs font-bold text-[var(--muted)] mb-1">
+                {isBn ? 'রোল নম্বর' : 'Roll Number'}
+              </label>
+              <input
+                id="br-roll"
+                type="text"
+                inputMode="numeric"
+                value={roll}
+                onChange={(e) => setRoll(e.target.value.replace(/\D/g, ''))}
+                placeholder="123456"
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm font-mono text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="br-reg" className="block text-xs font-bold text-[var(--muted)] mb-1">
+                {isBn ? 'রেজিস্ট্রেশন নম্বর' : 'Registration No'}
+              </label>
+              <input
+                id="br-reg"
+                type="text"
+                inputMode="numeric"
+                value={reg}
+                onChange={(e) => setReg(e.target.value.replace(/\D/g, ''))}
+                placeholder="1910..."
+                className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm font-mono text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
+              />
+            </div>
+
+            {captchaImg && (
+              <div className="sm:col-span-2 lg:col-span-5 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 flex flex-wrap items-center gap-4">
+                <img
+                  src={captchaImg}
+                  alt="Official Education Board security code"
+                  className="h-12 rounded-lg border border-[var(--border)] bg-white p-1"
+                />
+                <div className="flex-1 min-w-[180px]">
+                  <label htmlFor="br-captcha" className="block text-xs font-bold text-[var(--muted)] mb-1">
+                    {isBn ? 'ছবির নিরাপত্তা কোডটি লিখুন' : 'Enter Security Code Shown'}
                   </label>
                   <input
-                    id="board-captcha-input"
+                    id="br-captcha"
                     type="text"
-                    value={captchaInput}
-                    onChange={(e) => setCaptchaInput(e.target.value)}
-                    placeholder={isBn ? 'উপরের নিরাপত্তা কোডটি লিখুন' : 'Enter security code'}
-                    className="h-11 w-full min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 font-mono text-sm text-[var(--text)]"
+                    value={captchaCode}
+                    onChange={(e) => setCaptchaCode(e.target.value)}
+                    placeholder="Security code / answer"
+                    className="w-full h-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm font-mono text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
                   />
-                  <span className="font-mono text-xs font-bold text-[var(--muted)] tabular-nums">
-                    {captchaSecondsLeft > 0
-                      ? isBn
-                        ? `${captchaSecondsLeft} সেকেন্ড বাকি`
-                        : `${captchaSecondsLeft}s left`
-                      : isBn
-                        ? 'সেশন মেয়াদোত্তীর্ণ'
-                        : 'Session expired'}
-                  </span>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => void requestCaptcha()}
+                  disabled={boardBusy}
+                  className="btn-press h-10 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs font-bold text-[var(--muted)] hover:text-[var(--pri)] flex items-center gap-1.5 cursor-pointer"
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${boardBusy ? 'animate-spin' : ''}`} />
+                  <span>{isBn ? 'নতুন কোড' : 'New Code'}</span>
+                </button>
               </div>
             )}
 
-            {boardError && (
-              <p role="alert" className="rounded-xl bg-[var(--danger-soft)] px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[var(--danger)]">
-                {boardError}
-              </p>
-            )}
+            <div className="sm:col-span-2 lg:col-span-5 flex flex-wrap items-center justify-between gap-3 pt-1">
+              {boardErr ? (
+                <p role="alert" className="text-xs font-semibold text-[var(--danger)]">
+                  {boardErr}
+                </p>
+              ) : (
+                <span />
+              )}
 
-            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="submit"
-                disabled={boardLoading}
-                className="h-11 px-5 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-60"
+                disabled={boardBusy}
+                className="btn-press h-11 px-6 rounded-xl bg-[var(--pri)] text-[var(--pri-fg)] text-sm font-bold hover:opacity-90 cursor-pointer disabled:opacity-60"
               >
-                {boardLoading
+                {boardBusy
                   ? isBn
-                    ? 'সংযোগ হচ্ছে…'
+                    ? 'অপেক্ষা করুন…'
                     : 'Connecting…'
-                  : captchaSession
+                  : captchaImg
                     ? isBn
                       ? 'ফলাফল দেখুন'
                       : 'Get Result'
                     : isBn
-                      ? 'নিরাপত্তা কোড আনুন'
-                      : 'Load Security Code'}
+                      ? 'ক্যাপচা লোড করুন'
+                      : 'Load Verification Code'}
               </button>
-
-              {boardResult && (
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="h-11 px-4 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-sm font-bold text-[var(--text)] hover:border-[var(--pri)] cursor-pointer flex items-center gap-2"
-                >
-                  <Printer className="h-4 w-4" />
-                  <span>{isBn ? 'প্রিন্ট' : 'Print'}</span>
-                </button>
-              )}
             </div>
           </form>
 
           {boardResult && (
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+            <div className="animate-settle rounded-2xl border border-[var(--good)]/40 bg-[var(--bg)] p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
                 <div>
-                  <h3 className="text-lg font-extrabold text-[var(--text)]">
-                    {boardResult.name || (isBn ? 'শিক্ষার্থীর ফলাফল' : 'Student Result')}
-                  </h3>
+                  <h3 className="text-base font-extrabold text-[var(--text)]">{boardResult.name}</h3>
                   <p className="text-xs text-[var(--muted)]">
                     {boardResult.institute} · {boardResult.board} ({boardResult.group})
                   </p>
                 </div>
-                <div className="text-right">
-                  <div className="font-mono text-xl font-extrabold text-[var(--good)]">
-                    GPA {boardResult.gpa || '—'}
-                  </div>
-                  <div className="text-xs font-semibold text-[var(--muted)]">
-                    {boardResult.result}
-                  </div>
+                <div className="font-mono text-lg font-extrabold text-[var(--good)]">
+                  GPA {boardResult.gpa || boardResult.result}
                 </div>
               </div>
 
-              <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div>
-                  <dt className="text-[var(--muted)]">{isBn ? 'রোল নম্বর' : 'Roll No.'}</dt>
-                  <dd className="font-mono font-bold text-[var(--text)]">{boardResult.roll}</dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--muted)]">{isBn ? 'রেজিস্ট্রেশন' : 'Registration'}</dt>
-                  <dd className="font-mono font-bold text-[var(--text)]">{boardResult.reg}</dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--muted)]">{isBn ? 'পিতার নাম' : "Father's Name"}</dt>
-                  <dd className="font-semibold text-[var(--text)]">{boardResult.fatherName || '—'}</dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--muted)]">{isBn ? 'মাতার নাম' : "Mother's Name"}</dt>
-                  <dd className="font-semibold text-[var(--text)]">{boardResult.motherName || '—'}</dd>
-                </div>
-              </dl>
-
-              {boardResult.grades.length > 0 && (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                    <thead>
-                      <tr className="border-b border-[var(--border)] text-[var(--muted)]">
-                        <th className="py-2 pr-3 font-bold">{isBn ? 'কোড' : 'Code'}</th>
-                        <th className="py-2 pr-3 font-bold">{isBn ? 'বিষয়' : 'Subject'}</th>
-                        <th className="py-2 pr-3 font-bold">{isBn ? 'নম্বর' : 'Marks'}</th>
-                        <th className="py-2 font-bold text-right">{isBn ? 'গ্রেড' : 'Grade'}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {boardResult.grades.map((g, i) => (
-                        <tr key={`${g.code}-${i}`} className="border-b border-[var(--border)]/60">
-                          <td className="py-2 pr-3 font-mono text-[var(--muted)]">{g.code}</td>
-                          <td className="py-2 pr-3 font-semibold text-[var(--text)]">{g.subject}</td>
-                          <td className="py-2 pr-3 font-mono text-[var(--text)]">{g.marks || '—'}</td>
-                          <td className="py-2 font-mono font-bold text-right text-[var(--pri)]">
-                            {g.grade}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+              {boardResult.grades && boardResult.grades.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+                  {boardResult.grades.map((g, idx) => (
+                    <div
+                      key={`${g.code}-${idx}`}
+                      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 flex items-center justify-between gap-2"
+                    >
+                      <span className="truncate font-semibold text-[var(--text)]">{g.subject}</span>
+                      <span className="font-mono font-bold text-[var(--pri)] shrink-0">
+                        {g.marks} · {g.grade}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               )}
-
-              {boardSource && <p className="text-[11px] text-[var(--muted)]">{boardSource}</p>}
             </div>
           )}
         </section>
@@ -579,172 +472,111 @@ export function ToolsPage() {
           id="tool-panel-ranking"
           role="tabpanel"
           aria-labelledby="tool-tab-ranking"
-          className="min-w-0 theme-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-7 shadow-[var(--shadow-card)] space-y-6"
+          className="animate-settle min-w-0 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-7 shadow-[var(--shadow-card)] space-y-6"
         >
-          <div>
-            <h2 className="text-lg font-extrabold text-[var(--text)]">
-              {isBn ? 'HSC PCM জাতীয় র‍্যাংক অনুমান' : 'HSC PCM National Ranking Estimator'}
-            </h2>
-            <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
-              {isBn
-                ? `১০টি বোর্ডের ফলাফলের বিন্যাস অনুযায়ী পদার্থবিজ্ঞান + রসায়ন + উচ্চতর গণিতের (৬০০ নম্বরের মধ্যে) সম্মিলিত অবস্থানের ~${PCM_CAP.toLocaleString()} ইঞ্জিনিয়ারিং শর্টলিস্টের তুলনামূলক অনুমান।`
-                : `Estimates your combined Physics + Chemistry + Higher Math (out of 600) position against the ~${PCM_CAP.toLocaleString()} engineering shortlist benchmark using 10-board distributions.`}
-            </p>
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-extrabold text-[var(--text)]">
+                {isBn ? 'BUET / প্রকৌশল ভর্তি PCM জাতীয় র‍্যাংক অনুমান' : 'Engineering PCM National Rank Estimator'}
+              </h2>
+              <p className="text-xs sm:text-sm text-[var(--muted)] mt-0.5">
+                {isBn
+                  ? 'HSC পদার্থবিজ্ঞান, রসায়ন ও উচ্চতর গণিত (মোট ৬০০) নম্বরের ভিত্তিতে ১০টি বোর্ডে সম্ভাব্য জাতীয় অবস্থান হিসাব করুন।'
+                  : 'Estimate your national standing across 10 boards based on HSC Physics, Chemistry & Higher Math marks (out of 600).'}
+              </p>
+            </div>
+            <div className="font-mono text-xs text-[var(--muted)]">
+              Top 10k cutoff: {pcmCutoffs.likely} (likely) · {pcmCutoffs.worst} (worst)
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-            {/* Controls */}
-            <div className="md:col-span-5 min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 space-y-4">
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="pcm-mark-input" className="text-xs font-bold text-[var(--text)]">
-                    {isBn ? 'মোট PCM নম্বর (০–৬০০)' : 'Total PCM Marks (0–600)'}
-                  </label>
-                  <span className="font-mono text-base font-extrabold text-[var(--pri)] tabular-nums">
-                    {safeMark} / 600
-                  </span>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              { id: 'pcm-p', label: isBn ? 'পদার্থবিজ্ঞান (২০০)' : 'Physics (out of 200)', value: physics, set: setPhysics },
+              { id: 'pcm-c', label: isBn ? 'রসায়ন (২০০)' : 'Chemistry (out of 200)', value: chemistry, set: setChemistry },
+              { id: 'pcm-m', label: isBn ? 'উচ্চতর গণিত (২০০)' : 'Higher Math (out of 200)', value: math, set: setMath },
+            ].map((field) => (
+              <div key={field.id}>
+                <label htmlFor={field.id} className="block text-xs font-bold text-[var(--muted)] mb-1">
+                  {field.label}
+                </label>
                 <input
-                  id="pcm-mark-input"
+                  id={field.id}
                   type="number"
                   min={0}
-                  max={600}
-                  value={pcmMark}
-                  onChange={(e) => setPcmMark(Number(e.target.value))}
-                  className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 font-mono text-base font-bold text-[var(--text)]"
+                  max={200}
+                  value={field.value}
+                  onChange={(e) => field.set(e.target.value)}
+                  className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm font-mono font-bold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
                 />
-                <input
-                  type="range"
-                  min={PCM_FLOOR}
-                  max={600}
-                  value={Math.max(PCM_FLOOR, safeMark)}
-                  onChange={(e) => setPcmMark(Number(e.target.value))}
-                  aria-label={isBn ? 'PCM নম্বর স্লাইডার' : 'PCM marks slider'}
-                  className="w-full mt-3 accent-[var(--pri)] cursor-pointer"
-                />
-                <div className="flex justify-between font-mono text-[11px] text-[var(--muted)] mt-1">
-                  <span>{PCM_FLOOR}</span>
-                  <span>550</span>
-                  <span>600</span>
-                </div>
               </div>
+            ))}
+          </div>
 
-              <div>
-                <label htmlFor="pcm-board-select" className="block text-xs font-bold text-[var(--text)] mb-1">
-                  {isBn ? 'আপনার শিক্ষা বোর্ড চিহ্নিত করুন' : 'Highlight Your Board'}
-                </label>
-                <select
-                  id="pcm-board-select"
-                  value={selectedBoardName}
-                  onChange={(e) => setSelectedBoardName(e.target.value)}
-                  className="w-full h-11 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm font-semibold text-[var(--text)]"
-                >
-                  {pcmEstimate.rows.map((r) => (
-                    <option key={r.name} value={r.name}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                {isBn ? 'মোট PCM নম্বর' : 'Total PCM'}
               </div>
-
-              <div className="pt-2 border-t border-[var(--border)] text-xs text-[var(--muted)] space-y-1">
-                <div>
-                  {isBn ? 'সম্ভাব্য শীর্ষ ১০,০০০ কাটঅফ: ' : 'Likely top-10,000 cutoff: '}
-                  <span className="font-mono font-bold text-[var(--text)]">
-                    {pcmCutoffs.likely ?? '—'}
-                  </span>
-                </div>
-                <div>
-                  {isBn ? 'সর্বনিম্ন সতর্ক কাটঅফ: ' : 'Conservative worst-case cutoff: '}
-                  <span className="font-mono font-bold text-[var(--text)]">
-                    {pcmCutoffs.worst ?? '—'}
-                  </span>
-                </div>
+              <div className="font-mono text-2xl font-extrabold text-[var(--text)] mt-1 tabular-nums">
+                {pcmScore} / 600
               </div>
             </div>
 
-            {/* Output */}
-            <div className="md:col-span-7 min-w-0 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-                    {isBn ? 'সম্ভাব্য জাতীয় অবস্থান' : 'Likely National Rank'}
-                  </div>
-                  <div className="mt-1 font-mono text-2xl font-extrabold text-[var(--pri)] tabular-nums">
-                    ~{roundRank10(pcmEstimate.likely).toLocaleString()}
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-                    {isBn ? 'সর্বনিম্ন সম্ভাব্য সীমা' : 'Worst-Case Bound'}
-                  </div>
-                  <div className="mt-1 font-mono text-2xl font-extrabold text-[var(--text)] tabular-nums">
-                    ~{roundRank10(pcmEstimate.worst).toLocaleString()}
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-                    {isBn ? `শীর্ষ শতাংশ (≥${PCM_FLOOR})` : `Top Percentile (≥${PCM_FLOOR})`}
-                  </div>
-                  <div className="mt-1 font-mono text-2xl font-extrabold text-[var(--accent)] tabular-nums">
-                    {pcmEstimate.topPercent.toFixed(1)}%
-                  </div>
-                </div>
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                {isBn ? 'সম্ভাব্য জাতীয় অবস্থান' : 'Likely National Rank'}
               </div>
+              <div className="font-mono text-2xl font-extrabold text-[var(--pri)] mt-1 tabular-nums">
+                ~{roundRank10(pcmEstimate.likely).toLocaleString()}
+              </div>
+            </div>
 
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+                {isBn ? 'মূল্যায়ন' : 'Shortlist Verdict'}
+              </div>
               <div
-                className={`rounded-2xl px-4 py-3 text-sm ${
+                className={`text-sm font-extrabold mt-1 ${
                   pcmVerdict.tone === 'good'
-                    ? 'bg-[var(--good-soft)] text-[var(--good)]'
+                    ? 'text-[var(--good)]'
                     : pcmVerdict.tone === 'warn'
-                      ? 'bg-[var(--warn-soft)] text-[var(--warn)]'
-                      : 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                      ? 'text-[var(--warn)]'
+                      : 'text-[var(--danger)]'
                 }`}
               >
-                <div className="font-extrabold">{pcmVerdict.label}</div>
-                <p className="text-xs sm:text-sm text-[var(--text)] mt-0.5">{pcmVerdict.text}</p>
+                {pcmVerdict.label}
               </div>
-
-              <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--bg)]">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                  <thead>
-                    <tr className="border-b border-[var(--border)] text-[var(--muted)]">
-                      <th className="py-2.5 px-3.5 font-bold">{isBn ? 'বোর্ড' : 'Board'}</th>
-                      <th className="py-2.5 px-3.5 font-bold text-right">
-                        {isBn ? 'উপরে শিক্ষার্থী' : 'Students Above'}
-                      </th>
-                      <th className="py-2.5 px-3.5 font-bold text-right">
-                        {isBn ? 'অনুমিত বোর্ড র‍্যাংক' : 'Est. Board Rank'}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {pcmEstimate.rows.map((row) => {
-                      const highlighted = row.name === selectedBoardName;
-                      return (
-                        <tr
-                          key={row.name}
-                          className={`border-b border-[var(--border)]/60 ${
-                            highlighted ? 'bg-[var(--pri-soft)]/60' : ''
-                          }`}
-                        >
-                          <td className="py-2 px-3.5 font-bold text-[var(--text)]">{row.name}</td>
-                          <td className="py-2 px-3.5 font-mono text-right text-[var(--muted)] tabular-nums">
-                            {Math.round(row.above).toLocaleString()}
-                          </td>
-                          <td className="py-2 px-3.5 font-mono font-bold text-right text-[var(--pri)] tabular-nums">
-                            #{Math.round(row.rank).toLocaleString()}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+              <p className="text-xs text-[var(--muted)] mt-0.5">{pcmVerdict.text}</p>
             </div>
           </div>
+
+          {pcmScore >= PCM_FLOOR && (
+            <div className="overflow-x-auto rounded-2xl border border-[var(--border)]">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-[var(--surface-2)] text-[var(--muted)] uppercase">
+                  <tr>
+                    <th className="px-4 py-2.5">Board</th>
+                    <th className="px-4 py-2.5 text-right">Estimated Above</th>
+                    <th className="px-4 py-2.5 text-right">Estimated Board Rank</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border)]">
+                  {pcmEstimate.rows.map((row) => (
+                    <tr key={row.name} className="bg-[var(--bg)]/50">
+                      <td className="px-4 py-2 font-semibold text-[var(--text)]">{row.name}</td>
+                      <td className="px-4 py-2 text-right font-mono tabular-nums text-[var(--muted)]">
+                        {Math.round(row.above).toLocaleString()}
+                      </td>
+                      <td className="px-4 py-2 text-right font-mono font-bold tabular-nums text-[var(--text)]">
+                        #{Math.round(row.rank).toLocaleString()}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
       )}
 
@@ -754,12 +586,11 @@ export function ToolsPage() {
           id="tool-panel-requirements"
           role="tabpanel"
           aria-labelledby="tool-tab-requirements"
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6"
+          className="animate-settle grid grid-cols-1 lg:grid-cols-12 gap-6"
         >
-          {/* Group Requirements Checker */}
-          <section className="lg:col-span-6 min-w-0 theme-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 shadow-[var(--shadow-card)] space-y-4">
+          <section className="lg:col-span-6 min-w-0 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-[var(--shadow-card)] space-y-4">
             <div className="flex items-center gap-2.5">
-              <GraduationCap className="h-5 w-5 text-[var(--pri)] shrink-0" />
+              <GraduationCap className="h-5 w-5 text-[var(--pri)]" />
               <h2 className="text-lg font-extrabold text-[var(--text)]">
                 {isBn ? 'বিভাগভিত্তিক যোগ্যতা যাচাই' : 'Group Eligibility Checker'}
               </h2>
@@ -774,7 +605,7 @@ export function ToolsPage() {
                   id="req-uni-select"
                   value={selectedExam?.id || ''}
                   onChange={(e) => setSelectedExamId(e.target.value)}
-                  className="w-full max-w-full min-w-0 h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)]"
+                  className="w-full max-w-full min-w-0 h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
                 >
                   {exams.map((e) => (
                     <option key={e.id} value={e.id}>
@@ -792,7 +623,7 @@ export function ToolsPage() {
                   id="req-group-select"
                   value={selectedGroup}
                   onChange={(e) => setSelectedGroup(e.target.value as RequirementGroupKey)}
-                  className="w-full max-w-full min-w-0 h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)]"
+                  className="w-full max-w-full min-w-0 h-11 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-semibold text-[var(--text)] focus:outline-none focus:border-[var(--pri)]"
                 >
                   {REQ_GROUPS.map((g) => (
                     <option key={g.key} value={g.key}>
@@ -815,7 +646,7 @@ export function ToolsPage() {
                   <p className="text-[var(--text)] leading-relaxed break-words">{reqText}</p>
                 )}
 
-                <div className="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="pt-2.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="text-[var(--muted)]">{t.officialFinalNote}</span>
                   {safeHttpUrl(selectedExam.officialUrl) && (
                     <a
@@ -832,8 +663,7 @@ export function ToolsPage() {
             )}
           </section>
 
-          {/* Medical Colleges Directory */}
-          <section className="lg:col-span-6 min-w-0 theme-surface rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 shadow-[var(--shadow-card)] space-y-4">
+          <section className="lg:col-span-6 min-w-0 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6 shadow-[var(--shadow-card)] space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <Building2 className="h-5 w-5 text-[var(--accent)]" />
@@ -847,7 +677,7 @@ export function ToolsPage() {
                   type="button"
                   onClick={() => setMedSector('public')}
                   aria-pressed={medSector === 'public'}
-                  className={`h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+                  className={`btn-press h-9 px-3 rounded-xl text-xs font-bold cursor-pointer ${
                     medSector === 'public'
                       ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                       : 'bg-[var(--surface-2)] text-[var(--muted)]'
@@ -859,7 +689,7 @@ export function ToolsPage() {
                   type="button"
                   onClick={() => setMedSector('private')}
                   aria-pressed={medSector === 'private'}
-                  className={`h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+                  className={`btn-press h-9 px-3 rounded-xl text-xs font-bold cursor-pointer ${
                     medSector === 'private'
                       ? 'bg-[var(--pri)] text-[var(--pri-fg)]'
                       : 'bg-[var(--surface-2)] text-[var(--muted)]'
@@ -890,7 +720,7 @@ export function ToolsPage() {
                   key={name}
                   className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2 text-xs sm:text-sm text-[var(--text)] flex items-center gap-2.5"
                 >
-                  <span className="font-mono text-[11px] font-bold text-[var(--muted)] w-6 shrink-0">
+                  <span className="font-mono text-[11px] font-bold text-[var(--muted)] w-6 shrink-0 tabular-nums">
                     {idx + 1}.
                   </span>
                   <span>{name}</span>

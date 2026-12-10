@@ -302,7 +302,7 @@ export function WebsiteTour() {
             left: ringLeft,
             width: ringWidth,
             height: ringHeight,
-            boxShadow: '0 0 0 9999px rgba(6, 10, 22, 0.62)',
+            boxShadow: '0 0 0 9999px rgba(3, 9, 24, 0.72)',
           }}
         />
       )}
@@ -311,7 +311,7 @@ export function WebsiteTour() {
       <div
         ref={cardRef}
         tabIndex={-1}
-        className="fixed z-[70] pointer-events-auto animate-modal flex flex-col overflow-hidden rounded-2xl border-2 border-[var(--pri)]/75 bg-[var(--surface)] shadow-2xl focus:outline-none"
+        className="fixed z-[70] pointer-events-auto animate-modal flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none"
         style={{
           left,
           top,

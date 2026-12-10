@@ -1,25 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Admission Tracker graduate student stopwatch icon</title>
-<desc id="desc">A smiling student wearing glasses and a graduation cap beside a stopwatch.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7668ef"/><stop offset=".52" stop-color="#8b78ff"/><stop offset="1" stop-color="#7668ed"/></linearGradient></defs>
-<rect width="512" height="512" rx="88" fill="url(#bg)"/>
-<g fill="none" stroke="#151329" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-<path d="M92 120 256 52l164 68-164 68L92 120Z" fill="#151329" stroke="#151329"/>
-<path d="M126 134v44m0 0c-13 12-15 28-5 42m5-42c13 12 15 28 5 42" />
-<path d="M165 160c0-24 34-43 91-43s91 19 91 43v40H165z" fill="#151329" stroke="#151329"/>
-<path d="M169 198c-2 22-2 36 0 52m174-52c2 22 2 36 0 52" />
-<path d="M165 249c0-40 39-68 91-68s91 28 91 68v48c0 62-39 101-91 101s-91-39-91-101v-48Z" />
-<path d="M183 263c0-17 13-29 31-29h35c18 0 31 12 31 29v22c0 25-13 40-35 40h-27c-22 0-35-15-35-40v-22Zm82 0c0-17 13-29 31-29h35c18 0 31 12 31 29v22c0 25-13 40-35 40h-27c-22 0-35-15-35-40v-22Z"/>
-<path d="M280 273h-15m-70-21 13 2m119-2-13 2M250 344q16 13 32 0" />
-<path d="M241 397v25m30-25v25M241 418l15 16 15-16" />
-<path d="M241 421 174 445l-47 39h258l-47-39-67-24" fill="#151329" stroke="#151329"/>
-<path d="m207 435 49 49 49-49m-49 49v19" />
-<path d="M374 355c13-20 23-40 27-64" />
-<circle cx="414" cy="354" r="58"/>
-<path d="M414 296v-17m-17-1h34m-17 134v-13m-58-45h13m90 0h13m-42-58 12-14" />
-<path d="m414 354 27-30m-27 30v-28" stroke-width="12"/>
-<path d="M449 284l13-13 13 13-13 13z" fill="#151329"/>
-<path d="M398 269v-12h32v12" />
-</g>
-<g fill="#151329"><path d="M82 236l19 19m-29 27 23 5m-12 34 20-12" stroke="#151329" stroke-width="10" stroke-linecap="round"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Admission Tracker Light Logo">
+  <defs>
+    <linearGradient id="at3l-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f7ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="at3l-cap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+    <linearGradient id="at3l-arrow" x1="0%" y1="50%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="55%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#at3l-bg)" />
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#0284c7" stroke-opacity="0.22" stroke-width="2.5" />
+
+  <path d="M168 140 L168 192 Q256 164 344 192 L344 140 Q256 114 168 140 Z" fill="#1e40af" />
+  <path d="M256 54 L446 132 L256 196 L66 132 Z" fill="url(#at3l-cap)" stroke-linejoin="round" />
+
+  <path d="M142 110 C106 116 106 146 106 190" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" />
+  <circle cx="106" cy="196" r="12" fill="#f59e0b" />
+  <path d="M96 204 L116 204 L126 254 Q106 262 86 254 Z" fill="#d97706" />
+
+  <rect x="128" y="202" width="256" height="242" rx="34" fill="#ffffff" stroke="#bfdbfe" stroke-width="3" />
+  <path d="M128 236 Q128 202 162 202 L350 202 Q384 202 384 236 L384 256 L128 256 Z" fill="#0ea5e9" />
+
+  <g stroke="#ffffff" stroke-width="4" fill="#2563eb">
+    <rect x="168" y="182" width="18" height="46" rx="9" />
+    <rect x="220" y="182" width="18" height="46" rx="9" />
+    <rect x="274" y="182" width="18" height="46" rx="9" />
+    <rect x="326" y="182" width="18" height="46" rx="9" />
+  </g>
+
+  <g fill="#dbeafe">
+    <rect x="150" y="274" width="42" height="38" rx="8" />
+    <rect x="204" y="274" width="42" height="38" rx="8" />
+    <rect x="312" y="274" width="42" height="38" rx="8" />
+    <rect x="150" y="324" width="42" height="38" rx="8" />
+    <rect x="204" y="324" width="42" height="38" rx="8" />
+    <rect x="258" y="324" width="42" height="38" rx="8" />
+    <rect x="312" y="324" width="42" height="38" rx="8" />
+    <rect x="150" y="374" width="42" height="38" rx="8" />
+    <rect x="204" y="374" width="42" height="38" rx="8" />
+    <rect x="258" y="374" width="42" height="38" rx="8" />
+  </g>
+
+  <rect x="258" y="274" width="42" height="38" rx="8" fill="#2563eb" />
+  <path d="M268 294 L276 302 L291 285" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <path
+    d="M122 284 C50 342 74 446 218 446 C302 446 376 404 422 332"
+    fill="none"
+    stroke="url(#at3l-arrow)"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <polygon points="376,304 446,272 444,352" fill="#f59e0b" />
 </svg>

@@ -55,7 +55,6 @@ export function UniversityCard({
   const live = getLiveCountdown(exam, nowMs);
   const app = getApplicationStatus(exam, undefined, language);
 
-  // Live countdown timer is active only when the university is marked; unmarked cards show default status writing
   const countdownDisplay = exam.courtSuspended
     ? (isBn ? 'আদালতের স্থগিতাদেশ' : 'Court suspended')
     : marked && live.state === 'active'
@@ -103,12 +102,13 @@ export function UniversityCard({
       ref={cardRef}
       data-tour={index === 0 ? 'exam-card' : undefined}
       style={{ transitionDelay: `${Math.min(index, 6) * 24}ms` }}
-      className={`reveal-card ${visible ? 'is-visible' : ''} min-w-0 flex flex-col justify-between rounded-2xl border border-[var(--border)] hover:border-[var(--pri)]/60 bg-[var(--surface)] shadow-[var(--shadow-card)] p-3 sm:p-4 ${
-        isGridCard ? 'h-full' : ''
-      }`}
+      className={`reveal-card ${visible ? 'is-visible' : ''} min-w-0 flex flex-col justify-between rounded-2xl border bg-[var(--surface)] p-3.5 sm:p-4.5 ${
+        marked
+          ? 'border-[var(--pri)]/55 shadow-[var(--shadow-card)]'
+          : 'border-[var(--border)] hover:border-[var(--pri)]/45 hover:shadow-[var(--shadow-card)]'
+      } ${isGridCard ? 'h-full' : ''}`}
     >
       {isGridCard ? (
-        /* Grid View Card: adapts seamlessly to 1-col (<360px), 2-col (mobile/tablet), and 3-col (desktop) */
         <>
           <button
             type="button"
@@ -118,10 +118,15 @@ export function UniversityCard({
             <div className="flex items-center gap-2.5 min-w-0">
               <UniversityLogo exam={exam} size="sm" />
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1 min-w-0">
-                  <span className="text-xs sm:text-sm font-extrabold tracking-tight text-[var(--text)] group-hover:text-[var(--pri)] transition-colors truncate">
+                <div className="flex items-center justify-between gap-1.5 min-w-0">
+                  <span className="text-sm sm:text-base font-extrabold tracking-tight text-[var(--text)] group-hover:text-[var(--pri)] transition-colors truncate">
                     {exam.universityShortName}
                   </span>
+                  {marked && (
+                    <span className="text-[11px] font-bold text-[var(--accent)] shrink-0">
+                      {t.marked}
+                    </span>
+                  )}
                 </div>
                 <div className="text-[11px] font-medium text-[var(--muted)] truncate">
                   {typeLabel}
@@ -132,12 +137,12 @@ export function UniversityCard({
               </div>
             </div>
 
-            <p className="mt-2.5 text-xs sm:text-sm font-semibold text-[var(--text)]/90 line-clamp-2 break-words leading-snug">
+            <p className="mt-3 text-xs sm:text-sm font-semibold text-[var(--text)]/90 line-clamp-2 break-words leading-snug">
               {exam.universityName}
               {exam.unit ? ` — ${exam.unit}` : ''}
             </p>
 
-            <div className="mt-2.5 space-y-0.5 text-[11px] sm:text-xs min-w-0">
+            <div className="mt-3 space-y-0.5 text-xs min-w-0">
               <div className="font-semibold text-[var(--text)] break-words">
                 {dateDisplay}
               </div>
@@ -147,8 +152,7 @@ export function UniversityCard({
             </div>
           </button>
 
-          {/* Grid Card Action Footer: Share (never opens modal) + Bookmark + View Details */}
-          <div className="mt-3 pt-2.5 border-t border-[var(--border)]/70 flex items-center justify-between gap-1.5 min-w-0">
+          <div className="mt-3.5 pt-3 border-t border-[var(--border)]/75 flex items-center justify-between gap-1.5 min-w-0">
             <button
               type="button"
               data-card-share="true"
@@ -159,10 +163,10 @@ export function UniversityCard({
                   : `${t.share} ${exam.universityShortName}`
               }
               title={t.share}
-              className={`h-8 sm:h-9 px-2 sm:px-2.5 rounded-lg border text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer min-w-0 shrink-0 ${
+              className={`btn-press h-8 sm:h-9 px-2.5 rounded-lg border text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 cursor-pointer min-w-0 shrink-0 whitespace-nowrap ${
                 copied
                   ? 'border-[var(--good)]/50 bg-[var(--good-soft)] text-[var(--good)]'
-                  : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)]'
+                  : 'border-[var(--border)] bg-[var(--bg)]/80 text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)]'
               }`}
             >
               {copied ? (
@@ -187,7 +191,7 @@ export function UniversityCard({
                 }
                 aria-pressed={marked}
                 title={marked ? t.marked : t.markUniversity}
-                className={`h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
+                className={`btn-press h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-lg cursor-pointer ${
                   marked
                     ? 'bg-[var(--pri-soft)] text-[var(--pri)]'
                     : 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
@@ -208,7 +212,7 @@ export function UniversityCard({
                     : `View ${exam.universityShortName} details`
                 }
                 title={isBn ? 'বিস্তারিত দেখুন' : 'View details'}
-                className="h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                className="btn-press h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--pri)] cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -216,12 +220,11 @@ export function UniversityCard({
           </div>
         </>
       ) : (
-        /* List View Row: opens full UniversityDetailModal on click */
         <div className="flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={() => onOpenDetails(exam)}
-            className="flex-1 min-w-0 text-left flex items-start gap-2.5 sm:gap-3 cursor-pointer group focus-visible:outline-2 focus-visible:outline-[var(--pri)] rounded-xl"
+            className="flex-1 min-w-0 text-left flex items-start gap-2.5 sm:gap-3.5 cursor-pointer group focus-visible:outline-2 focus-visible:outline-[var(--pri)] rounded-xl"
           >
             <UniversityLogo exam={exam} size="sm" />
 
@@ -233,6 +236,9 @@ export function UniversityCard({
                 <span className="text-[11px] font-medium text-[var(--muted)]">
                   · {typeLabel}
                 </span>
+                {marked && (
+                  <span className="text-[11px] font-bold text-[var(--accent)]">· {t.marked}</span>
+                )}
                 {exam.dateChanged && (
                   <span className="text-[11px] font-bold text-[var(--warn)]">· {t.dateChanged}</span>
                 )}
@@ -276,10 +282,10 @@ export function UniversityCard({
                   : `${t.share} ${exam.universityShortName}`
               }
               title={t.share}
-              className={`h-9 w-9 sm:w-auto sm:px-2.5 flex items-center justify-center gap-1 rounded-xl border text-xs font-bold transition-colors cursor-pointer ${
+              className={`btn-press h-9 w-9 sm:w-auto sm:px-2.5 flex items-center justify-center gap-1 rounded-xl border text-xs font-bold cursor-pointer whitespace-nowrap ${
                 copied
                   ? 'border-[var(--good)]/50 bg-[var(--good-soft)] text-[var(--good)]'
-                  : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)]'
+                  : 'border-[var(--border)] bg-[var(--bg)]/80 text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)]'
               }`}
             >
               {copied ? <Check className="h-4 w-4 shrink-0" /> : <Share2 className="h-4 w-4 shrink-0" />}
@@ -299,7 +305,7 @@ export function UniversityCard({
               }
               aria-pressed={marked}
               title={marked ? t.marked : t.markUniversity}
-              className={`h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-xl transition-colors cursor-pointer ${
+              className={`btn-press h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-xl cursor-pointer ${
                 marked
                   ? 'bg-[var(--pri-soft)] text-[var(--pri)]'
                   : 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
@@ -320,7 +326,7 @@ export function UniversityCard({
                   : `View ${exam.universityShortName} details`
               }
               title={isBn ? 'বিস্তারিত দেখুন' : 'View details'}
-              className="h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-xl text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              className="btn-press h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-xl text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--pri)] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

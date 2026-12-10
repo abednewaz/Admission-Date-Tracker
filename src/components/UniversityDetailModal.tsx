@@ -35,7 +35,7 @@ export function UniversityDetailModal({ exam, onClose }: UniversityDetailModalPr
       role="dialog"
       aria-modal="true"
       aria-labelledby="shared-exam-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
+      className="animate-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -65,7 +65,7 @@ export function UniversityDetailModal({ exam, onClose }: UniversityDetailModalPr
             type="button"
             onClick={onClose}
             aria-label={t.close}
-            className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] transition-colors cursor-pointer"
+            className="btn-press h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-[var(--surface-2)] text-[var(--text)] hover:text-[var(--pri)] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
