@@ -684,7 +684,7 @@ def choose_exam_date(row, texts):
     # A scheduled admission test cannot precede the application closing date.
     # Some official homepages contain multiple date labels in nearby text; this
     # guard prevents an application/deadline date from replacing the exam date.
-    deadline_dates = re.findall(r"\\d{4}-\\d{2}-\\d{2}", str(row.get("applicationDeadline") or ""))
+    deadline_dates = re.findall(r"\d{4}-\d{2}-\d{2}", str(row.get("applicationDeadline") or ""))
     application_deadline = None
     if deadline_dates:
         try:
