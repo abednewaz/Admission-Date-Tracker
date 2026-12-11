@@ -3,7 +3,8 @@ import json
 import os
 import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from unittest import mock
 
@@ -56,13 +57,19 @@ class ExamDateExtractionTests(unittest.TestCase):
         self.assertEqual(selected[0], "2027-01-29")
 
     def test_written_exam_date_is_selected_but_result_date_is_not(self):
+        exam_day = datetime.now(ZoneInfo("Asia/Dhaka")).date() + timedelta(days=1)
+        result_day = exam_day + timedelta(days=4)
+        exam_date = exam_day.isoformat()
+        result_date = result_day.isoformat()
         text = (
-            "Admission Written Examination (On Campus) Thursday, 10 December 2026 "
-            "Undergraduate - 12:00 PM Date of Written Result Monday, 14 December 2026"
+            "Admission Written Examination (On Campus) "
+            + exam_day.strftime("%A, %d %B %Y")
+            + " Undergraduate - 12:00 PM Date of Written Result "
+            + result_day.strftime("%A, %d %B %Y")
         )
         dates = {date: strength for date, strength, _ in MODULE.extract_dates(text)}
-        self.assertEqual(dates["2026-12-10"], 3)
-        self.assertEqual(dates["2026-12-14"], 1)
+        self.assertEqual(dates[exam_date], 3)
+        self.assertEqual(dates[result_date], 1)
 
         row = {
             "unit": "Undergraduate — Spring 2027",
@@ -71,7 +78,7 @@ class ExamDateExtractionTests(unittest.TestCase):
         }
         selected = MODULE.choose_exam_date(row, [(text, row["officialUrl"])])
         self.assertIsNotNone(selected)
-        self.assertEqual(selected[0], "2026-12-10")
+        self.assertEqual(selected[0], exam_date)
 
     def test_postgraduate_exam_does_not_overwrite_undergraduate_record(self):
         text = "M.Sc. admission test date: 12 December 2026"
