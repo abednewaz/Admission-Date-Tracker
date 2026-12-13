@@ -2976,17 +2976,6 @@
   ],
   "notices": [
     {
-      "university": "SUST",
-      "title": "SUST admission test date updated to 17 January 2027",
-      "date": "2026-12-13",
-      "url": "https://admission.sust.edu.bd/",
-      "source": "Official admission source",
-      "sourceUrl": "https://admission.sust.edu.bd/",
-      "notify": true,
-      "generatedBy": "admission-date-check",
-      "summary": "The official admission source changed the scheduled admission-test date from 2027-01-18 to 2027-01-17. Admission Tracker updated the exam record automatically."
-    },
-    {
       "university": "Medical Admission",
       "title": "2026–27 MBBS/BDS central admission test set for 18 December",
       "date": "2026-11-25",
@@ -3207,11 +3196,11 @@
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
       "appealStatus": "Appellate Division stay issued on 23 November 2026",
       "lastVerified": "2026-11-24T08:16:00+06:00",
-      "lastChecked": "2026-12-13T13:03:26+06:00",
+      "lastChecked": "2026-12-14T05:03:38+06:00",
       "lastStatusChange": "2026-11-24T08:16:00+06:00",
       "verificationStatus": "verified"
     }
   },
   "source": "snapshot",
-  "fetchedAt": "2026-12-13T13:03:26+06:00"
+  "fetchedAt": "2026-12-14T05:03:38+06:00"
 }
