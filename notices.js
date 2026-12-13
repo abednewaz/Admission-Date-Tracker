@@ -1,5 +1,16 @@
 window.ADMISSION_NOTICES = [
   {
+    "university": "SUST",
+    "title": "SUST admission test date updated to 17 January 2027",
+    "date": "2026-12-13",
+    "url": "https://admission.sust.edu.bd/",
+    "source": "Official admission source",
+    "sourceUrl": "https://admission.sust.edu.bd/",
+    "notify": true,
+    "generatedBy": "admission-date-check",
+    "summary": "The official admission source changed the scheduled admission-test date from 2027-01-18 to 2027-01-17. Admission Tracker updated the exam record automatically."
+  },
+  {
     "university": "Medical Admission",
     "title": "2026–27 MBBS/BDS central admission test set for 18 December",
     "date": "2026-11-25",
