@@ -2982,7 +2982,7 @@ window.ADMISSION_EXAMS = [
       },
       "others": {
         "eligible": null,
-        "text": "Consult the official JU circular for sub-unit practical test rules (C-1 Drama & Fine Arts)."
+        "text": "Other equivalent qualifications require official JU equivalence verification and applicable subject requirements."
       }
     },
     "notes": "C Unit covers the Faculty of Arts & Humanities and Institute of Comparative Literature & Culture. Exam window 10–21 January 2027; exact unit test slot to be confirmed."
