@@ -387,7 +387,7 @@ def check_university_unit_completeness(
     *,
     cycle_prefix: str | None = None,
 ) -> UnitCompletenessReport:
-    """Verify whether all expected canonical units for a university exist and are verified (critical for JU's 6 boxes)."""
+    """Verify whether all expected canonical units for a university exist and are verified (critical for JU's 7 boxes)."""
     slug = str(uni.get("slug") or "").strip().lower()
     specs = get_university_unit_specs(slug)
     if not specs:
