@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import time
 from datetime import datetime, timezone
@@ -562,7 +563,9 @@ def run_autonomous_cycle(
     for u in active_unis:
         uslug = u["slug"]
         if get_university_unit_specs(uslug):
-            comp = check_university_unit_completeness(u, exams)
+            # Completeness is cycle-specific; never count a previous cycle's boxes.
+            monitoring_cycle = os.environ.get("ADMISSION_CYCLE", "2026-27").strip()
+            comp = check_university_unit_completeness(u, exams, cycle_prefix=monitoring_cycle)
             comp_payload = {
                 "expectedCount": comp.expected_count,
                 "verifiedCount": comp.verified_count,
@@ -591,7 +594,13 @@ def run_autonomous_cycle(
     run_status = "ok"
     if stats["successfullyScannedUniversities"] == 0 and selected_unis:
         run_status = "failed"
-    elif stats["failedScans"] > 0 or discovery_report.get("errors"):
+    elif (
+        stats["failedScans"] > 0
+        or discovery_report.get("errors")
+        or incomplete_multi_unit
+        or stats.get("heldForReview", 0) > 0
+    ):
+        # A run with missing expected unit boxes or unresolved circulars is not fully OK.
         run_status = "partial"
 
     last_success_iso = completed_dhaka.isoformat(timespec="seconds") if stats["successfullyScannedUniversities"] > 0 else None
@@ -626,7 +635,11 @@ def run_autonomous_cycle(
                 "conductsAdmissionTest": bool(u.get("conductsAdmissionTest", True)),
                 "lastScannedAt": u.get("lastScannedAt"),
                 "lastSuccessAt": u.get("lastSuccessAt"),
-                "lastStatus": u.get("lastStatus"),
+                "lastStatus": (
+                    "incomplete"
+                    if completeness_by_slug.get(u["slug"], {}).get("complete") is False
+                    else u.get("lastStatus")
+                ),
                 "lastError": u.get("lastError"),
                 "admissionPortalUrl": u.get("admissionPortalUrl"),
                 "unitCompleteness": completeness_by_slug.get(u["slug"]),
