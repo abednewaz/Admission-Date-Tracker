@@ -965,11 +965,12 @@ def _segment_unit_sections(
             else:
                 shared_lines.append(line)
 
-    # Extract only safe global context from shared lines (cycle, shared application window, institution notice header)
+    # Extract only non-date global context (cycle, publication context, undergraduate scope).
     shared_safe: list[str] = []
     for sl in shared_lines:
         if (
-            re.search(r"session|শিক্ষাবর্ষ|application\s*(?:open|start|deadline|last\s*date)|আবেদন\s*(?:শুরু|শেষ)|admit\s*card|প্রবেশপত্র|published|undergraduate|স্নাতক", sl, re.I)
+            re.search(r"session|শিক্ষাবর্ষ|published|undergraduate|স্নাতক", sl, re.I)
+            and not find_dates_with_context(sl)
             and not SECTION_LABEL_EXAM_RE.search(sl)
         ):
             shared_safe.append(sl)
