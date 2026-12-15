@@ -18,6 +18,19 @@ const exams = (sandbox.window.ADMISSION_EXAMS || []).map((exam) => {
   return record;
 });
 
+let monitoringSummary = null;
+if (fs.existsSync('monitoring-status.json')) {
+  try {
+    const rawStatus = JSON.parse(fs.readFileSync('monitoring-status.json', 'utf8'));
+    if (rawStatus && typeof rawStatus === 'object') {
+      const { universities: _universities, ...summaryFields } = rawStatus;
+      monitoringSummary = summaryFields;
+    }
+  } catch {
+    monitoringSummary = current.monitoringSummary || null;
+  }
+}
+
 const systemStatus = sandbox.window.ADMISSION_SYSTEM_STATUS || current.systemStatus || {};
 const fetchedAt =
   (systemStatus.courtAdmissionSuspension &&
@@ -30,6 +43,7 @@ const payload = {
   notices: sandbox.window.ADMISSION_NOTICES || [],
   medicalColleges: current.medicalColleges || { public: [], private: [] },
   systemStatus,
+  ...(monitoringSummary ? { monitoringSummary } : {}),
   source: 'snapshot',
   ...(fetchedAt ? { fetchedAt } : {}),
 };

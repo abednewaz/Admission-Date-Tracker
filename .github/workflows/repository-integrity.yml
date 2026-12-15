@@ -62,11 +62,13 @@ jobs:
         run: python -m pip install requests beautifulsoup4 pypdf pyyaml
 
       - name: Test admission-date extraction and notice safeguards
-        run: python .github/scripts/test_check_admission_dates.py
+        run: |
+          python .github/scripts/circular_pipeline/test_pipeline.py
+          python .github/scripts/test_check_admission_dates.py
 
       - name: Validate automation scripts and workflow YAML syntax
         run: |
-          python -m py_compile .github/scripts/check_admission_dates.py .github/scripts/monitor_public_notices.py .github/scripts/test_check_admission_dates.py
+          python -m py_compile .github/scripts/*.py .github/scripts/circular_pipeline/*.py
           python - <<'PY'
           import yaml
           from pathlib import Path

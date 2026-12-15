@@ -34,6 +34,22 @@ export interface ExamRecord {
   requirementsStatus?: string;
   requirementsSource?: string;
   requirementsByGroup?: Partial<Record<RequirementGroupKey, RequirementGroupDetail | string>>;
+  applicationFee?: string;
+  circularPdfUrl?: string;
+  gpaRequirements?: {
+    sscMin?: number;
+    hscMin?: number;
+    combinedMin?: number;
+    summary?: string;
+  };
+  subjectEligibility?: string;
+  marksDistribution?: string;
+  syllabus?: string;
+  applicationInstructions?: string;
+  requiredDocuments?: string;
+  specialConditions?: string;
+  confidenceScore?: number;
+  lastVerifiedAt?: string;
   medicalCentral?: boolean;
   medicalColleges?: {
     public: string[];
@@ -44,6 +60,48 @@ export interface ExamRecord {
   scheduledExamLocation?: string;
   courtSuspended?: boolean;
   courtStatusLabel?: string;
+}
+
+export interface MonitoringErrorEntry {
+  university: string;
+  shortName: string;
+  error: string;
+  at: string;
+}
+
+export interface MonitoredUniversityStatus {
+  slug: string;
+  name: string;
+  shortName: string;
+  institutionType: string;
+  conductsAdmissionTest: boolean;
+  lastScannedAt: string | null;
+  lastSuccessAt: string | null;
+  lastStatus: string;
+  lastError: string | null;
+  admissionPortalUrl: string | null;
+}
+
+export interface MonitoringStatusSummary {
+  runKey?: string | null;
+  mode?: string;
+  timezone: string;
+  status: string;
+  totalMonitoredUniversities: number;
+  excludedNonTestUniversities: number;
+  successfullyScannedUniversities: number;
+  failedScans: number;
+  newlyDetectedCirculars: number;
+  autoPublishedBoxes: number;
+  updatedCirculars: number;
+  heldForReview: number;
+  newlyDiscoveredUniversities: number;
+  ocrPagesProcessed: number;
+  lastSuccessfulScanAt: string | null;
+  durationSec?: number;
+  recentErrors: MonitoringErrorEntry[];
+  universities?: MonitoredUniversityStatus[];
+  source?: 'supabase' | 'github' | 'snapshot';
 }
 
 export interface NoticeRecord {
@@ -89,6 +147,7 @@ export interface LiveAdmissionPayload {
     private: string[];
   };
   systemStatus: SystemStatus;
+  monitoringSummary?: MonitoringStatusSummary;
   source?: 'github' | 'snapshot';
   fetchedAt?: string;
 }

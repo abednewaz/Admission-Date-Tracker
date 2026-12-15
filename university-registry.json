@@ -1,0 +1,1233 @@
+{
+  "version": 1,
+  "timezone": "Asia/Dhaka",
+  "updatedAt": "2026-12-15T15:32:46+06:00",
+  "lastDiscoveryAt": null,
+  "totalCount": 45,
+  "activeMonitoredCount": 43,
+  "excludedNonTestCount": 2,
+  "universities": [
+    {
+      "slug": "acas-agri-cluster",
+      "name": "Agricultural Universities Cluster (ACAS)",
+      "shortName": "ACAS",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://acas.edu.bd/",
+      "admissionPortalUrl": "https://acas.edu.bd/",
+      "noticeBoardUrls": [
+        "https://acas.edu.bd/",
+        "https://www.bau.edu.bd/"
+      ],
+      "allowedDomains": [
+        "acas.edu.bd",
+        "bau.edu.bd",
+        "sau.edu.bd",
+        "bsmrau.edu.bd",
+        "cvasu.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "aust",
+      "name": "Ahsanullah University of Science and Technology (AUST)",
+      "shortName": "AUST",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.aust.edu/",
+      "admissionPortalUrl": "https://admission.aust.edu/",
+      "noticeBoardUrls": [
+        "https://admission.aust.edu/",
+        "https://www.aust.edu/admission"
+      ],
+      "allowedDomains": [
+        "aust.edu",
+        "admission.aust.edu"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "Ahsanullah_University_of_Science_and_Technology.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "aiub",
+      "name": "American International University-Bangladesh (AIUB)",
+      "shortName": "AIUB",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.aiub.edu/",
+      "admissionPortalUrl": "https://study.aiub.edu/admission",
+      "noticeBoardUrls": [
+        "https://study.aiub.edu/admission",
+        "https://www.aiub.edu/admission"
+      ],
+      "allowedDomains": [
+        "aiub.edu",
+        "study.aiub.edu"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "AIUB.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "afmc",
+      "name": "Armed Forces Medical College (AFMC)",
+      "shortName": "AFMC",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://afmc.edu.bd/",
+      "admissionPortalUrl": "https://afmc.teletalk.com.bd/",
+      "noticeBoardUrls": [
+        "https://afmc.edu.bd/admission-notice/",
+        "https://afmc.teletalk.com.bd/"
+      ],
+      "allowedDomains": [
+        "afmc.edu.bd",
+        "afmc.teletalk.com.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "aaub",
+      "name": "Aviation and Aerospace University, Bangladesh (AAUB)",
+      "shortName": "AAUB",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://aaub.edu.bd/",
+      "admissionPortalUrl": "https://admission.aaub.edu.bd/",
+      "noticeBoardUrls": [
+        "https://admission.aaub.edu.bd/",
+        "https://aaub.edu.bd/"
+      ],
+      "allowedDomains": [
+        "aaub.edu.bd",
+        "admission.aaub.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "AAUB.png",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "bmu",
+      "name": "Bangladesh Maritime University (BMU)",
+      "shortName": "BMU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://bmu.edu.bd/",
+      "admissionPortalUrl": "https://bmu.edu.bd/admission/admission-notice",
+      "noticeBoardUrls": [
+        "https://bmu.edu.bd/admission/admission-notice",
+        "https://bmu.edu.bd/"
+      ],
+      "allowedDomains": [
+        "bmu.edu.bd",
+        "bsmrmu.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "BMU.png",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "buet",
+      "name": "Bangladesh University of Engineering and Technology (BUET)",
+      "shortName": "BUET",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.buet.ac.bd/",
+      "admissionPortalUrl": "https://ugadmission.buet.ac.bd/",
+      "noticeBoardUrls": [
+        "https://ugadmission.buet.ac.bd/",
+        "https://www.buet.ac.bd/web/#/notices",
+        "https://ugadmission.buet.ac.bd"
+      ],
+      "allowedDomains": [
+        "buet.ac.bd",
+        "ugadmission.buet.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "BUET.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "bup",
+      "name": "Bangladesh University of Professionals (BUP)",
+      "shortName": "BUP",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://bup.edu.bd/",
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "noticeBoardUrls": [
+        "https://admission.bup.edu.bd/",
+        "https://bup.edu.bd/admission",
+        "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf"
+      ],
+      "allowedDomains": [
+        "bup.edu.bd",
+        "admission.bup.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "BUP.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "butex",
+      "name": "Bangladesh University of Textiles (BUTEX)",
+      "shortName": "BUTEX",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.butex.edu.bd/",
+      "admissionPortalUrl": "https://www.butex.edu.bd/",
+      "noticeBoardUrls": [
+        "https://www.butex.edu.bd/admission/",
+        "https://www.butex.edu.bd/",
+        "https://www.butex.edu.bd/wp-content/uploads/2026/11/20261119_%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF-%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF.pdf"
+      ],
+      "allowedDomains": [
+        "butex.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "BUTEX.svg",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "brur",
+      "name": "Begum Rokeya University, Rangpur (BRUR)",
+      "shortName": "BRUR",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://brur.ac.bd/",
+      "admissionPortalUrl": "https://brur.ac.bd/admission/",
+      "noticeBoardUrls": [
+        "https://brur.ac.bd/notices/",
+        "https://brur.ac.bd/admission/"
+      ],
+      "allowedDomains": [
+        "brur.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "bracu",
+      "name": "BRAC University",
+      "shortName": "BRAC",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.bracu.ac.bd/",
+      "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant",
+      "noticeBoardUrls": [
+        "https://www.bracu.ac.bd/ug-domestic-applicant",
+        "https://www.bracu.ac.bd/admissions"
+      ],
+      "allowedDomains": [
+        "bracu.ac.bd",
+        "admissions.bracu.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "BRAC.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "cuet",
+      "name": "Chittagong University of Engineering & Technology (CUET)",
+      "shortName": "CUET",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://cuet.ac.bd/",
+      "admissionPortalUrl": "https://cuet.ac.bd/admission",
+      "noticeBoardUrls": [
+        "https://cuet.ac.bd/admission",
+        "https://www.cuet.ac.bd/notices"
+      ],
+      "allowedDomains": [
+        "cuet.ac.bd",
+        "admissioncuet.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "CUET.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "cou",
+      "name": "Comilla University (CoU)",
+      "shortName": "CoU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.cou.ac.bd/",
+      "admissionPortalUrl": "https://www.cou.ac.bd/index.php/admission",
+      "noticeBoardUrls": [
+        "https://www.cou.ac.bd/index.php/admission",
+        "https://www.cou.ac.bd/",
+        "https://www.cou.ac.bd/storage/app/public/upload/admission/1796104153.pdf"
+      ],
+      "allowedDomains": [
+        "cou.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "Comilla_University.png",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "diu",
+      "name": "Daffodil International University (DIU)",
+      "shortName": "DIU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://daffodilvarsity.edu.bd/",
+      "admissionPortalUrl": "https://admission.daffodilvarsity.edu.bd/",
+      "noticeBoardUrls": [
+        "https://admission.daffodilvarsity.edu.bd/",
+        "https://daffodilvarsity.edu.bd/admission"
+      ],
+      "allowedDomains": [
+        "daffodilvarsity.edu.bd",
+        "admission.daffodilvarsity.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "duet",
+      "name": "Dhaka University of Engineering & Technology (DUET)",
+      "shortName": "DUET",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.duet.ac.bd/",
+      "admissionPortalUrl": "https://admission.duet.ac.bd/",
+      "noticeBoardUrls": [
+        "https://www.duet.ac.bd/notices",
+        "https://admission.duet.ac.bd/"
+      ],
+      "allowedDomains": [
+        "duet.ac.bd",
+        "admission.duet.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "ewu",
+      "name": "East West University (EWU)",
+      "shortName": "EWU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.ewubd.edu/",
+      "admissionPortalUrl": "https://www.ewubd.edu/undergraduate-dates-deadline",
+      "noticeBoardUrls": [
+        "https://www.ewubd.edu/undergraduate-dates-deadline",
+        "https://admission.ewubd.edu/"
+      ],
+      "allowedDomains": [
+        "ewubd.edu",
+        "admission.ewubd.edu"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "EWU.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "gub",
+      "name": "Green University of Bangladesh (GUB)",
+      "shortName": "GUB",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://green.edu.bd/",
+      "admissionPortalUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
+      "noticeBoardUrls": [
+        "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
+        "https://green.edu.bd/MAIN-SITE-GUB/public/admission-req-local-students"
+      ],
+      "allowedDomains": [
+        "green.edu.bd",
+        "applyonline.green.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "GUB.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "gst-cluster",
+      "name": "GST Cluster — 20 Public Universities",
+      "shortName": "GST",
+      "institutionType": "Public / Centralized GST Cluster",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://gstadmission.ac.bd/",
+      "admissionPortalUrl": "https://gstadmission.ac.bd/",
+      "noticeBoardUrls": [
+        "https://gstadmission.ac.bd/",
+        "https://admission.just.edu.bd/Home/Index",
+        "https://www.nstu.edu.bd/services/viewNotice"
+      ],
+      "allowedDomains": [
+        "gstadmission.ac.bd",
+        "just.edu.bd",
+        "nstu.edu.bd",
+        "admission.just.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "GST_Guccho_Universities_Integrated_Admission_Test.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "hstu",
+      "name": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+      "shortName": "HSTU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://hstu.ac.bd/",
+      "admissionPortalUrl": "https://hstu.ac.bd/admission",
+      "noticeBoardUrls": [
+        "https://hstu.ac.bd/",
+        "https://hstu.ac.bd/admission"
+      ],
+      "allowedDomains": [
+        "hstu.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "HSTU.png",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "iub",
+      "name": "Independent University, Bangladesh (IUB)",
+      "shortName": "IUB",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.iub.edu.bd/",
+      "admissionPortalUrl": "https://www.admission.iub.edu.bd/",
+      "noticeBoardUrls": [
+        "https://www.iub.edu.bd/",
+        "https://www.admission.iub.edu.bd/"
+      ],
+      "allowedDomains": [
+        "iub.edu.bd",
+        "admission.iub.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "Independent_University_Bangladesh.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "iiuc",
+      "name": "International Islamic University Chittagong (IIUC)",
+      "shortName": "IIUC",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.iiuc.ac.bd/",
+      "admissionPortalUrl": "https://web.iiuc.ac.bd/",
+      "noticeBoardUrls": [
+        "https://web.iiuc.ac.bd/",
+        "https://www.iiuc.ac.bd/admission",
+        "https://web.iiuc.ac.bd"
+      ],
+      "allowedDomains": [
+        "iiuc.ac.bd",
+        "web.iiuc.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "IIUC.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "iut",
+      "name": "Islamic University of Technology (IUT)",
+      "shortName": "IUT",
+      "institutionType": "Public / OIC",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.iutoic-dhaka.edu/",
+      "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
+      "noticeBoardUrls": [
+        "https://admission.iutoic-dhaka.edu/",
+        "https://admission.iutoic-dhaka.edu/information/entry-requirements"
+      ],
+      "allowedDomains": [
+        "iutoic-dhaka.edu",
+        "admission.iutoic-dhaka.edu"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "Islamic_University_of_Technology.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "iu",
+      "name": "Islamic University, Bangladesh (IU)",
+      "shortName": "IU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.iu.ac.bd/",
+      "admissionPortalUrl": "https://iu.ac.bd/",
+      "noticeBoardUrls": [
+        "https://www.iu.ac.bd/index.php/site/notices"
+      ],
+      "allowedDomains": [
+        "iu.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "jnu",
+      "name": "Jagannath University (JnU)",
+      "shortName": "JnU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://jnu.ac.bd/",
+      "admissionPortalUrl": "https://admission.jnu.ac.bd/",
+      "noticeBoardUrls": [
+        "https://admission.jnu.ac.bd/",
+        "https://jnu.ac.bd/",
+        "https://admission.jnu.ac.bd"
+      ],
+      "allowedDomains": [
+        "jnu.ac.bd",
+        "admission.jnu.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "Jagannath_University.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "ju",
+      "name": "Jahangirnagar University (JU)",
+      "shortName": "JU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://juniv.edu/",
+      "admissionPortalUrl": "https://ju-admission.org/",
+      "noticeBoardUrls": [
+        "https://ju-admission.org/",
+        "https://admission.juniv.edu/",
+        "https://www.iba-ju.edu.bd/admission"
+      ],
+      "allowedDomains": [
+        "juniv.edu",
+        "ju-admission.org",
+        "iba-ju.edu.bd",
+        "admission.juniv.edu"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "JU.png",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "just",
+      "name": "Jashore University of Science and Technology (JUST)",
+      "shortName": "JUST",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://just.edu.bd/",
+      "admissionPortalUrl": "https://admission.just.edu.bd/Home/Index",
+      "noticeBoardUrls": [
+        "https://admission.just.edu.bd/Home/Index",
+        "https://just.edu.bd/notices"
+      ],
+      "allowedDomains": [
+        "just.edu.bd",
+        "admission.just.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "ku",
+      "name": "Khulna University (KU)",
+      "shortName": "KU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://ku.ac.bd/",
+      "admissionPortalUrl": "https://ku.ac.bd/admission",
+      "noticeBoardUrls": [
+        "https://ku.ac.bd/news-details/2884",
+        "https://ku.ac.bd/admission",
+        "https://ku.ac.bd/uploads/form/1676267661KU%20Masters%20Ordinance%2020230101.pdf"
+      ],
+      "allowedDomains": [
+        "ku.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "KU.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "kuet",
+      "name": "Khulna University of Engineering & Technology (KUET)",
+      "shortName": "KUET",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.kuet.ac.bd/",
+      "admissionPortalUrl": "https://admission.kuet.ac.bd/",
+      "noticeBoardUrls": [
+        "https://admission.kuet.ac.bd/",
+        "https://www.kuet.ac.bd/",
+        "https://admission.kuet.ac.bd"
+      ],
+      "allowedDomains": [
+        "kuet.ac.bd",
+        "admission.kuet.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "KUET.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "mbstu",
+      "name": "Mawlana Bhashani Science and Technology University (MBSTU)",
+      "shortName": "MBSTU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://mbstu.ac.bd/",
+      "admissionPortalUrl": "https://mbstu.ac.bd/",
+      "noticeBoardUrls": [
+        "https://mbstu.ac.bd/notices/"
+      ],
+      "allowedDomains": [
+        "mbstu.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "dgme-medical",
+      "name": "Medical Admission (DGME Central MBBS / BDS)",
+      "shortName": "DGME",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://dgme.gov.bd/",
+      "admissionPortalUrl": "https://dgme.teletalk.com.bd/",
+      "noticeBoardUrls": [
+        "https://dgme.gov.bd/",
+        "https://dgme.teletalk.com.bd/"
+      ],
+      "allowedDomains": [
+        "dgme.gov.bd",
+        "dgme.teletalk.com.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "DGME.png",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "mist",
+      "name": "Military Institute of Science and Technology (MIST)",
+      "shortName": "MIST",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://mist.ac.bd/",
+      "admissionPortalUrl": "https://admission.mist.ac.bd/",
+      "noticeBoardUrls": [
+        "https://admission.mist.ac.bd/",
+        "https://www.admission.mist.ac.bd/"
+      ],
+      "allowedDomains": [
+        "mist.ac.bd",
+        "admission.mist.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "MIST.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "nstu",
+      "name": "Noakhali Science and Technology University (NSTU)",
+      "shortName": "NSTU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://nstu.edu.bd/",
+      "admissionPortalUrl": "https://admission.nstu.edu.bd/",
+      "noticeBoardUrls": [
+        "https://www.nstu.edu.bd/services/viewNotice",
+        "https://admission.nstu.edu.bd/"
+      ],
+      "allowedDomains": [
+        "nstu.edu.bd",
+        "admission.nstu.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "nsu",
+      "name": "North South University (NSU)",
+      "shortName": "NSU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.northsouth.edu/",
+      "admissionPortalUrl": "https://admissions.northsouth.edu/",
+      "noticeBoardUrls": [
+        "https://admissions.northsouth.edu/",
+        "https://admissions.northsouth.edu/index.php/deadline",
+        "https://admissions.northsouth.edu/requirement"
+      ],
+      "allowedDomains": [
+        "northsouth.edu",
+        "admissions.northsouth.edu"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "nsu.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "pust",
+      "name": "Pabna University of Science and Technology (PUST)",
+      "shortName": "PUST",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.pust.ac.bd/",
+      "admissionPortalUrl": "https://www.pust.ac.bd/admission",
+      "noticeBoardUrls": [
+        "https://www.pust.ac.bd/admission",
+        "https://www.pust.ac.bd/"
+      ],
+      "allowedDomains": [
+        "pust.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "ruet",
+      "name": "Rajshahi University of Engineering & Technology (RUET)",
+      "shortName": "RUET",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.ruet.ac.bd/",
+      "admissionPortalUrl": "https://admission.ruet.ac.bd/",
+      "noticeBoardUrls": [
+        "https://admission.ruet.ac.bd/notice.html",
+        "https://admission.ruet.ac.bd/"
+      ],
+      "allowedDomains": [
+        "ruet.ac.bd",
+        "admission.ruet.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "RUET.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "sust",
+      "name": "Shahjalal University of Science & Technology (SUST)",
+      "shortName": "SUST",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.sust.edu/",
+      "admissionPortalUrl": "https://admission.sust.edu.bd/",
+      "noticeBoardUrls": [
+        "https://admission.sust.edu.bd/",
+        "https://www.sust.edu/admission"
+      ],
+      "allowedDomains": [
+        "sust.edu",
+        "sust.edu.bd",
+        "admission.sust.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "SUST.png",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "seu",
+      "name": "Southeast University (SEU)",
+      "shortName": "SEU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.seu.edu.bd/",
+      "admissionPortalUrl": "https://admission.seu.edu.bd/",
+      "noticeBoardUrls": [
+        "https://admission.seu.edu.bd/",
+        "https://www.seu.edu.bd/admission"
+      ],
+      "allowedDomains": [
+        "seu.edu.bd",
+        "admission.seu.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "uiu",
+      "name": "United International University (UIU)",
+      "shortName": "UIU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.uiu.ac.bd/",
+      "admissionPortalUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+      "noticeBoardUrls": [
+        "https://admission.uiu.ac.bd/admission/Home.aspx",
+        "https://www.uiu.ac.bd/admission/"
+      ],
+      "allowedDomains": [
+        "uiu.ac.bd",
+        "admission.uiu.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "UIU.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "uap",
+      "name": "University of Asia Pacific (UAP)",
+      "shortName": "UAP",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.uap-bd.edu/",
+      "admissionPortalUrl": "https://admission.uap-bd.edu/",
+      "noticeBoardUrls": [
+        "https://admission.uap-bd.edu/",
+        "https://www.uap-bd.edu/admission.php"
+      ],
+      "allowedDomains": [
+        "uap-bd.edu",
+        "admission.uap-bd.edu"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "cu",
+      "name": "University of Chittagong (CU)",
+      "shortName": "CU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://cu.ac.bd/",
+      "admissionPortalUrl": "https://admission.cu.ac.bd/",
+      "noticeBoardUrls": [
+        "https://admission.cu.ac.bd/",
+        "https://cu.ac.bd/",
+        "https://admission.cu.ac.bd"
+      ],
+      "allowedDomains": [
+        "cu.ac.bd",
+        "admission.cu.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "University_of_Chittagong.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "du",
+      "name": "University of Dhaka (DU)",
+      "shortName": "DU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.du.ac.bd/",
+      "admissionPortalUrl": "https://admission.eis.du.ac.bd/",
+      "noticeBoardUrls": [
+        "https://admission.eis.du.ac.bd/",
+        "https://www.du.ac.bd/notices",
+        "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508"
+      ],
+      "allowedDomains": [
+        "du.ac.bd",
+        "admission.eis.du.ac.bd",
+        "iba-du.edu"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "DU.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "ulab",
+      "name": "University of Liberal Arts Bangladesh (ULAB)",
+      "shortName": "ULAB",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://ulab.edu.bd/",
+      "admissionPortalUrl": "https://admissions.ulab.edu.bd/",
+      "noticeBoardUrls": [
+        "https://admissions.ulab.edu.bd/",
+        "https://ulab.edu.bd/admission"
+      ],
+      "allowedDomains": [
+        "ulab.edu.bd",
+        "admissions.ulab.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "University_of_Liberal_Arts_Bangladesh.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "ru",
+      "name": "University of Rajshahi (RU)",
+      "shortName": "RU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "exclusionReason": null,
+      "websiteUrl": "https://www.ru.ac.bd/",
+      "admissionPortalUrl": "https://admission.ru.ac.bd/",
+      "noticeBoardUrls": [
+        "https://admission.ru.ac.bd/",
+        "https://application.ru.ac.bd/",
+        "https://admission.ru.ac.bd"
+      ],
+      "allowedDomains": [
+        "ru.ac.bd",
+        "admission.ru.ac.bd",
+        "application.ru.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": true,
+      "logoFilename": "RU.webp",
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "bou-excluded",
+      "name": "Bangladesh Open University (BOU)",
+      "shortName": "BOU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": false,
+      "exclusionReason": "Open distance-learning institution without standard unified undergraduate entry test.",
+      "websiteUrl": "https://www.bou.ac.bd/",
+      "admissionPortalUrl": "https://osapsnew.bou.ac.bd/",
+      "noticeBoardUrls": [],
+      "allowedDomains": [
+        "bou.ac.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": false,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    },
+    {
+      "slug": "nu-excluded",
+      "name": "National University, Bangladesh (NU)",
+      "shortName": "NU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": false,
+      "exclusionReason": "Does not conduct an undergraduate admission test (GPA-based centralized placement).",
+      "websiteUrl": "https://www.nu.ac.bd/",
+      "admissionPortalUrl": "https://app1.nu.edu.bd/",
+      "noticeBoardUrls": [],
+      "allowedDomains": [
+        "nu.ac.bd",
+        "nu.edu.bd"
+      ],
+      "discoverySource": "curated-seed",
+      "verificationStatus": "verified",
+      "monitoringEnabled": false,
+      "logoFilename": null,
+      "lastScannedAt": null,
+      "lastSuccessAt": null,
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
+    }
+  ]
+}

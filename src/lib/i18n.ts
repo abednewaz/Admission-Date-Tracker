@@ -92,6 +92,25 @@ export interface Translations {
   linkCopied: string;
   copiedShort: string;
   close: string;
+  applicationFee: string;
+  openCircularPdf: string;
+  circularDetails: string;
+  marksDistribution: string;
+  syllabus: string;
+  subjectEligibility: string;
+  applicationInstructions: string;
+  requiredDocuments: string;
+  specialConditions: string;
+  monitoringHeading: string;
+  monitoringSub: string;
+  totalMonitored: string;
+  scannedOk: string;
+  failedScans: string;
+  newCirculars: string;
+  autoPublished: string;
+  updatedCirculars: string;
+  lastScanTime: string;
+  recentErrorsHeading: string;
 }
 
 const EN: Translations = {
@@ -187,6 +206,25 @@ const EN: Translations = {
   linkCopied: 'Share link copied',
   copiedShort: 'Copied',
   close: 'Close',
+  applicationFee: 'Application Fee',
+  openCircularPdf: 'Official Circular PDF',
+  circularDetails: 'Extracted Circular Details',
+  marksDistribution: 'Marks Distribution',
+  syllabus: 'Syllabus',
+  subjectEligibility: 'Subject Eligibility',
+  applicationInstructions: 'Application Instructions',
+  requiredDocuments: 'Required Documents',
+  specialConditions: 'Special Conditions',
+  monitoringHeading: 'Daily Circular Monitoring Status',
+  monitoringSub: 'Automated once-daily Asia/Dhaka scan across verified admission-test universities.',
+  totalMonitored: 'Monitored Universities',
+  scannedOk: 'Successfully Scanned',
+  failedScans: 'Failed Scans',
+  newCirculars: 'New Circulars Detected',
+  autoPublished: 'Auto-Published Boxes',
+  updatedCirculars: 'Updated Circulars',
+  lastScanTime: 'Last Successful Scan',
+  recentErrorsHeading: 'Recent Processing Errors',
 };
 
 const BN: Translations = {
@@ -282,6 +320,25 @@ const BN: Translations = {
   linkCopied: 'শেয়ার লিংক কপি হয়েছে',
   copiedShort: 'কপি হয়েছে',
   close: 'বন্ধ করুন',
+  applicationFee: 'আবেদন ফি',
+  openCircularPdf: 'অফিশিয়াল বিজ্ঞপ্তি (PDF)',
+  circularDetails: 'বিজ্ঞপ্তির বিস্তারিত তথ্য',
+  marksDistribution: 'নম্বর বণ্টন',
+  syllabus: 'সিলেবাস',
+  subjectEligibility: 'বিষয়ভিত্তিক যোগ্যতা',
+  applicationInstructions: 'আবেদন প্রক্রিয়া',
+  requiredDocuments: 'প্রয়োজনীয় কাগজপত্র',
+  specialConditions: 'বিশেষ শর্তাবলি',
+  monitoringHeading: 'দৈনিক স্বয়ংক্রিয় বিজ্ঞপ্তি মনিটরিং অবস্থা',
+  monitoringSub: 'বাংলাদেশ সময় (Asia/Dhaka) প্রতিদিন স্বয়ংক্রিয়ভাবে ভর্তি পরীক্ষার পোর্টাল যাচাই করা হয়।',
+  totalMonitored: 'মোট মনিটরকৃত বিশ্ববিদ্যালয়',
+  scannedOk: 'সফলভাবে স্ক্যান',
+  failedScans: 'ব্যর্থ স্ক্যান',
+  newCirculars: 'নতুন বিজ্ঞপ্তি শনাক্ত',
+  autoPublished: 'স্বয়ংক্রিয় প্রকাশিত বক্স',
+  updatedCirculars: 'হালনাগাদকৃত বিজ্ঞপ্তি',
+  lastScanTime: 'সর্বশেষ সফল স্ক্যান',
+  recentErrorsHeading: 'সাম্প্রতিক প্রসেসিং ত্রুটি',
 };
 
 export function getTranslations(lang: Language): Translations {

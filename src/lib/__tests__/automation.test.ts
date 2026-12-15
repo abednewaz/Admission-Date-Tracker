@@ -1662,4 +1662,83 @@ describe('automation push & data reliability suites', () => {
     expect(rendered).toContain('property="og:url" content="https://www.admissiontracker.site/calendar"');
     expect(rendered).toContain('"https://www.admissiontracker.site/calendar"');
   });
+
+  it('/api/monitoring-status loads live Supabase run metrics and falls back cleanly while sanitizing error text', async () => {
+    const { resetDataServiceCache, sanitizeMonitoringSummary } = await import('../../../api/_admissionData.js');
+    resetDataServiceCache();
+
+    const clean = sanitizeMonitoringSummary({
+      totalMonitoredUniversities: 43,
+      successfullyScannedUniversities: 41,
+      failedScans: 2,
+      recentErrors: [{ university: 'Test', shortName: 'TST', error: 'Failed https://x.edu?token=SECRET_XYZ', at: '2026-12-15T07:00:00+06:00' }],
+    });
+    expect(clean.recentErrors[0].error).not.toContain('SECRET_XYZ');
+    expect(clean.recentErrors[0].error).toContain('[redacted-url]');
+
+    globalThis.fetch = vi.fn(async (url: string | URL | Request) => {
+      const target = String(url);
+      if (target.includes('/rest/v1/monitoring_runs')) {
+        return new Response(
+          JSON.stringify([
+            {
+              run_key: 'run-20261215-070000',
+              mode: 'autonomous-daily',
+              timezone: 'Asia/Dhaka',
+              status: 'ok',
+              total_monitored_universities: 43,
+              excluded_non_test_universities: 2,
+              successfully_scanned_universities: 43,
+              failed_scans: 0,
+              newly_detected_circulars: 5,
+              auto_published_boxes: 2,
+              updated_circulars: 3,
+              held_for_review: 0,
+              newly_discovered_universities: 1,
+              ocr_pages_processed: 12,
+              duration_sec: 48.2,
+              last_successful_scan_at: '2026-12-15T07:00:48+06:00',
+              recent_errors: [],
+            },
+          ]),
+          { status: 200 }
+        );
+      }
+      if (target.includes('/rest/v1/monitored_universities')) {
+        return new Response(
+          JSON.stringify([
+            {
+              slug: 'sust',
+              name: 'SUST',
+              short_name: 'SUST',
+              institution_type: 'Public',
+              conducts_admission_test: true,
+              last_scanned_at: '2026-12-15T07:00:40+06:00',
+              last_success_at: '2026-12-15T07:00:40+06:00',
+              last_status: 'ok',
+              last_error: null,
+              admission_portal_url: 'https://admission.sust.edu.bd/',
+            },
+          ]),
+          { status: 200 }
+        );
+      }
+      return new Response('Not found', { status: 404 });
+    }) as typeof fetch;
+
+    const { default: monHandler } = await import('../../../api/monitoring-status.js');
+    const res = makeMockRes();
+    await monHandler({ method: 'GET', headers: {} }, res);
+    expect(res.getStatus()).toBe(200);
+    const body = res.getBody() as {
+      source: string;
+      totalMonitoredUniversities: number;
+      autoPublishedBoxes: number;
+      universities: Array<{ slug: string }>;
+    };
+    expect(body.source).toBe('supabase');
+    expect(body.totalMonitoredUniversities).toBe(43);
+    expect(body.autoPublishedBoxes).toBe(2);
+    expect(body.universities[0].slug).toBe('sust');
+  });
 });

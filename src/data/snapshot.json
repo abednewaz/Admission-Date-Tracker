@@ -3201,6 +3201,25 @@
       "verificationStatus": "verified"
     }
   },
+  "monitoringSummary": {
+    "runKey": null,
+    "mode": "autonomous-daily",
+    "timezone": "Asia/Dhaka",
+    "status": "pending",
+    "totalMonitoredUniversities": 43,
+    "excludedNonTestUniversities": 2,
+    "successfullyScannedUniversities": 0,
+    "failedScans": 0,
+    "newlyDetectedCirculars": 0,
+    "autoPublishedBoxes": 0,
+    "updatedCirculars": 0,
+    "heldForReview": 0,
+    "newlyDiscoveredUniversities": 0,
+    "ocrPagesProcessed": 0,
+    "lastSuccessfulScanAt": null,
+    "durationSec": 0,
+    "recentErrors": []
+  },
   "source": "snapshot",
   "fetchedAt": "2026-12-15T14:54:58+06:00"
 }

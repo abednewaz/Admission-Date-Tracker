@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Bell, ChevronDown, ExternalLink, Search, Sparkles, X } from 'lucide-react';
+import { MonitoringStatusSection } from '../components/MonitoringStatusSection';
 import { safeHttpUrl, useApp } from '../context/AppContext';
 import { formatExamDate } from '../lib/admission';
 
@@ -151,6 +152,8 @@ export function NoticesPage() {
           })}
         </div>
       )}
+
+      <MonitoringStatusSection />
     </div>
   );
 }

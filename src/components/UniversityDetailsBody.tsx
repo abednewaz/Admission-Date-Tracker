@@ -7,6 +7,7 @@ import {
   Check,
   Clock,
   ExternalLink,
+  FileText,
   MapPin,
   Share2,
 } from 'lucide-react';
@@ -52,6 +53,19 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
   const gapWarning = gapWarnings.get(exam.id);
   const officialHref = safeHttpUrl(exam.officialUrl);
   const reqSourceHref = safeHttpUrl(exam.requirementsSource);
+  const circularPdfHref = safeHttpUrl(exam.circularPdfUrl);
+
+  const extendedRows = useMemo(() => {
+    const items: { label: string; value: string }[] = [];
+    if (exam.applicationFee) items.push({ label: t.applicationFee, value: exam.applicationFee });
+    if (exam.subjectEligibility) items.push({ label: t.subjectEligibility, value: exam.subjectEligibility });
+    if (exam.marksDistribution) items.push({ label: t.marksDistribution, value: exam.marksDistribution });
+    if (exam.syllabus) items.push({ label: t.syllabus, value: exam.syllabus });
+    if (exam.applicationInstructions) items.push({ label: t.applicationInstructions, value: exam.applicationInstructions });
+    if (exam.requiredDocuments) items.push({ label: t.requiredDocuments, value: exam.requiredDocuments });
+    if (exam.specialConditions) items.push({ label: t.specialConditions, value: exam.specialConditions });
+    return items;
+  }, [exam, t]);
 
   const localizeFallback = (raw: string) => {
     if (!isBn) return raw;
@@ -277,6 +291,24 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
         )}
       </div>
 
+      {/* Extended Circular Details (when extracted from official PDF/notice) */}
+      {extendedRows.length > 0 && (
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg)]/70 p-3.5 sm:p-4 space-y-2.5">
+          <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text)] flex items-center gap-1.5">
+            <FileText className="h-3.5 w-3.5 text-[var(--pri)]" />
+            <span>{t.circularDetails}</span>
+          </h4>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            {extendedRows.map((item) => (
+              <div key={item.label} className="space-y-0.5">
+                <dt className="font-bold text-[var(--muted)]">{item.label}</dt>
+                <dd className="text-[var(--text)] leading-relaxed break-words">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
       {/* DGME Central Medical Colleges Directory when medicalCentral */}
       {exam.medicalCentral && (
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)]/40 p-3.5 space-y-3">
@@ -360,17 +392,31 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
           </button>
         </div>
 
-        {officialHref && (
-          <a
-            href={officialHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="h-10 px-4 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors"
-          >
-            <span>{t.officialSite}</span>
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {circularPdfHref && (
+            <a
+              href={circularPdfHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-10 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--pri)] text-xs sm:text-sm font-bold text-[var(--text)] flex items-center gap-1.5 transition-colors"
+            >
+              <FileText className="h-3.5 w-3.5 text-[var(--pri)]" />
+              <span>{t.openCircularPdf}</span>
+            </a>
+          )}
+
+          {officialHref && (
+            <a
+              href={officialHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-10 px-4 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition-colors"
+            >
+              <span>{t.officialSite}</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );

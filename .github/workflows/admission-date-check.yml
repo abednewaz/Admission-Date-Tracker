@@ -1,9 +1,11 @@
-name: Admission Date Auto Checker
+name: Autonomous Daily Admission Circular Monitor
 
 on:
   push:
     paths:
       - ".github/scripts/check_admission_dates.py"
+      - ".github/scripts/monitor_public_notices.py"
+      - ".github/scripts/circular_pipeline/**"
       - ".github/workflows/admission-date-check.yml"
   workflow_dispatch:
     inputs:
@@ -11,9 +13,13 @@ on:
         description: "Run notification broadcasts in dry-run mode (no real push sent)"
         type: boolean
         default: false
+      skip_discovery:
+        description: "Skip official university directory discovery for this run"
+        type: boolean
+        default: false
   schedule:
-    # UTC schedule (Bangladesh time is UTC+6): every hour at minute 17.
-    - cron: "17 * * * *"
+    # Daily at 07:00 AM Asia/Dhaka (UTC+6 => 01:00 UTC), before 09:00 BDT daily push reminders.
+    - cron: "0 1 * * *"
 
 concurrency:
   group: admission-date-check
@@ -27,7 +33,7 @@ jobs:
   check-admission-dates:
     if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -42,7 +48,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install OCR support
+      - name: Install OCR & PDF system dependencies
         run: |
           sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -qq
           sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -qq tesseract-ocr tesseract-ocr-ben poppler-utils
@@ -50,10 +56,22 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests beautifulsoup4 pypdf pymupdf pytesseract
+          pip install requests beautifulsoup4 pypdf pymupdf pytesseract pillow
 
-      - name: Check official admission dates and requirements
-        run: python .github/scripts/check_admission_dates.py --mode admission --max-runtime 720 --report-file /tmp/admission-report.json
+      - name: Run unified autonomous circular monitor, OCR extractor & registry discovery
+        env:
+          TZ: Asia/Dhaka
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+          SKIP_DISCOVERY: ${{ inputs.skip_discovery || false }}
+        run: |
+          extra_args=""
+          if [[ "${SKIP_DISCOVERY}" == "true" ]]; then
+            extra_args="--skip-discovery"
+          fi
+          python .github/scripts/check_admission_dates.py --mode full --max-runtime 900 --report-file /tmp/admission-report.json ${extra_args}
 
       - name: Sync React app snapshot from monitored data
         run: node scripts/sync-snapshot.cjs
@@ -61,7 +79,7 @@ jobs:
       - name: Validate admission data integrity before commit
         run: node scripts/validate-admission-data.cjs
 
-      - name: Collect newly generated date-change notices
+      - name: Collect newly generated notices for post-commit broadcast
         id: collect_notices
         run: |
           python - <<'PY'
@@ -72,38 +90,56 @@ jobs:
               match = re.search(r"window\.ADMISSION_NOTICES\s*=\s*(\[.*?\])\s*;?\s*$", text, re.S)
               return json.loads(match.group(1)) if match else []
 
+          def notice_identity(n):
+              return ((n.get("url") or "").strip().rstrip("/").lower(), n.get("university") or "", n.get("title") or "", n.get("date") or "")
+
           try:
               old_text = subprocess.check_output(["git", "show", "HEAD:notices.js"], text=True)
           except subprocess.CalledProcessError:
               old_text = "window.ADMISSION_NOTICES = [];"
 
           new_text = Path("notices.js").read_text(encoding="utf-8")
-          old_keys = {
-              ((n.get("url") or "").strip().rstrip("/").lower(), n.get("university") or "", n.get("title") or "", n.get("date") or "")
-              for n in parse_notices(old_text)
+          old_keys = {notice_identity(n) for n in parse_notices(old_text)}
+          eligible_sources = {
+              "admission-date-check",
+              "autonomous-circular-monitor",
+              "official-notice-monitor",
+              "court-status-monitor",
           }
           fresh = [
               n for n in parse_notices(new_text)
-              if n.get("generatedBy") == "admission-date-check"
-              and ((n.get("url") or "").strip().rstrip("/").lower(), n.get("university") or "", n.get("title") or "", n.get("date") or "") not in old_keys
+              if n.get("generatedBy") in eligible_sources
+              and n.get("notify", True)
+              and notice_identity(n) not in old_keys
               and n.get("title")
           ]
           Path("/tmp/new_date_notices.json").write_text(json.dumps(fresh, ensure_ascii=False), encoding="utf-8")
-          print(f"Prepared {len(fresh)} new date-change notice(s) for post-commit broadcast.")
+          print(f"Prepared {len(fresh)} new verified notice(s) for post-commit broadcast.")
           PY
 
-      - name: Commit and push detected admission updates
+      - name: Commit and push detected admission & registry updates
         id: commit_updates
         run: |
-          if git diff --quiet -- data.js notices.js src/data/snapshot.json public/data/snapshot.json; then
-            echo "No admission-date or requirement changes detected."
+          tracked_files=(
+            data.js
+            notices.js
+            system-status.js
+            notice-state.json
+            university-registry.json
+            monitoring-status.json
+            monitoring-state.json
+            src/data/snapshot.json
+            public/data/snapshot.json
+          )
+          if git diff --quiet -- "${tracked_files[@]}"; then
+            echo "No admission-date, circular, or monitoring status changes detected."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "Admission Date Tracker Bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js notices.js src/data/snapshot.json public/data/snapshot.json
-          git commit -m "Auto-update admission dates, requirements and notices"
+          git add "${tracked_files[@]}"
+          git commit -m "Auto-update daily admission circulars, OCR extractions & monitoring registry"
           for attempt in 1 2 3; do
             git fetch origin main
             if ! git rebase origin/main; then
@@ -136,7 +172,7 @@ jobs:
           echo "Failed to push admission updates after 3 attempts."
           exit 1
 
-      - name: Broadcast automatically generated date-change notices after push
+      - name: Broadcast automatically generated verified notices after push
         if: success() && github.ref == 'refs/heads/main'
         env:
           DRY_RUN: ${{ inputs.dry_run || false }}
@@ -149,7 +185,7 @@ jobs:
           fresh_path = Path("/tmp/new_date_notices.json")
           fresh = json.loads(fresh_path.read_text(encoding="utf-8")) if fresh_path.exists() else []
           if not fresh:
-              print("No automatically generated date-change notices to broadcast.")
+              print("No new verified notices to broadcast.")
               Path("/tmp/broadcast-report.json").write_text(json.dumps({"attempted": 0, "sent": 0, "failed": 0}), encoding="utf-8")
           else:
               token_url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL")
@@ -195,7 +231,7 @@ jobs:
                           stats["degradedIdempotency"] = True
               Path("/tmp/broadcast-report.json").write_text(json.dumps(stats), encoding="utf-8")
               if stats["failed"] > 0:
-                  raise SystemExit(f"One or more date-change broadcasts failed: {stats}")
+                  raise SystemExit(f"One or more notice broadcasts failed: {stats}")
           PY
 
       - name: Write workflow summary
@@ -210,22 +246,22 @@ jobs:
           summary_path = Path(os.environ["GITHUB_STEP_SUMMARY"])
           report_path = Path("/tmp/admission-report.json")
           b_path = Path("/tmp/broadcast-report.json")
-          lines = ["## Admission Date Auto Checker Summary", "", f"- **Job status**: `{os.environ.get('JOB_STATUS', 'unknown')}`"]
+          lines = ["## Daily Autonomous Circular Monitoring Summary (Asia/Dhaka)", "", f"- **Job status**: `{os.environ.get('JOB_STATUS', 'unknown')}`"]
           if report_path.exists():
               r = json.loads(report_path.read_text(encoding="utf-8"))
+              auto = r.get("autonomousReport") or {}
               lines.extend([
                   f"- **Scraper status**: `{r.get('status')}` (budgetExceeded=`{r.get('budgetExceeded', False)}`)",
-                  f"- **Records checked**: {r.get('recordsChecked')} ({r.get('sourceSuccesses')}/{r.get('uniqueSources')} unique portals reachable)",
-                  f"- **Date updates**: {r.get('dateChanges')} | **Requirement updates**: {r.get('requirementChanges')}",
-                  f"- **Postponement alerts**: {len(r.get('postponementAlerts') or [])}",
+                  f"- **Monitored universities**: {auto.get('totalMonitoredUniversities', 0)} (excluded non-test: {auto.get('excludedNonTestUniversities', 0)})",
+                  f"- **Scanned**: {auto.get('successfullyScannedUniversities', 0)} ok / {auto.get('failedScans', 0)} failed",
+                  f"- **Circulars detected**: {auto.get('newlyDetectedCirculars', 0)} | **Auto-published boxes**: {auto.get('autoPublishedBoxes', 0)} | **Updated circulars**: {auto.get('updatedCirculars', 0)}",
+                  f"- **OCR pages processed**: {auto.get('ocrPagesProcessed', 0)} | **Newly discovered universities**: {auto.get('newlyDiscoveredUniversities', 0)}",
                   f"- **Duration**: {r.get('durationSec')}s",
               ])
           else:
-              lines.append("- **Scraper report**: not generated before termination/failure")
+              lines.append("- **Monitor report**: not generated before termination/failure")
           if b_path.exists():
               b = json.loads(b_path.read_text(encoding="utf-8"))
               lines.append(f"- **Broadcasts**: attempted={b.get('attempted')}, delivered={b.get('sent')}, failed={b.get('failed')}")
-              if b.get("degradedIdempotency"):
-                  lines.append("- **Warning**: Redis batch lock was degraded (`UPSTASH_REDIS_REST_*` missing or unavailable); per-subscriber Supabase dedup was used.")
           summary_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
           PY

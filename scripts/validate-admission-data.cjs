@@ -72,6 +72,13 @@ for (const exam of exams) {
   } catch {
     throw new Error('Invalid official URL for ' + exam.id + ': ' + exam.officialUrl);
   }
+  if (exam.circularPdfUrl) {
+    try {
+      if (new URL(exam.circularPdfUrl).protocol !== 'https:') throw new Error('not HTTPS');
+    } catch {
+      throw new Error('Invalid circularPdfUrl for ' + exam.id + ': ' + exam.circularPdfUrl);
+    }
+  }
 
   const parsedDates = {};
   for (const field of ['applicationOpenDate', 'applicationDeadline', 'examDate']) {
@@ -135,6 +142,19 @@ for (const notice of notices) {
   noticeKeys.add(key);
 }
 
+let expectedMonitoringSummary = null;
+if (fs.existsSync('monitoring-status.json')) {
+  try {
+    const rawStatus = JSON.parse(fs.readFileSync('monitoring-status.json', 'utf8'));
+    if (rawStatus && typeof rawStatus === 'object') {
+      const { universities: _universities, ...summaryFields } = rawStatus;
+      expectedMonitoringSummary = summaryFields;
+    }
+  } catch {
+    expectedMonitoringSummary = null;
+  }
+}
+
 const srcSnapshot = JSON.parse(fs.readFileSync('src/data/snapshot.json', 'utf8'));
 const publicSnapshot = JSON.parse(fs.readFileSync('public/data/snapshot.json', 'utf8'));
 const expectedFetchedAt =
@@ -146,6 +166,7 @@ const expected = {
   notices,
   medicalColleges: srcSnapshot.medicalColleges,
   systemStatus,
+  ...(expectedMonitoringSummary ? { monitoringSummary: expectedMonitoringSummary } : {}),
   source: 'snapshot',
   ...(expectedFetchedAt ? { fetchedAt: expectedFetchedAt } : {}),
 };

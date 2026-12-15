@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import { getAdmissionData } from './server/dataService.ts';
 import boardResultHandler from './api/board-result.js';
+import monitoringStatusHandler from './api/monitoring-status.js';
 import pushBroadcastHandler from './api/push-broadcast.js';
 import pushDailyHandler from './api/push-daily.js';
 import pushExamRemindersHandler from './api/push-exam-reminders.js';
@@ -52,6 +53,7 @@ async function startServer() {
 
   // Preserved serverless API routes
   app.all('/api/board-result', (req, res) => boardResultHandler(req, res));
+  app.all('/api/monitoring-status', (req, res) => monitoringStatusHandler(req, res));
   app.all('/api/push-broadcast', (req, res) => pushBroadcastHandler(req, res));
   app.all('/api/push-daily', (req, res) => pushDailyHandler(req, res));
   app.all('/api/push-exam-reminders', (req, res) => pushExamRemindersHandler(req, res));

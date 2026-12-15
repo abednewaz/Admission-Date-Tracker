@@ -28,6 +28,7 @@ import type {
   ExamSectionFilter,
   Language,
   LiveAdmissionPayload,
+  MonitoringStatusSummary,
   NoticeRecord,
   SystemStatus,
   ViewMode,
@@ -130,6 +131,7 @@ interface AppContextValue {
   notices: NoticeRecord[];
   medicalColleges: { public: string[]; private: string[] };
   systemStatus: SystemStatus;
+  monitoringSummary: MonitoringStatusSummary | null;
   gapWarnings: Map<string, string>;
   dataSource: 'github' | 'snapshot';
   dataStatus: DataSyncStatus;
@@ -642,6 +644,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     notices: payload.notices || [],
     medicalColleges: payload.medicalColleges || { public: [], private: [] },
     systemStatus: payload.systemStatus || {},
+    monitoringSummary: payload.monitoringSummary || null,
     gapWarnings,
     dataSource: payload.source === 'github' ? 'github' : 'snapshot',
     dataStatus,

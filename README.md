@@ -67,11 +67,11 @@ node scripts/validate-admission-data.cjs
 
 ## GitHub Actions Workflows
 
-1. **Admission Date Checker** (`.github/workflows/admission-date-check.yml`) — Hourly (`cron: "17 * * * *"`) check of official portals via `check_admission_dates.py`, validates updated data with `validate-admission-data.cjs`, commits verified changes, and broadcasts urgent changes.
-2. **Admission Notice Checker** (`.github/workflows/notice-check.yml`) — Hourly (`cron: "34 * * * *"`) public & private university notice scan via `monitor_public_notices.py`, validated before commit/broadcast.
+1. **Autonomous Daily Admission Circular Monitor** (`.github/workflows/admission-date-check.yml`) — Runs once daily at `07:00 AM Asia/Dhaka` (`01:00 UTC`), discovers/verifies test-conducting universities (`university-registry.json`), downloads circular PDFs (`sha256` dedup + multi-page Tesseract `eng+ben` OCR + optional `GEMINI_API_KEY` OCR), validates extracted fields, auto-creates/updates verified boxes in `data.js` & `notices.js`, syncs Supabase tables, triggers `VERCEL_DEPLOY_HOOK_URL` when updated, and broadcasts verified notices.
+2. **Admission Notice Checker** (`.github/workflows/notice-check.yml`) — Manual `workflow_dispatch` fallback (scheduled cron disabled so no duplicate/competing circular scrapers run).
 3. **Daily Admission Reminders** (`.github/workflows/daily-admission-reminders.yml`) — Runs daily at `09:00 Asia/Dhaka` (`03:00 UTC`) calling `/api/push-daily` with Vercel OIDC auth.
 4. **Exam Countdown Reminders** (`.github/workflows/exam-reminders.yml`) — Runs every 30 minutes calling `/api/push-exam-reminders` for marked university exams.
-5. **Repository Integrity Check** (`.github/workflows/repository-integrity.yml`) — Validates data integrity, snapshot sync, `bun run lint`, `bun test`, `bun run build`, and Python `check_admission_dates.py` unit tests on every push, PR, and daily schedule.
+5. **Repository Integrity Check** (`.github/workflows/repository-integrity.yml`) — Validates data integrity, snapshot sync, `bun run lint`, `bun test`, `bun run build`, and Python pipeline unit tests.
 6. **Generate PWA Icons** (`.github/workflows/generate-pwa-icons.yml`) — Renders `public/icon-192.png`, `public/icon-512.png`, and `public/apple-touch-icon.png` from `public/icon.svg`.
 
 ---
@@ -98,24 +98,29 @@ npm test
 npm run build
 ```
 
-Validate Python scrapers and unit tests:
+Validate Python scrapers and autonomous pipeline unit tests:
 
 ```bash
-python3 -m py_compile .github/scripts/*.py
+python3 -m py_compile .github/scripts/*.py .github/scripts/circular_pipeline/*.py
+python3 .github/scripts/circular_pipeline/test_pipeline.py
 python3 .github/scripts/test_check_admission_dates.py
 ```
 
 ---
 
-## Environment Variables
+## Environment Variables & Database Migration
 
-Copy `.env.example` and configure environment variables on Vercel / server (never commit secrets):
+Apply the SQL migration in `supabase/migrations/202612150001_autonomous_circular_monitoring.sql` in your Supabase SQL Editor before enabling live database sync.
 
-- `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`
-- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`
+Copy `.env.example` and configure secrets in Vercel and GitHub Actions Secrets (never commit secrets):
+
+- `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
+- `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`
 - `BROWSERLESS_TOKEN`
-- `BROADCAST_SECRET`, `BOARD_SESSION_SECRET`, `VERCEL_AUTOMATION_BYPASS_SECRET`
-- `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (optional distributed serverless rate limiter store)
+- `PUSH_BROADCAST_SECRET`
+- `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (optional distributed rate-limiter & broadcast lock)
+- `GEMINI_API_KEY` (optional enhanced multimodal PDF OCR & circular extraction on GitHub runner)
+- `VERCEL_DEPLOY_HOOK_URL` (optional instant rebuild hook after autonomous publish)
 
 ---
 

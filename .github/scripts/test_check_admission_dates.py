@@ -308,8 +308,9 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
         notice_wf = (wf_dir / "notice-check.yml").read_text(encoding="utf-8")
         self.assertIn("group: admission-date-check", date_wf)
         self.assertIn("group: notice-check", notice_wf)
-        self.assertIn('cron: "17 * * * *"', date_wf)
-        self.assertIn('cron: "34 * * * *"', notice_wf)
+        # Daily 07:00 Asia/Dhaka (01:00 UTC) schedule without competing hourly circular scraper
+        self.assertIn('cron: "0 1 * * *"', date_wf)
+        self.assertNotIn("cron:", notice_wf)
 
 
 if __name__ == "__main__":

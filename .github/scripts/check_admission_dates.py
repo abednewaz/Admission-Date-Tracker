@@ -167,14 +167,20 @@ def save_data(rows):
 
 def parse_pdf(content):
     try:
+        from circular_pipeline.pdf_ocr import extract_pdf_content
+        res = extract_pdf_content(content)
+        if res.text:
+            return res.text
+    except Exception:
+        pass
+
+    try:
         from pypdf import PdfReader
         reader = PdfReader(io.BytesIO(content))
         text = "\n".join((page.extract_text() or "") for page in reader.pages)
     except Exception as exc:
         raise RuntimeError(f"PDF text extraction unavailable: {exc}") from exc
 
-    # Many university notices are scanned/image PDFs. Use OCR only when
-    # normal PDF text extraction is clearly insufficient.
     if len(text.strip()) >= 180 and re.search(r"\d", text):
         return text
 
@@ -183,7 +189,7 @@ def parse_pdf(content):
         import pytesseract
         doc = fitz.open(stream=content, filetype="pdf")
         pages = []
-        for page in doc[:5]:
+        for page in doc[:20]:
             pix = page.get_pixmap(matrix=fitz.Matrix(2.0, 2.0), alpha=False)
             image = pix.tobytes("png")
             pages.append(pytesseract.image_to_string(image, lang="eng+ben"))
@@ -1602,9 +1608,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--mode",
-        choices=("admission", "notices", "court", "all"),
+        choices=("admission", "notices", "court", "autonomous", "full", "all"),
         default="all",
-        help="Run admission/requirements, notice feed, court-status monitoring, or all checks.",
+        help="Run admission/requirements, notice feed, court-status monitoring, autonomous circular pipeline, or unified daily full check.",
     )
     parser.add_argument(
         "--report-file",
@@ -1616,6 +1622,17 @@ def main(argv=None):
         type=float,
         default=DEFAULT_MAX_RUNTIME_SEC,
         help="Soft overall wall-clock budget in seconds before finishing cleanly.",
+    )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=0,
+        help="Optional university batch size for checkpointed autonomous monitoring (0 = all).",
+    )
+    parser.add_argument(
+        "--skip-discovery",
+        action="store_true",
+        help="Skip periodic official-directory discovery in autonomous mode.",
     )
     args = parser.parse_args(argv)
     mode = args.mode
@@ -1638,10 +1655,11 @@ def main(argv=None):
         "requirementChanges": 0,
         "postponementAlerts": [],
         "courtStatus": None,
+        "autonomousReport": None,
         "errors": [],
     }
 
-    if mode in ("admission", "all"):
+    if mode in ("admission", "all", "full"):
         rows = load_data()
         changed = []
         requirement_changed = []
@@ -1826,10 +1844,28 @@ def main(argv=None):
             for item in failures:
                 print("FAIL:", item)
 
-    if mode in ("notices", "all"):
+    if mode in ("autonomous", "full"):
+        from circular_pipeline.runner import run_autonomous_cycle
+        auto_budget = max(120.0, overall_deadline - time.monotonic() - 30.0)
+        auto_res = run_autonomous_cycle(
+            run_discovery=not args.skip_discovery,
+            batch_size=int(args.batch_size or 0),
+            max_runtime_sec=auto_budget,
+        )
+        report["autonomousReport"] = {
+            k: v for k, v in auto_res.items() if k != "universities"
+        }
+        if auto_res.get("status") == "failed":
+            report["status"] = "failed"
+        elif auto_res.get("recentErrors"):
+            report["errors"].extend(
+                f"{e.get('shortName')}: {e.get('error')}" for e in auto_res["recentErrors"]
+            )
+
+    if mode in ("notices", "all", "full"):
         _run_unified_notice_monitor(args.report_file if mode == "notices" else "")
 
-    if mode in ("court", "notices", "all"):
+    if mode in ("court", "notices", "all", "full"):
         court_res = update_court_status_detailed()
         report["courtStatus"] = court_res
         if court_res.get("error"):
@@ -1840,7 +1876,7 @@ def main(argv=None):
     report["durationSec"] = round((completed_at - started_at).total_seconds(), 2)
     if mode == "court" and report["courtStatus"] and report["courtStatus"].get("feedsOk", 0) == 0:
         report["status"] = "failed"
-    elif report["errors"]:
+    elif report["errors"] and report["status"] != "failed":
         report["status"] = "partial"
 
     if args.report_file:
@@ -1848,7 +1884,7 @@ def main(argv=None):
     print("AUTOMATION_REPORT_JSON=" + json.dumps(report, ensure_ascii=False))
 
     if report["status"] == "failed":
-        raise SystemExit("Court monitoring check failed: all upstream feeds unreachable.")
+        raise SystemExit(f"Monitoring check failed in mode={mode}.")
     return report
 
 
