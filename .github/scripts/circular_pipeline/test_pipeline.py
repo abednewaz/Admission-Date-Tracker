@@ -381,6 +381,10 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertIsNotNone(spec)
         self.assertEqual(spec.canonical_key, "iba_ju")
 
+        c1_row = next(r for r in exams if r.get("canonicalUnitKey") == "unit_c1")
+        self.assertEqual(c1_row["applicationFee"], "BDT 600")
+        self.assertIn("practical", c1_row["specialConditions"].lower())
+
         # C1 must resolve independently and must never alias to C.
         c1_spec = resolve_canonical_unit("ju", "C1 Unit")
         c_spec = resolve_canonical_unit("ju", "C Unit")
@@ -783,8 +787,11 @@ class CorrectnessUpgradeTests(unittest.TestCase):
             content_hash="h1",
         )
         apply_manual_override(rows[0], "examDate", "2027-01-12", editor="abed", now_iso="2026-12-01T12:00:00+06:00")
+        apply_manual_override(rows[0], "applicationFee", "BDT 900", editor="abed", now_iso="2026-12-01T12:01:00+06:00")
         self.assertEqual(rows[0]["examDate"], "2027-01-12")
+        self.assertEqual(rows[0]["applicationFee"], "BDT 900")
         self.assertTrue(rows[0]["manualOverrides"]["examDate"])
+        self.assertTrue(rows[0]["manualOverrides"]["applicationFee"])
 
         # Subsequent AI extraction MUST NOT overwrite manual examDate, while logging AI suggestion in provenance
         action, _ = upsert_admission_box(
@@ -796,10 +803,12 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         )
         self.assertEqual(action, "updated")  # fee updated
         self.assertEqual(rows[0]["examDate"], "2027-01-12")
-        self.assertEqual(rows[0]["applicationFee"], "BDT 1,200")
+        self.assertEqual(rows[0]["applicationFee"], "BDT 900")
         self.assertEqual(rows[0]["fieldProvenance"]["examDate"]["aiValue"], "2027-01-18")
         self.assertEqual(rows[0]["fieldProvenance"]["examDate"]["manualValue"], "2027-01-12")
         self.assertEqual(rows[0]["fieldProvenance"]["examDate"]["activeSource"], "manual")
+        self.assertEqual(rows[0]["fieldProvenance"]["applicationFee"]["aiValue"], "BDT 1,200")
+        self.assertEqual(rows[0]["fieldProvenance"]["applicationFee"]["activeSource"], "manual")
 
         # Releasing manual override reapplies AI value cleanly
         release_manual_override(rows[0], "examDate", reapply_ai=True)
