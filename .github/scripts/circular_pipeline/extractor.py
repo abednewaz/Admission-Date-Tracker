@@ -1020,9 +1020,10 @@ def extract_circular_unit_payloads(
 
     if segments:
         doc_cycle = doc_summary.get("cycle")
-        doc_open = doc_summary.get("applicationOpenDate")
-        doc_deadline = doc_summary.get("applicationDeadline")
-        doc_admit = doc_summary.get("admitCardDate")
+        # Dates extracted from the whole document are not automatically copied into each
+        # unit payload. They may belong to a different unit or to a separate section.
+        # A shared application window must be explicitly associated with each unit by
+        # the source structure or sent to review; never infer cross-unit date ownership.
         doc_pub = doc_summary.get("publicationDate")
 
         for spec, unit_text in segments:
@@ -1043,12 +1044,6 @@ def extract_circular_unit_payloads(
                 item["universityShortNameOverride"] = spec.short_name_override
             if not item.get("cycle") and doc_cycle:
                 item["cycle"] = doc_cycle
-            if not item.get("applicationOpenDate") and doc_open:
-                item["applicationOpenDate"] = doc_open
-            if not item.get("applicationDeadline") and doc_deadline:
-                item["applicationDeadline"] = doc_deadline
-            if not item.get("admitCardDate") and doc_admit:
-                item["admitCardDate"] = doc_admit
             if not item.get("publicationDate") and doc_pub:
                 item["publicationDate"] = doc_pub
             # Preserve exact UG eligibility scope from isolated document when unit block itself omits UG keyword
