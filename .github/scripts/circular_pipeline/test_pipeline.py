@@ -355,5 +355,527 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
             self.assertEqual(saved_state["cursor"], 1)
 
 
+class CorrectnessUpgradeTests(unittest.TestCase):
+    def test_t01_t02_ju_has_six_boxes_including_separate_iba_ju(self):
+        repo_root = Path(__file__).resolve().parents[3]
+        exams = load_data_exams(repo_root / "data.js")
+        reg = ensure_registry(registry_path=repo_root / "university-registry.json", data_path=repo_root / "data.js", merge_curated=False)
+        ju = next(u for u in reg["universities"] if u["slug"] == "ju")
+
+        from circular_pipeline.unit_registry import check_university_unit_completeness, resolve_canonical_unit
+
+        comp = check_university_unit_completeness(ju, exams)
+        self.assertTrue(comp.complete, msg=f"JU completeness warnings: {comp.warnings}")
+        self.assertEqual(comp.expected_count, 6)
+        self.assertEqual(comp.verified_count, 6)
+        self.assertEqual(
+            set(comp.present_keys),
+            {"unit_a", "unit_b", "unit_c", "unit_d", "unit_e", "iba_ju"},
+        )
+        self.assertFalse(comp.missing_iba_ju)
+
+        # Ensure IBA-JU resolves distinctly from regular units
+        iba_row = next(r for r in exams if r.get("canonicalUnitKey") == "iba_ju")
+        self.assertEqual(iba_row["universityShortName"], "IBA-JU")
+        spec = resolve_canonical_unit("ju", iba_row["unit"], row=iba_row)
+        self.assertIsNotNone(spec)
+        self.assertEqual(spec.canonical_key, "iba_ju")
+
+    def test_t03_t04_missing_ju_regular_unit_or_missing_iba_ju_triggers_incomplete_warning(self):
+        from circular_pipeline.unit_registry import check_university_unit_completeness
+
+        ju = {"slug": "ju", "name": "Jahangirnagar University (JU)", "shortName": "JU", "allowedDomains": ["juniv.edu", "iba-ju.edu.bd"]}
+        five_regular = [
+            {"universityName": "Jahangirnagar University (JU)", "universityShortName": "JU", "unit": f"{u} Unit", "canonicalUnitKey": f"unit_{u.lower()}", "cycle": "2026-27"}
+            for u in ("A", "B", "C", "D", "E")
+        ]
+        # Missing IBA-JU must warn and fail completeness even with 5 regular units
+        comp_no_iba = check_university_unit_completeness(ju, five_regular)
+        self.assertFalse(comp_no_iba.complete)
+        self.assertTrue(comp_no_iba.missing_iba_ju)
+        self.assertEqual(comp_no_iba.missing_keys, ["iba_ju"])
+        self.assertTrue(any("5/6" in w for w in comp_no_iba.warnings))
+
+        # Missing regular Unit C must report missing_regular_units
+        without_c = [r for r in five_regular if r["canonicalUnitKey"] != "unit_c"] + [
+            {"universityName": "Jahangirnagar University — IBA-JU", "universityShortName": "IBA-JU", "unit": "BBA — IBA-JU", "canonicalUnitKey": "iba_ju", "cycle": "2026-27"}
+        ]
+        comp_no_c = check_university_unit_completeness(ju, without_c)
+        self.assertFalse(comp_no_c.complete)
+        self.assertFalse(comp_no_c.missing_iba_ju)
+        self.assertEqual(comp_no_c.missing_keys, ["unit_c"])
+        self.assertEqual(len(comp_no_c.missing_regular_units), 1)
+
+    def test_t05_t06_t07_t08_unit_isolation_same_day_shifts_table_and_revised_notice(self):
+        from circular_pipeline.extractor import extract_circular_unit_payloads
+
+        uni = {
+            "slug": "ju",
+            "name": "Jahangirnagar University (JU)",
+            "shortName": "JU",
+            "institutionType": "Public",
+            "admissionPortalUrl": "https://admission.juniv.edu/",
+            "allowedDomains": ["juniv.edu", "admission.juniv.edu"],
+        }
+        rows: list[dict] = []
+
+        # T07 & T06: Table with separate dates and same-date distinct shifts
+        table_text = """
+        Jahangirnagar University (JU) Undergraduate Admission Circular Session: 2026-27
+        Application starts: 22 November 2026
+        Application deadline: 18 December 2026
+        Unit A | Admission test date: 10 January 2027 at 09:00 AM Morning Shift | Fee: BDT 900 | Eligibility: Science minimum SSC GPA 4.00 HSC GPA 4.00
+        Unit B | Admission test date: 10 January 2027 at 02:30 PM Afternoon Shift | Fee: BDT 900 | Eligibility: Humanities minimum SSC GPA 3.50 HSC GPA 3.50
+        Unit C | Admission test date: 14 January 2027 at 10:00 AM Morning Shift | Fee: BDT 900 | Eligibility: Humanities minimum SSC GPA 3.50 HSC GPA 3.50
+        """
+        bundle = extract_circular_unit_payloads(
+            table_text,
+            uni_slug="ju",
+            university_name=uni["name"],
+            source_url="https://admission.juniv.edu/schedule-2026-27",
+        )
+        self.assertEqual(len(bundle["unitPayloads"]), 3)
+        for p in bundle["unitPayloads"]:
+            outcome = validate_extracted_circular(p, registry_entry=uni, require_unit_key=True)
+            self.assertTrue(outcome.valid, msg=f"Errors: {outcome.errors} Review: {outcome.review_reasons}")
+            upsert_admission_box(rows, uni=uni, extracted=p, confidence_score=outcome.confidence_score, content_hash="h_table", now_iso="2026-12-01T10:00:00+06:00")
+
+        by_key = {r["canonicalUnitKey"]: r for r in rows}
+        self.assertEqual(by_key["unit_a"]["examDate"], "2027-01-10")
+        self.assertEqual(by_key["unit_a"]["examTime"], "09:00 AM")
+        self.assertIn("morning", str(by_key["unit_a"]["examShift"]).lower())
+
+        self.assertEqual(by_key["unit_b"]["examDate"], "2027-01-10")
+        self.assertEqual(by_key["unit_b"]["examTime"], "02:30 PM")
+        self.assertIn("afternoon", str(by_key["unit_b"]["examShift"]).lower())
+
+        self.assertEqual(by_key["unit_c"]["examDate"], "2027-01-14")
+
+        # T05 & T08: Revised notice for Unit C ONLY must update Unit C without touching Unit A or Unit B
+        revised_c = """
+        Jahangirnagar University (JU) Undergraduate Revised Notice Session: 2026-27
+        Unit C rescheduled admission test date: 16 January 2027 at 11:00 AM.
+        Application deadline: 18 December 2026.
+        """
+        bundle_c = extract_circular_unit_payloads(
+            revised_c,
+            uni_slug="ju",
+            university_name=uni["name"],
+            source_url="https://admission.juniv.edu/unit-c-revised",
+        )
+        self.assertEqual(len(bundle_c["unitPayloads"]), 1)
+        p_c = bundle_c["unitPayloads"][0]
+        self.assertEqual(p_c["canonicalUnitKey"], "unit_c")
+        action_c, _ = upsert_admission_box(rows, uni=uni, extracted=p_c, confidence_score=0.9, content_hash="h_rev_c", now_iso="2026-12-05T10:00:00+06:00")
+        self.assertEqual(action_c, "updated")
+
+        by_key_after = {r["canonicalUnitKey"]: r for r in rows}
+        self.assertEqual(by_key_after["unit_c"]["examDate"], "2027-01-16")
+        self.assertEqual(by_key_after["unit_c"]["previousExamDate"], "2027-01-14")
+        self.assertEqual(by_key_after["unit_a"]["examDate"], "2027-01-10")
+        self.assertEqual(by_key_after["unit_a"]["examTime"], "09:00 AM")
+        self.assertEqual(by_key_after["unit_b"]["examDate"], "2027-01-10")
+        self.assertEqual(by_key_after["unit_b"]["examTime"], "02:30 PM")
+
+    def test_t09_duplicate_circular_submission_creates_zero_duplicate_rows_or_notices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            reg_path = tpath / "reg.json"
+            data_path = tpath / "data.js"
+            notices_path = tpath / "notices.js"
+            state_path = tpath / "state.json"
+            status_path = tpath / "status.json"
+            save_data_exams([], data_path)
+            save_notices_list([], notices_path)
+            save_registry(
+                {
+                    "universities": [
+                        {
+                            "slug": "duet",
+                            "name": "DUET",
+                            "shortName": "DUET",
+                            "institutionType": "Public",
+                            "conductsAdmissionTest": True,
+                            "monitoringEnabled": True,
+                            "admissionPortalUrl": "https://admission.duet.ac.bd/",
+                            "noticeBoardUrls": ["https://admission.duet.ac.bd/"],
+                            "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+                        }
+                    ]
+                },
+                reg_path,
+            )
+            html_v1 = "<html><body><h1>DUET Undergraduate Admission 2026-27</h1><p>Application deadline: 05 December 2026. Exam Date: 22 December 2026 at 10:00 AM. Eligibility: SSC GPA 3.50.</p></body></html>"
+            # Minor whitespace change alters hash but identical extracted fields
+            html_v2 = "<html><body><h1>DUET Undergraduate Admission 2026-27</h1><p>Application deadline: 05 December 2026.   Exam Date: 22 December 2026 at 10:00 AM. Eligibility: SSC GPA 3.50.</p></body></html>"
+            current = {"html": html_v1}
+
+            def fetch(url, **_kw):
+                return {"status": 200, "unchanged": False, "url": url, "contentType": "text/html", "raw": current["html"].encode("utf-8"), "text": current["html"]}
+
+            r1 = run_autonomous_cycle(run_discovery=False, sync_supabase=False, registry_path=reg_path, data_path=data_path, notices_path=notices_path, state_path=state_path, status_path=status_path, fetch_html_fn=fetch)
+            self.assertEqual(r1["autoPublishedBoxes"], 1)
+            from circular_pipeline.publisher import load_notices_list
+            self.assertEqual(len(load_notices_list(notices_path)), 1)
+
+            current["html"] = html_v2
+            r2 = run_autonomous_cycle(run_discovery=False, sync_supabase=False, registry_path=reg_path, data_path=data_path, notices_path=notices_path, state_path=state_path, status_path=status_path, fetch_html_fn=fetch)
+            self.assertEqual(r2["autoPublishedBoxes"], 0)
+            self.assertEqual(r2["updatedCirculars"], 0)
+            self.assertEqual(len(load_data_exams(data_path)), 1)
+            self.assertEqual(len(load_notices_list(notices_path)), 1)
+
+    def test_t10_t11_t12_english_and_bangla_date_ranges_and_non_range_isolation(self):
+        from circular_pipeline.extractor import find_date_ranges
+
+        # T10: English ranges
+        r_en1 = find_date_ranges("Tentative admission test dates: 10–21 January 2027.")
+        self.assertEqual(len(r_en1), 1)
+        self.assertEqual(r_en1[0]["rangeStr"], "2027-01-10 to 2027-01-21")
+
+        r_en2 = find_date_ranges("Application window: 28 December 2026 to 05 January 2027.")
+        self.assertEqual(len(r_en2), 1)
+        self.assertEqual(r_en2[0]["rangeStr"], "2026-12-28 to 2027-01-05")
+
+        # T11: Bangla ranges
+        r_bn1 = find_date_ranges("সম্ভাব্য ভর্তি পরীক্ষার তারিখ: ১০ থেকে ২১ জানুয়ারি ২০২৭ পর্যন্ত।")
+        self.assertEqual(len(r_bn1), 1)
+        self.assertEqual(r_bn1[0]["rangeStr"], "2027-01-10 to 2027-01-21")
+
+        r_bn2 = find_date_ranges("আবেদন চলবে ২২ নভেম্বর ২০২৬ হতে ১৮ ডিসেম্বর ২০২৬ পর্যন্ত।")
+        self.assertEqual(len(r_bn2), 1)
+        self.assertEqual(r_bn2[0]["rangeStr"], "2026-11-22 to 2026-12-18")
+
+        # T12: Unrelated separate dates MUST NEVER become a range
+        sep = find_date_ranges("Unit A exam date: 10 January 2027. Unit B exam date: 21 January 2027.")
+        self.assertEqual(sep, [])
+
+    def test_t13_t20_tentative_to_confirmed_upgrade_and_preliminary_guard(self):
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public", "admissionPortalUrl": "https://admission.duet.ac.bd/"}
+        rows: list[dict] = []
+
+        tentative_payload = {
+            "cycle": "2026-27",
+            "applicationDeadline": "2026-12-18",
+            "examDate": "2027-01-10 to 2027-01-21",
+            "examDateStart": "2027-01-10",
+            "examDateEnd": "2027-01-21",
+            "examDateStatus": "tentative",
+            "examDateType": "range",
+            "sourceUrl": "https://admission.duet.ac.bd/",
+        }
+        a1, _ = upsert_admission_box(rows, uni=uni, extracted=tentative_payload, confidence_score=0.9, content_hash="h1")
+        self.assertEqual(a1, "created")
+        self.assertEqual(rows[0]["examDateStatus"], "tentative")
+
+        # T13: Confirmed exact schedule supersedes tentative range
+        confirmed_payload = {
+            "cycle": "2026-27",
+            "applicationDeadline": "2026-12-18",
+            "examDate": "2027-01-15",
+            "examDateStart": "2027-01-15",
+            "examDateEnd": "2027-01-15",
+            "examDateStatus": "confirmed",
+            "examDateType": "final",
+            "examTime": "10:00 AM",
+            "sourceUrl": "https://admission.duet.ac.bd/",
+        }
+        a2, _ = upsert_admission_box(rows, uni=uni, extracted=confirmed_payload, confidence_score=0.95, content_hash="h2")
+        self.assertEqual(a2, "updated")
+        self.assertEqual(rows[0]["examDate"], "2027-01-15")
+        self.assertEqual(rows[0]["examDateStatus"], "confirmed")
+        self.assertEqual(rows[0]["examDateType"], "final")
+
+        # T20: Preliminary schedule MUST NOT overwrite confirmed final schedule
+        prelim_payload = {
+            "cycle": "2026-27",
+            "examDate": "2027-01-10 to 2027-01-21",
+            "examDateStatus": "tentative",
+            "examDateType": "preliminary",
+            "sourceUrl": "https://admission.duet.ac.bd/",
+        }
+        a3, _ = upsert_admission_box(rows, uni=uni, extracted=prelim_payload, confidence_score=0.85, content_hash="h3")
+        self.assertEqual(a3, "unchanged")
+        self.assertEqual(rows[0]["examDate"], "2027-01-15")
+        self.assertEqual(rows[0]["examDateType"], "final")
+
+    def test_t14_admission_cycle_isolation_and_unclear_cycle_held_for_review(self):
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public", "admissionPortalUrl": "https://admission.duet.ac.bd/", "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"]}
+        rows = [
+            {
+                "id": "duet-2025-26",
+                "universityName": "DUET",
+                "universityShortName": "DUET",
+                "unit": "Undergraduate",
+                "admissionType": "Public",
+                "cycle": "2025-26",
+                "examDate": "2025-12-20",
+                "officialUrl": "https://admission.duet.ac.bd/",
+            }
+        ]
+        # New 2026-27 circular MUST NOT overwrite 2025-26 box
+        payload_26 = {
+            "cycle": "2026-27",
+            "applicationDeadline": "2026-12-05",
+            "examDate": "2026-12-22",
+            "units": ["Undergraduate"],
+            "sourceUrl": "https://admission.duet.ac.bd/",
+        }
+        action, _ = upsert_admission_box(rows, uni=uni, extracted=payload_26, confidence_score=0.9, content_hash="h26")
+        self.assertEqual(action, "created")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["examDate"], "2025-12-20")
+        self.assertEqual(rows[1]["cycle"], "2026-27")
+
+        # Missing cycle must go to needs_review
+        unclear = extract_circular_fields(
+            "Undergraduate Admission Circular. Application deadline: 05 December 2026. Exam Date: 22 December 2026.",
+            university_name="DUET",
+            source_url="https://admission.duet.ac.bd/",
+            use_gemini_refinement=False,
+        )
+        outcome = validate_extracted_circular(unclear, registry_entry=uni)
+        self.assertFalse(outcome.valid)
+        self.assertEqual(outcome.status, "needs_review")
+
+    def test_t15_t16_postgraduate_rejection_and_mixed_ug_pg_isolation(self):
+        uni = {"slug": "ju", "name": "JU", "shortName": "JU", "allowedDomains": ["juniv.edu", "iba-ju.edu.bd"]}
+
+        # T15: Postgraduate-only circular rejected
+        pg_only = extract_circular_fields(
+            "MBA, EMBA and PhD Admission Circular Session: 2026-27. Application deadline: 10 December 2026. Exam Date: 20 December 2026.",
+            university_name="IBA-JU",
+            source_url="https://www.iba-ju.edu.bd/admission",
+            use_gemini_refinement=False,
+        )
+        pg_out = validate_extracted_circular(pg_only, registry_entry=uni)
+        self.assertFalse(pg_out.valid)
+        self.assertEqual(pg_out.status, "rejected")
+
+        # T16a: Cleanly separated BBA vs MBA/WMBA page isolates BBA UG date cleanly
+        clean_mixed = (
+            "Undergraduate BBA Admission Circular Session: 2026-27\n"
+            "BBA admission test date: 18 January 2027. Application deadline: 20 December 2026. Eligibility: SSC GPA 4.00 and HSC GPA 4.00.\n\n"
+            "Postgraduate MBA & WMBA Admission Circular Session: 2026-27\n"
+            "MBA exam date: 28 February 2027. Eligibility: Bachelor degree."
+        )
+        ext_clean = extract_circular_fields(clean_mixed, university_name="IBA-JU", source_url="https://www.iba-ju.edu.bd/admission", use_gemini_refinement=False)
+        self.assertFalse(ext_clean["ugPgAmbiguous"])
+        self.assertEqual(ext_clean["examDate"], "2027-01-18")
+
+        # T16b: Ambiguous entangled UG+PG clause triggers needs_review
+        entangled = (
+            "BBA and MBA Combined Admission Schedule 2026-27: Written exam date 25 January 2027, Application deadline 30 December 2026."
+        )
+        ext_amb = extract_circular_fields(entangled, university_name="IBA-JU", source_url="https://www.iba-ju.edu.bd/admission", use_gemini_refinement=False)
+        self.assertTrue(ext_amb["ugPgAmbiguous"])
+        amb_out = validate_extracted_circular(ext_amb, registry_entry=uni)
+        self.assertFalse(amb_out.valid)
+        self.assertEqual(amb_out.status, "needs_review")
+
+    def test_t17_seven_group_eligibility_independence_never_copies_across_groups(self):
+        from circular_pipeline.extractor import extract_requirements_by_group
+
+        text = (
+            "Science group applicants need SSC GPA 4.00 and HSC GPA 4.00 with Mathematics and Physics minimum grade B. "
+            "Humanities group applicants need SSC GPA 3.50 and HSC GPA 3.50. "
+            "Madrasa Alim applicants require Dakhil and Alim GPA 3.50 with equivalence condition."
+        )
+        groups = extract_requirements_by_group(text)
+        self.assertEqual(set(groups.keys()), {"science", "business", "humanities", "madrasa", "technical", "oLevelALevel", "others"})
+        self.assertEqual(groups["science"]["status"], "verified")
+        self.assertAlmostEqual(groups["science"]["sscMin"], 4.0)
+        self.assertIn("Mathematics", groups["science"]["requiredSubjects"])
+
+        self.assertEqual(groups["humanities"]["status"], "verified")
+        self.assertAlmostEqual(groups["humanities"]["sscMin"], 3.5)
+
+        self.assertEqual(groups["madrasa"]["status"], "verified")
+        # Unmentioned groups MUST stay not_published and NEVER receive Science text/GPA
+        for absent in ("business", "technical", "oLevelALevel", "others"):
+            self.assertEqual(groups[absent]["status"], "not_published")
+            self.assertIsNone(groups[absent]["eligible"])
+            self.assertEqual(groups[absent]["text"], "")
+
+    def test_t18_conflicting_official_sources_route_to_review_queue_without_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            reg_path = tpath / "reg.json"
+            data_path = tpath / "data.js"
+            notices_path = tpath / "notices.js"
+            state_path = tpath / "state.json"
+            status_path = tpath / "status.json"
+            save_data_exams(
+                [
+                    {
+                        "id": "duet-existing",
+                        "universityName": "DUET",
+                        "universityShortName": "DUET",
+                        "unit": "Undergraduate",
+                        "admissionType": "Public",
+                        "cycle": "2026-27",
+                        "examDate": "2027-01-10",
+                        "officialUrl": "https://admission.duet.ac.bd/",
+                    }
+                ],
+                data_path,
+            )
+            save_notices_list([], notices_path)
+            save_registry(
+                {
+                    "universities": [
+                        {
+                            "slug": "duet",
+                            "name": "DUET",
+                            "shortName": "DUET",
+                            "institutionType": "Public",
+                            "conductsAdmissionTest": True,
+                            "monitoringEnabled": True,
+                            "admissionPortalUrl": "https://admission.duet.ac.bd/portal",
+                            "noticeBoardUrls": ["https://admission.duet.ac.bd/notice"],
+                            "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+                        }
+                    ]
+                },
+                reg_path,
+            )
+
+            def conflict_fetch(url, **_kw):
+                if "/notice" in url:
+                    html = "<html><body><h1>DUET Undergraduate 2026-27</h1><p>Application deadline: 05 January 2027. Exam Date: 20 January 2027. Eligibility: SSC GPA 3.50.</p></body></html>"
+                else:
+                    html = "<html><body><h1>DUET Undergraduate 2026-27</h1><p>Application deadline: 05 January 2027. Exam Date: 25 January 2027. Eligibility: SSC GPA 3.50.</p></body></html>"
+                return {"status": 200, "unchanged": False, "url": url, "contentType": "text/html", "raw": html.encode("utf-8"), "text": html}
+
+            report = run_autonomous_cycle(
+                run_discovery=False,
+                sync_supabase=False,
+                registry_path=reg_path,
+                data_path=data_path,
+                notices_path=notices_path,
+                state_path=state_path,
+                status_path=status_path,
+                fetch_html_fn=conflict_fetch,
+            )
+            self.assertGreaterEqual(report["heldForReview"], 1)
+            self.assertEqual(report["updatedCirculars"], 0)
+            exams = load_data_exams(data_path)
+            self.assertEqual(exams[0]["examDate"], "2027-01-10")
+            state = load_monitoring_state(state_path)
+            self.assertTrue(any("Conflicting examDate" in str(r) for item in state["reviewQueue"] for r in item.get("reasons", [])))
+
+    def test_t19_manual_override_protection_preserves_manual_and_records_ai_provenance(self):
+        from circular_pipeline.publisher import apply_manual_override, release_manual_override
+
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public", "admissionPortalUrl": "https://admission.duet.ac.bd/"}
+        rows: list[dict] = []
+        upsert_admission_box(
+            rows,
+            uni=uni,
+            extracted={"cycle": "2026-27", "examDate": "2027-01-10", "sourceUrl": "https://admission.duet.ac.bd/"},
+            confidence_score=0.9,
+            content_hash="h1",
+        )
+        apply_manual_override(rows[0], "examDate", "2027-01-12", editor="abed", now_iso="2026-12-01T12:00:00+06:00")
+        self.assertEqual(rows[0]["examDate"], "2027-01-12")
+        self.assertTrue(rows[0]["manualOverrides"]["examDate"])
+
+        # Subsequent AI extraction MUST NOT overwrite manual examDate, while logging AI suggestion in provenance
+        action, _ = upsert_admission_box(
+            rows,
+            uni=uni,
+            extracted={"cycle": "2026-27", "examDate": "2027-01-18", "applicationFee": "BDT 1,200", "sourceUrl": "https://admission.duet.ac.bd/"},
+            confidence_score=0.95,
+            content_hash="h2",
+        )
+        self.assertEqual(action, "updated")  # fee updated
+        self.assertEqual(rows[0]["examDate"], "2027-01-12")
+        self.assertEqual(rows[0]["applicationFee"], "BDT 1,200")
+        self.assertEqual(rows[0]["fieldProvenance"]["examDate"]["aiValue"], "2027-01-18")
+        self.assertEqual(rows[0]["fieldProvenance"]["examDate"]["manualValue"], "2027-01-12")
+        self.assertEqual(rows[0]["fieldProvenance"]["examDate"]["activeSource"], "manual")
+
+        # Releasing manual override reapplies AI value cleanly
+        release_manual_override(rows[0], "examDate", reapply_ai=True)
+        self.assertEqual(rows[0]["examDate"], "2027-01-18")
+        self.assertEqual(rows[0]["fieldProvenance"]["examDate"]["activeSource"], "ai")
+
+    def test_t21_failed_extraction_leaves_existing_published_records_untouched(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            reg_path = tpath / "reg.json"
+            data_path = tpath / "data.js"
+            notices_path = tpath / "notices.js"
+            state_path = tpath / "state.json"
+            status_path = tpath / "status.json"
+            original = [
+                {
+                    "id": "duet-stable",
+                    "universityName": "DUET",
+                    "universityShortName": "DUET",
+                    "unit": "Undergraduate",
+                    "admissionType": "Public",
+                    "cycle": "2026-27",
+                    "examDate": "2027-01-20",
+                    "officialUrl": "https://admission.duet.ac.bd/",
+                }
+            ]
+            save_data_exams(original, data_path)
+            save_notices_list([], notices_path)
+            save_registry(
+                {
+                    "universities": [
+                        {
+                            "slug": "duet",
+                            "name": "DUET",
+                            "shortName": "DUET",
+                            "institutionType": "Public",
+                            "conductsAdmissionTest": True,
+                            "monitoringEnabled": True,
+                            "admissionPortalUrl": "https://admission.duet.ac.bd/",
+                            "noticeBoardUrls": ["https://admission.duet.ac.bd/"],
+                            "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+                        }
+                    ]
+                },
+                reg_path,
+            )
+
+            def failing_fetch(_url, **_kw):
+                raise RuntimeError("HTTP 503 Service Unavailable")
+
+            report = run_autonomous_cycle(
+                run_discovery=False,
+                sync_supabase=False,
+                registry_path=reg_path,
+                data_path=data_path,
+                notices_path=notices_path,
+                state_path=state_path,
+                status_path=status_path,
+                fetch_html_fn=failing_fetch,
+            )
+            self.assertEqual(report["status"], "failed")
+            self.assertFalse(report["dataModified"])
+            self.assertEqual(load_data_exams(data_path), original)
+
+    def test_t22_ambiguous_unidentified_unit_for_multi_unit_university_routes_to_review(self):
+        uni = {"slug": "ju", "name": "JU", "shortName": "JU", "institutionType": "Public", "admissionPortalUrl": "https://admission.juniv.edu/", "allowedDomains": ["juniv.edu", "admission.juniv.edu"]}
+        # No clear unit named for multi-unit JU
+        text = (
+            "Jahangirnagar University (JU) Undergraduate Admission Notice Session: 2026-27. "
+            "Application deadline: 20 December 2026. Exam Date: 12 January 2027. Eligibility: Minimum GPA 3.50."
+        )
+        extracted = extract_circular_fields(text, university_name="JU", source_url="https://admission.juniv.edu/general", use_gemini_refinement=False, uni_slug="ju")
+        outcome = validate_extracted_circular(extracted["unitPayloads"][0], registry_entry=uni, require_unit_key=True)
+        self.assertFalse(outcome.valid)
+        self.assertEqual(outcome.status, "needs_review")
+
+        # Also publisher itself refuses to guess on ambiguous multi-unit upsert
+        rows: list[dict] = []
+        action, _ = upsert_admission_box(rows, uni=uni, extracted=extracted["unitPayloads"][0], confidence_score=0.9, content_hash="h_amb")
+        self.assertEqual(action, "skipped")
+        self.assertEqual(rows, [])
+
+
 if __name__ == "__main__":
     unittest.main()

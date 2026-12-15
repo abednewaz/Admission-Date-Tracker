@@ -27,6 +27,7 @@ import {
   findNearestUpcomingExam,
   getCountdownStatus,
   getLiveCountdown,
+  getScheduleStatusInfo,
   todayBD,
 } from '../lib/admission';
 import type { AdmissionTypeFilter, ExamRecord, ExamSectionFilter } from '../types';
@@ -104,6 +105,10 @@ export function HomePage() {
   const markedCountdown = useMemo(
     () => getLiveCountdown(markedNextExam, nowMs),
     [markedNextExam, nowMs]
+  );
+  const markedSched = useMemo(
+    () => (markedNextExam ? getScheduleStatusInfo(markedNextExam, language) : null),
+    [markedNextExam, language]
   );
 
   const court = systemStatus?.courtAdmissionSuspension;
@@ -285,17 +290,34 @@ export function HomePage() {
 
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)]/90 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
                   <div className="min-w-0">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] break-words">
-                      {fieldValue(markedNextExam, 'examDate')}
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] break-words flex items-center gap-1.5">
+                      <span>{fieldValue(markedNextExam, 'examDate')}</span>
+                      {markedSched?.badgeLabel && markedSched.kind !== 'confirmed' && (
+                        <span className={markedSched.tone === 'danger' ? 'text-[var(--danger)]' : 'text-[var(--warn)]'}>
+                          · {markedSched.badgeLabel}
+                        </span>
+                      )}
                     </div>
                     <div className="text-xs text-[var(--muted)] mt-0.5 break-words">
                       {markedNextExam.examTime && markedNextExam.examTime !== 'Not published yet'
                         ? markedNextExam.examTime
-                        : 'Time TBA'}
+                        : isBn
+                          ? 'সময় এখনো প্রকাশিত হয়নি'
+                          : 'Time TBA'}
                     </div>
                   </div>
-                  <div className="font-mono text-base sm:text-xl font-extrabold text-[var(--pri)] tabular-nums">
-                    {markedCountdown.text}
+                  <div
+                    className={`font-mono text-base sm:text-xl font-extrabold tabular-nums ${
+                      markedSched?.suppressCountdown && markedSched.kind !== 'unknown'
+                        ? markedSched.tone === 'danger'
+                          ? 'text-[var(--danger)] text-xs sm:text-sm'
+                          : 'text-[var(--warn)] text-xs sm:text-sm'
+                        : 'text-[var(--pri)]'
+                    }`}
+                  >
+                    {markedSched?.suppressCountdown && markedSched.kind !== 'unknown'
+                      ? markedSched.summaryText
+                      : markedCountdown.text}
                   </div>
                 </div>
 

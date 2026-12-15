@@ -16,7 +16,7 @@ except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
 from .discovery import discover_and_verify_universities
-from .extractor import extract_circular_fields
+from .extractor import extract_circular_unit_payloads
 from .pdf_ocr import download_pdf, extract_pdf_content, repair_unicode_text
 from .publisher import (
     DATA_FILE,
@@ -27,6 +27,7 @@ from .publisher import (
     load_data_exams,
     load_monitoring_state,
     load_notices_list,
+    normalize_cycle,
     save_data_exams,
     save_monitoring_state,
     save_monitoring_status,
@@ -35,6 +36,7 @@ from .publisher import (
 )
 from .registry import DHAKA_TZ, REGISTRY_FILE, ensure_registry, save_registry
 from .supabase_sync import sync_all_to_supabase, trigger_vercel_deploy_hook
+from .unit_registry import check_university_unit_completeness, get_university_unit_specs
 from .validator import validate_extracted_circular
 
 CIRCULAR_LINK_RE = re.compile(
@@ -51,12 +53,21 @@ class _HtmlScraper(HTMLParser):
         self._in_href: str | None = None
         self._buf: list[str] = []
         self._skip_depth = 0
+        self._in_title = False
+        self._title_buf: list[str] = []
         self._text: list[str] = []
+        self._in_block_row = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
         if t in ("script", "style", "noscript", "nav", "footer"):
             self._skip_depth += 1
+        if t == "title":
+            self._in_title = True
+        if t in ("tr", "li", "p", "div", "h1", "h2", "h3", "h4", "br"):
+            self._text.append("\n")
+        if t in ("td", "th") and self._skip_depth == 0:
+            self._text.append(" | ")
         if t == "a":
             href = (dict(attrs).get("href") or "").strip()
             if href:
@@ -67,6 +78,10 @@ class _HtmlScraper(HTMLParser):
         t = tag.lower()
         if t in ("script", "style", "noscript", "nav", "footer") and self._skip_depth > 0:
             self._skip_depth -= 1
+        if t == "title":
+            self._in_title = False
+        if t in ("tr", "li", "p", "h1", "h2", "h3", "h4"):
+            self._text.append("\n")
         if t == "a" and self._in_href is not None:
             label = re.sub(r"\s+", " ", "".join(self._buf)).strip()
             self.links.append((self._in_href, label))
@@ -76,6 +91,8 @@ class _HtmlScraper(HTMLParser):
     def handle_data(self, data: str) -> None:
         if not data:
             return
+        if self._in_title:
+            self._title_buf.append(data)
         if self._skip_depth == 0:
             self._text.append(data)
         if self._in_href is not None:
@@ -83,7 +100,13 @@ class _HtmlScraper(HTMLParser):
 
     @property
     def text(self) -> str:
-        return repair_unicode_text(" ".join(self._text))
+        raw = "".join(self._text)
+        return "\n".join(repair_unicode_text(ln) for ln in raw.splitlines() if ln.strip())
+
+    @property
+    def title(self) -> str | None:
+        val = re.sub(r"\s+", " ", "".join(self._title_buf)).strip()
+        return val or None
 
 
 def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str | None = None) -> dict[str, Any]:
@@ -133,6 +156,25 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
         }
 
 
+def _has_schedule_conflict(candidates: list[dict[str, Any]]) -> tuple[bool, list[str]]:
+    """Detect whether multiple verified official circulars disagree on schedule fields for the same unit & cycle."""
+    if len(candidates) <= 1:
+        return False, []
+    reasons: list[str] = []
+    for field_name in ("examDate", "applicationDeadline", "admitCardDate"):
+        vals = {
+            str(c["extracted"].get(field_name))
+            for c in candidates
+            if c["extracted"].get(field_name) not in (None, "", "Not published yet")
+        }
+        if len(vals) > 1:
+            urls = [str(c["docUrl"]) for c in candidates]
+            reasons.append(
+                f"Conflicting {field_name} values across official sources ({', '.join(sorted(vals))}) from {', '.join(urls[:3])}"
+            )
+    return bool(reasons), reasons
+
+
 def run_autonomous_cycle(
     *,
     run_discovery: bool = True,
@@ -148,7 +190,7 @@ def run_autonomous_cycle(
     fetch_html_fn: Callable[..., dict[str, Any]] = _default_fetch_html,
     download_pdf_fn: Callable[..., Any] = download_pdf,
 ) -> dict[str, Any]:
-    """Execute one full daily Asia/Dhaka monitoring, discovery, PDF/OCR extraction, validation, and auto-publishing cycle."""
+    """Execute one daily Asia/Dhaka monitoring, discovery, PDF/OCR extraction, validation, conflict check, and publishing cycle."""
     started_utc = datetime.now(timezone.utc)
     started_dhaka = datetime.now(DHAKA_TZ)
     deadline = time.monotonic() + max(30.0, float(max_runtime_sec))
@@ -172,7 +214,6 @@ def run_autonomous_cycle(
     active_unis = [u for u in all_unis if u.get("conductsAdmissionTest") and u.get("monitoringEnabled")]
     excluded_unis = [u for u in all_unis if not u.get("conductsAdmissionTest")]
 
-    # Checkpoint batching support so large university lists never stall or drop entries
     if batch_size > 0 and len(active_unis) > batch_size:
         cursor = int(state.get("cursor") or 0) % len(active_unis)
         selected_unis = (active_unis[cursor:] + active_unis[:cursor])[:batch_size]
@@ -210,9 +251,12 @@ def run_autonomous_cycle(
 
         slug = uni["slug"]
         urls = list(dict.fromkeys([*(uni.get("noticeBoardUrls") or []), uni.get("admissionPortalUrl") or ""]))
-        urls = [u for u in urls if isinstance(u, str) and u.startswith("https://")][:4]
+        urls = [u for u in urls if isinstance(u, str) and u.startswith("https://")][:6]
         uni_scan_ok = False
         uni_errors: list[str] = []
+
+        # Buffer valid per-unit candidates across all official URLs for conflict checking before publishing
+        staged_by_unit_cycle: dict[tuple[str, str], list[dict[str, Any]]] = {}
 
         for src_url in urls:
             if time.monotonic() >= deadline:
@@ -227,8 +271,8 @@ def run_autonomous_cycle(
                 raw_bytes = page.get("raw") or str(page.get("text") or "").encode("utf-8")
                 ctype = str(page.get("contentType") or "")
 
-                candidate_texts: list[tuple[str, str, str, bool, str, str, int, int]] = []
-                # Tuple: (doc_url, doc_type, hash, is_scanned, ocr_method, text, page_count, ocr_pages)
+                candidate_texts: list[tuple[str, str, str, bool, str, str, int, int, str | None]] = []
+                # Tuple: (doc_url, doc_type, hash, is_scanned, ocr_method, text, page_count, ocr_pages, doc_title)
                 if "pdf" in ctype or src_url.lower().endswith(".pdf"):
                     pdf_res = download_pdf_fn(
                         src_url,
@@ -249,6 +293,7 @@ def run_autonomous_cycle(
                                 ext.text,
                                 ext.page_count,
                                 ext.ocr_pages_processed,
+                                f"{uni['shortName']} PDF Circular",
                             )
                         )
                         source_cache_map[src_url] = {
@@ -263,9 +308,12 @@ def run_autonomous_cycle(
                     parser = _HtmlScraper()
                     parser.feed(html_text)
                     clean_html_text = parser.text
+                    doc_title = parser.title or f"{uni['shortName']} Official Circular"
 
                     if html_hash != cached.get("hash") and len(clean_html_text) >= 120:
-                        candidate_texts.append((page.get("url") or src_url, "html", html_hash, False, "digital", clean_html_text, 1, 0))
+                        candidate_texts.append(
+                            (page.get("url") or src_url, "html", html_hash, False, "digital", clean_html_text, 1, 0, doc_title)
+                        )
                         source_cache_map[src_url] = {
                             "hash": html_hash,
                             "etag": page.get("etag"),
@@ -273,7 +321,6 @@ def run_autonomous_cycle(
                             "checkedAt": started_dhaka.isoformat(timespec="seconds"),
                         }
 
-                    # Follow up to 3 relevant circular PDF links on the portal/notice board
                     pdf_links: list[str] = []
                     for href, label in parser.links:
                         abs_u = urljoin(page.get("url") or src_url, href)
@@ -307,6 +354,7 @@ def run_autonomous_cycle(
                                 ext.text,
                                 ext.page_count,
                                 ext.ocr_pages_processed,
+                                f"{uni['shortName']} PDF Circular",
                             )
                         )
                         source_cache_map[pdf_url] = {
@@ -316,85 +364,162 @@ def run_autonomous_cycle(
                             "checkedAt": started_dhaka.isoformat(timespec="seconds"),
                         }
 
-                for doc_url, doc_type, doc_hash, is_scanned, ocr_method, doc_text, page_count, _ in candidate_texts:
+                for doc_url, doc_type, doc_hash, is_scanned, ocr_method, doc_text, page_count, _, doc_title in candidate_texts:
                     stats["newlyDetectedCirculars"] += 1
-                    extracted = extract_circular_fields(
+                    bundle = extract_circular_unit_payloads(
                         doc_text,
+                        uni_slug=slug,
                         university_name=uni["name"],
                         source_url=doc_url,
                         circular_pdf_url=doc_url if doc_type == "pdf" else None,
-                    )
-                    outcome = validate_extracted_circular(
-                        extracted,
-                        registry_entry=uni,
-                        is_scanned_pdf=is_scanned,
+                        document_title=doc_title,
+                        page_number=1 if page_count else None,
                         ocr_method=ocr_method,
                     )
-                    circular_docs_to_sync.append(
-                        {
-                            "university_slug": slug,
-                            "source_url": doc_url,
-                            "document_type": doc_type,
-                            "content_hash": doc_hash,
-                            "page_count": page_count,
-                            "is_scanned_pdf": is_scanned,
-                            "ocr_method": ocr_method,
-                            "title": f"{uni['shortName']} {doc_type.upper()} Circular",
-                            "extracted_payload": extracted,
-                            "confidence_score": outcome.confidence_score,
-                            "validation_status": outcome.status,
-                            "validation_errors": outcome.errors or outcome.warnings,
-                        }
-                    )
-
-                    if outcome.valid:
-                        action, affected = upsert_admission_box(
-                            exams,
-                            uni=uni,
-                            extracted=extracted,
-                            confidence_score=outcome.confidence_score,
-                            content_hash=doc_hash,
-                            now_iso=started_dhaka.isoformat(timespec="seconds"),
-                        )
-                        if action == "created":
-                            stats["autoPublishedBoxes"] += len(affected)
-                            data_modified = True
-                        elif action == "updated":
-                            stats["updatedCirculars"] += len(affected)
-                            data_modified = True
-
-                        if action in ("created", "updated"):
-                            summary = (
-                                f"Verified official circular processed ({ocr_method} extraction). "
-                                + (f"Exam date: {extracted['examDate']}. " if extracted.get("examDate") else "")
-                                + (f"Deadline: {extracted['applicationDeadline']}." if extracted.get("applicationDeadline") else "")
-                            ).strip()
-                            if append_verified_notice(
-                                notices,
-                                uni=uni,
-                                title=f"{uni['shortName']} Admission Circular {extracted.get('cycle') or '2026-27'} Updated",
-                                url=doc_url,
-                                notice_date=started_dhaka.date().isoformat(),
-                                summary=summary,
-                                important=True,
-                            ):
-                                notices_modified = True
-                    else:
+                    ambiguous_segs = bundle.get("ambiguousSegments") or []
+                    if ambiguous_segs:
                         stats["heldForReview"] += 1
                         review_queue.append(
                             {
                                 "university": uni["name"],
                                 "slug": slug,
                                 "sourceUrl": doc_url,
-                                "status": outcome.status,
-                                "confidence": outcome.confidence_score,
-                                "reasons": outcome.errors or outcome.warnings,
+                                "status": "needs_review",
+                                "confidence": 0.5,
+                                "reasons": [
+                                    f"Ambiguous multi-unit segment(s) skipped from auto-publishing: {ambiguous_segs[0][:140]}"
+                                ],
                                 "detectedAt": started_dhaka.isoformat(timespec="seconds"),
                             }
                         )
 
+                    unit_payloads = bundle.get("unitPayloads") or [bundle["document"]]
+                    require_unit_key = bool(get_university_unit_specs(slug))
+
+                    for extracted in unit_payloads:
+                        outcome = validate_extracted_circular(
+                            extracted,
+                            registry_entry=uni,
+                            is_scanned_pdf=is_scanned,
+                            ocr_method=ocr_method,
+                            require_unit_key=require_unit_key,
+                        )
+                        circular_docs_to_sync.append(
+                            {
+                                "university_slug": slug,
+                                "source_url": doc_url,
+                                "document_type": doc_type,
+                                "content_hash": doc_hash,
+                                "page_count": page_count,
+                                "is_scanned_pdf": is_scanned,
+                                "ocr_method": ocr_method,
+                                "title": f"{uni['shortName']} {extracted.get('canonicalUnitLabel') or doc_type.upper()} Circular",
+                                "extracted_payload": extracted,
+                                "confidence_score": outcome.confidence_score,
+                                "validation_status": outcome.status,
+                                "validation_errors": outcome.errors or outcome.warnings,
+                            }
+                        )
+
+                        if outcome.valid:
+                            unit_key = str(extracted.get("canonicalUnitKey") or "__default__")
+                            cycle_key = normalize_cycle(extracted.get("cycle")) or "__unknown__"
+                            staged_by_unit_cycle.setdefault((unit_key, cycle_key), []).append(
+                                {
+                                    "extracted": extracted,
+                                    "confidence": outcome.confidence_score,
+                                    "docHash": doc_hash,
+                                    "docUrl": doc_url,
+                                    "ocrMethod": ocr_method,
+                                }
+                            )
+                        else:
+                            stats["heldForReview"] += 1
+                            review_queue.append(
+                                {
+                                    "university": uni["name"],
+                                    "slug": slug,
+                                    "unitKey": extracted.get("canonicalUnitKey"),
+                                    "sourceUrl": doc_url,
+                                    "status": outcome.status,
+                                    "confidence": outcome.confidence_score,
+                                    "reasons": outcome.errors or outcome.review_reasons or outcome.warnings,
+                                    "detectedAt": started_dhaka.isoformat(timespec="seconds"),
+                                }
+                            )
+
             except Exception as exc:
                 uni_errors.append(f"{src_url}: {exc}")
+
+        # Resolve staged unit candidates — detect conflicts across official sources before publishing
+        for (unit_key, cycle_key), candidates in staged_by_unit_cycle.items():
+            conflict, conflict_reasons = _has_schedule_conflict(candidates)
+            if conflict:
+                stats["heldForReview"] += len(candidates)
+                review_queue.append(
+                    {
+                        "university": uni["name"],
+                        "slug": slug,
+                        "unitKey": unit_key,
+                        "cycle": cycle_key,
+                        "sourceUrl": candidates[0]["docUrl"],
+                        "conflictingSources": [c["docUrl"] for c in candidates],
+                        "status": "needs_review",
+                        "confidence": max(c["confidence"] for c in candidates),
+                        "reasons": conflict_reasons,
+                        "detectedAt": started_dhaka.isoformat(timespec="seconds"),
+                    }
+                )
+                continue
+
+            for cand in candidates:
+                extracted = cand["extracted"]
+                action, affected = upsert_admission_box(
+                    exams,
+                    uni=uni,
+                    extracted=extracted,
+                    confidence_score=cand["confidence"],
+                    content_hash=cand["docHash"],
+                    now_iso=started_dhaka.isoformat(timespec="seconds"),
+                )
+                if action == "created":
+                    stats["autoPublishedBoxes"] += len(affected)
+                    data_modified = True
+                elif action == "updated":
+                    stats["updatedCirculars"] += len(affected)
+                    data_modified = True
+                elif action == "skipped":
+                    stats["heldForReview"] += 1
+                    review_queue.append(
+                        {
+                            "university": uni["name"],
+                            "slug": slug,
+                            "sourceUrl": cand["docUrl"],
+                            "status": "needs_review",
+                            "confidence": cand["confidence"],
+                            "reasons": ["Unit resolution skipped because canonical unit could not be uniquely determined."],
+                            "detectedAt": started_dhaka.isoformat(timespec="seconds"),
+                        }
+                    )
+
+                if action in ("created", "updated"):
+                    unit_lbl = extracted.get("canonicalUnitLabel") or ""
+                    unit_prefix = f" ({unit_lbl})" if unit_lbl else ""
+                    summary = (
+                        f"Verified official circular processed ({cand['ocrMethod']} extraction){unit_prefix}. "
+                        + (f"Exam date: {extracted['examDate']}. " if extracted.get("examDate") else "")
+                        + (f"Deadline: {extracted['applicationDeadline']}." if extracted.get("applicationDeadline") else "")
+                    ).strip()
+                    if append_verified_notice(
+                        notices,
+                        uni=uni,
+                        title=f"{uni['shortName']}{unit_prefix} Admission Circular {extracted.get('cycle') or '2026-27'} Updated",
+                        url=cand["docUrl"],
+                        notice_date=started_dhaka.date().isoformat(),
+                        summary=summary,
+                        important=True,
+                    ):
+                        notices_modified = True
 
         uni["lastScannedAt"] = started_dhaka.isoformat(timespec="seconds")
         if uni_scan_ok:
@@ -421,7 +546,7 @@ def run_autonomous_cycle(
             )
 
     state["lastRunKey"] = run_key
-    state["reviewQueue"] = review_queue[-50:]
+    state["reviewQueue"] = review_queue[-80:]
 
     if data_modified:
         save_data_exams(exams, data_path)
@@ -430,6 +555,35 @@ def run_autonomous_cycle(
 
     save_registry(registry, registry_path)
     save_monitoring_state(state, state_path)
+
+    # Check multi-unit completeness (including JU's mandatory 6 boxes: 5 regular units + IBA-JU)
+    completeness_by_slug: dict[str, dict[str, Any]] = {}
+    incomplete_multi_unit: list[dict[str, Any]] = []
+    for u in active_unis:
+        uslug = u["slug"]
+        if get_university_unit_specs(uslug):
+            comp = check_university_unit_completeness(u, exams)
+            comp_payload = {
+                "expectedCount": comp.expected_count,
+                "verifiedCount": comp.verified_count,
+                "presentKeys": comp.present_keys,
+                "missingKeys": comp.missing_keys,
+                "missingLabels": comp.missing_labels,
+                "missingRegularUnits": comp.missing_regular_units,
+                "missingIbaJu": comp.missing_iba_ju,
+                "complete": comp.complete,
+                "warnings": comp.warnings,
+            }
+            completeness_by_slug[uslug] = comp_payload
+            if not comp.complete:
+                incomplete_multi_unit.append(
+                    {
+                        "slug": uslug,
+                        "shortName": u["shortName"],
+                        "name": u["name"],
+                        **comp_payload,
+                    }
+                )
 
     completed_utc = datetime.now(timezone.utc)
     completed_dhaka = datetime.now(DHAKA_TZ)
@@ -458,6 +612,8 @@ def run_autonomous_cycle(
         "heldForReview": stats["heldForReview"],
         "newlyDiscoveredUniversities": stats["newlyDiscoveredUniversities"],
         "ocrPagesProcessed": stats["ocrPagesProcessed"],
+        "incompleteMultiUnitCount": len(incomplete_multi_unit),
+        "incompleteMultiUnitUniversities": incomplete_multi_unit,
         "lastSuccessfulScanAt": last_success_iso,
         "durationSec": duration_sec,
         "recentErrors": recent_errors[:15],
@@ -473,6 +629,7 @@ def run_autonomous_cycle(
                 "lastStatus": u.get("lastStatus"),
                 "lastError": u.get("lastError"),
                 "admissionPortalUrl": u.get("admissionPortalUrl"),
+                "unitCompleteness": completeness_by_slug.get(u["slug"]),
             }
             for u in active_unis
         ],
@@ -502,6 +659,7 @@ def run_autonomous_cycle(
             "last_successful_scan_at": last_success_iso,
             "recent_errors": recent_errors[:20],
             "source_health": source_health,
+            "unit_completeness": incomplete_multi_unit,
         }
         sync_res = sync_all_to_supabase(
             universities=all_unis,

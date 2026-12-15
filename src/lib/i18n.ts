@@ -111,6 +111,14 @@ export interface Translations {
   updatedCirculars: string;
   lastScanTime: string;
   recentErrorsHeading: string;
+  admitCardDate: string;
+  examShift: string;
+  tentativeLabel: string;
+  confirmedLabel: string;
+  postponedLabel: string;
+  rescheduledLabel: string;
+  cancelledLabel: string;
+  preliminaryLabel: string;
 }
 
 const EN: Translations = {
@@ -225,6 +233,14 @@ const EN: Translations = {
   updatedCirculars: 'Updated Circulars',
   lastScanTime: 'Last Successful Scan',
   recentErrorsHeading: 'Recent Processing Errors',
+  admitCardDate: 'Admit Card',
+  examShift: 'Exam Shift',
+  tentativeLabel: 'Tentative',
+  confirmedLabel: 'Confirmed',
+  postponedLabel: 'Postponed',
+  rescheduledLabel: 'Rescheduled',
+  cancelledLabel: 'Cancelled',
+  preliminaryLabel: 'Preliminary',
 };
 
 const BN: Translations = {
@@ -339,6 +355,14 @@ const BN: Translations = {
   updatedCirculars: 'হালনাগাদকৃত বিজ্ঞপ্তি',
   lastScanTime: 'সর্বশেষ সফল স্ক্যান',
   recentErrorsHeading: 'সাম্প্রতিক প্রসেসিং ত্রুটি',
+  admitCardDate: 'প্রবেশপত্র',
+  examShift: 'পরীক্ষার শিফট',
+  tentativeLabel: 'সম্ভাব্য',
+  confirmedLabel: 'নিশ্চিত',
+  postponedLabel: 'স্থগিত',
+  rescheduledLabel: 'পুনঃনির্ধারিত',
+  cancelledLabel: 'বাতিল',
+  preliminaryLabel: 'প্রাথমিক',
 };
 
 export function getTranslations(lang: Language): Translations {

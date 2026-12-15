@@ -18,10 +18,11 @@ import {
   getApplicationStatus,
   getCountdownStatus,
   getLiveCountdown,
+  getScheduleStatusInfo,
   requirementNeedsOfficialCheck,
 } from '../lib/admission';
 import { shareExam } from '../lib/share';
-import type { ExamRecord, RequirementGroupKey } from '../types';
+import type { ExamRecord, RequirementGroupDetail, RequirementGroupKey } from '../types';
 
 const GROUP_OPTIONS: { key: RequirementGroupKey; labelEn: string; labelBn: string }[] = [
   { key: 'science', labelEn: 'Science', labelBn: 'বিজ্ঞান' },
@@ -50,13 +51,22 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
   const appStatus = getApplicationStatus(exam, undefined, language);
   const cd = getCountdownStatus(exam.examDate, undefined, language);
   const live = getLiveCountdown(exam, nowMs);
+  const sched = getScheduleStatusInfo(exam, language);
   const gapWarning = gapWarnings.get(exam.id);
   const officialHref = safeHttpUrl(exam.officialUrl);
   const reqSourceHref = safeHttpUrl(exam.requirementsSource);
   const circularPdfHref = safeHttpUrl(exam.circularPdfUrl);
 
+  const hasManualOverrides = Boolean(
+    exam.manualOverrides && Object.values(exam.manualOverrides).some(Boolean)
+  );
+
   const extendedRows = useMemo(() => {
     const items: { label: string; value: string }[] = [];
+    if (exam.admitCardDate && exam.admitCardDate !== 'Not published yet') {
+      items.push({ label: t.admitCardDate, value: formatExamDate(exam.admitCardDate) });
+    }
+    if (exam.examShift) items.push({ label: t.examShift, value: exam.examShift });
     if (exam.applicationFee) items.push({ label: t.applicationFee, value: exam.applicationFee });
     if (exam.subjectEligibility) items.push({ label: t.subjectEligibility, value: exam.subjectEligibility });
     if (exam.marksDistribution) items.push({ label: t.marksDistribution, value: exam.marksDistribution });
@@ -83,18 +93,22 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
   };
 
   const selectedRequirement = selectedGroup ? exam.requirementsByGroup?.[selectedGroup] : undefined;
-  const reqFallbackText = exam.requirements || '';
+  const reqFallbackText =
+    exam.requirementsByGroup && Object.keys(exam.requirementsByGroup).length > 0
+      ? ''
+      : exam.requirements || '';
   const needsOfficial = selectedGroup
     ? requirementNeedsOfficialCheck(exam, selectedRequirement || reqFallbackText)
     : false;
+  const reqObj: RequirementGroupDetail | null =
+    typeof selectedRequirement === 'object' && selectedRequirement !== null
+      ? selectedRequirement
+      : null;
   const reqText =
     typeof selectedRequirement === 'string'
       ? selectedRequirement
-      : selectedRequirement?.text || reqFallbackText;
-  const reqEligible =
-    typeof selectedRequirement === 'object' && selectedRequirement !== null
-      ? selectedRequirement.eligible
-      : null;
+      : reqObj?.text || reqFallbackText;
+  const reqEligible = reqObj ? reqObj.eligible : null;
 
   const medPool = useMemo(() => {
     const source = exam.medicalColleges || medicalColleges;
@@ -151,14 +165,31 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
       {/* Structured Key Details Grid */}
       <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl bg-[var(--bg)]/70 border border-[var(--border)] p-3.5">
         <div>
-          <dt className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
-            {t.examDate}
+          <dt className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
+            <span>{t.examDate}</span>
+            {sched.badgeLabel && (
+              <span
+                className={`font-extrabold ${
+                  sched.tone === 'danger'
+                    ? 'text-[var(--danger)]'
+                    : sched.tone === 'warn'
+                      ? 'text-[var(--warn)]'
+                      : 'text-[var(--good)]'
+                }`}
+              >
+                · {sched.badgeLabel}
+              </span>
+            )}
           </dt>
           <dd className="mt-1 text-sm font-bold text-[var(--text)] flex items-center gap-1.5">
             <CalendarClock className="h-3.5 w-3.5 text-[var(--pri)] shrink-0" />
             <span>{localizeFallback(fieldValue(exam, 'examDate'))}</span>
           </dd>
-          {marked && live.state === 'active' ? (
+          {sched.suppressCountdown && sched.kind !== 'unknown' ? (
+            <dd className={`mt-0.5 text-xs font-semibold ${sched.tone === 'danger' ? 'text-[var(--danger)]' : 'text-[var(--warn)]'}`}>
+              {sched.summaryText}
+            </dd>
+          ) : marked && live.state === 'active' ? (
             <dd className="mt-0.5 font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
               {live.text}
             </dd>
@@ -268,7 +299,22 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
                 )}
               </p>
             ) : (
-              <p className="text-[var(--text)] leading-relaxed break-words">{reqText}</p>
+              <div className="space-y-1.5">
+                <p className="text-[var(--text)] leading-relaxed break-words">{reqText}</p>
+                {reqObj && (reqObj.sscMin || reqObj.hscMin || reqObj.combinedMin || reqObj.requiredSubjects?.length || reqObj.minimumGrades) && (
+                  <p className="text-[11px] text-[var(--muted)]">
+                    {[
+                      reqObj.sscMin ? `SSC min ${reqObj.sscMin.toFixed(2)}` : null,
+                      reqObj.hscMin ? `HSC min ${reqObj.hscMin.toFixed(2)}` : null,
+                      reqObj.combinedMin ? `Combined min ${reqObj.combinedMin.toFixed(2)}` : null,
+                      reqObj.requiredSubjects?.length ? `Subjects: ${reqObj.requiredSubjects.join(', ')}` : null,
+                      reqObj.minimumGrades ? `${reqObj.minimumGrades}` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                )}
+              </div>
             )}
 
             <p className="text-[11px] text-[var(--muted)] pt-1 border-t border-[var(--border)]">
@@ -285,6 +331,11 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
                     {isBn ? 'মূল সূত্র ↗' : 'Source ↗'}
                   </a>
                 </>
+              )}
+              {hasManualOverrides && (
+                <span className="ml-2 font-semibold text-[var(--good)]">
+                  · {isBn ? 'ম্যানুয়াল সংশোধন সুরক্ষিত' : 'Manual verification protected'}
+                </span>
               )}
             </p>
           </div>

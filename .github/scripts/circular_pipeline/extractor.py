@@ -3,10 +3,16 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import date, datetime
+from datetime import date
 from typing import Any
 from urllib.error import URLError
 from urllib.request import Request, urlopen
+
+from .unit_registry import (
+    CanonicalUnitSpec,
+    get_university_unit_specs,
+    resolve_canonical_unit,
+)
 
 try:
     import requests  # type: ignore
@@ -40,20 +46,112 @@ DATE_TOKEN_PATTERNS = [
     re.compile(rf"\b({MONTH_NAMES_RE})\s+(\d{{1,2}}),?\s+(202[5-8])\b", re.I),
 ]
 
+# English and Bangla explicit contiguous date-range patterns (same-month & cross-month)
+RANGE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    # 1. ISO/ISO range: 2027-01-10 to 2027-01-21
+    (
+        "iso_iso",
+        re.compile(
+            r"\b(202[5-8]-\d{1,2}-\d{1,2})\s*(?:to|until|till|through|[-–—]|থেকে|হতে)\s*(202[5-8]-\d{1,2}-\d{1,2})(?:\s*পর্যন্ত)?\b",
+            re.I,
+        ),
+    ),
+    # 2. Same-month day range: "10–21 January 2027", "10 to 21 Jan 2027", "10 থেকে 21 জানুয়ারি 2027"
+    (
+        "same_month_dmy",
+        re.compile(
+            rf"\b(?:from\s+)?(\d{{1,2}})\s*(?:to|until|till|through|[-–—]|থেকে|হতে)\s*(\d{{1,2}})\s+({MONTH_NAMES_RE})\s*,?\s*(202[5-8])(?:\s*পর্যন্ত)?\b",
+            re.I,
+        ),
+    ),
+    # 3. Cross-month or full-date DMY range: "10 January to 21 January 2027", "28 December 2026 to 05 January 2027", "10 জানুয়ারি থেকে 21 জানুয়ারি 2027 পর্যন্ত"
+    (
+        "full_dmy_dmy",
+        re.compile(
+            rf"\b(?:from\s+)?(\d{{1,2}})\s+({MONTH_NAMES_RE})(?:\s*,?\s*(202[5-8]))?\s*(?:to|until|till|through|[-–—]|থেকে|হতে)\s*(\d{{1,2}})\s+({MONTH_NAMES_RE})\s*,?\s*(202[5-8])(?:\s*পর্যন্ত)?\b",
+            re.I,
+        ),
+    ),
+    # 4. Month-day range: "January 10–21, 2027" or "January 10 to January 21, 2027"
+    (
+        "mdy_range",
+        re.compile(
+            rf"\b(?:from\s+)?({MONTH_NAMES_RE})\s+(\d{{1,2}})\s*(?:to|until|till|through|[-–—]|থেকে|হতে)\s*(?:({MONTH_NAMES_RE})\s+)?(\d{{1,2}})\s*,?\s*(202[5-8])(?:\s*পর্যন্ত)?\b",
+            re.I,
+        ),
+    ),
+    # 5. Numeric DMY/DMY range: "10/01/2027 to 21/01/2027" or "10-01-2027 - 21-01-2027"
+    (
+        "dmy_num_range",
+        re.compile(
+            r"\b(\d{1,2})[-/.](\d{1,2})[-/.](202[5-8])\s*(?:to|until|till|through|[-–—]|থেকে|হতে)\s*(\d{1,2})[-/.](\d{1,2})[-/.](202[5-8])(?:\s*পর্যন্ত)?\b",
+            re.I,
+        ),
+    ),
+]
+
 UNDERGRAD_RE = re.compile(
     r"(?:undergraduate|1st\s+year\s+honou?rs|1st\s+year\s+b\.?sc|bachelor|honours|bba|mbbs|bds|"
     r"স্নাতক\s*\(?সম্মান\)?|১ম\s*বর্ষ|প্রথম\s*বর্ষ)",
     re.I,
 )
 POSTGRAD_RE = re.compile(
-    r"(?:post\s*graduate|postgraduate|masters?|m\.?sc|m\.?eng|m\.?phil|phd|mba|emba|"
-    r"স্নাতকোত্তর|মাস্টার্স|এম\.?ফিল|পিএইচডি)",
+    r"(?:post\s*graduate|postgraduate|masters?|m\.?sc|m\.?eng|m\.?phil|phd|ph\.?d|wmba|emba|mba|"
+    r"স্নাতকোত্তর|মাস্টার্স|এম\.?বি\.?এ|এম\.?ফিল|পিএইচডি)",
+    re.I,
+)
+
+STATUS_POSTPONED_RE = re.compile(r"\bpostponed\b|স্থগিত", re.I)
+STATUS_RESCHEDULED_RE = re.compile(r"\brescheduled\b|পুনঃ?\s*নির্ধারিত|পুনর্নির্ধারিত|তারিখ\s+পরিবর্তন", re.I)
+STATUS_CANCELLED_RE = re.compile(r"\bcancelled\b|\bcanceled\b|বাতিল", re.I)
+STATUS_TENTATIVE_RE = re.compile(r"\btentative\b|\bprovisional\b|\blikely\b|subject\s+to\s+change|সম্ভাব্য|অস্থায়ী", re.I)
+STATUS_CONFIRMED_RE = re.compile(r"\bconfirmed\b|\bfinal\s+(?:date|schedule)\b|\bfixed\b|চূড়ান্ত", re.I)
+
+TYPE_PRELIMINARY_RE = re.compile(r"\bpreliminary\b|\binitial\s+schedule\b|প্রাথমিক", re.I)
+TYPE_FINAL_RE = re.compile(r"\bfinal\s+(?:circular|schedule|exam|date)\b|চূড়ান্ত", re.I)
+TYPE_WRITTEN_RE = re.compile(r"\bwritten\s+(?:test|exam|examination)\b|লিখিত\s*পরীক্ষা", re.I)
+TYPE_MCQ_RE = re.compile(r"\bmcq\s+(?:test|exam|examination)\b|বহুনির্বাচনি", re.I)
+
+SHIFT_RE = re.compile(
+    r"\b(morning|afternoon|evening|first\s+shift|second\s+shift|shift[\s:-]*[1-6A-D])\b|"
+    r"(সকাল|বিকাল|বিকেল|১ম\s*শিফট|২য়\s*শিফট|শিফট[\s:-]*[১-৬1-6])",
+    re.I,
+)
+
+SECTION_LABEL_OPEN_RE = re.compile(
+    r"application\s*(?:open|opens|start|starts|begin|begins)|apply\s*from|online\s*application\s*starts|"
+    r"আবেদন\s*শুরু|অনলাইনে\s*আবেদন\s*শুরু",
+    re.I,
+)
+SECTION_LABEL_DEADLINE_RE = re.compile(
+    r"application\s*(?:deadline|end|ends|close|closes|last\s*date|extended\s*(?:up\s*to|till|to))|"
+    r"last\s*date\s*(?:to\s*apply|of\s*application)|extended\s+deadline|"
+    r"আবেদনের\s*শেষ\s*(?:তারিখ|সময়)|আবেদনের\s*সময়সীমা\s*বৃদ্ধি",
+    re.I,
+)
+SECTION_LABEL_ADMIT_RE = re.compile(
+    r"admit\s*card(?:\s*download|\s*issue|\s*collection)?|প্রবেশপত্র(?:\s*ডাউনলোড|\s*সংগ্রহ)?",
+    re.I,
+)
+SECTION_LABEL_EXAM_RE = re.compile(
+    r"(?:admission|written|entry|unit|tentative|final|preliminary)?\s*(?:test|exam|examination)\s*(?:date|schedule|dates|will\s*be\s*held|held\s+on)?|"
+    r"ভর্তি\s*পরীক্ষার\s*(?:তারিখ|সময়সূচি)|ভর্তি\s*পরীক্ষা\s*অনুষ্ঠিত|সম্ভাব্য\s*ভর্তি\s*পরীক্ষা",
+    re.I,
+)
+SECTION_LABEL_EXCL_EXAM_RE = re.compile(
+    r"application\s*(?:open|start|deadline|end|close)|admit\s*card|result\s*date|viva|"
+    r"published\s*on|আবেদন\s*(?:শুরু|শেষ)|প্রবেশপত্র|ফলাফল|প্রকাশের\s*তারিখ",
+    re.I,
+)
+PUBLICATION_DATE_RE = re.compile(
+    r"(?:published\s*on|publication\s*date|date\s*of\s*publication|প্রকাশের\s*তারিখ|তারিখ\s*:)",
     re.I,
 )
 
 
 def normalize_for_extraction(text: str) -> str:
     cleaned = str(text or "").translate(BANGLA_DIGITS)
+    cleaned = cleaned.replace("\u200b", "").replace("\ufeff", "")
     cleaned = re.sub(r"[ \t\r\f\v]+", " ", cleaned)
     return cleaned.strip()
 
@@ -62,10 +160,87 @@ def _parse_iso_candidate(y: int, m: int, d: int) -> str | None:
     if not (2025 <= y <= 2028):
         return None
     try:
-        dt = date(y, m, d)
-        return dt.isoformat()
+        return date(y, m, d).isoformat()
     except ValueError:
         return None
+
+
+def _resolve_month(tok: str | None) -> int | None:
+    if not tok:
+        return None
+    return MONTH_MAP.get(tok.strip().lower())
+
+
+def find_date_ranges(text: str) -> list[dict[str, Any]]:
+    """Detect explicit contiguous English and Bangla date ranges without pairing separate non-range dates."""
+    norm = normalize_for_extraction(text)
+    ranges: list[dict[str, Any]] = []
+    seen_spans: list[tuple[int, int]] = []
+
+    for kind, pat in RANGE_PATTERNS:
+        for m in pat.finditer(norm):
+            start_pos, end_pos = m.start(), m.end()
+            if any(not (end_pos <= s or start_pos >= e) for s, e in seen_spans):
+                continue
+
+            iso_start: str | None = None
+            iso_end: str | None = None
+            g = m.groups()
+            if kind == "iso_iso":
+                y1, m1, d1 = (int(x) for x in g[0].split("-"))
+                y2, m2, d2 = (int(x) for x in g[1].split("-"))
+                iso_start = _parse_iso_candidate(y1, m1, d1)
+                iso_end = _parse_iso_candidate(y2, m2, d2)
+            elif kind == "same_month_dmy":
+                d1, d2, mon_tok, yr = int(g[0]), int(g[1]), g[2], int(g[3])
+                mo = _resolve_month(mon_tok)
+                if mo:
+                    iso_start = _parse_iso_candidate(yr, mo, d1)
+                    iso_end = _parse_iso_candidate(yr, mo, d2)
+            elif kind == "full_dmy_dmy":
+                d1, mon1_tok, y1_tok, d2, mon2_tok, y2_tok = g
+                mo1 = _resolve_month(mon1_tok)
+                mo2 = _resolve_month(mon2_tok)
+                y2 = int(y2_tok)
+                y1 = int(y1_tok) if y1_tok else (y2 - 1 if (mo1 and mo2 and mo1 > mo2) else y2)
+                if mo1 and mo2:
+                    iso_start = _parse_iso_candidate(y1, mo1, int(d1))
+                    iso_end = _parse_iso_candidate(y2, mo2, int(d2))
+            elif kind == "mdy_range":
+                mon1_tok, d1, mon2_tok, d2, yr_tok = g
+                mo1 = _resolve_month(mon1_tok)
+                mo2 = _resolve_month(mon2_tok) if mon2_tok else mo1
+                yr = int(yr_tok)
+                if mo1 and mo2:
+                    y1 = yr - 1 if mo1 > mo2 else yr
+                    iso_start = _parse_iso_candidate(y1, mo1, int(d1))
+                    iso_end = _parse_iso_candidate(yr, mo2, int(d2))
+            elif kind == "dmy_num_range":
+                iso_start = _parse_iso_candidate(int(g[2]), int(g[1]), int(g[0]))
+                iso_end = _parse_iso_candidate(int(g[5]), int(g[4]), int(g[3]))
+
+            if not iso_start or not iso_end or iso_start > iso_end:
+                continue
+
+            seen_spans.append((start_pos, end_pos))
+            pre = norm[max(0, start_pos - 70) : start_pos]
+            pre_parts = re.split(r"[.!?\n।;]+", pre)
+            clause_pre = pre_parts[-1].strip() if pre_parts else pre.strip()
+            post = norm[end_pos : min(len(norm), end_pos + 35)].strip()
+            ranges.append(
+                {
+                    "startDate": iso_start,
+                    "endDate": iso_end,
+                    "rangeStr": f"{iso_start} to {iso_end}",
+                    "raw": m.group(0),
+                    "pre": clause_pre,
+                    "context": f"{clause_pre} {m.group(0)} {post}".strip(),
+                    "span": (start_pos, end_pos),
+                }
+            )
+
+    ranges.sort(key=lambda r: r["span"][0])
+    return ranges
 
 
 def find_dates_with_context(text: str) -> list[dict[str, str]]:
@@ -82,11 +257,11 @@ def find_dates_with_context(text: str) -> list[dict[str, str]]:
             elif pat_idx == 1:
                 iso = _parse_iso_candidate(int(groups[2]), int(groups[1]), int(groups[0]))
             elif pat_idx == 2:
-                m_num = MONTH_MAP.get(groups[1].lower())
+                m_num = _resolve_month(groups[1])
                 if m_num:
                     iso = _parse_iso_candidate(int(groups[2]), m_num, int(groups[0]))
             elif pat_idx == 3:
-                m_num = MONTH_MAP.get(groups[0].lower())
+                m_num = _resolve_month(groups[0])
                 if m_num:
                     iso = _parse_iso_candidate(int(groups[2]), m_num, int(groups[1]))
             if not iso:
@@ -95,38 +270,61 @@ def find_dates_with_context(text: str) -> list[dict[str, str]]:
             if (iso, pos) in seen:
                 continue
             seen.add((iso, pos))
-            pre = norm[max(0, pos - 60) : pos]
-            # Restrict preceding context to the current sentence/line/clause so an earlier date's label doesn't bleed in
+            pre = norm[max(0, pos - 75) : pos]
             pre_parts = re.split(r"[.!?\n।;]+", pre)
             clause_pre = pre_parts[-1] if pre_parts else pre
-            post = norm[match.end() : min(len(norm), match.end() + 28)]
+            post = norm[match.end() : min(len(norm), match.end() + 35)]
             snippet = f"{clause_pre} {match.group(0)} {post}".strip()
-            found.append({"date": iso, "raw": match.group(0), "context": snippet, "pre": clause_pre.strip()})
-    found.sort(key=lambda item: item["date"])
+            found.append(
+                {
+                    "date": iso,
+                    "raw": match.group(0),
+                    "context": snippet,
+                    "pre": clause_pre.strip(),
+                    "pos": str(pos),
+                }
+            )
+    found.sort(key=lambda item: (item["date"], int(item["pos"])))
     return found
 
 
-def _pick_labeled_dates(date_items: list[dict[str, str]], label_re: re.Pattern[str], exclude_re: re.Pattern[str] | None = None) -> list[str]:
-    matches: list[str] = []
-    for item in date_items:
-        pre = item.get("pre") or item["context"]
-        ctx = item["context"]
-        # Pick the label closest to the date (last match in `pre`, or in `ctx` if none in `pre`)
+def _pick_labeled_items(
+    items: list[dict[str, Any]],
+    label_re: re.Pattern[str],
+    exclude_re: re.Pattern[str] | None = None,
+    *,
+    value_key: str = "date",
+) -> list[dict[str, Any]]:
+    matches: list[dict[str, Any]] = []
+    seen_vals: set[str] = set()
+    for item in items:
+        val = str(item.get(value_key) or "")
+        if not val:
+            continue
+        pre = str(item.get("pre") or item.get("context") or "")
+        ctx = str(item.get("context") or "")
         pre_matches = list(label_re.finditer(pre))
         excl_matches = list(exclude_re.finditer(pre)) if exclude_re else []
+        matched = False
         if pre_matches or excl_matches:
             last_target_end = pre_matches[-1].end() if pre_matches else -1
             last_excl_end = excl_matches[-1].end() if excl_matches else -1
             if last_target_end > last_excl_end:
-                if item["date"] not in matches:
-                    matches.append(item["date"])
-            continue
-        if exclude_re and exclude_re.search(ctx) and not label_re.search(ctx):
-            continue
-        if label_re.search(ctx):
-            if item["date"] not in matches:
-                matches.append(item["date"])
+                matched = True
+        elif not (exclude_re and exclude_re.search(ctx) and not label_re.search(ctx)) and label_re.search(ctx):
+            matched = True
+        if matched and val not in seen_vals:
+            seen_vals.add(val)
+            matches.append(item)
     return matches
+
+
+def _pick_labeled_dates(
+    date_items: list[dict[str, str]],
+    label_re: re.Pattern[str],
+    exclude_re: re.Pattern[str] | None = None,
+) -> list[str]:
+    return [str(m["date"]) for m in _pick_labeled_items(date_items, label_re, exclude_re, value_key="date")]
 
 
 def _extract_snippet_section(text: str, heading_re: re.Pattern[str], max_len: int = 360) -> str | None:
@@ -135,7 +333,6 @@ def _extract_snippet_section(text: str, heading_re: re.Pattern[str], max_len: in
     if not m:
         return None
     tail = norm[m.start() : m.start() + max_len + 80]
-    # Trim cleanly at sentence / double newline boundary
     sentences = re.split(r"(?<=[.!?।])\s+|\n{2,}", tail)
     kept: list[str] = []
     total = 0
@@ -184,6 +381,213 @@ def _extract_gpa_requirements(text: str) -> dict[str, Any]:
     return out
 
 
+GROUP_SPECS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "science",
+        re.compile(r"\bscience\b(?:\s+group|\s+background|\s+stream)?|বিজ্ঞান\s*(?:বিভাগ|শাখা)?", re.I),
+    ),
+    (
+        "business",
+        re.compile(r"\b(?:business\s*studies|commerce|business\s+group)\b|ব্যবসায়\s*শিক্ষা|বাণিজ্য", re.I),
+    ),
+    (
+        "humanities",
+        re.compile(r"\b(?:humanities|arts)\b(?:\s+group|\s+stream)?|মানবিক\s*(?:বিভাগ|শাখা)?", re.I),
+    ),
+    (
+        "madrasa",
+        re.compile(r"\b(?:madrasah?|alim|dakhil)\b|মাদ্রাসা|আলিম|দাখিল", re.I),
+    ),
+    (
+        "technical",
+        re.compile(r"\b(?:technical|vocational|diploma(?:\s+in\s+engineering)?|bm)\b|কারিগরি|ভোকেশনাল|ডিপ্লোমা", re.I),
+    ),
+    (
+        "oLevelALevel",
+        re.compile(r"\b(?:o[\s/-]*level|a[\s/-]*level|gce|english\s+medium)\b|ও[\s-]*লেভেল|এ[\s-]*লেভেল", re.I),
+    ),
+    (
+        "others",
+        re.compile(r"\b(?:other|others|equivalent(?:\s+qualification)?|foreign\s+board)\b|সমমান|অন্যান্য\s*বোর্ড", re.I),
+    ),
+)
+
+NOT_ELIGIBLE_RE = re.compile(
+    r"\b(?:not\s+eligible|ineligible|not\s+applicable|not\s+allowed|only\s+science\s+students\s+may\s+apply)\b|"
+    r"যোগ্য\s+নয়|আবেদন\s+করতে\s+পারবে\s+না",
+    re.I,
+)
+SUBJECT_TOKENS_RE = re.compile(
+    r"\b(Mathematics|Higher\s+Math(?:ematics)?|Physics|Chemistry|Biology|English|Bangla|Accounting|Statistics|Economics|ICT)\b",
+    re.I,
+)
+MIN_GRADE_RE = re.compile(
+    r"(?:minimum\s+(?:grade\s+)?[A-D][+-]?|grade\s+[A-D][+-]?|at\s+least\s+[A-D][+-]?|ন্যূনতম\s+গ্রেড\s*[A-D][+-]?|কমপক্ষে\s+[A-D][+-]?)",
+    re.I,
+)
+
+
+def extract_requirements_by_group(text: str) -> dict[str, dict[str, Any]]:
+    """
+    Extract independent eligibility across all 7 student groups strictly from explicit group clauses.
+    Never copies Science rules into Humanities/Madrasa/Technical/O-A Level/Others or invents missing values.
+    """
+    norm = normalize_for_extraction(text)
+    clauses = [c.strip() for c in re.split(r"(?<=[.!?\n।])\s+|\n+", norm) if c.strip()]
+    out: dict[str, dict[str, Any]] = {}
+
+    for group_key, group_pat in GROUP_SPECS:
+        matched_clauses: list[str] = []
+        for clause in clauses:
+            if group_pat.search(clause):
+                # Avoid cross-group bleeding on semicolon-separated clauses when a specific group is isolated
+                sub_parts = [p.strip() for p in re.split(r"\s*;\s*", clause) if p.strip()]
+                matching_subs = [p for p in sub_parts if group_pat.search(p)]
+                if len(sub_parts) > 1 and matching_subs:
+                    for p in matching_subs:
+                        if p not in matched_clauses:
+                            matched_clauses.append(p)
+                elif clause not in matched_clauses:
+                    matched_clauses.append(clause)
+
+        if not matched_clauses:
+            out[group_key] = {
+                "eligible": None,
+                "text": "",
+                "status": "not_published",
+            }
+            continue
+
+        joined = " ".join(matched_clauses)[:420].strip()
+        is_not_eligible = bool(NOT_ELIGIBLE_RE.search(joined))
+        gpa = _extract_gpa_requirements(joined)
+        subjects = list(dict.fromkeys(m.group(1) for m in SUBJECT_TOKENS_RE.finditer(joined)))
+        grade_match = MIN_GRADE_RE.search(joined)
+        equiv_match = re.search(r"(?:equivalence[^.।;]{0,120}|সমমান[^.।;]{0,120})", joined, re.I)
+        restr_match = re.search(
+            r"(?:only\s+[^.।;]{4,90}|second\s+time[^.।;]{0,80}|passing\s+year[^.।;]{0,80}|কেবল[^.।;]{4,90})",
+            joined,
+            re.I,
+        )
+
+        entry: dict[str, Any] = {
+            "eligible": False if is_not_eligible else True,
+            "text": joined,
+            "status": "verified",
+        }
+        if "sscMin" in gpa:
+            entry["sscMin"] = gpa["sscMin"]
+        if "hscMin" in gpa:
+            entry["hscMin"] = gpa["hscMin"]
+        if "combinedMin" in gpa:
+            entry["combinedMin"] = gpa["combinedMin"]
+        if subjects:
+            entry["requiredSubjects"] = subjects
+        if grade_match:
+            entry["minimumGrades"] = grade_match.group(0).strip()
+        if equiv_match:
+            entry["equivalenceCondition"] = equiv_match.group(0).strip()
+        if restr_match:
+            entry["otherRestrictions"] = restr_match.group(0).strip()
+
+        out[group_key] = entry
+
+    return out
+
+
+def classify_ug_pg_scope(text: str) -> dict[str, Any]:
+    """
+    Distinguish undergraduate-only, postgraduate-only, cleanly separable mixed UG/PG pages
+    (like IBA-JU admission listing BBA alongside MBA/WMBA/MPhil), and ambiguous mixes.
+    """
+    norm = normalize_for_extraction(text)
+    paragraphs = [p.strip() for p in re.split(r"\n+|(?<=[.!?।])\s+(?=[A-Z\u0980-\u09ff])", norm) if p.strip()]
+    if not paragraphs:
+        return {"ugPgScope": "unknown", "ugPgAmbiguous": False, "isUndergraduate": False, "isPostgraduateOnly": False, "ugText": norm}
+
+    has_ug_doc = bool(UNDERGRAD_RE.search(norm))
+    has_pg_doc = bool(POSTGRAD_RE.search(norm))
+
+    if has_pg_doc and not has_ug_doc:
+        return {
+            "ugPgScope": "postgraduate_only",
+            "ugPgAmbiguous": False,
+            "isUndergraduate": False,
+            "isPostgraduateOnly": True,
+            "ugText": "",
+        }
+    if has_ug_doc and not has_pg_doc:
+        return {
+            "ugPgScope": "undergraduate_only",
+            "ugPgAmbiguous": False,
+            "isUndergraduate": True,
+            "isPostgraduateOnly": False,
+            "ugText": norm,
+        }
+    if not has_ug_doc and not has_pg_doc:
+        return {
+            "ugPgScope": "unknown",
+            "ugPgAmbiguous": False,
+            "isUndergraduate": False,
+            "isPostgraduateOnly": False,
+            "ugText": norm,
+        }
+
+    # Mixed UG + PG page: try strict section-level isolation
+    blocks = [b.strip() for b in re.split(r"\n\s*\n+|\s*\|\|\s*", norm) if b.strip()]
+    ug_blocks: list[str] = []
+    pg_blocks: list[str] = []
+    ambiguous_blocks: list[str] = []
+
+    current_mode: str | None = None
+    for block in blocks:
+        u = bool(UNDERGRAD_RE.search(block))
+        p = bool(POSTGRAD_RE.search(block))
+        # Special case: explicit section title at start of block
+        head = block[:45]
+        head_u = bool(UNDERGRAD_RE.search(head))
+        head_p = bool(POSTGRAD_RE.search(head))
+        if u and p:
+            if head_u and not head_p:
+                ug_blocks.append(block)
+                current_mode = "ug"
+            elif head_p and not head_u:
+                pg_blocks.append(block)
+                current_mode = "pg"
+            else:
+                ambiguous_blocks.append(block)
+        elif u:
+            ug_blocks.append(block)
+            current_mode = "ug"
+        elif p:
+            pg_blocks.append(block)
+            current_mode = "pg"
+        else:
+            if current_mode == "ug":
+                ug_blocks.append(block)
+            elif current_mode == "pg":
+                pg_blocks.append(block)
+
+    has_ambiguous_dates = any(find_dates_with_context(b) or _extract_gpa_requirements(b) for b in ambiguous_blocks)
+    if ug_blocks and not has_ambiguous_dates:
+        return {
+            "ugPgScope": "mixed_ug_pg",
+            "ugPgAmbiguous": False,
+            "isUndergraduate": True,
+            "isPostgraduateOnly": False,
+            "ugText": "\n".join(ug_blocks).strip(),
+        }
+
+    # Mixed UG + PG where program dates/rules are entangled inside the same clause/block -> flag for review
+    return {
+        "ugPgScope": "mixed_ug_pg",
+        "ugPgAmbiguous": True,
+        "isUndergraduate": True,
+        "isPostgraduateOnly": False,
+        "ugText": norm,
+    }
+
+
 def _extract_application_fee(text: str) -> str | None:
     norm = normalize_for_extraction(text)
     m = re.search(
@@ -208,30 +612,68 @@ def _extract_units(text: str) -> list[str]:
     norm = normalize_for_extraction(text)
     units: list[str] = []
     for m in re.finditer(
-        r"\b(?:Unit\s*[A-F1-4]{1,2}|[A-F1-4]{1,2}\s*Unit|Ka\s*Unit|Kha\s*Unit|Ga\s*Unit|Gha\s*Unit|Cha\s*Unit)\b|"
-        r"(?:ক|খ|গ|ঘ|চ)\s*ইউনিট",
+        r"\b(?:Unit[\s:-]*[A-F1-4]{1,2}|[A-F1-4]{1,2}[\s-]*Unit|Ka\s*Unit|Kha\s*Unit|Ga\s*Unit|Gha\s*Unit|Cha\s*Unit|IBA(?:-[A-Z]+)?)\b|"
+        r"(?:[এবিগঘচকখসিডিই]|সি-?১)\s*ইউনিট|আইবিএ(?:-জেইউ)?",
         norm,
         re.I,
     ):
         val = re.sub(r"\s+", " ", m.group(0)).strip()
         if val not in units:
             units.append(val)
-    return units[:10]
+    return units[:12]
 
 
 def _extract_session_cycle(text: str) -> str | None:
     norm = normalize_for_extraction(text)
     m = re.search(
         r"(?:(Spring|Summer|Fall)\s+202[6-8])|"
-        r"(?:session\s*[:\-]?\s*(202[5-7]\s*[-–/]\s*(?:20)?2[6-8]))|"
-        r"(?:শিক্ষাবর্ষ\s*[:\-]?\s*(202[5-7]\s*[-–/]\s*(?:20)?2[6-8]))",
+        r"(?:(?:session|academic\s+year)\s*[:\-]?\s*(202[5-7]\s*[-–/]\s*(?:20)?2[6-8]))|"
+        r"(?:শিক্ষাবর্ষ\s*[:\-]?\s*(202[5-7]\s*[-–/]\s*(?:20)?2[6-8]))|"
+        r"\b(202[5-7]\s*[-–/]\s*(?:20)?2[6-8])\b",
         norm,
         re.I,
     )
     if not m:
         return None
     val = next((g for g in m.groups() if g), "").strip()
-    return re.sub(r"\s+", " ", val) if val else None
+    if not val:
+        return None
+    # Normalize "2026–2027" -> "2026-27", "2026/27" -> "2026-27"
+    m_yr = re.match(r"^(202[5-7])\s*[-–/]\s*(?:20)?(2[6-8])$", val)
+    if m_yr:
+        return f"{m_yr.group(1)}-{m_yr.group(2)}"
+    return re.sub(r"\s+", " ", val)
+
+
+def _detect_exam_status_and_type(text: str, is_range: bool) -> tuple[str, str]:
+    norm = normalize_for_extraction(text)
+    if STATUS_CANCELLED_RE.search(norm):
+        status = "cancelled"
+    elif STATUS_POSTPONED_RE.search(norm):
+        status = "postponed"
+    elif STATUS_RESCHEDULED_RE.search(norm):
+        status = "rescheduled"
+    elif STATUS_TENTATIVE_RE.search(norm):
+        status = "tentative"
+    elif STATUS_CONFIRMED_RE.search(norm):
+        status = "confirmed"
+    else:
+        status = "tentative" if is_range else "confirmed"
+
+    if TYPE_PRELIMINARY_RE.search(norm):
+        dtype = "preliminary"
+    elif TYPE_FINAL_RE.search(norm):
+        dtype = "final"
+    elif TYPE_WRITTEN_RE.search(norm):
+        dtype = "written"
+    elif TYPE_MCQ_RE.search(norm):
+        dtype = "mcq"
+    elif is_range:
+        dtype = "range"
+    else:
+        dtype = "exact"
+
+    return status, dtype
 
 
 def _gemini_refine(text: str, university_name: str) -> dict[str, Any] | None:
@@ -240,10 +682,10 @@ def _gemini_refine(text: str, university_name: str) -> dict[str, Any] | None:
         return None
     prompt = (
         f"Extract ONLY factual undergraduate admission details explicitly present in this circular for {university_name}. "
-        "Return strict JSON with keys: cycle, applicationOpenDate, applicationDeadline, examDate, examTime, examLocation, "
-        "applicationFee, units (array), eligibilityCriteria, subjectEligibility, marksDistribution, syllabus, "
-        "applicationInstructions, requiredDocuments, specialConditions. "
-        "Use null for any missing field. Dates MUST be YYYY-MM-DD. NEVER guess or invent values.\n\n"
+        "Return strict JSON with keys: cycle, applicationOpenDate, applicationDeadline, admitCardDate, examDate, "
+        "examTime, examShift, examLocation, applicationFee, units (array), eligibilityCriteria, subjectEligibility, "
+        "marksDistribution, syllabus, applicationInstructions, requiredDocuments, specialConditions. "
+        "Use null for any missing field. Dates MUST be YYYY-MM-DD (or 'YYYY-MM-DD to YYYY-MM-DD' ONLY for explicit ranges). NEVER guess or invent values.\n\n"
         + text[:18000]
     )
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{DEFAULT_GEMINI_MODEL}:generateContent"
@@ -282,34 +724,88 @@ def _gemini_refine(text: str, university_name: str) -> dict[str, Any] | None:
         return None
 
 
-def extract_circular_fields(
-    text: str,
+def _extract_fields_from_text_block(
+    block_text: str,
     *,
     university_name: str,
     source_url: str,
     circular_pdf_url: str | None = None,
-    use_gemini_refinement: bool = True,
+    document_title: str | None = None,
+    page_number: int | None = None,
+    ocr_method: str = "digital",
+    ug_pg_info: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Extract full structured undergraduate admission fields cleanly from HTML or PDF/OCR text."""
-    norm = normalize_for_extraction(text)
+    norm = normalize_for_extraction(block_text)
     dates = find_dates_with_context(norm)
+    ranges = find_date_ranges(norm)
 
-    open_dates = _pick_labeled_dates(
-        dates,
-        re.compile(r"application\s*(?:open|start|begin|starts)|apply\s*from|আবেদন\s*শুরু|অনলাইনে\s*আবেদন\s*শুরু", re.I),
+    open_dates = _pick_labeled_dates(dates, SECTION_LABEL_OPEN_RE)
+    deadline_dates = _pick_labeled_dates(dates, SECTION_LABEL_DEADLINE_RE)
+    app_ranges = _pick_labeled_items(
+        ranges,
+        re.compile(r"(?:online\s+)?application|apply\s+(?:from|online)|আবেদন(?:\s*গ্রহণ|\s*চলবে)?", re.I),
+        exclude_re=SECTION_LABEL_EXAM_RE,
+        value_key="rangeStr",
     )
-    deadline_dates = _pick_labeled_dates(
-        dates,
-        re.compile(r"application\s*(?:deadline|end|close|closes|last\s*date)|last\s*date\s*(?:to\s*apply|of\s*application)|আবেদনের\s*শেষ\s*(?:তারিখ|সময়)", re.I),
-    )
-    exam_dates = _pick_labeled_dates(
-        dates,
-        re.compile(r"(?:admission|written|entry|unit)\s*(?:test|exam|examination)\s*(?:date|schedule|held\s+on)?|ভর্তি\s*পরীক্ষার\s*তারিখ|পরীক্ষা\s*অনুষ্ঠিত", re.I),
-        exclude_re=re.compile(r"application\s*(?:deadline|start|end|close)|result\s*date|viva|আবেদন\s*(?:শুরু|শেষ)|ফলাফল", re.I),
-    )
+    admit_ranges = _pick_labeled_items(ranges, SECTION_LABEL_ADMIT_RE, value_key="rangeStr")
+    admit_dates = _pick_labeled_dates(dates, SECTION_LABEL_ADMIT_RE)
+    pub_dates = _pick_labeled_dates(dates, PUBLICATION_DATE_RE)
 
-    time_match = re.search(r"\b(\d{1,2}[:.]\d{2}\s*(?:AM|PM|am|pm|টা))\b", norm)
-    exam_time = time_match.group(1).upper() if time_match else None
+    app_open_val = open_dates[0] if open_dates else (app_ranges[0]["startDate"] if app_ranges else None)
+    app_deadline_val = deadline_dates[-1] if deadline_dates else (app_ranges[0]["endDate"] if app_ranges else None)
+
+    exam_ranges = _pick_labeled_items(ranges, SECTION_LABEL_EXAM_RE, exclude_re=SECTION_LABEL_EXCL_EXAM_RE, value_key="rangeStr")
+    exam_dates = _pick_labeled_dates(dates, SECTION_LABEL_EXAM_RE, exclude_re=SECTION_LABEL_EXCL_EXAM_RE)
+
+    # Filter out single dates that sit strictly inside an already matched exam range
+    exam_date_val: str | None = None
+    exam_start: str | None = None
+    exam_end: str | None = None
+    is_range = False
+
+    if exam_ranges:
+        first_range = exam_ranges[0]
+        exam_start = first_range["startDate"]
+        exam_end = first_range["endDate"]
+        exam_date_val = first_range["rangeStr"]
+        is_range = True
+    elif exam_dates:
+        exam_date_val = exam_dates[0]
+        exam_start = exam_dates[0]
+        exam_end = exam_dates[0]
+        is_range = False
+    elif ranges:
+        # Check if there is an unlabeled exam range after deadline/open
+        non_app_ranges = [
+            r
+            for r in ranges
+            if not SECTION_LABEL_OPEN_RE.search(r["context"])
+            and not SECTION_LABEL_DEADLINE_RE.search(r["context"])
+            and not SECTION_LABEL_ADMIT_RE.search(r["context"])
+        ]
+        if non_app_ranges and SECTION_LABEL_EXAM_RE.search(norm):
+            r0 = non_app_ranges[0]
+            exam_start = r0["startDate"]
+            exam_end = r0["endDate"]
+            exam_date_val = r0["rangeStr"]
+            is_range = True
+
+    exam_status, exam_type = _detect_exam_status_and_type(norm, is_range)
+    if exam_status in ("postponed", "cancelled") and not exam_date_val and dates:
+        # Preserve notice dates gracefully while marking cancelled/postponed status
+        pass
+
+    admit_card_val: str | None = None
+    if admit_ranges:
+        admit_card_val = admit_ranges[0]["rangeStr"]
+    elif admit_dates:
+        admit_card_val = admit_dates[0]
+
+    time_match = re.search(r"\b(\d{1,2}[:.]\d{2}\s*(?:AM|PM|am|pm|টা))(?:\s*[-–]\s*\d{1,2}[:.]\d{2}\s*(?:AM|PM|am|pm|টা))?\b", norm)
+    exam_time = time_match.group(0).upper() if time_match else None
+
+    shift_match = SHIFT_RE.search(norm)
+    exam_shift = shift_match.group(0).strip() if shift_match else None
 
     location_match = re.search(
         r"(?:exam\s*(?:center|centre|venue|location)|পরীক্ষার\s*(?:কেন্দ্র|স্থান))\s*[:\-]?\s*([^\n।.]{4,90})",
@@ -319,6 +815,7 @@ def extract_circular_fields(
     exam_location = location_match.group(1).strip() if location_match else None
 
     gpa_req = _extract_gpa_requirements(norm)
+    req_by_group = extract_requirements_by_group(norm)
     eligibility = gpa_req.get("summary") or _extract_snippet_section(
         norm,
         re.compile(r"(?:eligibility|minimum\s+qualification|যোগ্যতা|ভর্তি\s+যোগ্যতা)", re.I),
@@ -355,21 +852,31 @@ def extract_circular_fields(
         max_len=300,
     )
 
-    is_ug = bool(UNDERGRAD_RE.search(norm))
-    is_pg_only = bool(POSTGRAD_RE.search(norm)) and not is_ug
+    ug = ug_pg_info or classify_ug_pg_scope(norm)
 
-    extracted: dict[str, Any] = {
+    return {
         "universityName": university_name,
         "cycle": _extract_session_cycle(norm),
-        "applicationOpenDate": open_dates[0] if open_dates else None,
-        "applicationDeadline": deadline_dates[-1] if deadline_dates else None,
-        "examDate": exam_dates[0] if exam_dates else None,
+        "applicationOpenDate": app_open_val,
+        "applicationDeadline": app_deadline_val,
+        "admitCardDate": admit_card_val,
+        "examDate": exam_date_val,
+        "examDateStart": exam_start,
+        "examDateEnd": exam_end,
+        "examDateStatus": exam_status,
+        "examDateType": exam_type,
         "examTime": exam_time,
+        "examShift": exam_shift,
         "examLocation": exam_location,
+        "publicationDate": pub_dates[0] if pub_dates else None,
+        "documentTitle": document_title,
+        "evidencePageNumber": page_number,
+        "ocrMethod": ocr_method,
         "applicationFee": _extract_application_fee(norm),
         "units": _extract_units(norm),
         "eligibilityCriteria": eligibility,
         "gpaRequirements": gpa_req,
+        "requirementsByGroup": req_by_group,
         "subjectEligibility": subject_elig,
         "marksDistribution": marks_dist,
         "syllabus": syllabus,
@@ -378,36 +885,261 @@ def extract_circular_fields(
         "specialConditions": special_cond,
         "circularPdfUrl": circular_pdf_url or (source_url if source_url.lower().endswith(".pdf") else None),
         "sourceUrl": source_url,
-        "isUndergraduate": is_ug,
-        "isPostgraduateOnly": is_pg_only,
+        "isUndergraduate": bool(ug.get("isUndergraduate")),
+        "isPostgraduateOnly": bool(ug.get("isPostgraduateOnly")),
+        "ugPgScope": ug.get("ugPgScope"),
+        "ugPgAmbiguous": bool(ug.get("ugPgAmbiguous")),
         "detectedDateCount": len(dates),
     }
 
+
+def _segment_unit_sections(
+    text: str,
+    uni_slug: str,
+) -> tuple[list[tuple[CanonicalUnitSpec, str]], list[str]]:
+    """
+    Segment structured table rows or unit-headed sections into per-unit text blocks.
+    Returns ([(CanonicalUnitSpec, section_text), ...], ambiguous_segments).
+    Each unit receives ONLY its own lines/table rows — zero cross-unit leakage.
+    """
+    specs = get_university_unit_specs(uni_slug)
+    norm_lines = [normalize_for_extraction(line) for line in str(text or "").splitlines()]
+    lines = [ln for ln in norm_lines if ln]
+
+    unit_buckets: dict[str, list[str]] = {}
+    spec_by_key: dict[str, CanonicalUnitSpec] = {s.canonical_key: s for s in specs}
+    ambiguous: list[str] = []
+    shared_lines: list[str] = []
+
+    def _find_specs_in_text(segment: str) -> list[CanonicalUnitSpec]:
+        if specs:
+            found: list[CanonicalUnitSpec] = []
+            for spec in specs:
+                # Match explicit unit tokens carefully on alias boundaries
+                for alias in sorted(spec.aliases, key=len, reverse=True):
+                    if re.search(rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])", segment, re.I):
+                        found.append(spec)
+                        break
+            return found
+        spec = resolve_canonical_unit(uni_slug, segment)
+        return [spec] if spec else []
+
+    current_key: str | None = None
+    for line in lines:
+        # Pipe / tab / comma table row or heading line
+        parts = [p.strip() for p in re.split(r"\s*\|\s*|\t+", line) if p.strip()]
+        head_token = parts[0] if len(parts) > 1 else line[:70]
+        matched_in_head = _find_specs_in_text(head_token)
+
+        if len(matched_in_head) == 1:
+            spec = matched_in_head[0]
+            spec_by_key[spec.canonical_key] = spec
+            current_key = spec.canonical_key
+            unit_buckets.setdefault(current_key, []).append(line)
+            continue
+
+        if len(matched_in_head) > 1:
+            # A header listing multiple units applies globally or is ambiguous if it carries a specific date
+            if find_dates_with_context(line):
+                ambiguous.append(line)
+                current_key = None
+            else:
+                shared_lines.append(line)
+            continue
+
+        # Did a unit name appear anywhere in this line?
+        matched_line = _find_specs_in_text(line)
+        if len(matched_line) == 1:
+            spec = matched_line[0]
+            spec_by_key[spec.canonical_key] = spec
+            current_key = spec.canonical_key
+            unit_buckets.setdefault(current_key, []).append(line)
+        elif len(matched_line) > 1:
+            if find_dates_with_context(line):
+                ambiguous.append(line)
+            else:
+                shared_lines.append(line)
+        else:
+            if current_key:
+                unit_buckets.setdefault(current_key, []).append(line)
+            else:
+                shared_lines.append(line)
+
+    # Extract only safe global context from shared lines (cycle, shared application window, institution notice header)
+    shared_safe: list[str] = []
+    for sl in shared_lines:
+        if (
+            re.search(r"session|শিক্ষাবর্ষ|application\s*(?:open|start|deadline|last\s*date)|আবেদন\s*(?:শুরু|শেষ)|admit\s*card|প্রবেশপত্র|published|undergraduate|স্নাতক", sl, re.I)
+            and not SECTION_LABEL_EXAM_RE.search(sl)
+        ):
+            shared_safe.append(sl)
+    shared_prefix = "\n".join(shared_safe)
+
+    segments: list[tuple[CanonicalUnitSpec, str]] = []
+    for key, bucket_lines in unit_buckets.items():
+        combined = "\n".join(bucket_lines)
+        if shared_prefix:
+            combined = f"{shared_prefix}\n{combined}"
+        segments.append((spec_by_key[key], combined))
+
+    return segments, ambiguous
+
+
+def extract_circular_unit_payloads(
+    text: str,
+    *,
+    uni_slug: str,
+    university_name: str,
+    source_url: str,
+    circular_pdf_url: str | None = None,
+    document_title: str | None = None,
+    page_number: int | None = None,
+    ocr_method: str = "digital",
+    use_gemini_refinement: bool = False,
+) -> dict[str, Any]:
+    """
+    Extract strictly unit-isolated payloads when a circular targets one or more identifiable units.
+    Prevents unit A dates/requirements from bleeding into unit B, and flags unassigned/ambiguous unit rows.
+    """
+    ug_pg = classify_ug_pg_scope(text)
+    analysis_text = ug_pg["ugText"] if (ug_pg["ugPgScope"] == "mixed_ug_pg" and not ug_pg["ugPgAmbiguous"]) else text
+
+    doc_summary = _extract_fields_from_text_block(
+        analysis_text,
+        university_name=university_name,
+        source_url=source_url,
+        circular_pdf_url=circular_pdf_url,
+        document_title=document_title,
+        page_number=page_number,
+        ocr_method=ocr_method,
+        ug_pg_info=ug_pg,
+    )
+
+    segments, ambiguous_segments = _segment_unit_sections(analysis_text, uni_slug)
+    unit_payloads: list[dict[str, Any]] = []
+
+    if segments:
+        doc_cycle = doc_summary.get("cycle")
+        doc_open = doc_summary.get("applicationOpenDate")
+        doc_deadline = doc_summary.get("applicationDeadline")
+        doc_admit = doc_summary.get("admitCardDate")
+        doc_pub = doc_summary.get("publicationDate")
+
+        for spec, unit_text in segments:
+            item = _extract_fields_from_text_block(
+                unit_text,
+                university_name=spec.university_name_override or university_name,
+                source_url=source_url,
+                circular_pdf_url=circular_pdf_url,
+                document_title=document_title,
+                page_number=page_number,
+                ocr_method=ocr_method,
+                ug_pg_info=ug_pg,
+            )
+            item["canonicalUnitKey"] = spec.canonical_key
+            item["canonicalUnitLabel"] = spec.unit_label
+            item["units"] = [spec.unit_label]
+            if spec.short_name_override:
+                item["universityShortNameOverride"] = spec.short_name_override
+            if not item.get("cycle") and doc_cycle:
+                item["cycle"] = doc_cycle
+            if not item.get("applicationOpenDate") and doc_open:
+                item["applicationOpenDate"] = doc_open
+            if not item.get("applicationDeadline") and doc_deadline:
+                item["applicationDeadline"] = doc_deadline
+            if not item.get("admitCardDate") and doc_admit:
+                item["admitCardDate"] = doc_admit
+            if not item.get("publicationDate") and doc_pub:
+                item["publicationDate"] = doc_pub
+            # Preserve exact UG eligibility scope from isolated document when unit block itself omits UG keyword
+            if ug_pg["isUndergraduate"]:
+                item["isUndergraduate"] = True
+                item["isPostgraduateOnly"] = False
+            unit_payloads.append(item)
+    else:
+        # Try resolving single overall document unit if univ is multi-unit, else pass single unassigned payload
+        single_spec = resolve_canonical_unit(uni_slug, " ".join(doc_summary.get("units") or []))
+        if single_spec:
+            doc_summary["canonicalUnitKey"] = single_spec.canonical_key
+            doc_summary["canonicalUnitLabel"] = single_spec.unit_label
+        unit_payloads.append(doc_summary)
+
+    if use_gemini_refinement and os.environ.get("GEMINI_API_KEY", "").strip() and len(unit_payloads) == 1:
+        _apply_gemini_safe_fill(unit_payloads[0], analysis_text, university_name)
+
+    return {
+        "document": doc_summary,
+        "unitPayloads": unit_payloads,
+        "ambiguousSegments": ambiguous_segments,
+        "hasMultipleUnits": len(unit_payloads) > 1 or bool(get_university_unit_specs(uni_slug)),
+        "ugPgScope": ug_pg["ugPgScope"],
+        "ugPgAmbiguous": ug_pg["ugPgAmbiguous"],
+    }
+
+
+def _apply_gemini_safe_fill(extracted: dict[str, Any], norm_text: str, university_name: str) -> None:
+    gem = _gemini_refine(norm_text, university_name)
+    if not gem:
+        return
+    dates = find_dates_with_context(norm_text)
+    all_text_dates = {d["date"] for d in dates}
+    for date_key in ("applicationOpenDate", "applicationDeadline", "admitCardDate", "examDate"):
+        cand = gem.get(date_key)
+        if not extracted.get(date_key) and isinstance(cand, str) and cand in all_text_dates:
+            extracted[date_key] = cand
+    for str_key in (
+        "cycle",
+        "examTime",
+        "examShift",
+        "examLocation",
+        "applicationFee",
+        "eligibilityCriteria",
+        "subjectEligibility",
+        "marksDistribution",
+        "syllabus",
+        "applicationInstructions",
+        "requiredDocuments",
+        "specialConditions",
+    ):
+        cand = gem.get(str_key)
+        if not extracted.get(str_key) and isinstance(cand, str) and cand.strip():
+            extracted[str_key] = cand.strip()[:420]
+    if not extracted.get("units") and isinstance(gem.get("units"), list):
+        extracted["units"] = [str(u).strip() for u in gem["units"] if str(u).strip()][:10]
+
+
+def extract_circular_fields(
+    text: str,
+    *,
+    university_name: str,
+    source_url: str,
+    circular_pdf_url: str | None = None,
+    use_gemini_refinement: bool = True,
+    uni_slug: str = "",
+) -> dict[str, Any]:
+    """Extract structured undergraduate admission fields from HTML or PDF/OCR text."""
+    ug_pg = classify_ug_pg_scope(text)
+    analysis_text = ug_pg["ugText"] if (ug_pg["ugPgScope"] == "mixed_ug_pg" and not ug_pg["ugPgAmbiguous"]) else text
+    extracted = _extract_fields_from_text_block(
+        analysis_text,
+        university_name=university_name,
+        source_url=source_url,
+        circular_pdf_url=circular_pdf_url,
+        ug_pg_info=ug_pg,
+    )
+    if uni_slug:
+        bundle = extract_circular_unit_payloads(
+            text,
+            uni_slug=uni_slug,
+            university_name=university_name,
+            source_url=source_url,
+            circular_pdf_url=circular_pdf_url,
+            use_gemini_refinement=False,
+        )
+        extracted["unitPayloads"] = bundle["unitPayloads"]
+        extracted["ambiguousSegments"] = bundle["ambiguousSegments"]
+
     if use_gemini_refinement and os.environ.get("GEMINI_API_KEY", "").strip():
-        gem = _gemini_refine(norm, university_name)
-        if gem:
-            all_text_dates = {d["date"] for d in dates}
-            for date_key in ("applicationOpenDate", "applicationDeadline", "examDate"):
-                cand = gem.get(date_key)
-                if not extracted[date_key] and isinstance(cand, str) and cand in all_text_dates:
-                    extracted[date_key] = cand
-            for str_key in (
-                "cycle",
-                "examTime",
-                "examLocation",
-                "applicationFee",
-                "eligibilityCriteria",
-                "subjectEligibility",
-                "marksDistribution",
-                "syllabus",
-                "applicationInstructions",
-                "requiredDocuments",
-                "specialConditions",
-            ):
-                cand = gem.get(str_key)
-                if not extracted.get(str_key) and isinstance(cand, str) and cand.strip():
-                    extracted[str_key] = cand.strip()[:420]
-            if not extracted["units"] and isinstance(gem.get("units"), list):
-                extracted["units"] = [str(u).strip() for u in gem["units"] if str(u).strip()][:10]
+        _apply_gemini_safe_fill(extracted, normalize_for_extraction(analysis_text), university_name)
 
     return extracted

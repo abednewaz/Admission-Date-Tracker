@@ -31,6 +31,8 @@ const PLACEHOLDERS = new Set(['Not published yet', 'Better check Yourself']);
 const NOISE_REQUIREMENT_RE =
   /skip to (?:main )?content|useful links|important links|quick links|students information|upcoming students|notices search notices|graduate admission requirement|post\s*graduate|postgraduate program|\bmscse\b|reputed journal|dissertation|edusoft consultants|contact[_\s]*phone|close\s*×|4360 ঠিকানাঃ/i;
 const VALID_REQUIREMENTS_STATUS = new Set(['verified', 'check_official', 'not_published']);
+const VALID_EXAM_DATE_STATUS = new Set(['confirmed', 'tentative', 'postponed', 'rescheduled', 'cancelled']);
+const VALID_EXAM_DATE_TYPE = new Set(['exact', 'range', 'preliminary', 'final', 'written', 'mcq']);
 
 function parseIsoDateStrict(iso) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
@@ -63,7 +65,7 @@ for (const exam of exams) {
   if (ids.has(exam.id)) throw new Error('Duplicate exam id: ' + exam.id);
   ids.add(exam.id);
 
-  const unitKey = `${String(exam.universityName).trim().toLowerCase()}|${String(exam.unit).trim().toLowerCase()}`;
+  const unitKey = `${String(exam.universityName).trim().toLowerCase()}|${String(exam.unit).trim().toLowerCase()}|${String(exam.cycle || '').trim().toLowerCase()}`;
   if (unitKeys.has(unitKey)) throw new Error('Duplicate university unit record: ' + unitKey);
   unitKeys.add(unitKey);
 
@@ -81,7 +83,7 @@ for (const exam of exams) {
   }
 
   const parsedDates = {};
-  for (const field of ['applicationOpenDate', 'applicationDeadline', 'examDate']) {
+  for (const field of ['applicationOpenDate', 'applicationDeadline', 'admitCardDate', 'examDate']) {
     const parsed = parseDateFieldRange(exam[field]);
     if (!parsed.ok) throw new Error('Invalid or out-of-range ' + field + ' for ' + exam.id + ': ' + exam[field]);
     parsedDates[field] = parsed;
@@ -96,6 +98,13 @@ for (const exam of exams) {
     throw new Error('applicationDeadline is after examDate for ' + exam.id);
   }
 
+  if (exam.examDateStatus && !VALID_EXAM_DATE_STATUS.has(exam.examDateStatus)) {
+    throw new Error('Invalid examDateStatus for ' + exam.id + ': ' + exam.examDateStatus);
+  }
+  if (exam.examDateType && !VALID_EXAM_DATE_TYPE.has(exam.examDateType)) {
+    throw new Error('Invalid examDateType for ' + exam.id + ': ' + exam.examDateType);
+  }
+
   if (exam.requirementsStatus && !VALID_REQUIREMENTS_STATUS.has(exam.requirementsStatus)) {
     throw new Error('Invalid requirementsStatus for ' + exam.id + ': ' + exam.requirementsStatus);
   }
@@ -108,6 +117,19 @@ for (const exam of exams) {
         throw new Error(`Contaminated scraped text in ${exam.id}.requirementsByGroup.${group}`);
       }
     }
+  }
+}
+
+const juBoxes = exams.filter(
+  (exam) =>
+    exam.universityShortName === 'JU' ||
+    exam.universityShortName === 'IBA-JU' ||
+    /jahangirnagar university/i.test(String(exam.universityName || ''))
+);
+const juKeys = new Set(juBoxes.map((exam) => exam.canonicalUnitKey).filter(Boolean));
+for (const reqKey of ['unit_a', 'unit_b', 'unit_c', 'unit_d', 'unit_e', 'iba_ju']) {
+  if (!juKeys.has(reqKey)) {
+    throw new Error('Jahangirnagar University missing required canonical box: ' + reqKey);
   }
 }
 

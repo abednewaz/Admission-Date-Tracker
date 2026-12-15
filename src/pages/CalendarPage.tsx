@@ -14,6 +14,7 @@ import {
   fieldValue,
   formatExamDate,
   getLiveCountdown,
+  getScheduleStatusInfo,
   nextExamForUniversity,
   parseDateUTC,
   todayBD,
@@ -282,6 +283,7 @@ export function CalendarPage() {
             <div className="space-y-3">
               {markedPrimaryByUni.map(({ uni, exam }) => {
                 const live = getLiveCountdown(exam, nowMs);
+                const sched = getScheduleStatusInfo(exam, language);
                 const href = safeHttpUrl(exam.officialUrl);
                 return (
                   <article
@@ -297,14 +299,31 @@ export function CalendarPage() {
                       <div className="min-w-0">
                         <div className="text-sm sm:text-base font-extrabold text-[var(--text)] group-hover:text-[var(--pri)] transition-colors break-words">
                           {exam.universityName}
+                          {sched.badgeLabel && sched.kind !== 'confirmed' && (
+                            <span
+                              className={`ml-1.5 text-xs font-bold ${
+                                sched.tone === 'danger' ? 'text-[var(--danger)]' : 'text-[var(--warn)]'
+                              }`}
+                            >
+                              · {sched.badgeLabel}
+                            </span>
+                          )}
                         </div>
                         <div className="text-xs text-[var(--muted)] mt-0.5 break-words">{exam.unit}</div>
                         <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
                           <span className="font-semibold text-[var(--text)]">
                             {fieldValue(exam, 'examDate')}
                           </span>
-                          <span className="font-mono font-bold text-[var(--pri)] tabular-nums">
-                            {live.text}
+                          <span
+                            className={`font-mono font-bold tabular-nums ${
+                              sched.suppressCountdown && sched.kind !== 'unknown'
+                                ? sched.tone === 'danger'
+                                  ? 'text-[var(--danger)]'
+                                  : 'text-[var(--warn)]'
+                                : 'text-[var(--pri)]'
+                            }`}
+                          >
+                            {sched.suppressCountdown && sched.kind !== 'unknown' ? sched.summaryText : live.text}
                           </span>
                         </div>
                       </div>

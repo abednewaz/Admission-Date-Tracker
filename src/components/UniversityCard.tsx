@@ -6,6 +6,7 @@ import {
   getApplicationStatus,
   getCountdownStatus,
   getLiveCountdown,
+  getScheduleStatusInfo,
 } from '../lib/admission';
 import { shareExam } from '../lib/share';
 import type { ExamRecord, ViewMode } from '../types';
@@ -54,21 +55,26 @@ export function UniversityCard({
   const cd = getCountdownStatus(exam.examDate, undefined, language);
   const live = getLiveCountdown(exam, nowMs);
   const app = getApplicationStatus(exam, undefined, language);
+  const sched = getScheduleStatusInfo(exam, language);
 
   const countdownDisplay = exam.courtSuspended
     ? (isBn ? 'আদালতের স্থগিতাদেশ' : 'Court suspended')
-    : marked && live.state === 'active'
-      ? live.text
-      : cd.l;
+    : sched.suppressCountdown && sched.kind !== 'unknown'
+      ? sched.summaryText
+      : marked && live.state === 'active'
+        ? live.text
+        : cd.l;
 
   const statusToneClass =
-    exam.courtSuspended || exam.dateChanged
+    exam.courtSuspended || exam.dateChanged || sched.tone === 'warn'
       ? 'text-[var(--warn)]'
-      : cd.s === 'tod' || cd.s === 'tom'
-        ? 'text-[var(--accent)]'
-        : cd.s === 'fin'
-          ? 'text-[var(--muted)]'
-          : 'text-[var(--pri)]';
+      : sched.tone === 'danger'
+        ? 'text-[var(--danger)]'
+        : cd.s === 'tod' || cd.s === 'tom'
+          ? 'text-[var(--accent)]'
+          : cd.s === 'fin'
+            ? 'text-[var(--muted)]'
+            : 'text-[var(--pri)]';
 
   const typeLabel = isBn
     ? exam.admissionType === 'Public'
@@ -130,6 +136,11 @@ export function UniversityCard({
                 </div>
                 <div className="text-[11px] font-medium text-[var(--muted)] truncate">
                   {typeLabel}
+                  {sched.badgeLabel && sched.kind !== 'confirmed' ? (
+                    <span className={`font-bold ${sched.tone === 'danger' ? 'text-[var(--danger)]' : 'text-[var(--warn)]'}`}>
+                      {' '}· {sched.badgeLabel}
+                    </span>
+                  ) : null}
                   {exam.dateChanged ? (
                     <span className="font-bold text-[var(--warn)]"> · {t.dateChanged}</span>
                   ) : null}
@@ -238,6 +249,11 @@ export function UniversityCard({
                 </span>
                 {marked && (
                   <span className="text-[11px] font-bold text-[var(--accent)]">· {t.marked}</span>
+                )}
+                {sched.badgeLabel && sched.kind !== 'confirmed' && (
+                  <span className={`text-[11px] font-bold ${sched.tone === 'danger' ? 'text-[var(--danger)]' : 'text-[var(--warn)]'}`}>
+                    · {sched.badgeLabel}
+                  </span>
                 )}
                 {exam.dateChanged && (
                   <span className="text-[11px] font-bold text-[var(--warn)]">· {t.dateChanged}</span>

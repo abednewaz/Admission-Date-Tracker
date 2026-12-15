@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Dhaka",
-  "updatedAt": "2026-12-15T15:32:46+06:00",
+  "updatedAt": "2026-12-15T23:39:07+06:00",
   "lastDiscoveryAt": null,
   "totalCount": 45,
   "activeMonitoredCount": 43,
@@ -669,17 +669,21 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://juniv.edu/",
-      "admissionPortalUrl": "https://ju-admission.org/",
+      "admissionPortalUrl": "https://admission.juniv.edu/",
       "noticeBoardUrls": [
-        "https://ju-admission.org/",
         "https://admission.juniv.edu/",
-        "https://www.iba-ju.edu.bd/admission"
+        "https://juadmission.org/",
+        "https://juniv.edu/discussion/18716",
+        "https://juniv.edu/discussion/18670",
+        "https://www.iba-ju.edu.bd/admission",
+        "https://juniv.edu/discussion/18670/file/18081"
       ],
       "allowedDomains": [
         "juniv.edu",
-        "ju-admission.org",
-        "iba-ju.edu.bd",
-        "admission.juniv.edu"
+        "admission.juniv.edu",
+        "juadmission.org",
+        "api.juadmission.org",
+        "iba-ju.edu.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",

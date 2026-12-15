@@ -23,11 +23,12 @@
       "shortName": "ACAS",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://acas.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://acas.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "aust",
@@ -35,11 +36,12 @@
       "shortName": "AUST",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.aust.edu/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.aust.edu/"
+      "unitCompleteness": null
     },
     {
       "slug": "aiub",
@@ -47,11 +49,12 @@
       "shortName": "AIUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://study.aiub.edu/admission",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://study.aiub.edu/admission"
+      "unitCompleteness": null
     },
     {
       "slug": "afmc",
@@ -59,11 +62,12 @@
       "shortName": "AFMC",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://afmc.teletalk.com.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://afmc.teletalk.com.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "aaub",
@@ -71,11 +75,12 @@
       "shortName": "AAUB",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.aaub.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.aaub.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "bmu",
@@ -83,11 +88,12 @@
       "shortName": "BMU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://bmu.edu.bd/admission/admission-notice",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://bmu.edu.bd/admission/admission-notice"
+      "unitCompleteness": null
     },
     {
       "slug": "buet",
@@ -95,11 +101,12 @@
       "shortName": "BUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://ugadmission.buet.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://ugadmission.buet.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "bup",
@@ -107,11 +114,12 @@
       "shortName": "BUP",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.bup.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "butex",
@@ -119,11 +127,12 @@
       "shortName": "BUTEX",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://www.butex.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://www.butex.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "brur",
@@ -131,11 +140,12 @@
       "shortName": "BRUR",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://brur.ac.bd/admission/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://brur.ac.bd/admission/"
+      "unitCompleteness": null
     },
     {
       "slug": "bracu",
@@ -143,11 +153,12 @@
       "shortName": "BRAC",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant"
+      "unitCompleteness": null
     },
     {
       "slug": "cuet",
@@ -155,11 +166,12 @@
       "shortName": "CUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://cuet.ac.bd/admission",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://cuet.ac.bd/admission"
+      "unitCompleteness": null
     },
     {
       "slug": "cou",
@@ -167,11 +179,12 @@
       "shortName": "CoU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://www.cou.ac.bd/index.php/admission",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://www.cou.ac.bd/index.php/admission"
+      "unitCompleteness": null
     },
     {
       "slug": "diu",
@@ -179,11 +192,12 @@
       "shortName": "DIU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.daffodilvarsity.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.daffodilvarsity.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "duet",
@@ -191,11 +205,12 @@
       "shortName": "DUET",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.duet.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.duet.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "ewu",
@@ -203,11 +218,12 @@
       "shortName": "EWU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://www.ewubd.edu/undergraduate-dates-deadline",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://www.ewubd.edu/undergraduate-dates-deadline"
+      "unitCompleteness": null
     },
     {
       "slug": "gub",
@@ -215,11 +231,12 @@
       "shortName": "GUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4"
+      "unitCompleteness": null
     },
     {
       "slug": "gst-cluster",
@@ -227,11 +244,27 @@
       "shortName": "GST",
       "institutionType": "Public / Centralized GST Cluster",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://gstadmission.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://gstadmission.ac.bd/"
+      "unitCompleteness": {
+        "expectedCount": 4,
+        "verifiedCount": 4,
+        "presentKeys": [
+          "unit_a",
+          "unit_b",
+          "unit_c",
+          "unit_d"
+        ],
+        "missingKeys": [],
+        "missingLabels": [],
+        "missingRegularUnits": [],
+        "missingIbaJu": false,
+        "complete": true,
+        "warnings": []
+      }
     },
     {
       "slug": "hstu",
@@ -239,11 +272,12 @@
       "shortName": "HSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://hstu.ac.bd/admission",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://hstu.ac.bd/admission"
+      "unitCompleteness": null
     },
     {
       "slug": "iub",
@@ -251,11 +285,12 @@
       "shortName": "IUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://www.admission.iub.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://www.admission.iub.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "iiuc",
@@ -263,11 +298,12 @@
       "shortName": "IIUC",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://web.iiuc.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://web.iiuc.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "iut",
@@ -275,11 +311,12 @@
       "shortName": "IUT",
       "institutionType": "Public / OIC",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/"
+      "unitCompleteness": null
     },
     {
       "slug": "iu",
@@ -287,11 +324,12 @@
       "shortName": "IU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://iu.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://iu.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "jnu",
@@ -299,11 +337,41 @@
       "shortName": "JnU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.jnu.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.jnu.ac.bd/"
+      "unitCompleteness": {
+        "expectedCount": 5,
+        "verifiedCount": 1,
+        "presentKeys": [
+          "unit_a"
+        ],
+        "missingKeys": [
+          "unit_b",
+          "unit_c",
+          "unit_d",
+          "unit_e"
+        ],
+        "missingLabels": [
+          "B Unit — Social Sciences",
+          "C Unit — Arts & Humanities, Law and ICLC",
+          "D Unit — Biological Sciences",
+          "E Unit — Business Studies"
+        ],
+        "missingRegularUnits": [
+          "B Unit — Social Sciences",
+          "C Unit — Arts & Humanities, Law and ICLC",
+          "D Unit — Biological Sciences",
+          "E Unit — Business Studies"
+        ],
+        "missingIbaJu": false,
+        "complete": false,
+        "warnings": [
+          "JnU missing canonical unit(s): B Unit — Social Sciences, C Unit — Arts & Humanities, Law and ICLC, D Unit — Biological Sciences, E Unit — Business Studies"
+        ]
+      }
     },
     {
       "slug": "ju",
@@ -311,11 +379,29 @@
       "shortName": "JU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.juniv.edu/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://ju-admission.org/"
+      "unitCompleteness": {
+        "expectedCount": 6,
+        "verifiedCount": 6,
+        "presentKeys": [
+          "unit_a",
+          "unit_b",
+          "unit_c",
+          "unit_d",
+          "unit_e",
+          "iba_ju"
+        ],
+        "missingKeys": [],
+        "missingLabels": [],
+        "missingRegularUnits": [],
+        "missingIbaJu": false,
+        "complete": true,
+        "warnings": []
+      }
     },
     {
       "slug": "just",
@@ -323,11 +409,12 @@
       "shortName": "JUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.just.edu.bd/Home/Index",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.just.edu.bd/Home/Index"
+      "unitCompleteness": null
     },
     {
       "slug": "ku",
@@ -335,11 +422,27 @@
       "shortName": "KU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://ku.ac.bd/admission",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://ku.ac.bd/admission"
+      "unitCompleteness": {
+        "expectedCount": 4,
+        "verifiedCount": 4,
+        "presentKeys": [
+          "unit_a",
+          "unit_b",
+          "unit_c",
+          "unit_d"
+        ],
+        "missingKeys": [],
+        "missingLabels": [],
+        "missingRegularUnits": [],
+        "missingIbaJu": false,
+        "complete": true,
+        "warnings": []
+      }
     },
     {
       "slug": "kuet",
@@ -347,11 +450,12 @@
       "shortName": "KUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.kuet.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "mbstu",
@@ -359,11 +463,12 @@
       "shortName": "MBSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://mbstu.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://mbstu.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "dgme-medical",
@@ -371,11 +476,12 @@
       "shortName": "DGME",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://dgme.teletalk.com.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://dgme.teletalk.com.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "mist",
@@ -383,11 +489,12 @@
       "shortName": "MIST",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.mist.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.mist.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "nstu",
@@ -395,11 +502,12 @@
       "shortName": "NSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.nstu.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.nstu.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "nsu",
@@ -407,11 +515,12 @@
       "shortName": "NSU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admissions.northsouth.edu/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admissions.northsouth.edu/"
+      "unitCompleteness": null
     },
     {
       "slug": "pust",
@@ -419,11 +528,12 @@
       "shortName": "PUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://www.pust.ac.bd/admission",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://www.pust.ac.bd/admission"
+      "unitCompleteness": null
     },
     {
       "slug": "ruet",
@@ -431,11 +541,12 @@
       "shortName": "RUET",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.ruet.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.ruet.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "sust",
@@ -443,11 +554,26 @@
       "shortName": "SUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.sust.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.sust.edu.bd/"
+      "unitCompleteness": {
+        "expectedCount": 3,
+        "verifiedCount": 3,
+        "presentKeys": [
+          "unit_a1",
+          "unit_a2",
+          "unit_b"
+        ],
+        "missingKeys": [],
+        "missingLabels": [],
+        "missingRegularUnits": [],
+        "missingIbaJu": false,
+        "complete": true,
+        "warnings": []
+      }
     },
     {
       "slug": "seu",
@@ -455,11 +581,12 @@
       "shortName": "SEU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.seu.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.seu.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "uiu",
@@ -467,11 +594,12 @@
       "shortName": "UIU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.uiu.ac.bd/admission/Home.aspx"
+      "unitCompleteness": null
     },
     {
       "slug": "uap",
@@ -479,11 +607,12 @@
       "shortName": "UAP",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.uap-bd.edu/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.uap-bd.edu/"
+      "unitCompleteness": null
     },
     {
       "slug": "cu",
@@ -491,11 +620,12 @@
       "shortName": "CU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.cu.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.cu.ac.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "du",
@@ -503,11 +633,35 @@
       "shortName": "DU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.eis.du.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.eis.du.ac.bd/"
+      "unitCompleteness": {
+        "expectedCount": 5,
+        "verifiedCount": 4,
+        "presentKeys": [
+          "unit_a",
+          "unit_c",
+          "unit_cha",
+          "iba_du"
+        ],
+        "missingKeys": [
+          "unit_b"
+        ],
+        "missingLabels": [
+          "Arts, Law & Social Science Unit"
+        ],
+        "missingRegularUnits": [
+          "Arts, Law & Social Science Unit"
+        ],
+        "missingIbaJu": false,
+        "complete": false,
+        "warnings": [
+          "DU missing canonical unit(s): Arts, Law & Social Science Unit"
+        ]
+      }
     },
     {
       "slug": "ulab",
@@ -515,11 +669,12 @@
       "shortName": "ULAB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admissions.ulab.edu.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admissions.ulab.edu.bd/"
+      "unitCompleteness": null
     },
     {
       "slug": "ru",
@@ -527,11 +682,125 @@
       "shortName": "RU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
+      "admissionPortalUrl": "https://admission.ru.ac.bd/",
       "lastScannedAt": null,
       "lastSuccessAt": null,
       "lastStatus": "pending",
       "lastError": null,
-      "admissionPortalUrl": "https://admission.ru.ac.bd/"
+      "unitCompleteness": {
+        "expectedCount": 4,
+        "verifiedCount": 2,
+        "presentKeys": [
+          "unit_b",
+          "unit_c"
+        ],
+        "missingKeys": [
+          "unit_a",
+          "ru_iba"
+        ],
+        "missingLabels": [
+          "Arts, Law, Social Science, Fine Arts",
+          "B Unit — IBA (BBA)"
+        ],
+        "missingRegularUnits": [
+          "Arts, Law, Social Science, Fine Arts"
+        ],
+        "missingIbaJu": false,
+        "complete": false,
+        "warnings": [
+          "RU missing canonical unit(s): Arts, Law, Social Science, Fine Arts, B Unit — IBA (BBA)"
+        ]
+      }
+    }
+  ],
+  "incompleteMultiUnitCount": 3,
+  "incompleteMultiUnitUniversities": [
+    {
+      "slug": "jnu",
+      "shortName": "JnU",
+      "name": "Jagannath University (JnU)",
+      "expectedCount": 5,
+      "verifiedCount": 1,
+      "presentKeys": [
+        "unit_a"
+      ],
+      "missingKeys": [
+        "unit_b",
+        "unit_c",
+        "unit_d",
+        "unit_e"
+      ],
+      "missingLabels": [
+        "B Unit — Social Sciences",
+        "C Unit — Arts & Humanities, Law and ICLC",
+        "D Unit — Biological Sciences",
+        "E Unit — Business Studies"
+      ],
+      "missingRegularUnits": [
+        "B Unit — Social Sciences",
+        "C Unit — Arts & Humanities, Law and ICLC",
+        "D Unit — Biological Sciences",
+        "E Unit — Business Studies"
+      ],
+      "missingIbaJu": false,
+      "complete": false,
+      "warnings": [
+        "JnU missing canonical unit(s): B Unit — Social Sciences, C Unit — Arts & Humanities, Law and ICLC, D Unit — Biological Sciences, E Unit — Business Studies"
+      ]
+    },
+    {
+      "slug": "du",
+      "shortName": "DU",
+      "name": "University of Dhaka (DU)",
+      "expectedCount": 5,
+      "verifiedCount": 4,
+      "presentKeys": [
+        "unit_a",
+        "unit_c",
+        "unit_cha",
+        "iba_du"
+      ],
+      "missingKeys": [
+        "unit_b"
+      ],
+      "missingLabels": [
+        "Arts, Law & Social Science Unit"
+      ],
+      "missingRegularUnits": [
+        "Arts, Law & Social Science Unit"
+      ],
+      "missingIbaJu": false,
+      "complete": false,
+      "warnings": [
+        "DU missing canonical unit(s): Arts, Law & Social Science Unit"
+      ]
+    },
+    {
+      "slug": "ru",
+      "shortName": "RU",
+      "name": "University of Rajshahi (RU)",
+      "expectedCount": 4,
+      "verifiedCount": 2,
+      "presentKeys": [
+        "unit_b",
+        "unit_c"
+      ],
+      "missingKeys": [
+        "unit_a",
+        "ru_iba"
+      ],
+      "missingLabels": [
+        "Arts, Law, Social Science, Fine Arts",
+        "B Unit — IBA (BBA)"
+      ],
+      "missingRegularUnits": [
+        "Arts, Law, Social Science, Fine Arts"
+      ],
+      "missingIbaJu": false,
+      "complete": false,
+      "warnings": [
+        "RU missing canonical unit(s): Arts, Law, Social Science, Fine Arts, B Unit — IBA (BBA)"
+      ]
     }
   ]
 }

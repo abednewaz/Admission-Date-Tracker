@@ -213,12 +213,19 @@ function mapSupabaseAdmissionRow(row) {
     universityName: row.university_name,
     universityShortName: row.university_short_name,
     unit: row.unit,
+    canonicalUnitKey: row.canonical_unit_key || undefined,
     cycle: row.cycle || undefined,
     admissionType: row.admission_type,
     applicationOpenDate: row.application_open_date || undefined,
     applicationDeadline: row.application_deadline || undefined,
+    admitCardDate: row.admit_card_date || undefined,
     examDate: row.exam_date ?? null,
+    examDateStart: row.exam_date_start || undefined,
+    examDateEnd: row.exam_date_end || undefined,
+    examDateStatus: row.exam_date_status || undefined,
+    examDateType: row.exam_date_type || undefined,
     examTime: row.exam_time || undefined,
+    examShift: row.exam_shift || undefined,
     examLocation: row.exam_location || undefined,
     officialUrl: row.official_url,
     circularPdfUrl: row.circular_pdf_url || undefined,
@@ -240,6 +247,12 @@ function mapSupabaseAdmissionRow(row) {
     applicationInstructions: row.application_instructions || undefined,
     requiredDocuments: row.required_documents || undefined,
     specialConditions: row.special_conditions || undefined,
+    documentTitle: row.document_title || undefined,
+    publicationDate: row.publication_date || undefined,
+    evidencePageNumber: typeof row.evidence_page_number === 'number' ? row.evidence_page_number : undefined,
+    ocrMethod: row.ocr_method || undefined,
+    fieldProvenance: row.field_provenance || undefined,
+    manualOverrides: row.manual_overrides || undefined,
     confidenceScore: typeof row.confidence_score === 'number' ? row.confidence_score : undefined,
     lastVerifiedAt: row.last_verified_at || undefined,
   };
@@ -293,6 +306,7 @@ export function sanitizeMonitoringSummary(raw, source = 'snapshot') {
         lastStatus: String(u?.lastStatus || 'pending'),
         lastError: u?.lastError ? sanitizeErrorMessage(u.lastError) : null,
         admissionPortalUrl: u?.admissionPortalUrl || null,
+        unitCompleteness: u?.unitCompleteness || undefined,
       }))
     : [];
 
@@ -311,6 +325,10 @@ export function sanitizeMonitoringSummary(raw, source = 'snapshot') {
     heldForReview: Number(raw.heldForReview || 0),
     newlyDiscoveredUniversities: Number(raw.newlyDiscoveredUniversities || 0),
     ocrPagesProcessed: Number(raw.ocrPagesProcessed || 0),
+    incompleteMultiUnitCount: Number(raw.incompleteMultiUnitCount || 0),
+    incompleteMultiUnitUniversities: Array.isArray(raw.incompleteMultiUnitUniversities)
+      ? raw.incompleteMultiUnitUniversities
+      : [],
     lastSuccessfulScanAt: raw.lastSuccessfulScanAt || null,
     durationSec: typeof raw.durationSec === 'number' ? raw.durationSec : 0,
     recentErrors,
@@ -325,7 +343,7 @@ async function loadMonitoringStatusFromSupabase() {
   const [runs, unis] = await Promise.all([
     fetchSupabaseJson(
       cfg,
-      'monitoring_runs?select=run_key,mode,timezone,status,total_monitored_universities,excluded_non_test_universities,successfully_scanned_universities,failed_scans,newly_detected_circulars,auto_published_boxes,updated_circulars,held_for_review,newly_discovered_universities,ocr_pages_processed,duration_sec,last_successful_scan_at,recent_errors&order=started_at.desc&limit=1'
+      'monitoring_runs?select=run_key,mode,timezone,status,total_monitored_universities,excluded_non_test_universities,successfully_scanned_universities,failed_scans,newly_detected_circulars,auto_published_boxes,updated_circulars,held_for_review,newly_discovered_universities,ocr_pages_processed,duration_sec,last_successful_scan_at,recent_errors,unit_completeness&order=started_at.desc&limit=1'
     ),
     fetchSupabaseJson(
       cfg,
@@ -335,6 +353,7 @@ async function loadMonitoringStatusFromSupabase() {
 
   if (!Array.isArray(runs) || runs.length === 0) return null;
   const r = runs[0];
+  const incompleteList = Array.isArray(r.unit_completeness) ? r.unit_completeness : [];
   return sanitizeMonitoringSummary(
     {
       runKey: r.run_key,
@@ -351,6 +370,8 @@ async function loadMonitoringStatusFromSupabase() {
       heldForReview: r.held_for_review,
       newlyDiscoveredUniversities: r.newly_discovered_universities,
       ocrPagesProcessed: r.ocr_pages_processed,
+      incompleteMultiUnitCount: incompleteList.length,
+      incompleteMultiUnitUniversities: incompleteList,
       durationSec: r.duration_sec,
       lastSuccessfulScanAt: r.last_successful_scan_at,
       recentErrors: r.recent_errors,

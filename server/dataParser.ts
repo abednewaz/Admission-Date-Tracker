@@ -2,6 +2,14 @@ export interface RequirementGroupDetail {
   eligible: boolean | null;
   text: string;
   previousText?: string;
+  sscMin?: number;
+  hscMin?: number;
+  combinedMin?: number;
+  requiredSubjects?: string[];
+  minimumGrades?: string;
+  equivalenceCondition?: string;
+  otherRestrictions?: string;
+  status?: 'verified' | 'not_published' | 'check_official';
 }
 
 export interface ExamRecord {
@@ -9,11 +17,18 @@ export interface ExamRecord {
   universityName: string;
   universityShortName: string;
   unit: string;
+  canonicalUnitKey?: string | null;
   admissionType: string;
   applicationOpenDate?: string;
   applicationDeadline?: string;
+  admitCardDate?: string | null;
   examDate?: string | null;
+  examDateStart?: string | null;
+  examDateEnd?: string | null;
+  examDateStatus?: 'confirmed' | 'tentative' | 'postponed' | 'rescheduled' | 'cancelled';
+  examDateType?: 'exact' | 'range' | 'preliminary' | 'final' | 'written' | 'mcq';
   examTime?: string;
+  examShift?: string;
   examLocation?: string;
   officialUrl?: string;
   status?: string;
@@ -25,6 +40,28 @@ export interface ExamRecord {
   requirementsStatus?: string;
   requirementsSource?: string;
   requirementsByGroup?: Record<string, RequirementGroupDetail | string>;
+  applicationFee?: string;
+  circularPdfUrl?: string;
+  gpaRequirements?: {
+    sscMin?: number;
+    hscMin?: number;
+    combinedMin?: number;
+    summary?: string;
+  };
+  subjectEligibility?: string;
+  marksDistribution?: string;
+  syllabus?: string;
+  applicationInstructions?: string;
+  requiredDocuments?: string;
+  specialConditions?: string;
+  documentTitle?: string;
+  publicationDate?: string;
+  evidencePageNumber?: number;
+  ocrMethod?: string;
+  fieldProvenance?: Record<string, Record<string, unknown>>;
+  manualOverrides?: Record<string, boolean>;
+  confidenceScore?: number;
+  lastVerifiedAt?: string;
   medicalCentral?: boolean;
   medicalColleges?: {
     public: string[];

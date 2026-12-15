@@ -1741,4 +1741,83 @@ describe('automation push & data reliability suites', () => {
     expect(body.autoPublishedBoxes).toBe(2);
     expect(body.universities[0].slug).toBe('sust');
   });
+
+  it('API mapping preserves unit isolation, schedule status/type, manual overrides, and snapshot includes JU 6 boxes (T23)', async () => {
+    const { loadFromGitHub, loadFromLocalSnapshot, resetDataServiceCache } = await import('../../../api/_admissionData.js');
+    resetDataServiceCache();
+
+    // 1) Local snapshot must verify all 6 JU canonical boxes (5 regular + IBA-JU)
+    const snap = await loadFromLocalSnapshot();
+    const juRows = (snap.exams as Array<{ universityShortName?: string; canonicalUnitKey?: string }>).filter(
+      (e) => e.universityShortName === 'JU' || e.universityShortName === 'IBA-JU'
+    );
+    const juKeys = new Set(juRows.map((r) => r.canonicalUnitKey));
+    expect(juKeys.size).toBe(6);
+    expect(juKeys.has('unit_a')).toBe(true);
+    expect(juKeys.has('unit_b')).toBe(true);
+    expect(juKeys.has('unit_c')).toBe(true);
+    expect(juKeys.has('unit_d')).toBe(true);
+    expect(juKeys.has('unit_e')).toBe(true);
+    expect(juKeys.has('iba_ju')).toBe(true);
+
+    // 2) Live Supabase admission_records merge maps additive fields cleanly
+    globalThis.fetch = vi.fn(async (url: string | URL | Request) => {
+      const target = String(url);
+      if (target.endsWith('/data.js')) {
+        return new Response(
+          `window.ADMISSION_EXAMS = ${JSON.stringify([
+            {
+              id: 'ju-2026-27-a',
+              universityName: 'Jahangirnagar University (JU)',
+              universityShortName: 'JU',
+              unit: 'A Unit',
+              admissionType: 'Public',
+              examDate: '2027-01-10 to 2027-01-21',
+            },
+          ])};`,
+          { status: 200 }
+        );
+      }
+      if (target.endsWith('/notices.js')) return new Response('window.ADMISSION_NOTICES = [];', { status: 200 });
+      if (target.endsWith('/medical-data.js')) return new Response('var publicColleges = []; var privateColleges = [];', { status: 200 });
+      if (target.endsWith('/system-status.js')) return new Response('window.ADMISSION_SYSTEM_STATUS = {};', { status: 200 });
+      if (target.includes('/rest/v1/admission_records')) {
+        return new Response(
+          JSON.stringify([
+            {
+              id: 'ju-2026-27-a',
+              university_name: 'Jahangirnagar University (JU)',
+              university_short_name: 'JU',
+              unit: 'A Unit — Mathematical & Physical Sciences and IIT',
+              canonical_unit_key: 'unit_a',
+              cycle: '2026-27',
+              admission_type: 'Public',
+              admit_card_date: '2027-01-03',
+              exam_date: '2027-01-11',
+              exam_date_start: '2027-01-11',
+              exam_date_end: '2027-01-11',
+              exam_date_status: 'confirmed',
+              exam_date_type: 'final',
+              exam_shift: 'Morning Shift',
+              official_url: 'https://admission.juniv.edu/',
+              manual_overrides: { examDate: true },
+              field_provenance: { examDate: { activeSource: 'manual', manualValue: '2027-01-11' } },
+            },
+          ]),
+          { status: 200 }
+        );
+      }
+      return new Response('', { status: 404 });
+    }) as typeof fetch;
+
+    const live = await loadFromGitHub();
+    const mappedA = live.exams.find((e) => e.id === 'ju-2026-27-a');
+    expect(mappedA).toBeDefined();
+    expect(mappedA?.canonicalUnitKey).toBe('unit_a');
+    expect(mappedA?.admitCardDate).toBe('2027-01-03');
+    expect(mappedA?.examDateStatus).toBe('confirmed');
+    expect(mappedA?.examDateType).toBe('final');
+    expect(mappedA?.examShift).toBe('Morning Shift');
+    expect(mappedA?.manualOverrides?.examDate).toBe(true);
+  });
 });

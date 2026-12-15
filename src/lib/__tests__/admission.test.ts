@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  fieldValue,
   filterExams,
+  findNearestUpcomingExam,
   getApplicationStatus,
   getCountdownStatus,
   getLiveCountdown,
+  getScheduleStatusInfo,
   isCourtSuspendedRecord,
   normalizeExams,
   formatExamDate,
@@ -102,8 +105,51 @@ describe('admission date and filtering utilities', () => {
     expect(countdown.text).toBe('Exam in progress');
   });
 
-  it('flags postgraduate scrape text and requirements copied from another unit', () => {
-    const aUnit = { ...SAMPLE_EXAMS[0], unit: 'A Unit (Science)' };
+  it('suppresses misleading single-day countdowns on tentative/range/preliminary/cancelled/postponed schedules (T24)', () => {
+    const juTentative: ExamRecord = {
+      ...SAMPLE_EXAMS[0],
+      id: 'ju-tentative',
+      examDate: '2027-01-10 to 2027-01-21',
+      examDateStatus: 'tentative',
+      examDateType: 'range',
+      examTime: '10:00 AM',
+    };
+    const schedTentative = getScheduleStatusInfo(juTentative, 'en');
+    expect(schedTentative.kind).toBe('tentative');
+    expect(schedTentative.suppressCountdown).toBe(true);
+    const cdTentative = getLiveCountdown(juTentative, Date.UTC(2026, 11, 20, 4, 0, 0));
+    expect(cdTentative.state).toBe('unknown');
+    expect(cdTentative.text).toContain('Tentative window');
+
+    const prelim: ExamRecord = {
+      ...SAMPLE_EXAMS[0],
+      id: 'prelim-only',
+      examDate: '2027-01-15',
+      examDateType: 'preliminary',
+      examTime: '10:00 AM',
+    };
+    expect(getScheduleStatusInfo(prelim, 'en').suppressCountdown).toBe(true);
+    expect(getLiveCountdown(prelim, Date.UTC(2026, 11, 20, 4, 0, 0)).state).toBe('unknown');
+
+    const postponed: ExamRecord = {
+      ...SAMPLE_EXAMS[0],
+      id: 'postponed-ex',
+      examDateStatus: 'postponed',
+    };
+    expect(getScheduleStatusInfo(postponed, 'en').kind).toBe('postponed');
+    expect(getLiveCountdown(postponed, Date.UTC(2026, 11, 10, 4, 0, 0)).state).toBe('unknown');
+
+    // findNearestUpcomingExam skips cancelled/postponed/tentative-timed unless confirmed or fallback
+    const nearest = findNearestUpcomingExam(
+      [postponed, SAMPLE_EXAMS[0]],
+      Date.UTC(2026, 11, 15, 4, 0, 0)
+    );
+    expect(nearest?.id).toBe('ex-upcoming');
+  });
+
+  it('flags postgraduate text, not_published groups, and cross-unit copied requirements (T25)', () => {
+    const aUnit = { ...SAMPLE_EXAMS[0], unit: 'A Unit (Science)', admitCardDate: '2026-12-15' };
+    expect(fieldValue(aUnit, 'admitCardDate')).toBe('15 December 2026');
     expect(requirementNeedsOfficialCheck(aUnit, {
       eligible: true,
       text: 'Graduate Program Requirements — MSc and MBA eligibility.',
@@ -113,8 +159,14 @@ describe('admission date and filtering utilities', () => {
       text: 'D Unit applicants need a combined GPA of 6.00.',
     })).toBe(true);
     expect(requirementNeedsOfficialCheck(aUnit, {
+      eligible: null,
+      text: '',
+      status: 'not_published',
+    })).toBe(true);
+    expect(requirementNeedsOfficialCheck(aUnit, {
       eligible: true,
       text: 'Applicants need a combined SSC and HSC GPA of 8.00.',
+      status: 'verified',
     })).toBe(false);
   });
 

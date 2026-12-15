@@ -147,6 +147,34 @@ export function MonitoringStatusSection() {
         )}
       </div>
 
+      {/* Multi-Unit Completeness Alerts (e.g. missing regular units or IBA-JU) */}
+      {(summary.incompleteMultiUnitUniversities?.length || 0) > 0 && (
+        <div className="rounded-xl border border-[var(--warn)]/40 bg-[var(--warn-soft)] p-3 space-y-1.5">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--warn)] flex items-center gap-1.5">
+            <AlertCircle className="h-3.5 w-3.5" />
+            <span>
+              {isBn
+                ? 'বহু-ইউনিট সম্পূর্ণতা সতর্কতা'
+                : 'Multi-Unit Completeness Check'}
+            </span>
+          </h3>
+          <ul className="space-y-1 text-xs text-[var(--text)]">
+            {summary.incompleteMultiUnitUniversities!.map((item) => (
+              <li key={item.slug}>
+                <strong className="text-[var(--warn)]">
+                  {item.shortName} ({item.verifiedCount}/{item.expectedCount}):
+                </strong>{' '}
+                <span className="text-[var(--muted)]">
+                  {isBn
+                    ? `অপ্রকাশিত বা অনুপস্থিত: ${item.missingLabels.join(', ')}`
+                    : `Missing canonical unit box(es): ${item.missingLabels.join(', ')}`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/* Recent Processing Errors */}
       <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)]/50 p-3 space-y-2">
         <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)] flex items-center gap-1.5">
@@ -186,11 +214,21 @@ export function MonitoringStatusSection() {
             const portalHref = safeHttpUrl(u.admissionPortalUrl);
             const isOk = u.lastStatus === 'ok' || u.lastStatus === 'discovered';
             const isFail = u.lastStatus === 'failed';
+            const uc = u.unitCompleteness;
             return (
               <div key={u.slug} className="px-3 py-2 flex items-center justify-between gap-3 text-xs">
                 <div className="min-w-0">
                   <p className="font-bold text-[var(--text)] truncate">
                     {u.name} <span className="text-[var(--muted)] font-normal">({u.institutionType})</span>
+                    {uc && uc.expectedCount > 0 && (
+                      <span
+                        className={`ml-1.5 font-mono text-[11px] ${
+                          uc.complete ? 'text-[var(--good)]' : 'text-[var(--warn)]'
+                        }`}
+                      >
+                        · {uc.verifiedCount}/{uc.expectedCount} {isBn ? 'ইউনিট' : 'units'}
+                      </span>
+                    )}
                   </p>
                   {u.lastError && (
                     <p className="text-[11px] text-[var(--warn)] truncate">{u.lastError}</p>

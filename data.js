@@ -2814,18 +2814,315 @@ window.ADMISSION_EXAMS = [
     "notes": "Programmes covered: BSc (Hons) in Oceanography, BSc in Naval Architecture and Offshore Engineering, BBA in Port Management & Logistics, LLB (Hons) in Maritime Law, and BSc (Hons) in Fisheries."
   },
   {
+    "id": "ju-2026-27-a",
+    "universityName": "Jahangirnagar University (JU)",
+    "universityShortName": "JU",
+    "unit": "A Unit — Mathematical & Physical Sciences and IIT",
+    "canonicalUnitKey": "unit_a",
+    "admissionType": "Public",
+    "applicationOpenDate": "2026-11-22",
+    "applicationDeadline": "2026-12-18",
+    "examDate": "2027-01-10 to 2027-01-21",
+    "examDateStart": "2027-01-10",
+    "examDateEnd": "2027-01-21",
+    "examDateStatus": "tentative",
+    "examDateType": "range",
+    "examTime": "Final unit-wise schedule pending",
+    "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
+    "officialUrl": "https://admission.juniv.edu/",
+    "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+    "applicationFee": "BDT 800",
+    "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "cycle": "2026-27 / HSC Batch 2026",
+    "requirementsStatus": "verified",
+    "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
+    "requirements": "Faculty of Mathematical & Physical Sciences and Institute of Information Technology (IIT). Science stream only: SSC and HSC/equivalent combined GPA at least 7.50, with minimum 3.50 separately in each, plus required Physics, Chemistry, and Mathematics grades per official circular.",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": true,
+        "text": "Combined SSC + HSC/equivalent GPA at least 7.50, with minimum GPA 3.50 in each examination and required subject grades in Mathematics, Physics, and Chemistry."
+      },
+      "business": {
+        "eligible": false,
+        "text": "Not eligible for Unit A (Science stream programs)."
+      },
+      "humanities": {
+        "eligible": false,
+        "text": "Not eligible for Unit A (Science stream programs)."
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "Dakhil/Alim Science candidates meeting JU equivalence (7.50 combined, 3.50 each) may apply; check the official JU circular for exact subject equivalence."
+      },
+      "technical": {
+        "eligible": null,
+        "text": "Check the official JU circular for technical/vocational board equivalence rules."
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "GCE O/A Level candidates must satisfy JU equivalence requirements in Mathematics, Physics, and Chemistry."
+      },
+      "others": {
+        "eligible": null,
+        "text": "Other Science-equivalent qualifications require JU central equivalence verification before application."
+      }
+    },
+    "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716)."
+  },
+  {
+    "id": "ju-2026-27-b",
+    "universityName": "Jahangirnagar University (JU)",
+    "universityShortName": "JU",
+    "unit": "B Unit — Social Sciences & Law",
+    "canonicalUnitKey": "unit_b",
+    "admissionType": "Public",
+    "applicationOpenDate": "2026-11-22",
+    "applicationDeadline": "2026-12-18",
+    "examDate": "2027-01-10 to 2027-01-21",
+    "examDateStart": "2027-01-10",
+    "examDateEnd": "2027-01-21",
+    "examDateStatus": "tentative",
+    "examDateType": "range",
+    "examTime": "Final unit-wise schedule pending",
+    "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
+    "officialUrl": "https://admission.juniv.edu/",
+    "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+    "applicationFee": "BDT 800",
+    "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "cycle": "2026-27 / HSC Batch 2026",
+    "requirementsStatus": "verified",
+    "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
+    "requirements": "Faculty of Social Sciences and Faculty of Law. Science applicants need combined GPA 7.50 (minimum 3.50 each in SSC & HSC); Humanities and Business Studies applicants need combined GPA 6.50 (minimum 3.00 each).",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": true,
+        "text": "Science applicants: combined SSC + HSC GPA at least 7.50, with minimum GPA 3.50 in each examination."
+      },
+      "business": {
+        "eligible": true,
+        "text": "Business Studies applicants: combined SSC + HSC GPA at least 6.50, with minimum GPA 3.00 in each examination."
+      },
+      "humanities": {
+        "eligible": true,
+        "text": "Humanities applicants: combined SSC + HSC GPA at least 6.50, with minimum GPA 3.00 in each examination."
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "Alim/Dakhil applicants must satisfy group-wise JU GPA & subject equivalence criteria in the official circular."
+      },
+      "technical": {
+        "eligible": null,
+        "text": "Check the official JU circular for technical/vocational board equivalence."
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "GCE O/A Level applicants must apply after JU equivalence verification."
+      },
+      "others": {
+        "eligible": null,
+        "text": "Equivalent board applicants should consult the official JU circular for subject-specific rules."
+      }
+    },
+    "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716)."
+  },
+  {
+    "id": "ju-2026-27-c",
+    "universityName": "Jahangirnagar University (JU)",
+    "universityShortName": "JU",
+    "unit": "C Unit — Arts & Humanities",
+    "canonicalUnitKey": "unit_c",
+    "admissionType": "Public",
+    "applicationOpenDate": "2026-11-22",
+    "applicationDeadline": "2026-12-18",
+    "examDate": "2027-01-10 to 2027-01-21",
+    "examDateStart": "2027-01-10",
+    "examDateEnd": "2027-01-21",
+    "examDateStatus": "tentative",
+    "examDateType": "range",
+    "examTime": "Final unit-wise schedule pending",
+    "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
+    "officialUrl": "https://admission.juniv.edu/",
+    "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+    "applicationFee": "BDT 800",
+    "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "cycle": "2026-27 / HSC Batch 2026",
+    "requirementsStatus": "verified",
+    "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
+    "requirements": "Faculty of Arts & Humanities, Institute of Comparative Literature & Culture (and C-1 Fine Arts/Drama sub-unit). Science and Business Studies applicants need combined GPA 7.50 (minimum 3.50 each); Humanities applicants need combined GPA 6.50 (minimum 3.00 each). C-1 sub-unit requires combined GPA 6.50 (minimum 3.00 each) across groups.",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": true,
+        "text": "Science applicants: combined SSC + HSC GPA at least 7.50 (minimum 3.50 each); C-1 Fine Arts/Drama sub-unit requires 6.50 combined (3.00 each)."
+      },
+      "business": {
+        "eligible": true,
+        "text": "Business Studies applicants: combined SSC + HSC GPA at least 7.50 (minimum 3.50 each); C-1 Fine Arts/Drama sub-unit requires 6.50 combined (3.00 each)."
+      },
+      "humanities": {
+        "eligible": true,
+        "text": "Humanities applicants: combined SSC + HSC GPA at least 6.50, with minimum GPA 3.00 in each examination."
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "Dakhil/Alim applicants must check the official JU circular for subject and grade equivalence."
+      },
+      "technical": {
+        "eligible": null,
+        "text": "Check the official JU circular for technical/vocational eligibility."
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "GCE O/A Level applicants must follow JU equivalence rules."
+      },
+      "others": {
+        "eligible": null,
+        "text": "Consult the official JU circular for sub-unit practical test rules (C-1 Drama & Fine Arts)."
+      }
+    },
+    "notes": "Covers Unit C (BDT 800) and sub-unit C-1 Drama & Dramatics / Fine Arts (BDT 600). Exam window 10–21 January 2027; exact unit test slot to be confirmed."
+  },
+  {
+    "id": "ju-2026-27-d",
+    "universityName": "Jahangirnagar University (JU)",
+    "universityShortName": "JU",
+    "unit": "D Unit — Biological Sciences",
+    "canonicalUnitKey": "unit_d",
+    "admissionType": "Public",
+    "applicationOpenDate": "2026-11-22",
+    "applicationDeadline": "2026-12-18",
+    "examDate": "2027-01-10 to 2027-01-21",
+    "examDateStart": "2027-01-10",
+    "examDateEnd": "2027-01-21",
+    "examDateStatus": "tentative",
+    "examDateType": "range",
+    "examTime": "Final unit-wise schedule pending",
+    "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
+    "officialUrl": "https://admission.juniv.edu/",
+    "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+    "applicationFee": "BDT 800",
+    "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "cycle": "2026-27 / HSC Batch 2026",
+    "requirementsStatus": "verified",
+    "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
+    "requirements": "Faculty of Biological Sciences. Science stream only: SSC and HSC/equivalent combined GPA at least 8.00, with minimum GPA 3.50 separately in each examination, plus Biology & Chemistry grade requirements.",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": true,
+        "text": "Combined SSC + HSC/equivalent GPA at least 8.00, with minimum GPA 3.50 in each examination and required grades in Biology and Chemistry."
+      },
+      "business": {
+        "eligible": false,
+        "text": "Not eligible for Unit D (Biological Sciences)."
+      },
+      "humanities": {
+        "eligible": false,
+        "text": "Not eligible for Unit D (Biological Sciences)."
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "Dakhil/Alim Science applicants meeting 8.00 combined GPA (min 3.50 each) and Biology equivalence should check the official JU circular."
+      },
+      "technical": {
+        "eligible": null,
+        "text": "Check the official JU circular for Science equivalence eligibility."
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "GCE O/A Level candidates must satisfy Biology/Chemistry equivalence rules."
+      },
+      "others": {
+        "eligible": null,
+        "text": "Requires official JU central equivalence verification."
+      }
+    },
+    "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026."
+  },
+  {
+    "id": "ju-2026-27-e",
+    "universityName": "Jahangirnagar University (JU)",
+    "universityShortName": "JU",
+    "unit": "E Unit — Business Studies",
+    "canonicalUnitKey": "unit_e",
+    "admissionType": "Public",
+    "applicationOpenDate": "2026-11-22",
+    "applicationDeadline": "2026-12-18",
+    "examDate": "2027-01-10 to 2027-01-21",
+    "examDateStart": "2027-01-10",
+    "examDateEnd": "2027-01-21",
+    "examDateStatus": "tentative",
+    "examDateType": "range",
+    "examTime": "Final unit-wise schedule pending",
+    "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
+    "officialUrl": "https://admission.juniv.edu/",
+    "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+    "applicationFee": "BDT 700",
+    "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "cycle": "2026-27 / HSC Batch 2026",
+    "requirementsStatus": "verified",
+    "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
+    "requirements": "Faculty of Business Studies. Science applicants need combined GPA 7.50 (minimum 3.50 each); Business Studies and Humanities applicants need combined GPA 6.50 (minimum 3.00 each).",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": true,
+        "text": "Science applicants: combined SSC + HSC GPA at least 7.50, with minimum GPA 3.50 in each examination."
+      },
+      "business": {
+        "eligible": true,
+        "text": "Business Studies applicants: combined SSC + HSC GPA at least 6.50, with minimum GPA 3.00 in each examination."
+      },
+      "humanities": {
+        "eligible": true,
+        "text": "Humanities applicants: combined SSC + HSC GPA at least 6.50, with minimum GPA 3.00 in each examination."
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "Dakhil/Alim applicants must satisfy group-wise JU GPA & Mathematics/Business subject rules."
+      },
+      "technical": {
+        "eligible": null,
+        "text": "Check the official JU circular for BM/technical stream equivalence."
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "GCE O/A Level applicants require JU equivalence verification."
+      },
+      "others": {
+        "eligible": null,
+        "text": "Consult the official JU circular for equivalent qualification rules."
+      }
+    },
+    "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026."
+  },
+  {
     "id": "iba-ju-2026-27",
     "universityName": "Jahangirnagar University — IBA-JU",
     "universityShortName": "IBA-JU",
     "unit": "BBA — IBA-JU Admission Test",
+    "canonicalUnitKey": "iba_ju",
     "admissionType": "Public",
     "applicationOpenDate": "2026-11-22",
-    "applicationDeadline": "2026-12-15",
+    "applicationDeadline": "2026-12-18",
     "examDate": "2027-01-10 to 2027-01-21",
+    "examDateStart": "2027-01-10",
+    "examDateEnd": "2027-01-21",
+    "examDateStatus": "tentative",
+    "examDateType": "range",
     "examTime": "Final unit-wise schedule pending",
     "examLocation": "Jahangirnagar University / designated centres",
     "officialUrl": "https://admission.juniv.edu/",
-    "status": "Officially published; final test slot pending",
+    "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+    "applicationFee": "BDT 800",
+    "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
     "dateChanged": false,
     "previousExamDate": null,
     "cycle": "2026-27 / HSC Batch 2026",

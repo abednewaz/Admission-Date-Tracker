@@ -7,6 +7,18 @@ export interface MonitoringErrorEntry {
   at: string;
 }
 
+export interface UnitCompletenessInfo {
+  expectedCount: number;
+  verifiedCount: number;
+  presentKeys: string[];
+  missingKeys: string[];
+  missingLabels: string[];
+  missingRegularUnits?: string[];
+  missingIbaJu?: boolean;
+  complete: boolean;
+  warnings?: string[];
+}
+
 export interface MonitoredUniversityStatus {
   slug: string;
   name: string;
@@ -18,6 +30,7 @@ export interface MonitoredUniversityStatus {
   lastStatus: string;
   lastError: string | null;
   admissionPortalUrl: string | null;
+  unitCompleteness?: UnitCompletenessInfo;
 }
 
 export interface MonitoringStatusSummary {
@@ -35,6 +48,8 @@ export interface MonitoringStatusSummary {
   heldForReview: number;
   newlyDiscoveredUniversities: number;
   ocrPagesProcessed: number;
+  incompleteMultiUnitCount?: number;
+  incompleteMultiUnitUniversities?: Array<UnitCompletenessInfo & { slug: string; shortName: string; name: string }>;
   lastSuccessfulScanAt: string | null;
   durationSec?: number;
   recentErrors: MonitoringErrorEntry[];

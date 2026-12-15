@@ -248,6 +248,109 @@ function pad2(n: number): string {
   return String(Math.max(0, n)).padStart(2, '0');
 }
 
+export interface ScheduleStatusInfo {
+  kind: 'confirmed' | 'tentative' | 'postponed' | 'rescheduled' | 'cancelled' | 'unknown';
+  isRange: boolean;
+  suppressCountdown: boolean;
+  badgeLabel: string | null;
+  summaryText: string;
+  tone: 'good' | 'warn' | 'danger' | 'muted';
+}
+
+export function getScheduleStatusInfo(
+  e: Partial<ExamRecord> | null | undefined,
+  language: 'en' | 'bn' = 'en'
+): ScheduleStatusInfo {
+  const isBn = language === 'bn';
+  const rawDate = String(e?.examDate || '');
+  const isRange =
+    Boolean(/^\d{4}-\d{2}-\d{2}\s+to\s+\d{4}-\d{2}-\d{2}$/i.test(rawDate)) ||
+    e?.examDateType === 'range';
+
+  if (e?.courtSuspended) {
+    return {
+      kind: 'postponed',
+      isRange,
+      suppressCountdown: true,
+      badgeLabel: isBn ? 'স্থগিত' : 'Suspended',
+      summaryText: e.courtStatusLabel || (isBn ? 'আদালতের আদেশে স্থগিত' : 'Suspended by court order'),
+      tone: 'warn',
+    };
+  }
+
+  const st = e?.examDateStatus;
+  if (st === 'cancelled') {
+    return {
+      kind: 'cancelled',
+      isRange,
+      suppressCountdown: true,
+      badgeLabel: isBn ? 'বাতিল' : 'Cancelled',
+      summaryText: isBn ? 'পরীক্ষা বাতিল করা হয়েছে' : 'Exam cancelled — check official notice',
+      tone: 'danger',
+    };
+  }
+  if (st === 'postponed') {
+    return {
+      kind: 'postponed',
+      isRange,
+      suppressCountdown: true,
+      badgeLabel: isBn ? 'স্থগিত' : 'Postponed',
+      summaryText: isBn ? 'পরীক্ষা স্থগিত — নতুন তারিখ আসন্ন' : 'Exam postponed — new schedule pending',
+      tone: 'warn',
+    };
+  }
+  if (st === 'tentative' || e?.examDateType === 'preliminary' || (isRange && !examMoment(e) && st !== 'confirmed')) {
+    return {
+      kind: 'tentative',
+      isRange,
+      suppressCountdown: true,
+      badgeLabel: isBn
+        ? e?.examDateType === 'preliminary'
+          ? 'প্রাথমিক'
+          : 'সম্ভাব্য'
+        : e?.examDateType === 'preliminary'
+          ? 'Preliminary'
+          : 'Tentative',
+      summaryText: isRange
+        ? isBn
+          ? 'সম্ভাব্য সময়সীমা · চূড়ান্ত তারিখ বাকি'
+          : 'Tentative window · final unit date pending'
+        : isBn
+          ? 'সম্ভাব্য তারিখ · চূড়ান্ত ঘোষণা বাকি'
+          : 'Tentative schedule · final confirmation pending',
+      tone: 'warn',
+    };
+  }
+  if (st === 'rescheduled') {
+    return {
+      kind: 'rescheduled',
+      isRange,
+      suppressCountdown: false,
+      badgeLabel: isBn ? 'পুনঃনির্ধারিত' : 'Rescheduled',
+      summaryText: isBn ? 'পুনঃনির্ধারিত তারিখ' : 'Rescheduled exam date',
+      tone: 'warn',
+    };
+  }
+  if (!rawDate || rawDate === 'Not published yet' || rawDate === 'Better check Yourself') {
+    return {
+      kind: 'unknown',
+      isRange: false,
+      suppressCountdown: true,
+      badgeLabel: null,
+      summaryText: isBn ? 'এখনো প্রকাশিত হয়নি' : 'Not published yet',
+      tone: 'muted',
+    };
+  }
+  return {
+    kind: 'confirmed',
+    isRange,
+    suppressCountdown: false,
+    badgeLabel: e?.examDateType === 'final' ? (isBn ? 'চূড়ান্ত' : 'Final') : null,
+    summaryText: isBn ? 'নিশ্চিত সময়সূচি' : 'Confirmed schedule',
+    tone: 'good',
+  };
+}
+
 export function getLiveCountdown(e: Partial<ExamRecord> | null | undefined, nowMs: number): LiveCountdown {
   if (e?.courtSuspended) {
     return {
@@ -261,6 +364,24 @@ export function getLiveCountdown(e: Partial<ExamRecord> | null | undefined, nowM
   }
   if (!e || !e.examDate || e.examDate === 'Not published yet' || e.examDate === 'Better check Yourself') {
     return { state: 'unknown', days: 0, hours: 0, minutes: 0, seconds: 0, text: 'Not published yet' };
+  }
+  const sched = getScheduleStatusInfo(e, 'en');
+  if (sched.kind === 'cancelled' || sched.kind === 'postponed') {
+    return { state: 'unknown', days: 0, hours: 0, minutes: 0, seconds: 0, text: sched.summaryText };
+  }
+  if (sched.kind === 'tentative') {
+    const dayStatus = getCountdownStatus(e.examDate, todayBD(new Date(nowMs)));
+    if (dayStatus.s === 'fin') {
+      return { state: 'done', days: 0, hours: 0, minutes: 0, seconds: 0, text: 'Exam finished' };
+    }
+    return {
+      state: 'unknown',
+      days: dayStatus.d ?? 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      text: sched.summaryText,
+    };
   }
   const moment = examMoment(e);
   if (!moment) {
@@ -306,7 +427,7 @@ export function getLiveCountdown(e: Partial<ExamRecord> | null | undefined, nowM
 
 export function fieldValue(
   e: Partial<ExamRecord> | null | undefined,
-  field: 'examDate' | 'examTime' | 'examLocation' | 'applicationDeadline'
+  field: 'examDate' | 'examTime' | 'examLocation' | 'applicationDeadline' | 'admitCardDate'
 ): string {
   const v = e?.[field];
   if (e?.courtSuspended && field === 'examDate') {
@@ -319,7 +440,7 @@ export function fieldValue(
   ) {
     return 'Better check Yourself';
   }
-  if (field === 'examDate' || field === 'applicationDeadline') {
+  if (field === 'examDate' || field === 'applicationDeadline' || field === 'admitCardDate') {
     return formatExamDate(v);
   }
   return v || 'Not published yet';
@@ -478,9 +599,11 @@ export function findNearestUpcomingExam(
   const todayStr = todayBD(new Date(nowMs));
   const candidates = exams
     .filter((e) => {
-      if (e.courtSuspended) return false;
+      if (e.courtSuspended || e.examDateStatus === 'cancelled' || e.examDateStatus === 'postponed') {
+        return false;
+      }
       const moment = examMoment(e);
-      if (moment) return moment.getTime() > nowMs;
+      if (moment && e.examDateStatus !== 'tentative') return moment.getTime() > nowMs;
       const cd = getCountdownStatus(e.examDate, todayStr);
       return cd.s === 'up' || cd.s === 'tod' || cd.s === 'tom';
     })
@@ -531,6 +654,10 @@ export function requirementNeedsOfficialCheck(
 ): boolean {
   if (!e) return true;
   if (e.requirementsStatus === 'check_official' || e.requirementsStatus === 'not_published') return true;
+  if (typeof raw === 'object' && raw !== null) {
+    if (raw.status === 'not_published' || raw.status === 'check_official') return true;
+    if (raw.eligible === null && !(raw.text || '').trim()) return true;
+  }
   const text = typeof raw === 'string' ? raw : raw?.text || '';
   if (!text.trim()) return true;
   const normalized = text.toLowerCase();
@@ -575,7 +702,7 @@ export function requirementNeedsOfficialCheck(
   if (bad.some((x) => normalized.includes(x))) return true;
   if (text.length > 1400) return true;
   const unit = String(e.unit || '').toLowerCase();
-  const unitMatch = normalized.match(/\b([abcd])\s+unit\b/i);
+  const unitMatch = normalized.match(/\b([a-e])\s+unit\b/i);
   if (unitMatch && !unit.includes(`${unitMatch[1]} unit`)) return true;
   return false;
 }

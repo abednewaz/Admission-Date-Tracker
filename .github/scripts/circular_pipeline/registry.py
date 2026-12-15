@@ -66,9 +66,15 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "institutionType": "Public / Centralized",
         "conductsAdmissionTest": True,
         "websiteUrl": "https://juniv.edu/",
-        "admissionPortalUrl": "https://ju-admission.org/",
-        "noticeBoardUrls": ["https://ju-admission.org/", "https://admission.juniv.edu/", "https://www.iba-ju.edu.bd/admission"],
-        "allowedDomains": ["juniv.edu", "ju-admission.org", "iba-ju.edu.bd"],
+        "admissionPortalUrl": "https://admission.juniv.edu/",
+        "noticeBoardUrls": [
+            "https://admission.juniv.edu/",
+            "https://juadmission.org/",
+            "https://juniv.edu/discussion/18716",
+            "https://juniv.edu/discussion/18670",
+            "https://www.iba-ju.edu.bd/admission",
+        ],
+        "allowedDomains": ["juniv.edu", "admission.juniv.edu", "juadmission.org", "api.juadmission.org", "iba-ju.edu.bd"],
         "logoFilename": "JU.png",
     },
     {
@@ -687,8 +693,13 @@ def ensure_registry(
             seed_by_short[seed["shortName"].lower()] = slug
 
             prev = merged.get(slug, {})
-            notice_urls = list(dict.fromkeys([*(prev.get("noticeBoardUrls") or []), *(seed.get("noticeBoardUrls") or [])]))
-            allowed_domains = list(dict.fromkeys([*(prev.get("allowedDomains") or []), *(seed.get("allowedDomains") or [])]))
+            prev_notices = [u for u in (prev.get("noticeBoardUrls") or []) if "ju-admission.org" not in str(u)]
+            prev_domains = [d for d in (prev.get("allowedDomains") or []) if str(d).lower() != "ju-admission.org"]
+            prev_portal = prev.get("admissionPortalUrl")
+            if prev_portal and "ju-admission.org" in str(prev_portal):
+                prev_portal = None
+            notice_urls = list(dict.fromkeys([*(seed.get("noticeBoardUrls") or []), *prev_notices]))
+            allowed_domains = list(dict.fromkeys([*(seed.get("allowedDomains") or []), *prev_domains]))
             merged[slug] = {
                 "slug": slug,
                 "name": prev.get("name") or seed["name"],
@@ -697,7 +708,7 @@ def ensure_registry(
                 "conductsAdmissionTest": seed.get("conductsAdmissionTest", True),
                 "exclusionReason": seed.get("exclusionReason") or prev.get("exclusionReason"),
                 "websiteUrl": prev.get("websiteUrl") or seed["websiteUrl"],
-                "admissionPortalUrl": prev.get("admissionPortalUrl") or seed["admissionPortalUrl"],
+                "admissionPortalUrl": prev_portal or seed["admissionPortalUrl"],
                 "noticeBoardUrls": notice_urls,
                 "allowedDomains": allowed_domains,
                 "discoverySource": prev.get("discoverySource") or "curated-seed",
