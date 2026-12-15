@@ -356,7 +356,7 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
 
 
 class CorrectnessUpgradeTests(unittest.TestCase):
-    def test_t01_t02_ju_has_six_boxes_including_separate_iba_ju(self):
+    def test_t01_t02_ju_has_seven_boxes_including_c1_and_separate_iba_ju(self):
         repo_root = Path(__file__).resolve().parents[3]
         exams = load_data_exams(repo_root / "data.js")
         reg = ensure_registry(registry_path=repo_root / "university-registry.json", data_path=repo_root / "data.js", merge_curated=False)
@@ -366,11 +366,11 @@ class CorrectnessUpgradeTests(unittest.TestCase):
 
         comp = check_university_unit_completeness(ju, exams)
         self.assertTrue(comp.complete, msg=f"JU completeness warnings: {comp.warnings}")
-        self.assertEqual(comp.expected_count, 6)
-        self.assertEqual(comp.verified_count, 6)
+        self.assertEqual(comp.expected_count, 7)
+        self.assertEqual(comp.verified_count, 7)
         self.assertEqual(
             set(comp.present_keys),
-            {"unit_a", "unit_b", "unit_c", "unit_d", "unit_e", "iba_ju"},
+            {"unit_a", "unit_b", "unit_c", "unit_c1", "unit_d", "unit_e", "iba_ju"},
         )
         self.assertFalse(comp.missing_iba_ju)
 
@@ -385,19 +385,19 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         from circular_pipeline.unit_registry import check_university_unit_completeness
 
         ju = {"slug": "ju", "name": "Jahangirnagar University (JU)", "shortName": "JU", "allowedDomains": ["juniv.edu", "iba-ju.edu.bd"]}
-        five_regular = [
-            {"universityName": "Jahangirnagar University (JU)", "universityShortName": "JU", "unit": f"{u} Unit", "canonicalUnitKey": f"unit_{u.lower()}", "cycle": "2026-27"}
-            for u in ("A", "B", "C", "D", "E")
+        six_regular = [
+            {"universityName": "Jahangirnagar University (JU)", "universityShortName": "JU", "unit": f"{u} Unit", "canonicalUnitKey": key, "cycle": "2026-27"}
+            for u, key in (("A", "unit_a"), ("B", "unit_b"), ("C", "unit_c"), ("C1", "unit_c1"), ("D", "unit_d"), ("E", "unit_e"))
         ]
         # Missing IBA-JU must warn and fail completeness even with 5 regular units
-        comp_no_iba = check_university_unit_completeness(ju, five_regular)
+        comp_no_iba = check_university_unit_completeness(ju, six_regular)
         self.assertFalse(comp_no_iba.complete)
         self.assertTrue(comp_no_iba.missing_iba_ju)
         self.assertEqual(comp_no_iba.missing_keys, ["iba_ju"])
-        self.assertTrue(any("5/6" in w for w in comp_no_iba.warnings))
+        self.assertTrue(any("6/7" in w for w in comp_no_iba.warnings))
 
         # Missing regular Unit C must report missing_regular_units
-        without_c = [r for r in five_regular if r["canonicalUnitKey"] != "unit_c"] + [
+        without_c = [r for r in six_regular if r["canonicalUnitKey"] != "unit_c"] + [
             {"universityName": "Jahangirnagar University — IBA-JU", "universityShortName": "IBA-JU", "unit": "BBA — IBA-JU", "canonicalUnitKey": "iba_ju", "cycle": "2026-27"}
         ]
         comp_no_c = check_university_unit_completeness(ju, without_c)
@@ -876,6 +876,86 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertEqual(action, "skipped")
         self.assertEqual(rows, [])
 
+
+
+    def test_ju_c1_is_a_distinct_canonical_unit_from_c(self):
+        from circular_pipeline.unit_registry import resolve_canonical_unit, check_university_unit_completeness
+        c = resolve_canonical_unit("ju", "C Unit")
+        c1 = resolve_canonical_unit("ju", "C1 Unit")
+        c1_bn = resolve_canonical_unit("ju", "সি-১ ইউনিট")
+        self.assertEqual(c.canonical_key, "unit_c")
+        self.assertEqual(c1.canonical_key, "unit_c1")
+        self.assertEqual(c1_bn.canonical_key, "unit_c1")
+        ju = {"slug": "ju", "name": "Jahangirnagar University (JU)", "shortName": "JU"}
+        old_cycle = [{"universityName": ju["name"], "universityShortName": "JU", "unit": "A Unit", "canonicalUnitKey": "unit_a", "cycle": "2025-26"}]
+        report = check_university_unit_completeness(ju, old_cycle, cycle_prefix="2026-27")
+        self.assertEqual(report.verified_count, 0)
+        self.assertFalse(report.complete)
+
+    def test_unknown_cycle_never_updates_legacy_record(self):
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public", "admissionPortalUrl": "https://admission.duet.ac.bd/"}
+        rows = [{"id": "legacy", "universityName": "DUET", "universityShortName": "DUET", "unit": "Undergraduate", "examDate": "2027-01-10"}]
+        action, _ = upsert_admission_box(rows, uni=uni, extracted={"cycle": "2026-27", "examDate": "2027-01-18"}, confidence_score=0.9, content_hash="cycle_guard")
+        self.assertEqual(action, "created")
+        self.assertEqual(rows[0]["examDate"], "2027-01-10")
+        self.assertEqual(rows[1]["examDate"], "2027-01-18")
+        self.assertEqual(rows[1]["cycle"], "2026-27")
+
+    def test_unit_specific_application_deadline_does_not_leak_to_another_unit(self):
+        from circular_pipeline.extractor import extract_circular_unit_payloads
+        text = """
+        JU Undergraduate Admission Circular Session: 2026-27
+        Unit A | Application deadline: 18 December 2026 | Admission test date: 10 January 2027
+        Unit B | Admission test date: 12 January 2027
+        """
+        bundle = extract_circular_unit_payloads(text, uni_slug="ju", university_name="Jahangirnagar University", source_url="https://admission.juniv.edu/test")
+        by_key = {p["canonicalUnitKey"]: p for p in bundle["unitPayloads"]}
+        self.assertEqual(by_key["unit_a"]["applicationDeadline"], "2026-12-18")
+        self.assertNotIn("applicationDeadline", by_key["unit_b"])
+        self.assertEqual(by_key["unit_a"]["examDate"], "2027-01-10")
+        self.assertEqual(by_key["unit_b"]["examDate"], "2027-01-12")
+
+    def test_manual_application_fee_override_is_protected(self):
+        from circular_pipeline.publisher import apply_manual_override
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public", "admissionPortalUrl": "https://admission.duet.ac.bd/"}
+        rows = []
+        upsert_admission_box(rows, uni=uni, extracted={"cycle": "2026-27", "applicationFee": "BDT 1,000"}, confidence_score=0.9, content_hash="fee1")
+        apply_manual_override(rows[0], "applicationFee", "BDT 1,200", editor="admin")
+        action, _ = upsert_admission_box(rows, uni=uni, extracted={"cycle": "2026-27", "applicationFee": "BDT 1,500"}, confidence_score=0.95, content_hash="fee2")
+        self.assertEqual(action, "unchanged")
+        self.assertEqual(rows[0]["applicationFee"], "BDT 1,200")
+        self.assertEqual(rows[0]["fieldProvenance"]["applicationFee"]["aiValue"], "BDT 1,500")
+
+    def test_cancelled_schedule_status_updates_without_replacement_date(self):
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public", "admissionPortalUrl": "https://admission.duet.ac.bd/"}
+        rows = []
+        upsert_admission_box(rows, uni=uni, extracted={"cycle": "2026-27", "examDate": "2027-01-10"}, confidence_score=0.9, content_hash="cancel0")
+        action, _ = upsert_admission_box(rows, uni=uni, extracted={"cycle": "2026-27", "examDateStatus": "cancelled"}, confidence_score=0.95, content_hash="cancel1")
+        self.assertEqual(action, "updated")
+        self.assertEqual(rows[0]["examDate"], "2027-01-10")
+        self.assertEqual(rows[0]["examDateStatus"], "cancelled")
+
+    def test_supabase_admission_rows_resolve_university_slug_for_iba_ju(self):
+        from circular_pipeline.supabase_sync import build_admission_record_rows
+        universities = [{"slug": "ju", "name": "Jahangirnagar University (JU)", "shortName": "JU"}, {"slug": "ru", "name": "University of Rajshahi (RU)", "shortName": "RU"}]
+        exams = [
+            {"id": "iba-ju-2026-27", "universityName": "Jahangirnagar University — IBA-JU", "universityShortName": "IBA-JU", "unit": "IBA-JU", "cycle": "2026-27", "officialUrl": "https://admission.juniv.edu/"},
+            {"id": "ru-iba-2026-27", "universityName": "University of Rajshahi — IBA", "universityShortName": "RU IBA", "unit": "IBA", "cycle": "2026-27", "officialUrl": "https://admission.ru.ac.bd/"},
+        ]
+        rows = build_admission_record_rows(exams, universities)
+        self.assertEqual(rows[0]["university_slug"], "ju")
+        self.assertEqual(rows[1]["university_slug"], "ru")
+
+
+    def test_same_exact_exam_date_can_still_upgrade_tentative_status_to_confirmed(self):
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public", "admissionPortalUrl": "https://admission.duet.ac.bd/"}
+        rows = []
+        upsert_admission_box(rows, uni=uni, extracted={"cycle": "2026-27", "examDate": "2027-01-10", "examDateStatus": "tentative", "examDateType": "range"}, confidence_score=0.9, content_hash="status0")
+        action, _ = upsert_admission_box(rows, uni=uni, extracted={"cycle": "2026-27", "examDate": "2027-01-10", "examDateStatus": "confirmed", "examDateType": "exact"}, confidence_score=0.98, content_hash="status1")
+        self.assertEqual(action, "updated")
+        self.assertEqual(rows[0]["examDate"], "2027-01-10")
+        self.assertEqual(rows[0]["examDateStatus"], "confirmed")
+        self.assertEqual(rows[0]["examDateType"], "exact")
 
 if __name__ == "__main__":
     unittest.main()

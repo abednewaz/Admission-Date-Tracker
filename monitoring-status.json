@@ -537,12 +537,13 @@
       "lastError": null,
       "admissionPortalUrl": "https://admission.juniv.edu/",
       "unitCompleteness": {
-        "expectedCount": 6,
-        "verifiedCount": 6,
+        "expectedCount": 7,
+        "verifiedCount": 7,
         "presentKeys": [
           "unit_a",
           "unit_b",
           "unit_c",
+          "unit_c1",
           "unit_d",
           "unit_e",
           "iba_ju"

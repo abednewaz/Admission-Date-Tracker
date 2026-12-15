@@ -373,7 +373,7 @@ def run_autonomous_cycle(
                         source_url=doc_url,
                         circular_pdf_url=doc_url if doc_type == "pdf" else None,
                         document_title=doc_title,
-                        page_number=1 if page_count else None,
+                        page_number=None,
                         ocr_method=ocr_method,
                     )
                     ambiguous_segs = bundle.get("ambiguousSegments") or []
@@ -556,13 +556,16 @@ def run_autonomous_cycle(
     save_registry(registry, registry_path)
     save_monitoring_state(state, state_path)
 
-    # Check multi-unit completeness (including JU's mandatory 6 boxes: 5 regular units + IBA-JU)
+    # Check multi-unit completeness against the active cycle (JU: A, B, C, C1, D, E and IBA-JU).
     completeness_by_slug: dict[str, dict[str, Any]] = {}
     incomplete_multi_unit: list[dict[str, Any]] = []
+    dhaka_now = datetime.now(DHAKA_TZ)
+    cycle_start_year = dhaka_now.year if dhaka_now.month >= 5 else dhaka_now.year - 1
+    active_cycle = os.environ.get("ADMISSION_CYCLE", "").strip() or f"{cycle_start_year}-{str(cycle_start_year + 1)[-2:]}"
     for u in active_unis:
         uslug = u["slug"]
         if get_university_unit_specs(uslug):
-            comp = check_university_unit_completeness(u, exams)
+            comp = check_university_unit_completeness(u, exams, cycle_prefix=active_cycle)
             comp_payload = {
                 "expectedCount": comp.expected_count,
                 "verifiedCount": comp.verified_count,
@@ -591,7 +594,7 @@ def run_autonomous_cycle(
     run_status = "ok"
     if stats["successfullyScannedUniversities"] == 0 and selected_unis:
         run_status = "failed"
-    elif stats["failedScans"] > 0 or discovery_report.get("errors"):
+    elif stats["failedScans"] > 0 or discovery_report.get("errors") or incomplete_multi_unit:
         run_status = "partial"
 
     last_success_iso = completed_dhaka.isoformat(timespec="seconds") if stats["successfullyScannedUniversities"] > 0 else None

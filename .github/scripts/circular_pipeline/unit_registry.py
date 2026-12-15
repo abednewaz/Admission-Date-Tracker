@@ -83,14 +83,8 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
                 "unit-c",
                 "unit: c",
                 "c-unit",
-                "c1 unit",
-                "unit c1",
-                "unit c-1",
-                "c-1 unit",
                 "সি ইউনিট",
                 "সি-ইউনিট",
-                "সি-১ ইউনিট",
-                "সি১ ইউনিট",
                 "ইউনিট সি",
                 "ইউনিট-সি",
                 "গ ইউনিট",
@@ -100,6 +94,11 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
                 "কলা ও মানবিকী অনুষদ",
                 "কলা ও মানবিক অনুষদ",
             ),
+        ),
+        CanonicalUnitSpec(
+            canonical_key="unit_c1",
+            unit_label="C1 Unit — Drama & Dramatics and Fine Arts",
+            aliases=("c1 unit", "unit c1", "unit c-1", "c-1 unit", "সি-১ ইউনিট", "সি১ ইউনিট", "সি ১ ইউনিট", "drama and dramatics", "fine arts unit", "নাটক ও নাট্যতত্ত্ব", "চারুকলা বিভাগ"),
         ),
         CanonicalUnitSpec(
             canonical_key="unit_d",
@@ -256,9 +255,10 @@ GENERIC_UNIT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("unit_b1", re.compile(r"\b(?:unit\s*b1|b1\s*unit)\b", re.I)),
     ("unit_b2", re.compile(r"\b(?:unit\s*b2|b2\s*unit)\b", re.I)),
     ("unit_d1", re.compile(r"\b(?:unit\s*d1|d1\s*unit)\b", re.I)),
+    ("unit_c1", re.compile(r"\b(?:unit\s*c[- ]?1|c[- ]?1\s*unit)\b|সি[- ]?১\s*ইউনিট|সি১\s*ইউনিট", re.I)),
     ("unit_a", re.compile(r"\b(?:unit[\s:-]*a|a[\s-]*unit|ka[\s-]*unit)\b|(?:এ|ক)\s*ইউনিট", re.I)),
     ("unit_b", re.compile(r"\b(?:unit[\s:-]*b|b[\s-]*unit|kha[\s-]*unit)\b|(?:বি|খ)\s*ইউনিট", re.I)),
-    ("unit_c", re.compile(r"\b(?:unit[\s:-]*c1?|c1?[\s-]*unit|ga[\s-]*unit)\b|(?:সি(?:-?১)?|গ)\s*ইউনিট", re.I)),
+    ("unit_c", re.compile(r"\b(?:unit[\s:-]*c|c[\s-]*unit|ga[\s-]*unit)\b|(?:সি|গ)\s*ইউনিট", re.I)),
     ("unit_d", re.compile(r"\b(?:unit[\s:-]*d|d[\s-]*unit|gha[\s-]*unit)\b|(?:ডি|ঘ)\s*ইউনিট", re.I)),
     ("unit_e", re.compile(r"\b(?:unit[\s:-]*e|e[\s-]*unit)\b|ই\s*ইউনিট", re.I)),
     ("unit_f", re.compile(r"\b(?:unit[\s:-]*f|f[\s-]*unit)\b|এফ\s*ইউনিট", re.I)),
@@ -268,6 +268,18 @@ GENERIC_UNIT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 
 def _normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", str(value or "")).strip().lower()
+
+
+def _cycle_key(value: Any) -> str:
+    match = re.search(r"\b(20\d{2})\s*[-/]\s*(20\d{2}|\d{2})\b", str(value or ""))
+    if not match:
+        return ""
+    start = int(match.group(1))
+    end_raw = match.group(2)
+    end = int(end_raw) if len(end_raw) == 4 else (start // 100) * 100 + int(end_raw)
+    if end != start + 1:
+        return ""
+    return f"{start}-{str(end)[-2:]}"
 
 
 def _alias_matches(text: str, alias: str) -> bool:
@@ -392,8 +404,10 @@ def check_university_unit_completeness(
 
     matching_rows = [r for r in rows if isinstance(r, dict) and row_belongs_to_university_family(r, uni)]
     if cycle_prefix:
+        expected_cycle = _cycle_key(cycle_prefix)
         matching_rows = [
-            r for r in matching_rows if not r.get("cycle") or str(cycle_prefix) in str(r.get("cycle"))
+            r for r in matching_rows
+            if expected_cycle and _cycle_key(r.get("cycle")) == expected_cycle
         ]
 
     present_map: dict[str, dict[str, Any]] = {}
@@ -423,7 +437,7 @@ def check_university_unit_completeness(
     if missing_keys:
         if slug == "ju":
             warnings.append(
-                f"JU completeness check failed ({len(present_keys)}/6 boxes present): missing {', '.join(missing_labels)}"
+                f"JU completeness check failed ({len(present_keys)}/{len(specs)} boxes present): missing {', '.join(missing_labels)}"
             )
         else:
             warnings.append(

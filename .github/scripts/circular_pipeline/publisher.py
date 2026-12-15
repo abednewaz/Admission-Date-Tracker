@@ -342,8 +342,8 @@ def _find_exact_target_row(
     candidates: list[dict[str, Any]] = []
     for row in family_rows:
         row_cycle_norm = normalize_cycle(row.get("cycle"))
-        if target_cycle_norm and row_cycle_norm and target_cycle_norm != row_cycle_norm:
-            # Strict cycle isolation: never touch 2025-26 when updating 2026-27
+        if not target_cycle_norm or not row_cycle_norm or target_cycle_norm != row_cycle_norm:
+            # Unknown-cycle legacy rows are never eligible for automated updates.
             continue
 
         row_spec = resolve_canonical_unit(slug, str(row.get("unit") or ""), row=row)
@@ -385,6 +385,8 @@ def upsert_admission_box(
 
     target_cycle = str(extracted.get("cycle") or "").strip()
     target_cycle_norm = normalize_cycle(target_cycle)
+    if not target_cycle_norm:
+        return "skipped", []
     target_row = _find_exact_target_row(
         rows,
         uni=uni,
@@ -468,14 +470,16 @@ def upsert_admission_box(
         new_exam = extracted.get("examDate")
         if new_exam and _can_update_exam_schedule(target_row, extracted):
             old_exam = target_row.get("examDate")
-            if _apply_field("examDate", new_exam):
+            date_value_changed = _apply_field("examDate", new_exam)
+            if date_value_changed:
                 if old_exam and old_exam not in ("Not published yet", "Better check Yourself"):
                     target_row["previousExamDate"] = old_exam
                     target_row["dateChanged"] = True
                 target_row["status"] = "Automatically updated from verified official circular"
                 changed = True
-                for sched_key in ("examDateStart", "examDateEnd", "examDateStatus", "examDateType"):
-                    _apply_field(sched_key, extracted.get(sched_key))
+            for sched_key in ("examDateStart", "examDateEnd", "examDateStatus", "examDateType"):
+                if _apply_field(sched_key, extracted.get(sched_key)):
+                    changed = True
         elif new_exam and not _is_field_manually_overridden(target_row, "examDate"):
             # Even if examDate string itself matches, ensure structured metadata gets filled
             for sched_key in ("examDateStart", "examDateEnd", "examDateStatus", "examDateType"):
@@ -485,6 +489,11 @@ def upsert_admission_box(
         for tf in ("examTime", "examShift", "examLocation", "cycle"):
             if _apply_field(tf, extracted.get(tf), allow_overwrite_non_empty=(tf != "cycle")):
                 changed = True
+
+        if not new_exam and extracted.get("examDateStatus") in {"cancelled", "postponed", "rescheduled"}:
+            for sched_key in ("examDateStatus", "examDateType", "examDateStart", "examDateEnd"):
+                if _apply_field(sched_key, extracted.get(sched_key)):
+                    changed = True
 
         new_req = extracted.get("eligibilityCriteria")
         if new_req and len(str(new_req)) >= 40 and str(new_req) != str(target_row.get("requirements") or ""):
@@ -572,19 +581,19 @@ def upsert_admission_box(
         ):
             ev = extracted.get(ek)
             if ev and target_row.get(ek) != ev:
-                if ek == "applicationFee" and _is_field_manually_overridden(target_row, "applicationFee"):
+                if _is_field_manually_overridden(target_row, ek):
                     _record_provenance(
-                        target_row,
-                        "applicationFee",
-                        ai_value=ev,
-                        active_source="manual",
-                        stamp=stamp,
-                        source_url=source_url,
-                        content_hash=content_hash,
-                        confidence=confidence_score,
+                        target_row, ek, ai_value=ev, active_source="manual",
+                        stamp=stamp, source_url=source_url, content_hash=content_hash,
+                        confidence=confidence_score, ocr_method=ocr_method, page_number=page_num,
                     )
                     continue
                 target_row[ek] = ev
+                _record_provenance(
+                    target_row, ek, ai_value=ev, active_source="ai",
+                    stamp=stamp, source_url=source_url, content_hash=content_hash,
+                    confidence=confidence_score, ocr_method=ocr_method, page_number=page_num,
+                )
                 changed = True
 
         if changed:
@@ -606,7 +615,7 @@ def upsert_admission_box(
     uni_name = spec.university_name_override or str(uni["name"])
     short_name = spec.short_name_override or str(uni["shortName"])
     unit_label = spec.unit_label
-    cycle_str = target_cycle or "2026-27"
+    cycle_str = target_cycle
 
     existing_keys = {
         (

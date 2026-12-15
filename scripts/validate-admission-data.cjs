@@ -127,7 +127,7 @@ const juBoxes = exams.filter(
     /jahangirnagar university/i.test(String(exam.universityName || ''))
 );
 const juKeys = new Set(juBoxes.map((exam) => exam.canonicalUnitKey).filter(Boolean));
-for (const reqKey of ['unit_a', 'unit_b', 'unit_c', 'unit_d', 'unit_e', 'iba_ju']) {
+for (const reqKey of ['unit_a', 'unit_b', 'unit_c', 'unit_c1', 'unit_d', 'unit_e', 'iba_ju']) {
   if (!juKeys.has(reqKey)) {
     throw new Error('Jahangirnagar University missing required canonical box: ' + reqKey);
   }
