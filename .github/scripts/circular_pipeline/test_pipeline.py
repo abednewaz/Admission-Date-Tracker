@@ -395,19 +395,19 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         from circular_pipeline.unit_registry import check_university_unit_completeness
 
         ju = {"slug": "ju", "name": "Jahangirnagar University (JU)", "shortName": "JU", "allowedDomains": ["juniv.edu", "iba-ju.edu.bd"]}
-        five_regular = [
+        six_regular = [
             {"universityName": "Jahangirnagar University (JU)", "universityShortName": "JU", "unit": f"{u} Unit", "canonicalUnitKey": f"unit_{u.lower()}", "cycle": "2026-27"}
             for u in ("A", "B", "C", "C1", "D", "E")
         ]
-        # Missing IBA-JU must warn and fail completeness even with 5 regular units
-        comp_no_iba = check_university_unit_completeness(ju, five_regular)
+        # Missing IBA-JU must warn and fail completeness even with all 6 regular units
+        comp_no_iba = check_university_unit_completeness(ju, six_regular)
         self.assertFalse(comp_no_iba.complete)
         self.assertTrue(comp_no_iba.missing_iba_ju)
         self.assertEqual(comp_no_iba.missing_keys, ["iba_ju"])
         self.assertTrue(any("6/7" in w for w in comp_no_iba.warnings))
 
         # Missing regular Unit C must report missing_regular_units
-        without_c = [r for r in five_regular if r["canonicalUnitKey"] != "unit_c"] + [
+        without_c = [r for r in six_regular if r["canonicalUnitKey"] != "unit_c"] + [
             {"universityName": "Jahangirnagar University — IBA-JU", "universityShortName": "IBA-JU", "unit": "BBA — IBA-JU", "canonicalUnitKey": "iba_ju", "cycle": "2026-27"}
         ]
         comp_no_c = check_university_unit_completeness(ju, without_c)
