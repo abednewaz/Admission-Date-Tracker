@@ -2954,15 +2954,15 @@ window.ADMISSION_EXAMS = [
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "verified",
     "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
-    "requirements": "Faculty of Arts & Humanities, Institute of Comparative Literature & Culture (and C-1 Fine Arts/Drama sub-unit). Science and Business Studies applicants need combined GPA 7.50 (minimum 3.50 each); Humanities applicants need combined GPA 6.50 (minimum 3.00 each). C-1 sub-unit requires combined GPA 6.50 (minimum 3.00 each) across groups.",
+    "requirements": "Faculty of Arts & Humanities and Institute of Comparative Literature & Culture. Science, Business Studies and Other applicants need combined GPA 7.50 (minimum 3.50 each); Humanities applicants need combined GPA 6.50 (minimum 3.00 each).",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "text": "Science applicants: combined SSC + HSC GPA at least 7.50 (minimum 3.50 each); C-1 Fine Arts/Drama sub-unit requires 6.50 combined (3.00 each)."
+        "text": "Science applicants: combined SSC + HSC GPA at least 7.50, with minimum GPA 3.50 in each examination."
       },
       "business": {
         "eligible": true,
-        "text": "Business Studies applicants: combined SSC + HSC GPA at least 7.50 (minimum 3.50 each); C-1 Fine Arts/Drama sub-unit requires 6.50 combined (3.00 each)."
+        "text": "Business Studies applicants: combined SSC + HSC GPA at least 7.50, with minimum GPA 3.50 in each examination."
       },
       "humanities": {
         "eligible": true,
@@ -2985,7 +2985,67 @@ window.ADMISSION_EXAMS = [
         "text": "Consult the official JU circular for sub-unit practical test rules (C-1 Drama & Fine Arts)."
       }
     },
-    "notes": "Covers Unit C (BDT 800) and sub-unit C-1 Drama & Dramatics / Fine Arts (BDT 600). Exam window 10–21 January 2027; exact unit test slot to be confirmed."
+    "notes": "C Unit covers the Faculty of Arts & Humanities and Institute of Comparative Literature & Culture. Exam window 10–21 January 2027; exact unit test slot to be confirmed."
+  },
+  {
+    "id": "ju-2026-27-c1",
+    "universityName": "Jahangirnagar University (JU)",
+    "universityShortName": "JU",
+    "unit": "C1 Unit — Drama & Dramatics and Fine Arts",
+    "canonicalUnitKey": "unit_c1",
+    "admissionType": "Public",
+    "applicationOpenDate": "2026-11-22",
+    "applicationDeadline": "2026-12-18",
+    "examDate": "2027-01-10 to 2027-01-21",
+    "examDateStart": "2027-01-10",
+    "examDateEnd": "2027-01-21",
+    "examDateStatus": "tentative",
+    "examDateType": "range",
+    "examTime": "Final unit-wise schedule pending",
+    "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
+    "officialUrl": "https://admission.juniv.edu/",
+    "circularPdfUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+    "applicationFee": "BDT 600",
+    "status": "Officially published; tentative university-wide exam window (final C1 slot pending)",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "cycle": "2026-27 / HSC Batch 2026",
+    "requirementsStatus": "verified",
+    "requirementsSource": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+    "requirements": "C1 Unit covers the Department of Drama and Dramatics and the Department of Fine Arts. Combined SSC + HSC/equivalent GPA must be at least 6.50, with minimum GPA 3.00 in each examination. Candidates must pass both the MCQ and practical examinations separately; the practical examination is worth 20 marks and requires at least 40%.",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": true,
+        "text": "Combined SSC + HSC/equivalent GPA at least 6.50, with minimum GPA 3.00 in each examination; MCQ and practical examinations must be passed separately."
+      },
+      "business": {
+        "eligible": true,
+        "text": "Combined SSC + HSC/equivalent GPA at least 6.50, with minimum GPA 3.00 in each examination; MCQ and practical examinations must be passed separately."
+      },
+      "humanities": {
+        "eligible": true,
+        "text": "Combined SSC + HSC/equivalent GPA at least 6.50, with minimum GPA 3.00 in each examination; MCQ and practical examinations must be passed separately."
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "Madrasa qualification equivalence is not separately specified for C1 in the extracted circular; verify with JU."
+      },
+      "technical": {
+        "eligible": null,
+        "text": "Technical/vocational qualification equivalence is not separately specified for C1 in the extracted circular; verify with JU."
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "O/A Level candidates must satisfy the university-wide equivalence rules and C1 subject conditions."
+      },
+      "others": {
+        "eligible": null,
+        "text": "Other equivalent qualifications require official equivalence verification."
+      }
+    },
+    "specialConditions": "MCQ and practical examinations must be passed separately. Practical examination: 20 marks; minimum pass mark 40%.",
+    "marksDistribution": "C1 Unit MCQ: Bangla 10, English 10, General Knowledge 20, department-related subjects 40. Practical examination is separate.",
+    "notes": "C1 is a separate admission unit, not part of C Unit. Application fee BDT 600 plus 1.2% service charge. University-wide tentative test window: 10–21 January 2027; final C1 date/time pending."
   },
   {
     "id": "ju-2026-27-d",
@@ -3121,7 +3181,7 @@ window.ADMISSION_EXAMS = [
     "examLocation": "Jahangirnagar University / designated centres",
     "officialUrl": "https://admission.juniv.edu/",
     "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
-    "applicationFee": "BDT 800",
+    "applicationFee": "BDT 600",
     "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
     "dateChanged": false,
     "previousExamDate": null,
