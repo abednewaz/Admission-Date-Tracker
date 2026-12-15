@@ -2870,7 +2870,8 @@
           "text": "Other Science-equivalent qualifications require JU central equivalence verification before application."
         }
       },
-      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716)."
+      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716).",
+      "admitCardDate": "2026-12-25"
     },
     {
       "id": "ju-2026-27-b",
@@ -2928,7 +2929,8 @@
           "text": "Equivalent board applicants should consult the official JU circular for subject-specific rules."
         }
       },
-      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716)."
+      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716).",
+      "admitCardDate": "2026-12-25"
     },
     {
       "id": "ju-2026-27-c",
@@ -2955,15 +2957,15 @@
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "verified",
       "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
-      "requirements": "Faculty of Arts & Humanities, Institute of Comparative Literature & Culture (and C-1 Fine Arts/Drama sub-unit). Science and Business Studies applicants need combined GPA 7.50 (minimum 3.50 each); Humanities applicants need combined GPA 6.50 (minimum 3.00 each). C-1 sub-unit requires combined GPA 6.50 (minimum 3.00 each) across groups.",
+      "requirements": "Faculty of Arts & Humanities, Institute of Comparative Literature & Culture. Science and Business Studies applicants need combined GPA 7.50 (minimum 3.50 each); Humanities applicants need combined GPA 6.50 (minimum 3.00 each).",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
-          "text": "Science applicants: combined SSC + HSC GPA at least 7.50 (minimum 3.50 each); C-1 Fine Arts/Drama sub-unit requires 6.50 combined (3.00 each)."
+          "text": "Science applicants: combined SSC + HSC GPA at least 7.50 (minimum 3.50 each)."
         },
         "business": {
           "eligible": true,
-          "text": "Business Studies applicants: combined SSC + HSC GPA at least 7.50 (minimum 3.50 each); C-1 Fine Arts/Drama sub-unit requires 6.50 combined (3.00 each)."
+          "text": "Business Studies applicants: combined SSC + HSC GPA at least 7.50 (minimum 3.50 each)."
         },
         "humanities": {
           "eligible": true,
@@ -2983,10 +2985,71 @@
         },
         "others": {
           "eligible": null,
-          "text": "Consult the official JU circular for sub-unit practical test rules (C-1 Drama & Fine Arts)."
+          "text": "Consult the official JU circular for equivalent qualifications and any department-specific practical test requirements."
         }
       },
-      "notes": "Covers Unit C (BDT 800) and sub-unit C-1 Drama & Dramatics / Fine Arts (BDT 600). Exam window 10–21 January 2027; exact unit test slot to be confirmed."
+      "notes": "C Unit — Arts & Humanities and Institute of Comparative Literature & Culture. Application fee BDT 800. Admit card download from 25 December 2026. Tentative exam window 10–21 January 2027, excluding Fridays, Saturdays and government holidays; final unit-wise date and time to be announced.",
+      "admitCardDate": "2026-12-25"
+    },
+    {
+      "id": "ju-2026-27-c1",
+      "universityName": "Jahangirnagar University (JU)",
+      "universityShortName": "JU",
+      "unit": "C1 Unit — Drama & Dramatics and Fine Arts",
+      "canonicalUnitKey": "unit_c1",
+      "admissionType": "Public",
+      "applicationOpenDate": "2026-11-22",
+      "applicationDeadline": "2026-12-18",
+      "examDate": "2027-01-10 to 2027-01-21",
+      "examDateStart": "2027-01-10",
+      "examDateEnd": "2027-01-21",
+      "examDateStatus": "tentative",
+      "examDateType": "range",
+      "examTime": "Final unit-wise schedule pending",
+      "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
+      "officialUrl": "https://admission.juniv.edu/",
+      "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+      "applicationFee": "BDT 600",
+      "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
+      "dateChanged": false,
+      "previousExamDate": null,
+      "cycle": "2026-27 / HSC Batch 2026",
+      "requirementsStatus": "verified",
+      "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
+      "requirements": "C1 Unit (Drama & Dramatics and Fine Arts): SSC and HSC/equivalent combined GPA at least 6.50, with minimum GPA 3.00 separately in each examination, according to the 2026–27 admission circular.",
+      "requirementsByGroup": {
+        "science": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "business": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "humanities": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "madrasa": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "technical": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "oLevelALevel": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "others": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        }
+      },
+      "notes": "C1 Unit covers Drama & Dramatics and Fine Arts. Application fee BDT 600. Admit card download from 25 December 2026. Tentative exam window 10–21 January 2027, excluding Fridays, Saturdays and government holidays.",
+      "subjectEligibility": null,
+      "admitCardDate": "2026-12-25"
     },
     {
       "id": "ju-2026-27-d",
@@ -3044,7 +3107,8 @@
           "text": "Requires official JU central equivalence verification."
         }
       },
-      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026."
+      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026.",
+      "admitCardDate": "2026-12-25"
     },
     {
       "id": "ju-2026-27-e",
@@ -3102,7 +3166,8 @@
           "text": "Consult the official JU circular for equivalent qualification rules."
         }
       },
-      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026."
+      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026.",
+      "admitCardDate": "2026-12-25"
     },
     {
       "id": "iba-ju-2026-27",
@@ -3122,7 +3187,7 @@
       "examLocation": "Jahangirnagar University / designated centres",
       "officialUrl": "https://admission.juniv.edu/",
       "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
-      "applicationFee": "BDT 800",
+      "applicationFee": "BDT 600",
       "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
       "dateChanged": false,
       "previousExamDate": null,
@@ -3160,7 +3225,8 @@
           "text": "The published IBA-JU criteria allow Other backgrounds at the 6.50 combined GPA threshold with at least 3.00 separately, subject to the additional subject requirements."
         }
       },
-      "notes": "Admission test: 80 MCQ questions carrying 90 marks. Subjects: Bangla 5, English 30, Mathematical Aptitude & IQ 30, Contemporary & Analytical Issues 15. Except Bangla, the question paper is in English. 70 seats."
+      "notes": "Admission test: 80 MCQ questions carrying 90 marks. Subjects: Bangla 5, English 30, Mathematical Aptitude & IQ 30, Contemporary & Analytical Issues 15. Except Bangla, the question paper is in English. 70 seats.",
+      "admitCardDate": "2026-12-25"
     },
     {
       "id": "ru-iba-2026-27",

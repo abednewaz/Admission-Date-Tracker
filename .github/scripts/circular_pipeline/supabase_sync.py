@@ -87,14 +87,42 @@ def build_university_rows(universities: list[dict[str, Any]]) -> list[dict[str, 
     ]
 
 
-def build_admission_record_rows(exams: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def build_admission_record_rows(
+    exams: list[dict[str, Any]],
+    universities: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Build admission rows with their monitored-university FK resolved when possible."""
+    slug_by_short = {
+        str(u.get("shortName") or "").strip().lower(): str(u.get("slug") or "").strip()
+        for u in (universities or []) if u.get("shortName") and u.get("slug")
+    }
+    slug_by_name = {
+        str(u.get("name") or "").strip().lower(): str(u.get("slug") or "").strip()
+        for u in (universities or []) if u.get("name") and u.get("slug")
+    }
     rows: list[dict[str, Any]] = []
     for e in exams:
         if not e.get("id"):
             continue
+        short_name = str(e.get("universityShortName") or "").strip().lower()
+        university_name = str(e.get("universityName") or "").strip().lower()
+        university_slug = str(e.get("universitySlug") or slug_by_short.get(short_name) or slug_by_name.get(university_name) or "")
+        if not university_slug:
+            for monitored in (universities or []):
+                monitored_short = str(monitored.get("shortName") or "").strip().lower()
+                monitored_name = str(monitored.get("name") or "").strip().lower()
+                if monitored.get("slug") and (
+                    (monitored_short and short_name.startswith(monitored_short + " ") and "iba" in short_name)
+                    or (monitored_name and university_name.startswith(monitored_name.split("(")[0].strip()))
+                ):
+                    university_slug = str(monitored["slug"])
+                    break
+        if not university_slug and ("iba-ju" in short_name or "jahangirnagar university" in university_name):
+            university_slug = "ju"
         rows.append(
             {
                 "id": str(e["id"]),
+                **({"university_slug": university_slug} if university_slug else {}),
                 "university_name": str(e.get("universityName") or ""),
                 "university_short_name": str(e.get("universityShortName") or ""),
                 "unit": str(e.get("unit") or ""),
@@ -199,7 +227,7 @@ def sync_all_to_supabase(
     steps = [
         ("monitored_universities", build_university_rows(universities), "slug"),
         ("circular_documents", circular_docs, "university_slug,source_url,content_hash"),
-        ("admission_records", build_admission_record_rows(exams), "id"),
+        ("admission_records", build_admission_record_rows(exams, universities), "id"),
         ("admission_notices", build_notice_rows(notices), "id"),
         ("monitoring_runs", [run_record], "run_key"),
     ]

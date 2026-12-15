@@ -973,6 +973,12 @@ def _segment_unit_sections(
             and not SECTION_LABEL_EXAM_RE.search(sl)
         ):
             shared_safe.append(sl)
+        elif (
+            re.search(r"(?:all|every|each)\s+units?|for\s+all\s+units|সকল\s*ইউনিট|প্রত্যেক\s*ইউনিট", sl, re.I)
+            and re.search(r"application|আবেদন|admit\s*card|প্রবেশপত্র", sl, re.I)
+            and not SECTION_LABEL_EXAM_RE.search(sl)
+        ):
+            shared_safe.append(sl)
     shared_prefix = "\n".join(shared_safe)
 
     segments: list[tuple[CanonicalUnitSpec, str]] = []
@@ -1043,12 +1049,7 @@ def extract_circular_unit_payloads(
                 item["universityShortNameOverride"] = spec.short_name_override
             if not item.get("cycle") and doc_cycle:
                 item["cycle"] = doc_cycle
-            if not item.get("applicationOpenDate") and doc_open:
-                item["applicationOpenDate"] = doc_open
-            if not item.get("applicationDeadline") and doc_deadline:
-                item["applicationDeadline"] = doc_deadline
-            if not item.get("admitCardDate") and doc_admit:
-                item["admitCardDate"] = doc_admit
+            # Unit records never inherit unscoped application/admit-card dates.
             if not item.get("publicationDate") and doc_pub:
                 item["publicationDate"] = doc_pub
             # Preserve exact UG eligibility scope from isolated document when unit block itself omits UG keyword

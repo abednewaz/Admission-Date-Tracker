@@ -2,6 +2,8 @@ name: Autonomous Daily Admission Circular Monitor
 
 on:
   push:
+    branches-ignore:
+      - "fix/**"
     paths:
       - ".github/scripts/check_admission_dates.py"
       - ".github/scripts/monitor_public_notices.py"
