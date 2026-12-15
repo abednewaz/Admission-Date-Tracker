@@ -101,7 +101,8 @@
       "websiteUrl": "https://afmc.edu.bd/",
       "admissionPortalUrl": "https://afmc.teletalk.com.bd/",
       "noticeBoardUrls": [
-        "https://afmc.edu.bd/admission-notice/",
+        "https://afmc.edu.bd/upload/FileUpload/1795701854.pdf",
+        "https://afmc.edu.bd/",
         "https://afmc.teletalk.com.bd/"
       ],
       "allowedDomains": [
@@ -289,10 +290,10 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.bracu.ac.bd/",
-      "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant",
+      "admissionPortalUrl": "https://admissions.bracu.ac.bd/",
       "noticeBoardUrls": [
-        "https://www.bracu.ac.bd/ug-domestic-applicant",
-        "https://www.bracu.ac.bd/admissions"
+        "https://www.bracu.ac.bd/admissions/faqs-admissions",
+        "https://admissions.bracu.ac.bd/"
       ],
       "allowedDomains": [
         "bracu.ac.bd",
@@ -533,15 +534,13 @@
       "institutionType": "Private",
       "conductsAdmissionTest": true,
       "exclusionReason": null,
-      "websiteUrl": "https://www.iub.edu.bd/",
-      "admissionPortalUrl": "https://www.admission.iub.edu.bd/",
+      "websiteUrl": "https://iub.ac.bd/",
+      "admissionPortalUrl": "https://iub.ac.bd/",
       "noticeBoardUrls": [
-        "https://www.iub.edu.bd/",
-        "https://www.admission.iub.edu.bd/"
+        "https://iub.ac.bd/"
       ],
       "allowedDomains": [
-        "iub.edu.bd",
-        "admission.iub.edu.bd"
+        "iub.ac.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -591,6 +590,7 @@
       "websiteUrl": "https://www.iutoic-dhaka.edu/",
       "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
       "noticeBoardUrls": [
+        "https://www.iutoic-dhaka.edu/",
         "https://admission.iutoic-dhaka.edu/",
         "https://admission.iutoic-dhaka.edu/information/entry-requirements"
       ],
@@ -759,6 +759,7 @@
       "websiteUrl": "https://www.kuet.ac.bd/",
       "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "noticeBoardUrls": [
+        "https://kuet.ac.bd/",
         "https://admission.kuet.ac.bd/",
         "https://www.kuet.ac.bd/",
         "https://admission.kuet.ac.bd"
@@ -809,15 +810,16 @@
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
       "exclusionReason": null,
-      "websiteUrl": "https://dgme.gov.bd/",
+      "websiteUrl": "https://portal.dgme.gov.bd/public",
       "admissionPortalUrl": "https://dgme.teletalk.com.bd/",
       "noticeBoardUrls": [
-        "https://dgme.gov.bd/",
+        "https://portal.dgme.gov.bd/public",
         "https://dgme.teletalk.com.bd/"
       ],
       "allowedDomains": [
         "dgme.gov.bd",
-        "dgme.teletalk.com.bd"
+        "dgme.teletalk.com.bd",
+        "portal.dgme.gov.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -839,6 +841,7 @@
       "websiteUrl": "https://mist.ac.bd/",
       "admissionPortalUrl": "https://admission.mist.ac.bd/",
       "noticeBoardUrls": [
+        "https://mist.ac.bd/",
         "https://admission.mist.ac.bd/",
         "https://www.admission.mist.ac.bd/"
       ],
@@ -866,7 +869,7 @@
       "websiteUrl": "https://nstu.edu.bd/",
       "admissionPortalUrl": "https://admission.nstu.edu.bd/",
       "noticeBoardUrls": [
-        "https://www.nstu.edu.bd/services/viewNotice",
+        "https://nstu.edu.bd/services/viewNotice",
         "https://admission.nstu.edu.bd/"
       ],
       "allowedDomains": [
@@ -891,15 +894,15 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.northsouth.edu/",
-      "admissionPortalUrl": "https://admissions.northsouth.edu/",
+      "admissionPortalUrl": "https://apply.northsouth.edu/",
       "noticeBoardUrls": [
-        "https://admissions.northsouth.edu/",
-        "https://admissions.northsouth.edu/index.php/deadline",
-        "https://admissions.northsouth.edu/requirement"
+        "https://www.northsouth.edu/",
+        "https://apply.northsouth.edu/"
       ],
       "allowedDomains": [
         "northsouth.edu",
-        "admissions.northsouth.edu"
+        "admissions.northsouth.edu",
+        "apply.northsouth.edu"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -1002,6 +1005,7 @@
       "websiteUrl": "https://www.seu.edu.bd/",
       "admissionPortalUrl": "https://admission.seu.edu.bd/",
       "noticeBoardUrls": [
+        "https://seu.edu.bd/",
         "https://admission.seu.edu.bd/",
         "https://www.seu.edu.bd/admission"
       ],

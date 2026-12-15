@@ -23,7 +23,13 @@ from circular_pipeline.publisher import (
     upsert_admission_box,
 )
 from circular_pipeline.registry import ensure_registry, save_registry
-from circular_pipeline.runner import run_autonomous_cycle
+from circular_pipeline.runner import _dedupe_review_queue, run_autonomous_cycle
+from check_admission_dates import (
+    _has_manual_override,
+    _legacy_row_is_unit_scoped,
+    _should_run_legacy_admission,
+    _should_run_legacy_notice_monitor,
+)
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
 
@@ -959,6 +965,36 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertEqual(rows[0]["examDate"], "2027-01-10")
         self.assertEqual(rows[0]["examDateStatus"], "confirmed")
         self.assertEqual(rows[0]["examDateType"], "exact")
+
+
+class LegacyAndReviewQueueSafetyTests(unittest.TestCase):
+    def test_full_mode_uses_only_the_canonical_admission_pipeline(self):
+        self.assertFalse(_should_run_legacy_admission("full"))
+        self.assertTrue(_should_run_legacy_admission("admission"))
+        self.assertTrue(_should_run_legacy_admission("all"))
+        self.assertFalse(_should_run_legacy_notice_monitor("full"))
+        self.assertTrue(_should_run_legacy_notice_monitor("notices"))
+
+    def test_legacy_scanner_skips_canonical_unit_records(self):
+        self.assertTrue(_legacy_row_is_unit_scoped({"canonicalUnitKey": "unit_c1"}))
+        self.assertFalse(_legacy_row_is_unit_scoped({"unit": "General Admission"}))
+
+    def test_legacy_scanner_respects_manual_field_and_group_overrides(self):
+        self.assertTrue(_has_manual_override({"manualOverrides": {"examDate": {"value": "2027-01-10"}}}, "examDate"))
+        self.assertTrue(_has_manual_override({"fieldProvenance": {"requirements": {"activeSource": "manual"}}}, "requirements"))
+        self.assertTrue(_has_manual_override({"manualOverrides": {"science": {"value": "manual"}}}, "requirementsByGroup.science"))
+        self.assertFalse(_has_manual_override({"fieldProvenance": {"examDate": {"activeSource": "ai"}}}, "examDate"))
+
+    def test_review_queue_deduplicates_same_document_and_unit_but_keeps_distinct_units(self):
+        items = [
+            {"slug": "ju", "documentHash": "abc", "unitKey": "unit_c", "sourceUrl": "https://ju.example/circular", "reasons": ["low confidence"]},
+            {"slug": "ju", "documentHash": "abc", "unitKey": "unit_c", "sourceUrl": "https://mirror.example/circular", "reasons": ["ambiguous eligibility"]},
+            {"slug": "ju", "documentHash": "abc", "unitKey": "unit_c1", "sourceUrl": "https://ju.example/circular", "reasons": ["low confidence"]},
+        ]
+        result = _dedupe_review_queue(items)
+        self.assertEqual(len(result), 2)
+        c_unit = next(x for x in result if x["unitKey"] == "unit_c")
+        self.assertEqual(set(c_unit["reasons"]), {"low confidence", "ambiguous eligibility"})
 
 if __name__ == "__main__":
     unittest.main()

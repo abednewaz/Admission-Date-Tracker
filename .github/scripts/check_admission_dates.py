@@ -1604,6 +1604,45 @@ def _run_unified_notice_monitor(report_file=""):
     return monitor_notices_main(argv)
 
 
+
+def _should_run_legacy_admission(mode):
+    """The canonical circular pipeline owns scheduled/full-mode admission updates."""
+    return mode in ("admission", "all")
+
+
+def _should_run_legacy_notice_monitor(mode):
+    """Notice monitoring has its own scheduled workflow; avoid duplicate scans in full mode."""
+    return mode in ("notices", "all")
+
+
+def _has_manual_override(row, field):
+    overrides = row.get("manualOverrides") or {}
+    if isinstance(overrides, dict):
+        if field in overrides:
+            return True
+        if field.startswith("requirementsByGroup."):
+            group = field.split(".", 1)[1]
+            if "requirementsByGroup" in overrides or group in overrides:
+                return True
+    provenance = row.get("fieldProvenance") or {}
+    if isinstance(provenance, dict):
+        item = provenance.get(field)
+        if isinstance(item, dict) and item.get("activeSource") == "manual":
+            return True
+        if field.startswith("requirementsByGroup."):
+            group = field.split(".", 1)[1]
+            parent = provenance.get("requirementsByGroup") or {}
+            nested = parent.get(group) if isinstance(parent, dict) else None
+            if isinstance(nested, dict) and nested.get("activeSource") == "manual":
+                return True
+    return False
+
+
+def _legacy_row_is_unit_scoped(row):
+    # Legacy keyword scoring cannot safely bind a date to a canonical unit.
+    return bool(str(row.get("canonicalUnitKey") or "").strip())
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -1659,7 +1698,7 @@ def main(argv=None):
         "errors": [],
     }
 
-    if mode in ("admission", "all", "full"):
+    if _should_run_legacy_admission(mode):
         rows = load_data()
         changed = []
         requirement_changed = []
@@ -1715,6 +1754,8 @@ def main(argv=None):
             raise SystemExit("All official admission sources failed; refusing to report success.")
 
         for row in rows:
+            if _legacy_row_is_unit_scoped(row):
+                continue
             url = row.get("officialUrl")
             if not url or row.get("autoDateCheck") is False:
                 continue
@@ -1730,7 +1771,7 @@ def main(argv=None):
                 # Admission-test date check
                 # -------------------------
                 result = choose_exam_date(row, texts)
-                if result:
+                if result and not _has_manual_override(row, "examDate"):
                     new_date, source_url, ctx = result
                     old_date = row.get("examDate")
                     if new_date != old_date:
@@ -1778,7 +1819,7 @@ def main(argv=None):
                 # Requirements check
                 # -------------------------
                 req_result = choose_requirement(row, texts)
-                if req_result:
+                if req_result and not _has_manual_override(row, "requirements"):
                     new_req, req_source = req_result
                     old_req = row.get("requirements")
                     row["previousRequirements"] = old_req
@@ -1792,9 +1833,14 @@ def main(argv=None):
                         (row["universityShortName"], "general", req_source)
                     )
 
-                group_updates = choose_group_requirements(row, texts)
+                group_updates = (
+                    {} if _has_manual_override(row, "requirementsByGroup")
+                    else choose_group_requirements(row, texts)
+                )
                 if group_updates:
                     for group, value in group_updates.items():
+                        if _has_manual_override(row, f"requirementsByGroup.{group}"):
+                            continue
                         old = row["requirementsByGroup"].get(group, {})
                         value["previousText"] = old.get("text") if isinstance(old, dict) else None
                         row["requirementsByGroup"][group] = value
@@ -1862,7 +1908,7 @@ def main(argv=None):
                 f"{e.get('shortName')}: {e.get('error')}" for e in auto_res["recentErrors"]
             )
 
-    if mode in ("notices", "all", "full"):
+    if _should_run_legacy_notice_monitor(mode):
         _run_unified_notice_monitor(args.report_file if mode == "notices" else "")
 
     if mode in ("court", "notices", "all", "full"):

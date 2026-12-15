@@ -47,6 +47,45 @@ CIRCULAR_LINK_RE = re.compile(
 )
 
 
+
+def _dedupe_review_queue(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep one review item per document and canonical unit; merge reasons."""
+    deduped: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for raw in items:
+        if not isinstance(raw, dict):
+            continue
+        slug = str(raw.get("slug") or raw.get("universitySlug") or "").strip().lower()
+        unit = str(raw.get("unitKey") or raw.get("canonicalUnitKey") or "").strip().lower()
+        doc_hash = str(raw.get("documentHash") or raw.get("docHash") or "").strip().lower()
+        source = str(raw.get("sourceUrl") or "").split("#", 1)[0].split("?", 1)[0].rstrip("/").lower()
+        identity = f"hash:{doc_hash}" if doc_hash else f"url:{source}"
+        if identity == "url:":
+            identity = "fallback:" + str(raw.get("documentTitle") or raw.get("reason") or "").strip().lower()
+        key = (slug, identity, unit)
+        item = dict(raw)
+        if key in deduped:
+            previous = deduped[key]
+            merged = {**previous, **item}
+            reasons = list(dict.fromkeys([
+                *(previous.get("reasons") or []),
+                *(item.get("reasons") or []),
+            ]))
+            if reasons:
+                merged["reasons"] = reasons
+            sources = list(dict.fromkeys([
+                *(previous.get("conflictingSources") or []),
+                *(item.get("conflictingSources") or []),
+                *([previous.get("sourceUrl")] if previous.get("sourceUrl") else []),
+                *([item.get("sourceUrl")] if item.get("sourceUrl") else []),
+            ]))
+            if len(sources) > 1:
+                merged["conflictingSources"] = sources
+            deduped[key] = merged
+        else:
+            deduped[key] = item
+    return list(deduped.values())
+
+
 class _HtmlScraper(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
@@ -385,6 +424,7 @@ def run_autonomous_cycle(
                                 "university": uni["name"],
                                 "slug": slug,
                                 "sourceUrl": doc_url,
+                                "documentHash": doc_hash,
                                 "status": "needs_review",
                                 "confidence": 0.5,
                                 "reasons": [
@@ -442,6 +482,7 @@ def run_autonomous_cycle(
                                     "slug": slug,
                                     "unitKey": extracted.get("canonicalUnitKey"),
                                     "sourceUrl": doc_url,
+                                    "documentHash": doc_hash,
                                     "status": outcome.status,
                                     "confidence": outcome.confidence_score,
                                     "reasons": outcome.errors or outcome.review_reasons or outcome.warnings,
@@ -464,6 +505,7 @@ def run_autonomous_cycle(
                         "unitKey": unit_key,
                         "cycle": cycle_key,
                         "sourceUrl": candidates[0]["docUrl"],
+                        "documentHash": candidates[0].get("docHash"),
                         "conflictingSources": [c["docUrl"] for c in candidates],
                         "status": "needs_review",
                         "confidence": max(c["confidence"] for c in candidates),
@@ -496,6 +538,7 @@ def run_autonomous_cycle(
                             "university": uni["name"],
                             "slug": slug,
                             "sourceUrl": cand["docUrl"],
+                            "documentHash": cand.get("docHash"),
                             "status": "needs_review",
                             "confidence": cand["confidence"],
                             "reasons": ["Unit resolution skipped because canonical unit could not be uniquely determined."],
@@ -547,7 +590,7 @@ def run_autonomous_cycle(
             )
 
     state["lastRunKey"] = run_key
-    state["reviewQueue"] = review_queue[-80:]
+    state["reviewQueue"] = _dedupe_review_queue(review_queue)[-80:]
 
     if data_modified:
         save_data_exams(exams, data_path)
