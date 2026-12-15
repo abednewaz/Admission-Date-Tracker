@@ -1,718 +1,19 @@
 {
-  "runKey": null,
+  "runKey": "run-20261215-234942",
   "mode": "autonomous-daily",
   "timezone": "Asia/Dhaka",
-  "status": "pending",
+  "status": "partial",
   "totalMonitoredUniversities": 43,
   "excludedNonTestUniversities": 2,
-  "successfullyScannedUniversities": 0,
-  "failedScans": 0,
-  "newlyDetectedCirculars": 0,
+  "universitiesCheckedThisRun": 43,
+  "successfullyScannedUniversities": 33,
+  "failedScans": 10,
+  "newlyDetectedCirculars": 54,
   "autoPublishedBoxes": 0,
   "updatedCirculars": 0,
-  "heldForReview": 0,
+  "heldForReview": 71,
   "newlyDiscoveredUniversities": 0,
-  "ocrPagesProcessed": 0,
-  "lastSuccessfulScanAt": null,
-  "durationSec": 0.0,
-  "recentErrors": [],
-  "universities": [
-    {
-      "slug": "acas-agri-cluster",
-      "name": "Agricultural Universities Cluster (ACAS)",
-      "shortName": "ACAS",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://acas.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "aust",
-      "name": "Ahsanullah University of Science and Technology (AUST)",
-      "shortName": "AUST",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.aust.edu/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "aiub",
-      "name": "American International University-Bangladesh (AIUB)",
-      "shortName": "AIUB",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://study.aiub.edu/admission",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "afmc",
-      "name": "Armed Forces Medical College (AFMC)",
-      "shortName": "AFMC",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://afmc.teletalk.com.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "aaub",
-      "name": "Aviation and Aerospace University, Bangladesh (AAUB)",
-      "shortName": "AAUB",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.aaub.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "bmu",
-      "name": "Bangladesh Maritime University (BMU)",
-      "shortName": "BMU",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://bmu.edu.bd/admission/admission-notice",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "buet",
-      "name": "Bangladesh University of Engineering and Technology (BUET)",
-      "shortName": "BUET",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://ugadmission.buet.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "bup",
-      "name": "Bangladesh University of Professionals (BUP)",
-      "shortName": "BUP",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.bup.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "butex",
-      "name": "Bangladesh University of Textiles (BUTEX)",
-      "shortName": "BUTEX",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://www.butex.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "brur",
-      "name": "Begum Rokeya University, Rangpur (BRUR)",
-      "shortName": "BRUR",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://brur.ac.bd/admission/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "bracu",
-      "name": "BRAC University",
-      "shortName": "BRAC",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "cuet",
-      "name": "Chittagong University of Engineering & Technology (CUET)",
-      "shortName": "CUET",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://cuet.ac.bd/admission",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "cou",
-      "name": "Comilla University (CoU)",
-      "shortName": "CoU",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://www.cou.ac.bd/index.php/admission",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "diu",
-      "name": "Daffodil International University (DIU)",
-      "shortName": "DIU",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.daffodilvarsity.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "duet",
-      "name": "Dhaka University of Engineering & Technology (DUET)",
-      "shortName": "DUET",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.duet.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "ewu",
-      "name": "East West University (EWU)",
-      "shortName": "EWU",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://www.ewubd.edu/undergraduate-dates-deadline",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "gub",
-      "name": "Green University of Bangladesh (GUB)",
-      "shortName": "GUB",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "gst-cluster",
-      "name": "GST Cluster — 20 Public Universities",
-      "shortName": "GST",
-      "institutionType": "Public / Centralized GST Cluster",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://gstadmission.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": {
-        "expectedCount": 4,
-        "verifiedCount": 4,
-        "presentKeys": [
-          "unit_a",
-          "unit_b",
-          "unit_c",
-          "unit_d"
-        ],
-        "missingKeys": [],
-        "missingLabels": [],
-        "missingRegularUnits": [],
-        "missingIbaJu": false,
-        "complete": true,
-        "warnings": []
-      }
-    },
-    {
-      "slug": "hstu",
-      "name": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
-      "shortName": "HSTU",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://hstu.ac.bd/admission",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "iub",
-      "name": "Independent University, Bangladesh (IUB)",
-      "shortName": "IUB",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://www.admission.iub.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "iiuc",
-      "name": "International Islamic University Chittagong (IIUC)",
-      "shortName": "IIUC",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://web.iiuc.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "iut",
-      "name": "Islamic University of Technology (IUT)",
-      "shortName": "IUT",
-      "institutionType": "Public / OIC",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "iu",
-      "name": "Islamic University, Bangladesh (IU)",
-      "shortName": "IU",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://iu.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "jnu",
-      "name": "Jagannath University (JnU)",
-      "shortName": "JnU",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.jnu.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": {
-        "expectedCount": 5,
-        "verifiedCount": 1,
-        "presentKeys": [
-          "unit_a"
-        ],
-        "missingKeys": [
-          "unit_b",
-          "unit_c",
-          "unit_d",
-          "unit_e"
-        ],
-        "missingLabels": [
-          "B Unit — Social Sciences",
-          "C Unit — Arts & Humanities, Law and ICLC",
-          "D Unit — Biological Sciences",
-          "E Unit — Business Studies"
-        ],
-        "missingRegularUnits": [
-          "B Unit — Social Sciences",
-          "C Unit — Arts & Humanities, Law and ICLC",
-          "D Unit — Biological Sciences",
-          "E Unit — Business Studies"
-        ],
-        "missingIbaJu": false,
-        "complete": false,
-        "warnings": [
-          "JnU missing canonical unit(s): B Unit — Social Sciences, C Unit — Arts & Humanities, Law and ICLC, D Unit — Biological Sciences, E Unit — Business Studies"
-        ]
-      }
-    },
-    {
-      "slug": "ju",
-      "name": "Jahangirnagar University (JU)",
-      "shortName": "JU",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.juniv.edu/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": {
-        "expectedCount": 6,
-        "verifiedCount": 6,
-        "presentKeys": [
-          "unit_a",
-          "unit_b",
-          "unit_c",
-          "unit_d",
-          "unit_e",
-          "iba_ju"
-        ],
-        "missingKeys": [],
-        "missingLabels": [],
-        "missingRegularUnits": [],
-        "missingIbaJu": false,
-        "complete": true,
-        "warnings": []
-      }
-    },
-    {
-      "slug": "just",
-      "name": "Jashore University of Science and Technology (JUST)",
-      "shortName": "JUST",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.just.edu.bd/Home/Index",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "ku",
-      "name": "Khulna University (KU)",
-      "shortName": "KU",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://ku.ac.bd/admission",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": {
-        "expectedCount": 4,
-        "verifiedCount": 4,
-        "presentKeys": [
-          "unit_a",
-          "unit_b",
-          "unit_c",
-          "unit_d"
-        ],
-        "missingKeys": [],
-        "missingLabels": [],
-        "missingRegularUnits": [],
-        "missingIbaJu": false,
-        "complete": true,
-        "warnings": []
-      }
-    },
-    {
-      "slug": "kuet",
-      "name": "Khulna University of Engineering & Technology (KUET)",
-      "shortName": "KUET",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.kuet.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "mbstu",
-      "name": "Mawlana Bhashani Science and Technology University (MBSTU)",
-      "shortName": "MBSTU",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://mbstu.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "dgme-medical",
-      "name": "Medical Admission (DGME Central MBBS / BDS)",
-      "shortName": "DGME",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://dgme.teletalk.com.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "mist",
-      "name": "Military Institute of Science and Technology (MIST)",
-      "shortName": "MIST",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.mist.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "nstu",
-      "name": "Noakhali Science and Technology University (NSTU)",
-      "shortName": "NSTU",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.nstu.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "nsu",
-      "name": "North South University (NSU)",
-      "shortName": "NSU",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admissions.northsouth.edu/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "pust",
-      "name": "Pabna University of Science and Technology (PUST)",
-      "shortName": "PUST",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://www.pust.ac.bd/admission",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "ruet",
-      "name": "Rajshahi University of Engineering & Technology (RUET)",
-      "shortName": "RUET",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.ruet.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "sust",
-      "name": "Shahjalal University of Science & Technology (SUST)",
-      "shortName": "SUST",
-      "institutionType": "Public",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.sust.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": {
-        "expectedCount": 3,
-        "verifiedCount": 3,
-        "presentKeys": [
-          "unit_a1",
-          "unit_a2",
-          "unit_b"
-        ],
-        "missingKeys": [],
-        "missingLabels": [],
-        "missingRegularUnits": [],
-        "missingIbaJu": false,
-        "complete": true,
-        "warnings": []
-      }
-    },
-    {
-      "slug": "seu",
-      "name": "Southeast University (SEU)",
-      "shortName": "SEU",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.seu.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "uiu",
-      "name": "United International University (UIU)",
-      "shortName": "UIU",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "uap",
-      "name": "University of Asia Pacific (UAP)",
-      "shortName": "UAP",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.uap-bd.edu/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "cu",
-      "name": "University of Chittagong (CU)",
-      "shortName": "CU",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.cu.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "du",
-      "name": "University of Dhaka (DU)",
-      "shortName": "DU",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.eis.du.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": {
-        "expectedCount": 5,
-        "verifiedCount": 4,
-        "presentKeys": [
-          "unit_a",
-          "unit_c",
-          "unit_cha",
-          "iba_du"
-        ],
-        "missingKeys": [
-          "unit_b"
-        ],
-        "missingLabels": [
-          "Arts, Law & Social Science Unit"
-        ],
-        "missingRegularUnits": [
-          "Arts, Law & Social Science Unit"
-        ],
-        "missingIbaJu": false,
-        "complete": false,
-        "warnings": [
-          "DU missing canonical unit(s): Arts, Law & Social Science Unit"
-        ]
-      }
-    },
-    {
-      "slug": "ulab",
-      "name": "University of Liberal Arts Bangladesh (ULAB)",
-      "shortName": "ULAB",
-      "institutionType": "Private",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admissions.ulab.edu.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": null
-    },
-    {
-      "slug": "ru",
-      "name": "University of Rajshahi (RU)",
-      "shortName": "RU",
-      "institutionType": "Public / Centralized",
-      "conductsAdmissionTest": true,
-      "admissionPortalUrl": "https://admission.ru.ac.bd/",
-      "lastScannedAt": null,
-      "lastSuccessAt": null,
-      "lastStatus": "pending",
-      "lastError": null,
-      "unitCompleteness": {
-        "expectedCount": 4,
-        "verifiedCount": 2,
-        "presentKeys": [
-          "unit_b",
-          "unit_c"
-        ],
-        "missingKeys": [
-          "unit_a",
-          "ru_iba"
-        ],
-        "missingLabels": [
-          "Arts, Law, Social Science, Fine Arts",
-          "B Unit — IBA (BBA)"
-        ],
-        "missingRegularUnits": [
-          "Arts, Law, Social Science, Fine Arts"
-        ],
-        "missingIbaJu": false,
-        "complete": false,
-        "warnings": [
-          "RU missing canonical unit(s): Arts, Law, Social Science, Fine Arts, B Unit — IBA (BBA)"
-        ]
-      }
-    }
-  ],
+  "ocrPagesProcessed": 39,
   "incompleteMultiUnitCount": 3,
   "incompleteMultiUnitUniversities": [
     {
@@ -801,6 +102,767 @@
       "warnings": [
         "RU missing canonical unit(s): Arts, Law, Social Science, Fine Arts, B Unit — IBA (BBA)"
       ]
+    }
+  ],
+  "lastSuccessfulScanAt": "2026-12-15T23:54:53+06:00",
+  "durationSec": 311.53,
+  "recentErrors": [
+    {
+      "university": "Armed Forces Medical College (AFMC)",
+      "shortName": "AFMC",
+      "error": "https://afmc.edu.bd/admission-notice/: 404 Client Error: Not Found for url: https://afmc.edu.bd/admission-notice; https://afmc.teletalk.com.bd/: HTTPSConnectionPool(host='afmc.teletalk.com.bd', port=443): Max retries exc",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "BRAC University",
+      "shortName": "BRAC",
+      "error": "https://www.bracu.ac.bd/ug-domestic-applicant: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/ug-domestic-applicant; https://www.bracu.ac.bd/admissions: 403 Client Error: Forbidden for url: https://www.brac",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "Independent University, Bangladesh (IUB)",
+      "shortName": "IUB",
+      "error": "https://www.iub.edu.bd/: HTTPSConnectionPool(host='www.iub.edu.bd', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='www.iub.edu.bd', port=443): Failed to establish a new c",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "Islamic University of Technology (IUT)",
+      "shortName": "IUT",
+      "error": "https://admission.iutoic-dhaka.edu/: 503 Server Error: Service Unavailable for url: https://admission.iutoic-dhaka.edu/; https://admission.iutoic-dhaka.edu/information/entry-requirements: 503 Server Error: Service Unavai",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "Khulna University of Engineering & Technology (KUET)",
+      "shortName": "KUET",
+      "error": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "Medical Admission (DGME Central MBBS / BDS)",
+      "shortName": "DGME",
+      "error": "https://dgme.gov.bd/: HTTPSConnectionPool(host='dgme.gov.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "Military Institute of Science and Technology (MIST)",
+      "shortName": "MIST",
+      "error": "https://admission.mist.ac.bd/: HTTPSConnectionPool(host='admission.mist.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "Noakhali Science and Technology University (NSTU)",
+      "shortName": "NSTU",
+      "error": "https://www.nstu.edu.bd/services/viewNotice: HTTPSConnectionPool(host='www.nstu.edu.bd', port=443): Max retries exceeded with url: /services/viewNotice (Caused by NewConnectionError(\"HTTPSConnection(host='www.nstu.edu.bd",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "North South University (NSU)",
+      "shortName": "NSU",
+      "error": "https://admissions.northsouth.edu/: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/; https://admissions.northsouth.edu/index.php/deadline: 403 Client Error: Forbidden for url: https://admissions.n",
+      "at": "2026-12-15T23:49:42+06:00"
+    },
+    {
+      "university": "Southeast University (SEU)",
+      "shortName": "SEU",
+      "error": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://www.seu.edu.bd/admission: 403 Client Error: Forbidden for url: https://seu.edu.bd/admission",
+      "at": "2026-12-15T23:49:42+06:00"
+    }
+  ],
+  "universities": [
+    {
+      "slug": "acas-agri-cluster",
+      "name": "Agricultural Universities Cluster (ACAS)",
+      "shortName": "ACAS",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://acas.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "aust",
+      "name": "Ahsanullah University of Science and Technology (AUST)",
+      "shortName": "AUST",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.aust.edu/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "aiub",
+      "name": "American International University-Bangladesh (AIUB)",
+      "shortName": "AIUB",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://study.aiub.edu/admission",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "afmc",
+      "name": "Armed Forces Medical College (AFMC)",
+      "shortName": "AFMC",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://afmc.edu.bd/admission-notice/: 404 Client Error: Not Found for url: https://afmc.edu.bd/admission-notice; https://afmc.teletalk.com.bd/: HTTPSConnectionPool(host='afmc.teletalk.com.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SS",
+      "admissionPortalUrl": "https://afmc.teletalk.com.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "aaub",
+      "name": "Aviation and Aerospace University, Bangladesh (AAUB)",
+      "shortName": "AAUB",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.aaub.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "bmu",
+      "name": "Bangladesh Maritime University (BMU)",
+      "shortName": "BMU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://bmu.edu.bd/admission/admission-notice",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "buet",
+      "name": "Bangladesh University of Engineering and Technology (BUET)",
+      "shortName": "BUET",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://ugadmission.buet.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "bup",
+      "name": "Bangladesh University of Professionals (BUP)",
+      "shortName": "BUP",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "butex",
+      "name": "Bangladesh University of Textiles (BUTEX)",
+      "shortName": "BUTEX",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://www.butex.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "brur",
+      "name": "Begum Rokeya University, Rangpur (BRUR)",
+      "shortName": "BRUR",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://brur.ac.bd/admission/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "bracu",
+      "name": "BRAC University",
+      "shortName": "BRAC",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://www.bracu.ac.bd/ug-domestic-applicant: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/ug-domestic-applicant; https://www.bracu.ac.bd/admissions: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/admissions",
+      "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "cuet",
+      "name": "Chittagong University of Engineering & Technology (CUET)",
+      "shortName": "CUET",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://cuet.ac.bd/admission",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "cou",
+      "name": "Comilla University (CoU)",
+      "shortName": "CoU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://www.cou.ac.bd/index.php/admission",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "diu",
+      "name": "Daffodil International University (DIU)",
+      "shortName": "DIU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.daffodilvarsity.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "duet",
+      "name": "Dhaka University of Engineering & Technology (DUET)",
+      "shortName": "DUET",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.duet.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "ewu",
+      "name": "East West University (EWU)",
+      "shortName": "EWU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://www.ewubd.edu/undergraduate-dates-deadline",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "gub",
+      "name": "Green University of Bangladesh (GUB)",
+      "shortName": "GUB",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "gst-cluster",
+      "name": "GST Cluster — 20 Public Universities",
+      "shortName": "GST",
+      "institutionType": "Public / Centralized GST Cluster",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://gstadmission.ac.bd/",
+      "unitCompleteness": {
+        "expectedCount": 4,
+        "verifiedCount": 4,
+        "presentKeys": [
+          "unit_a",
+          "unit_b",
+          "unit_c",
+          "unit_d"
+        ],
+        "missingKeys": [],
+        "missingLabels": [],
+        "missingRegularUnits": [],
+        "missingIbaJu": false,
+        "complete": true,
+        "warnings": []
+      }
+    },
+    {
+      "slug": "hstu",
+      "name": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+      "shortName": "HSTU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://hstu.ac.bd/admission",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "iub",
+      "name": "Independent University, Bangladesh (IUB)",
+      "shortName": "IUB",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://www.iub.edu.bd/: HTTPSConnectionPool(host='www.iub.edu.bd', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='www.iub.edu.bd', port=443): Failed to establish a new connection: [Errno 113] No route to host\"",
+      "admissionPortalUrl": "https://www.admission.iub.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "iiuc",
+      "name": "International Islamic University Chittagong (IIUC)",
+      "shortName": "IIUC",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://web.iiuc.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "iut",
+      "name": "Islamic University of Technology (IUT)",
+      "shortName": "IUT",
+      "institutionType": "Public / OIC",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://admission.iutoic-dhaka.edu/: 503 Server Error: Service Unavailable for url: https://admission.iutoic-dhaka.edu/; https://admission.iutoic-dhaka.edu/information/entry-requirements: 503 Server Error: Service Unavailable for url: https://admission.iutoic-",
+      "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "iu",
+      "name": "Islamic University, Bangladesh (IU)",
+      "shortName": "IU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://iu.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "jnu",
+      "name": "Jagannath University (JnU)",
+      "shortName": "JnU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.jnu.ac.bd/",
+      "unitCompleteness": {
+        "expectedCount": 5,
+        "verifiedCount": 1,
+        "presentKeys": [
+          "unit_a"
+        ],
+        "missingKeys": [
+          "unit_b",
+          "unit_c",
+          "unit_d",
+          "unit_e"
+        ],
+        "missingLabels": [
+          "B Unit — Social Sciences",
+          "C Unit — Arts & Humanities, Law and ICLC",
+          "D Unit — Biological Sciences",
+          "E Unit — Business Studies"
+        ],
+        "missingRegularUnits": [
+          "B Unit — Social Sciences",
+          "C Unit — Arts & Humanities, Law and ICLC",
+          "D Unit — Biological Sciences",
+          "E Unit — Business Studies"
+        ],
+        "missingIbaJu": false,
+        "complete": false,
+        "warnings": [
+          "JnU missing canonical unit(s): B Unit — Social Sciences, C Unit — Arts & Humanities, Law and ICLC, D Unit — Biological Sciences, E Unit — Business Studies"
+        ]
+      }
+    },
+    {
+      "slug": "ju",
+      "name": "Jahangirnagar University (JU)",
+      "shortName": "JU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.juniv.edu/",
+      "unitCompleteness": {
+        "expectedCount": 6,
+        "verifiedCount": 6,
+        "presentKeys": [
+          "unit_a",
+          "unit_b",
+          "unit_c",
+          "unit_d",
+          "unit_e",
+          "iba_ju"
+        ],
+        "missingKeys": [],
+        "missingLabels": [],
+        "missingRegularUnits": [],
+        "missingIbaJu": false,
+        "complete": true,
+        "warnings": []
+      }
+    },
+    {
+      "slug": "just",
+      "name": "Jashore University of Science and Technology (JUST)",
+      "shortName": "JUST",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.just.edu.bd/Home/Index",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "ku",
+      "name": "Khulna University (KU)",
+      "shortName": "KU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://ku.ac.bd/admission",
+      "unitCompleteness": {
+        "expectedCount": 4,
+        "verifiedCount": 4,
+        "presentKeys": [
+          "unit_a",
+          "unit_b",
+          "unit_c",
+          "unit_d"
+        ],
+        "missingKeys": [],
+        "missingLabels": [],
+        "missingRegularUnits": [],
+        "missingIbaJu": false,
+        "complete": true,
+        "warnings": []
+      }
+    },
+    {
+      "slug": "kuet",
+      "name": "Khulna University of Engineering & Technology (KUET)",
+      "shortName": "KUET",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer ",
+      "admissionPortalUrl": "https://admission.kuet.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "mbstu",
+      "name": "Mawlana Bhashani Science and Technology University (MBSTU)",
+      "shortName": "MBSTU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://mbstu.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "dgme-medical",
+      "name": "Medical Admission (DGME Central MBBS / BDS)",
+      "shortName": "DGME",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://dgme.gov.bd/: HTTPSConnectionPool(host='dgme.gov.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
+      "admissionPortalUrl": "https://dgme.teletalk.com.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "mist",
+      "name": "Military Institute of Science and Technology (MIST)",
+      "shortName": "MIST",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://admission.mist.ac.bd/: HTTPSConnectionPool(host='admission.mist.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer ",
+      "admissionPortalUrl": "https://admission.mist.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "nstu",
+      "name": "Noakhali Science and Technology University (NSTU)",
+      "shortName": "NSTU",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://www.nstu.edu.bd/services/viewNotice: HTTPSConnectionPool(host='www.nstu.edu.bd', port=443): Max retries exceeded with url: /services/viewNotice (Caused by NewConnectionError(\"HTTPSConnection(host='www.nstu.edu.bd', port=443): Failed to establish a new ",
+      "admissionPortalUrl": "https://admission.nstu.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "nsu",
+      "name": "North South University (NSU)",
+      "shortName": "NSU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://admissions.northsouth.edu/: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/; https://admissions.northsouth.edu/index.php/deadline: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/index.php/deadline",
+      "admissionPortalUrl": "https://admissions.northsouth.edu/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "pust",
+      "name": "Pabna University of Science and Technology (PUST)",
+      "shortName": "PUST",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://www.pust.ac.bd/admission",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "ruet",
+      "name": "Rajshahi University of Engineering & Technology (RUET)",
+      "shortName": "RUET",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.ruet.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "sust",
+      "name": "Shahjalal University of Science & Technology (SUST)",
+      "shortName": "SUST",
+      "institutionType": "Public",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.sust.edu.bd/",
+      "unitCompleteness": {
+        "expectedCount": 3,
+        "verifiedCount": 3,
+        "presentKeys": [
+          "unit_a1",
+          "unit_a2",
+          "unit_b"
+        ],
+        "missingKeys": [],
+        "missingLabels": [],
+        "missingRegularUnits": [],
+        "missingIbaJu": false,
+        "complete": true,
+        "warnings": []
+      }
+    },
+    {
+      "slug": "seu",
+      "name": "Southeast University (SEU)",
+      "shortName": "SEU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": null,
+      "lastStatus": "failed",
+      "lastError": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://www.seu.edu.bd/admission: 403 Client Error: Forbidden for url: https://seu.edu.bd/admission",
+      "admissionPortalUrl": "https://admission.seu.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "uiu",
+      "name": "United International University (UIU)",
+      "shortName": "UIU",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "uap",
+      "name": "University of Asia Pacific (UAP)",
+      "shortName": "UAP",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.uap-bd.edu/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "cu",
+      "name": "University of Chittagong (CU)",
+      "shortName": "CU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.cu.ac.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "du",
+      "name": "University of Dhaka (DU)",
+      "shortName": "DU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.eis.du.ac.bd/",
+      "unitCompleteness": {
+        "expectedCount": 5,
+        "verifiedCount": 4,
+        "presentKeys": [
+          "unit_a",
+          "unit_c",
+          "unit_cha",
+          "iba_du"
+        ],
+        "missingKeys": [
+          "unit_b"
+        ],
+        "missingLabels": [
+          "Arts, Law & Social Science Unit"
+        ],
+        "missingRegularUnits": [
+          "Arts, Law & Social Science Unit"
+        ],
+        "missingIbaJu": false,
+        "complete": false,
+        "warnings": [
+          "DU missing canonical unit(s): Arts, Law & Social Science Unit"
+        ]
+      }
+    },
+    {
+      "slug": "ulab",
+      "name": "University of Liberal Arts Bangladesh (ULAB)",
+      "shortName": "ULAB",
+      "institutionType": "Private",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admissions.ulab.edu.bd/",
+      "unitCompleteness": null
+    },
+    {
+      "slug": "ru",
+      "name": "University of Rajshahi (RU)",
+      "shortName": "RU",
+      "institutionType": "Public / Centralized",
+      "conductsAdmissionTest": true,
+      "lastScannedAt": "2026-12-15T23:49:42+06:00",
+      "lastSuccessAt": "2026-12-15T23:49:42+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "admissionPortalUrl": "https://admission.ru.ac.bd/",
+      "unitCompleteness": {
+        "expectedCount": 4,
+        "verifiedCount": 2,
+        "presentKeys": [
+          "unit_b",
+          "unit_c"
+        ],
+        "missingKeys": [
+          "unit_a",
+          "ru_iba"
+        ],
+        "missingLabels": [
+          "Arts, Law, Social Science, Fine Arts",
+          "B Unit — IBA (BBA)"
+        ],
+        "missingRegularUnits": [
+          "Arts, Law, Social Science, Fine Arts"
+        ],
+        "missingIbaJu": false,
+        "complete": false,
+        "warnings": [
+          "RU missing canonical unit(s): Arts, Law, Social Science, Fine Arts, B Unit — IBA (BBA)"
+        ]
+      }
     }
   ]
 }
