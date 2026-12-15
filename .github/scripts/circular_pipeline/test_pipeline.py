@@ -883,5 +883,96 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertEqual(rows, [])
 
 
+
+    def test_t23_publisher_never_updates_legacy_row_with_missing_cycle(self):
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public"}
+        rows = [{
+            "id": "duet-legacy",
+            "universityName": "DUET",
+            "universityShortName": "DUET",
+            "unit": "Undergraduate",
+            "cycle": "",
+            "examDate": "2026-12-20",
+        }]
+        action, _ = upsert_admission_box(
+            rows,
+            uni=uni,
+            extracted={
+                "cycle": "2026-27",
+                "units": ["Undergraduate"],
+                "examDate": "2027-01-20",
+                "sourceUrl": "https://admission.duet.ac.bd/",
+            },
+            confidence_score=0.95,
+            content_hash="new-cycle",
+        )
+        self.assertEqual(action, "created")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["examDate"], "2026-12-20")
+        self.assertEqual(rows[0]["cycle"], "")
+
+    def test_t24_status_only_cancellation_updates_without_replacement_date(self):
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public"}
+        rows = []
+        upsert_admission_box(
+            rows,
+            uni=uni,
+            extracted={
+                "cycle": "2026-27",
+                "units": ["Undergraduate"],
+                "examDate": "2027-01-20",
+                "examDateStatus": "confirmed",
+                "examDateType": "exact",
+                "sourceUrl": "https://admission.duet.ac.bd/",
+            },
+            confidence_score=0.95,
+            content_hash="scheduled",
+        )
+        action, _ = upsert_admission_box(
+            rows,
+            uni=uni,
+            extracted={
+                "cycle": "2026-27",
+                "units": ["Undergraduate"],
+                "examDateStatus": "cancelled",
+                "examDateType": "final",
+                "sourceUrl": "https://admission.duet.ac.bd/cancellation",
+            },
+            confidence_score=0.99,
+            content_hash="cancelled",
+        )
+        self.assertEqual(action, "updated")
+        self.assertEqual(rows[0]["examDate"], "2027-01-20")
+        self.assertEqual(rows[0]["examDateStatus"], "cancelled")
+
+    def test_t25_supabase_admission_rows_include_parent_university_slug(self):
+        rows = build_admission_record_rows(
+            [
+                {
+                    "id": "ju-2026-27-a",
+                    "universityName": "Jahangirnagar University (JU)",
+                    "universityShortName": "JU",
+                    "unit": "A Unit",
+                },
+                {
+                    "id": "iba-ju-2026-27",
+                    "universityName": "Jahangirnagar University — IBA-JU",
+                    "universityShortName": "IBA-JU",
+                    "unit": "BBA — IBA-JU",
+                },
+                {
+                    "id": "ru-iba-2026-27",
+                    "universityName": "Rajshahi University — IBA",
+                    "universityShortName": "RU IBA",
+                    "unit": "B Unit — IBA",
+                },
+            ],
+            universities=[
+                {"slug": "ju", "name": "Jahangirnagar University (JU)", "shortName": "JU"},
+                {"slug": "ru", "name": "Rajshahi University", "shortName": "RU"},
+            ],
+        )
+        self.assertEqual([r["university_slug"] for r in rows], ["ju", "ju", "ru"])
+
 if __name__ == "__main__":
     unittest.main()
