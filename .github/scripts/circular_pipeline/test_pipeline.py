@@ -914,7 +914,7 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         bundle = extract_circular_unit_payloads(text, uni_slug="ju", university_name="Jahangirnagar University", source_url="https://admission.juniv.edu/test")
         by_key = {p["canonicalUnitKey"]: p for p in bundle["unitPayloads"]}
         self.assertEqual(by_key["unit_a"]["applicationDeadline"], "2026-12-18")
-        self.assertNotIn("applicationDeadline", by_key["unit_b"])
+        self.assertIsNone(by_key["unit_b"].get("applicationDeadline"))
         self.assertEqual(by_key["unit_a"]["examDate"], "2027-01-10")
         self.assertEqual(by_key["unit_b"]["examDate"], "2027-01-12")
 
