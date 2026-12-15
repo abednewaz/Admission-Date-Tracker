@@ -893,6 +893,31 @@ class CorrectnessUpgradeTests(unittest.TestCase):
 
 
 
+    def test_t23_document_level_dates_are_not_copied_into_unit_payloads(self):
+        from circular_pipeline.extractor import extract_circular_unit_payloads
+
+        circular = """
+        Jahangirnagar University Undergraduate Admission Circular Session: 2026-27
+        Application starts: 22 November 2026
+        Application deadline: 18 December 2026
+        Admit card download starts: 25 December 2026
+        Unit A: Admission test date 10 January 2027 at 09:00 AM.
+        Unit B: Admission test date 12 January 2027 at 02:00 PM.
+        """
+        bundle = extract_circular_unit_payloads(
+            circular,
+            uni_slug="ju",
+            university_name="Jahangirnagar University",
+            source_url="https://admission.juniv.edu/circular",
+            use_gemini_refinement=False,
+        )
+        payloads = {p["canonicalUnitKey"]: p for p in bundle["unitPayloads"]}
+        self.assertEqual(set(payloads), {"unit_a", "unit_b"})
+        for payload in payloads.values():
+            self.assertIsNone(payload.get("applicationOpenDate"))
+            self.assertIsNone(payload.get("applicationDeadline"))
+            self.assertIsNone(payload.get("admitCardDate"))
+
     def test_t23_publisher_never_updates_legacy_row_with_missing_cycle(self):
         uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public"}
         rows = [{
