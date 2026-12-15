@@ -905,8 +905,11 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         from circular_pipeline.extractor import extract_circular_unit_payloads
         text = """
         JU Undergraduate Admission Circular Session: 2026-27
-        Unit A | Application deadline: 18 December 2026 | Admission test date: 10 January 2027
-        Unit B | Admission test date: 12 January 2027
+        Unit A
+        Application deadline: 18 December 2026
+        Admission test date: 10 January 2027
+        Unit B
+        Admission test date: 12 January 2027
         """
         bundle = extract_circular_unit_payloads(text, uni_slug="ju", university_name="Jahangirnagar University", source_url="https://admission.juniv.edu/test")
         by_key = {p["canonicalUnitKey"]: p for p in bundle["unitPayloads"]}
