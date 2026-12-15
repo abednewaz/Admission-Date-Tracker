@@ -356,7 +356,7 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
 
 
 class CorrectnessUpgradeTests(unittest.TestCase):
-    def test_t01_t02_ju_has_six_boxes_including_separate_iba_ju(self):
+    def test_t01_t02_ju_has_seven_boxes_including_separate_c1_and_iba_ju(self):
         repo_root = Path(__file__).resolve().parents[3]
         exams = load_data_exams(repo_root / "data.js")
         reg = ensure_registry(registry_path=repo_root / "university-registry.json", data_path=repo_root / "data.js", merge_curated=False)
@@ -366,11 +366,11 @@ class CorrectnessUpgradeTests(unittest.TestCase):
 
         comp = check_university_unit_completeness(ju, exams)
         self.assertTrue(comp.complete, msg=f"JU completeness warnings: {comp.warnings}")
-        self.assertEqual(comp.expected_count, 6)
-        self.assertEqual(comp.verified_count, 6)
+        self.assertEqual(comp.expected_count, 7)
+        self.assertEqual(comp.verified_count, 7)
         self.assertEqual(
             set(comp.present_keys),
-            {"unit_a", "unit_b", "unit_c", "unit_d", "unit_e", "iba_ju"},
+            {"unit_a", "unit_b", "unit_c", "unit_c1", "unit_d", "unit_e", "iba_ju"},
         )
         self.assertFalse(comp.missing_iba_ju)
 
@@ -381,20 +381,26 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertIsNotNone(spec)
         self.assertEqual(spec.canonical_key, "iba_ju")
 
+        # C1 must resolve independently and must never alias to C.
+        c1_spec = resolve_canonical_unit("ju", "C1 Unit")
+        c_spec = resolve_canonical_unit("ju", "C Unit")
+        self.assertEqual(c1_spec.canonical_key, "unit_c1")
+        self.assertEqual(c_spec.canonical_key, "unit_c")
+
     def test_t03_t04_missing_ju_regular_unit_or_missing_iba_ju_triggers_incomplete_warning(self):
         from circular_pipeline.unit_registry import check_university_unit_completeness
 
         ju = {"slug": "ju", "name": "Jahangirnagar University (JU)", "shortName": "JU", "allowedDomains": ["juniv.edu", "iba-ju.edu.bd"]}
         five_regular = [
             {"universityName": "Jahangirnagar University (JU)", "universityShortName": "JU", "unit": f"{u} Unit", "canonicalUnitKey": f"unit_{u.lower()}", "cycle": "2026-27"}
-            for u in ("A", "B", "C", "D", "E")
+            for u in ("A", "B", "C", "C1", "D", "E")
         ]
         # Missing IBA-JU must warn and fail completeness even with 5 regular units
         comp_no_iba = check_university_unit_completeness(ju, five_regular)
         self.assertFalse(comp_no_iba.complete)
         self.assertTrue(comp_no_iba.missing_iba_ju)
         self.assertEqual(comp_no_iba.missing_keys, ["iba_ju"])
-        self.assertTrue(any("5/6" in w for w in comp_no_iba.warnings))
+        self.assertTrue(any("6/7" in w for w in comp_no_iba.warnings))
 
         # Missing regular Unit C must report missing_regular_units
         without_c = [r for r in five_regular if r["canonicalUnitKey"] != "unit_c"] + [
