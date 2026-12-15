@@ -1742,20 +1742,21 @@ describe('automation push & data reliability suites', () => {
     expect(body.universities[0].slug).toBe('sust');
   });
 
-  it('API mapping preserves unit isolation, schedule status/type, manual overrides, and snapshot includes JU 6 boxes (T23)', async () => {
+  it('API mapping preserves unit isolation, schedule status/type, manual overrides, and snapshot includes JU 7 boxes (T23)', async () => {
     const { loadFromGitHub, loadFromLocalSnapshot, resetDataServiceCache } = await import('../../../api/_admissionData.js');
     resetDataServiceCache();
 
-    // 1) Local snapshot must verify all 6 JU canonical boxes (5 regular + IBA-JU)
+    // 1) Local snapshot must verify all 7 JU canonical boxes (A, B, C, C1, D, E + IBA-JU)
     const snap = await loadFromLocalSnapshot();
     const juRows = (snap.exams as Array<{ universityShortName?: string; canonicalUnitKey?: string }>).filter(
       (e) => e.universityShortName === 'JU' || e.universityShortName === 'IBA-JU'
     );
     const juKeys = new Set(juRows.map((r) => r.canonicalUnitKey));
-    expect(juKeys.size).toBe(6);
+    expect(juKeys.size).toBe(7);
     expect(juKeys.has('unit_a')).toBe(true);
     expect(juKeys.has('unit_b')).toBe(true);
     expect(juKeys.has('unit_c')).toBe(true);
+    expect(juKeys.has('unit_c1')).toBe(true);
     expect(juKeys.has('unit_d')).toBe(true);
     expect(juKeys.has('unit_e')).toBe(true);
     expect(juKeys.has('iba_ju')).toBe(true);
