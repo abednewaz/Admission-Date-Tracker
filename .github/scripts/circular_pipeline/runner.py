@@ -557,7 +557,7 @@ def run_autonomous_cycle(
     save_registry(registry, registry_path)
     save_monitoring_state(state, state_path)
 
-    # Check multi-unit completeness (including JU's mandatory 6 boxes: 5 regular units + IBA-JU)
+    # Check multi-unit completeness (including JU's mandatory 7 boxes: A, B, C, C1, D, E + IBA-JU)
     completeness_by_slug: dict[str, dict[str, Any]] = {}
     incomplete_multi_unit: list[dict[str, Any]] = []
     for u in active_unis:
