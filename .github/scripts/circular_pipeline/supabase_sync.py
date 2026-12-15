@@ -87,14 +87,49 @@ def build_university_rows(universities: list[dict[str, Any]]) -> list[dict[str, 
     ]
 
 
-def build_admission_record_rows(exams: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def build_admission_record_rows(
+    exams: list[dict[str, Any]],
+    universities: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
+    registry = universities or []
+
+    def _norm(value: Any) -> str:
+        return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
+
+    def _university_slug(exam: dict[str, Any]) -> str | None:
+        explicit = str(exam.get("universitySlug") or "").strip().lower()
+        if explicit:
+            return explicit
+        short = _norm(exam.get("universityShortName"))
+        name = _norm(exam.get("universityName"))
+        for university in registry:
+            slug = str(university.get("slug") or "").strip().lower()
+            if not slug:
+                continue
+            if short and short == _norm(university.get("shortName")):
+                return slug
+            registry_name = _norm(university.get("name"))
+            if name and registry_name and (
+                name == registry_name
+                or registry_name in name
+                or name in registry_name
+            ):
+                return slug
+        # Separate institute boxes retain the parent university relation.
+        if "jahangirnagar" in name or short == "iba ju":
+            return "ju"
+        if "rajshahi university" in name or short == "ru iba":
+            return "ru"
+        return None
+
     for e in exams:
         if not e.get("id"):
             continue
         rows.append(
             {
                 "id": str(e["id"]),
+                "university_slug": _university_slug(e),
                 "university_name": str(e.get("universityName") or ""),
                 "university_short_name": str(e.get("universityShortName") or ""),
                 "unit": str(e.get("unit") or ""),
@@ -199,7 +234,7 @@ def sync_all_to_supabase(
     steps = [
         ("monitored_universities", build_university_rows(universities), "slug"),
         ("circular_documents", circular_docs, "university_slug,source_url,content_hash"),
-        ("admission_records", build_admission_record_rows(exams), "id"),
+        ("admission_records", build_admission_record_rows(exams, universities), "id"),
         ("admission_notices", build_notice_rows(notices), "id"),
         ("monitoring_runs", [run_record], "run_key"),
     ]
