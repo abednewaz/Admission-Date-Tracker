@@ -83,14 +83,8 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
                 "unit-c",
                 "unit: c",
                 "c-unit",
-                "c1 unit",
-                "unit c1",
-                "unit c-1",
-                "c-1 unit",
                 "সি ইউনিট",
                 "সি-ইউনিট",
-                "সি-১ ইউনিট",
-                "সি১ ইউনিট",
                 "ইউনিট সি",
                 "ইউনিট-সি",
                 "গ ইউনিট",
@@ -99,6 +93,20 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
                 "faculty of arts and humanities",
                 "কলা ও মানবিকী অনুষদ",
                 "কলা ও মানবিক অনুষদ",
+            ),
+        ),
+        CanonicalUnitSpec(
+            canonical_key="unit_c1",
+            unit_label="C1 Unit — Drama & Dramatics and Fine Arts",
+            aliases=(
+                "c1 unit",
+                "unit c1",
+                "unit c-1",
+                "c-1 unit",
+                "সি১ ইউনিট",
+                "সি-১ ইউনিট",
+                "ইউনিট সি১",
+                "ইউনিট সি-১",
             ),
         ),
         CanonicalUnitSpec(
@@ -393,7 +401,7 @@ def check_university_unit_completeness(
     matching_rows = [r for r in rows if isinstance(r, dict) and row_belongs_to_university_family(r, uni)]
     if cycle_prefix:
         matching_rows = [
-            r for r in matching_rows if not r.get("cycle") or str(cycle_prefix) in str(r.get("cycle"))
+            r for r in matching_rows if str(cycle_prefix) in str(r.get("cycle") or "")
         ]
 
     present_map: dict[str, dict[str, Any]] = {}
@@ -423,7 +431,7 @@ def check_university_unit_completeness(
     if missing_keys:
         if slug == "ju":
             warnings.append(
-                f"JU completeness check failed ({len(present_keys)}/6 boxes present): missing {', '.join(missing_labels)}"
+                f"JU completeness check failed ({len(present_keys)}/{len(specs)} boxes present): missing {', '.join(missing_labels)}"
             )
         else:
             warnings.append(
