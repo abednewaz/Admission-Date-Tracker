@@ -2992,6 +2992,66 @@
       "admitCardDate": "2026-12-25"
     },
     {
+      "id": "ju-2026-27-c1",
+      "universityName": "Jahangirnagar University (JU)",
+      "universityShortName": "JU",
+      "unit": "C1 Unit — Drama & Dramatics and Fine Arts",
+      "canonicalUnitKey": "unit_c1",
+      "admissionType": "Public",
+      "applicationOpenDate": "2026-11-22",
+      "applicationDeadline": "2026-12-18",
+      "examDate": "2027-01-10 to 2027-01-21",
+      "examDateStart": "2027-01-10",
+      "examDateEnd": "2027-01-21",
+      "examDateStatus": "tentative",
+      "examDateType": "range",
+      "examTime": "Final unit-wise schedule pending",
+      "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
+      "officialUrl": "https://admission.juniv.edu/",
+      "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+      "applicationFee": "BDT 600",
+      "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
+      "dateChanged": false,
+      "previousExamDate": null,
+      "cycle": "2026-27 / HSC Batch 2026",
+      "requirementsStatus": "verified",
+      "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
+      "requirements": "C1 Unit (Drama & Dramatics and Fine Arts): SSC and HSC/equivalent combined GPA at least 6.50, with minimum GPA 3.00 separately in each examination, according to the 2026–27 admission circular.",
+      "requirementsByGroup": {
+        "science": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "business": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "humanities": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "madrasa": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "technical": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "oLevelALevel": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        },
+        "others": {
+          "status": "not_published",
+          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
+        }
+      },
+      "notes": "C1 Unit covers Drama & Dramatics and Fine Arts. Application fee BDT 600. Admit card download from 25 December 2026. Tentative exam window 10–21 January 2027, excluding Fridays, Saturdays and government holidays.",
+      "subjectEligibility": null,
+      "admitCardDate": "2026-12-25"
+    },
+    {
       "id": "ju-2026-27-d",
       "universityName": "Jahangirnagar University (JU)",
       "universityShortName": "JU",
@@ -3275,66 +3335,6 @@
       },
       "medicalCentral": true,
       "notes": "Government and private medical colleges use the same centralized MBBS/BDS admission test under DGME. The Appellate Division stayed the High Court order on 23 November 2026, clearing the legal bar on holding public-university and medical admission tests before 31 December. Application dates and other details will be updated after the official 2026-27 circular is published."
-    },
-    {
-      "id": "ju-2026-27-c1",
-      "universityName": "Jahangirnagar University (JU)",
-      "universityShortName": "JU",
-      "unit": "C1 Unit — Drama & Dramatics and Fine Arts",
-      "canonicalUnitKey": "unit_c1",
-      "admissionType": "Public",
-      "applicationOpenDate": "2026-11-22",
-      "applicationDeadline": "2026-12-18",
-      "examDate": "2027-01-10 to 2027-01-21",
-      "examDateStart": "2027-01-10",
-      "examDateEnd": "2027-01-21",
-      "examDateStatus": "tentative",
-      "examDateType": "range",
-      "examTime": "Final unit-wise schedule pending",
-      "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
-      "officialUrl": "https://admission.juniv.edu/",
-      "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
-      "applicationFee": "BDT 600",
-      "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
-      "dateChanged": false,
-      "previousExamDate": null,
-      "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "verified",
-      "requirementsSource": "https://juniv.edu/discussion/18670/file/18081",
-      "requirements": "C1 Unit (Drama & Dramatics and Fine Arts): SSC and HSC/equivalent combined GPA at least 6.50, with minimum GPA 3.00 separately in each examination, according to the 2026–27 admission circular.",
-      "requirementsByGroup": {
-        "science": {
-          "status": "not_published",
-          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
-        },
-        "business": {
-          "status": "not_published",
-          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
-        },
-        "humanities": {
-          "status": "not_published",
-          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
-        },
-        "madrasa": {
-          "status": "not_published",
-          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
-        },
-        "technical": {
-          "status": "not_published",
-          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
-        },
-        "oLevelALevel": {
-          "status": "not_published",
-          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
-        },
-        "others": {
-          "status": "not_published",
-          "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
-        }
-      },
-      "notes": "C1 Unit covers Drama & Dramatics and Fine Arts. Application fee BDT 600. Admit card download from 25 December 2026. Tentative exam window 10–21 January 2027, excluding Fridays, Saturdays and government holidays.",
-      "subjectEligibility": null,
-      "admitCardDate": "2026-12-25"
     }
   ],
   "notices": [
