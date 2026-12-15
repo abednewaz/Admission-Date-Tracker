@@ -918,7 +918,7 @@ class CorrectnessUpgradeTests(unittest.TestCase):
             self.assertIsNone(payload.get("applicationDeadline"))
             self.assertIsNone(payload.get("admitCardDate"))
 
-    def test_t23_publisher_never_updates_legacy_row_with_missing_cycle(self):
+    def test_t24_publisher_never_updates_legacy_row_with_missing_cycle(self):
         uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public"}
         rows = [{
             "id": "duet-legacy",
@@ -945,7 +945,7 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertEqual(rows[0]["examDate"], "2026-12-20")
         self.assertEqual(rows[0]["cycle"], "")
 
-    def test_t24_status_only_cancellation_updates_without_replacement_date(self):
+    def test_t25_status_only_cancellation_updates_without_replacement_date(self):
         uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "institutionType": "Public"}
         rows = []
         upsert_admission_box(
@@ -979,7 +979,7 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertEqual(rows[0]["examDate"], "2027-01-20")
         self.assertEqual(rows[0]["examDateStatus"], "cancelled")
 
-    def test_t25_supabase_admission_rows_include_parent_university_slug(self):
+    def test_t26_supabase_admission_rows_include_parent_university_slug(self):
         rows = build_admission_record_rows(
             [
                 {
