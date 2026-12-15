@@ -278,20 +278,21 @@ def _resolve_candidate_unit(
 
 def _can_update_exam_schedule(row: dict[str, Any], extracted: dict[str, Any]) -> bool:
     new_date = extracted.get("examDate")
+    new_status = str(extracted.get("examDateStatus") or "").lower()
+    new_type = str(extracted.get("examDateType") or "").lower()
+
+    # Explicit verified status-only notices (postponed/cancelled) may not contain a replacement date.
+    if new_status in ("postponed", "rescheduled", "cancelled"):
+        return True
     if not new_date:
         return False
+
     old_date = row.get("examDate")
     if not old_date or old_date in ("Not published yet", "Better check Yourself"):
         return True
 
     old_status = str(row.get("examDateStatus") or "").lower()
     old_type = str(row.get("examDateType") or "").lower()
-    new_status = str(extracted.get("examDateStatus") or "").lower()
-    new_type = str(extracted.get("examDateType") or "").lower()
-
-    # Emergency status updates always take precedence when verified
-    if new_status in ("postponed", "rescheduled", "cancelled"):
-        return True
 
     # Never downgrade a confirmed exact/final date back into a preliminary or tentative range unless explicitly postponed/rescheduled
     if old_status == "confirmed" and old_type in ("exact", "final", "written", "mcq") and (
@@ -342,8 +343,8 @@ def _find_exact_target_row(
     candidates: list[dict[str, Any]] = []
     for row in family_rows:
         row_cycle_norm = normalize_cycle(row.get("cycle"))
-        if target_cycle_norm and row_cycle_norm and target_cycle_norm != row_cycle_norm:
-            # Strict cycle isolation: never touch 2025-26 when updating 2026-27
+        if target_cycle_norm and row_cycle_norm != target_cycle_norm:
+            # Strict cycle isolation: rows with missing/unknown cycles are never update targets.
             continue
 
         row_spec = resolve_canonical_unit(slug, str(row.get("unit") or ""), row=row)
@@ -385,6 +386,9 @@ def upsert_admission_box(
 
     target_cycle = str(extracted.get("cycle") or "").strip()
     target_cycle_norm = normalize_cycle(target_cycle)
+    # Never guess a session or fall back to a default cycle for automated publication.
+    if not target_cycle_norm:
+        return "skipped", []
     target_row = _find_exact_target_row(
         rows,
         uni=uni,
@@ -466,21 +470,26 @@ def upsert_admission_box(
 
         # Exam date + schedule status/type transition logic
         new_exam = extracted.get("examDate")
-        if new_exam and _can_update_exam_schedule(target_row, extracted):
+        new_schedule_status = str(extracted.get("examDateStatus") or "").lower()
+        has_status_only_change = new_schedule_status in ("postponed", "rescheduled", "cancelled")
+        if (new_exam or has_status_only_change) and _can_update_exam_schedule(target_row, extracted):
             old_exam = target_row.get("examDate")
-            if _apply_field("examDate", new_exam):
+            if new_exam and _apply_field("examDate", new_exam):
                 if old_exam and old_exam not in ("Not published yet", "Better check Yourself"):
                     target_row["previousExamDate"] = old_exam
                     target_row["dateChanged"] = True
-                target_row["status"] = "Automatically updated from verified official circular"
                 changed = True
-                for sched_key in ("examDateStart", "examDateEnd", "examDateStatus", "examDateType"):
-                    _apply_field(sched_key, extracted.get(sched_key))
+            for sched_key in ("examDateStart", "examDateEnd", "examDateStatus", "examDateType"):
+                if _apply_field(sched_key, extracted.get(sched_key)):
+                    changed = True
+            if new_exam or has_status_only_change:
+                target_row["status"] = "Automatically updated from verified official circular"
         elif new_exam and not _is_field_manually_overridden(target_row, "examDate"):
-            # Even if examDate string itself matches, ensure structured metadata gets filled
+            # Even if examDate string itself matches, ensure structured metadata gets filled.
             for sched_key in ("examDateStart", "examDateEnd", "examDateStatus", "examDateType"):
                 if extracted.get(sched_key) and not target_row.get(sched_key):
-                    target_row[sched_key] = extracted.get(sched_key)
+                    if _apply_field(sched_key, extracted.get(sched_key)):
+                        changed = True
 
         for tf in ("examTime", "examShift", "examLocation", "cycle"):
             if _apply_field(tf, extracted.get(tf), allow_overwrite_non_empty=(tf != "cycle")):
@@ -572,20 +581,8 @@ def upsert_admission_box(
         ):
             ev = extracted.get(ek)
             if ev and target_row.get(ek) != ev:
-                if ek == "applicationFee" and _is_field_manually_overridden(target_row, "applicationFee"):
-                    _record_provenance(
-                        target_row,
-                        "applicationFee",
-                        ai_value=ev,
-                        active_source="manual",
-                        stamp=stamp,
-                        source_url=source_url,
-                        content_hash=content_hash,
-                        confidence=confidence_score,
-                    )
-                    continue
-                target_row[ek] = ev
-                changed = True
+                if _apply_field(ek, ev):
+                    changed = True
 
         if changed:
             target_row["sourceDocumentHash"] = content_hash
