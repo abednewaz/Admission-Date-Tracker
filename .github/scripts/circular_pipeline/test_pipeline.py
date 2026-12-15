@@ -801,7 +801,7 @@ class CorrectnessUpgradeTests(unittest.TestCase):
             confidence_score=0.95,
             content_hash="h2",
         )
-        self.assertEqual(action, "updated")  # fee updated
+        self.assertEqual(action, "unchanged")  # both changed fields are protected by manual overrides
         self.assertEqual(rows[0]["examDate"], "2027-01-12")
         self.assertEqual(rows[0]["applicationFee"], "BDT 900")
         self.assertEqual(rows[0]["fieldProvenance"]["examDate"]["aiValue"], "2027-01-18")
