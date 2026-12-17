@@ -2716,7 +2716,7 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": null,
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "verified",
-    "requirementsSource": "https://www.butex.edu.bd/wp-content/uploads/2026/11/20261119_%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF-%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF.pdf",
+    "requirementsSource": "https://www.butex.edu.bd/",
     "requirements": "Bangladeshi citizen. SSC/equivalent GPA minimum 4.00. HSC/equivalent must be Science, passed in 2026, GPA minimum 4.00. Mathematics + Physics + Chemistry + English combined grade point minimum 16.50, with minimum 3.50 in each. Top 14,000 candidates by HSC Mathematics, Physics and Chemistry marks are shortlisted for the written test.",
     "requirementsByGroup": {
       "science": {
@@ -2741,14 +2741,17 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "text": "GCE applicants must meet the published subject-grade requirements and obtain the required equivalence certificate."
+        "text": "Lab/Sessional/Industrial Attachment) for which he/she has-registered in one academic year shall not be eligible for the award of any type of Scholarship/Stipend/ Grants for the following academic session. : Dealing the Unfair means",
+        "previousText": "GCE applicants must meet the published subject-grade requirements and obtain the required equivalence certificate."
       },
       "others": {
         "eligible": null,
         "text": "Check the official admission circular for equivalence."
       }
     },
-    "notes": "Preliminary application uses Teletalk SMS. Written-test shortlist: 14,000 candidates. Written test: Mathematics 60, Physics 60, Chemistry 60, English 20 (200 marks total)."
+    "notes": "Preliminary application uses Teletalk SMS. Written-test shortlist: 14,000 candidates. Written test: Mathematics 60, Physics 60, Chemistry 60, English 20 (200 marks total).",
+    "requirementsChanged": true,
+    "requirementsLastChecked": "2026-12-17T11:33:44+06:00"
   },
   {
     "id": "hstu-2026-27",
