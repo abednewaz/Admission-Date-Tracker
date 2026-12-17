@@ -1851,6 +1851,7 @@ def main(argv=None):
             run_discovery=not args.skip_discovery,
             batch_size=int(args.batch_size or 0),
             max_runtime_sec=auto_budget,
+            sync_supabase=os.environ.get("ENABLE_SUPABASE_SYNC", "").strip().lower() == "true",
         )
         report["autonomousReport"] = {
             k: v for k, v in auto_res.items() if k != "universities"
