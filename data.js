@@ -766,35 +766,19 @@ window.ADMISSION_EXAMS = [
     "notes": "Auto-detected admission-test date from official source: https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "check_official",
-    "requirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "business": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "others": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+    "requirements": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
+    "requirementsByGroup": {},
+    "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+    "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+        "confidence": 1,
+        "overrideActive": false
       }
     }
   },
@@ -816,35 +800,19 @@ window.ADMISSION_EXAMS = [
     "notes": "BUP 2026-27 written admission test: FSSS on 22 Jan 2027 at 3:30 PM. Applications run 1 Dec 2026 to 5 Jan 2027.",
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "check_official",
-    "requirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "business": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "others": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+    "requirements": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
+    "requirementsByGroup": {},
+    "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+    "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+        "confidence": 1,
+        "overrideActive": false
       }
     }
   },
@@ -1807,35 +1775,19 @@ window.ADMISSION_EXAMS = [
     "notes": "BUP 2026-27 FBS written admission tests are on 23 Jan 2027. Applications run 1 Dec 2026 to 5 Jan 2027.",
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "check_official",
-    "requirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "business": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
-      },
-      "others": {
-        "eligible": null,
-        "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+    "requirements": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
+    "requirementsByGroup": {},
+    "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+    "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+        "confidence": 1,
+        "overrideActive": false
       }
     }
   },
@@ -1952,39 +1904,25 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": "2026-12-18",
     "notes": "Rescheduled by KU Central Admission Committee on 10 Nov 2026.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released.",
+    "requirements": "Science-group applicants only. Combined SSC and HSC GPA must be at least 8.00. HSC must include Physics, Chemistry and Mathematics.",
     "requirementsChanged": false,
-    "requirementsLastChecked": "2026-11-15T11:27:44+06:00",
-    "requirementsSource": "https://ku.ac.bd/uploads/form/1676267661KU%20Masters%20Ordinance%2020230101.pdf",
-    "requirementsStatus": "check_official",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "business": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "others": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "requirementsSource": "https://admission.ku.ac.bd/",
+    "requirementsStatus": "verified",
+    "requirementsByGroup": {},
+    "previousRequirements": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released.",
+    "gpaRequirements": {
+      "combinedMin": 8
+    },
+    "subjectEligibility": "HSC must include Physics, Chemistry and Mathematics.",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "Science-group applicants only. Combined SSC and HSC GPA must be at least 8.00. HSC must include Physics, Chemistry and Mathematics.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.ku.ac.bd/",
+        "confidence": 1,
+        "overrideActive": false
       }
     }
   },
@@ -2005,39 +1943,25 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": "2026-12-18",
     "notes": "Rescheduled by KU Central Admission Committee on 10 Nov 2026.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released.",
+    "requirements": "Science-group applicants only. Combined SSC and HSC GPA must be at least 8.00. HSC must include and pass Physics, Chemistry, Mathematics and Biology.",
     "requirementsChanged": false,
-    "requirementsLastChecked": "2026-11-15T11:27:44+06:00",
-    "requirementsSource": "https://ku.ac.bd/uploads/form/1676267661KU%20Masters%20Ordinance%2020230101.pdf",
-    "requirementsStatus": "check_official",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "business": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "others": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "requirementsSource": "https://admission.ku.ac.bd/",
+    "requirementsStatus": "verified",
+    "requirementsByGroup": {},
+    "previousRequirements": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released.",
+    "gpaRequirements": {
+      "combinedMin": 8
+    },
+    "subjectEligibility": "HSC must include and pass Physics, Chemistry, Mathematics and Biology.",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "Science-group applicants only. Combined SSC and HSC GPA must be at least 8.00. HSC must include and pass Physics, Chemistry, Mathematics and Biology.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.ku.ac.bd/",
+        "confidence": 1,
+        "overrideActive": false
       }
     }
   },
@@ -2058,39 +1982,25 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": "2026-12-17",
     "notes": "Rescheduled by KU Central Admission Committee on 10 Nov 2026.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released.",
+    "requirements": "Applicants from any HSC stream may apply. Combined SSC and HSC GPA must be at least 7.00.",
     "requirementsChanged": false,
-    "requirementsLastChecked": "2026-11-15T11:27:44+06:00",
-    "requirementsSource": "https://ku.ac.bd/uploads/form/1676267661KU%20Masters%20Ordinance%2020230101.pdf",
-    "requirementsStatus": "check_official",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "business": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "others": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "requirementsSource": "https://admission.ku.ac.bd/",
+    "requirementsStatus": "verified",
+    "requirementsByGroup": {},
+    "previousRequirements": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released.",
+    "gpaRequirements": {
+      "combinedMin": 7
+    },
+    "subjectEligibility": "Applicants from any HSC stream may apply.",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "Applicants from any HSC stream may apply. Combined SSC and HSC GPA must be at least 7.00.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.ku.ac.bd/",
+        "confidence": 1,
+        "overrideActive": false
       }
     }
   },
@@ -2111,39 +2021,26 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": "2026-12-17",
     "notes": "Rescheduled by KU Central Admission Committee on 10 Nov 2026.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released.",
+    "requirements": "Applicants from any HSC stream may apply. Minimum SSC GPA 3.25 and HSC GPA 3.25; HSC English GPA must be at least 3.00.",
     "requirementsChanged": false,
-    "requirementsLastChecked": "2026-11-15T11:27:44+06:00",
-    "requirementsSource": "https://ku.ac.bd/uploads/form/1676267661KU%20Masters%20Ordinance%2020230101.pdf",
-    "requirementsStatus": "check_official",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "business": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
-      },
-      "others": {
-        "eligible": null,
-        "text": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released."
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "requirementsSource": "https://admission.ku.ac.bd/",
+    "requirementsStatus": "verified",
+    "requirementsByGroup": {},
+    "previousRequirements": "Khulna University has announced/rescheduled the 2026-27 admission tests, but detailed current GPA and eligibility requirements have not yet been published in the sources checked. Please check the official KU admission portal when the detailed notice is released.",
+    "gpaRequirements": {
+      "sscMin": 3.25,
+      "hscMin": 3.25
+    },
+    "subjectEligibility": "HSC English GPA at least 3.00.",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "Applicants from any HSC stream may apply. Minimum SSC GPA 3.25 and HSC GPA 3.25; HSC English GPA must be at least 3.00.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.ku.ac.bd/",
+        "confidence": 1,
+        "overrideActive": false
       }
     }
   },
@@ -2165,42 +2062,23 @@ window.ADMISSION_EXAMS = [
     "notes": "Separate MIST undergraduate admission categories are shown, but a verified 2026–27 exam schedule was not located. Dates are intentionally not guessed.",
     "cycle": "2026-27 / HSC Batch 2026",
     "source": "https://www.mist.ac.bd/",
-    "requirementsStatus": "verified",
-    "requirements": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units.",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "business": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "2 Select Education Type Choose Education Type, 'GE' for General, 'GCE' for English Medium. 3 Eligibility Check Enter result information and check your eligibility. 4 Create Account Create account and get password if you are eligible to apply. 5 Form Fill Up Enter required information and submit form. 6 Fee Payment Pay application fee within the timeline",
-        "previousText": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "others": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      }
-    },
+    "requirementsStatus": "check_official",
+    "requirements": "The 2026–27 undergraduate eligibility criteria have not yet been verified. The indexed MIST portal page refers to an earlier 2026 intake, so those thresholds are not treated as current-cycle requirements.",
+    "requirementsByGroup": {},
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-11-15T11:27:46+06:00",
-    "requirementsSource": "https://admission.mist.ac.bd/"
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "requirementsSource": "https://admission.mist.ac.bd/",
+    "previousRequirements": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units.",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "The 2026–27 undergraduate eligibility criteria have not yet been verified. The indexed MIST portal page refers to an earlier 2026 intake, so those thresholds are not treated as current-cycle requirements.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "confidence": 1,
+        "overrideActive": false
+      }
+    }
   },
   {
     "id": "auto-mist-ab",
@@ -2220,42 +2098,23 @@ window.ADMISSION_EXAMS = [
     "notes": "Separate MIST undergraduate admission categories are shown, but a verified 2026–27 exam schedule was not located. Dates are intentionally not guessed.",
     "cycle": "2026-27 / HSC Batch 2026",
     "source": "https://www.mist.ac.bd/",
-    "requirementsStatus": "verified",
-    "requirements": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units.",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "business": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "technical": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "2 Select Education Type Choose Education Type, 'GE' for General, 'GCE' for English Medium. 3 Eligibility Check Enter result information and check your eligibility. 4 Create Account Create account and get password if you are eligible to apply. 5 Form Fill Up Enter required information and submit form. 6 Fee Payment Pay application fee within the timeline",
-        "previousText": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      },
-      "others": {
-        "eligible": null,
-        "text": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units."
-      }
-    },
+    "requirementsStatus": "check_official",
+    "requirements": "The 2026–27 undergraduate eligibility criteria have not yet been verified. The indexed MIST portal page refers to an earlier 2026 intake, so those thresholds are not treated as current-cycle requirements.",
+    "requirementsByGroup": {},
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-11-15T11:27:46+06:00",
-    "requirementsSource": "https://admission.mist.ac.bd/"
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "requirementsSource": "https://admission.mist.ac.bd/",
+    "previousRequirements": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units.",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "The 2026–27 undergraduate eligibility criteria have not yet been verified. The indexed MIST portal page refers to an earlier 2026 intake, so those thresholds are not treated as current-cycle requirements.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "confidence": 1,
+        "overrideActive": false
+      }
+    }
   },
   {
     "id": "auto-iut",
@@ -2274,12 +2133,23 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": null,
     "notes": "The 2025-26 IUT admission cycle is closed. The next undergraduate admission cycle is expected in 2027; the official 2026-27 admission-test date has not yet been published.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "previousRequirements": null,
-    "requirements": "ENTRY REQUIREMENTS (for Host Country Applicants) Undergraduate Programmes (only Muslim applicants of OIC member countries can apply for admission in IUT) BSc Engineering and BBA Student from Host Country under National Curriculum SSC or Equivalent: Student from only Science group can apply Minimum CGPA 4.50 out of 5.00 Must have to pass in 2022 or later HSC or Equivalent: Student from only Science group can apply Minimum CGPA 4.50 out of 5.00 Must have to pass in 2025 or 2024 Must Have A+ grades in following Subjects Physics Chemistry Mathematics Must Have minimum A grade in following Subject English Student from O/A Level or Equivalent O Level or Equivalent: Must have at least B in any two subjects among Mathematics , Physics and Chemistry and minimum C grade in the remaining subject mentioned above. Must have at least B grade in English Must have completed in 2022 or later A Level or Equivalent: Mathematics, Physics and Chemistry with Minimum grade A Must have completed in 2025 or 2024 If the transcript provides both grades and marks, then the grades will be considered only for entry requirement. If the transcript shows only marks, then marks will be converted into grades according to the following table: Marks O/A level Grade Point A*-G Grading 9-1 Grading 80-100 A/A* 9, 8, 7 5.00 70-79 B 5, 6 4.00 60-69 C 4 3.50 Technical Education Bachelor of Science in Technical Education (BScTE), Duration: 3 years The candidate must have 3 or 4 years Diploma in Engineering/Technology or the equivalent having minimum CGPA of 3.25 (out of 4.0) .",
+    "previousRequirements": "ENTRY REQUIREMENTS (for Host Country Applicants) Undergraduate Programmes (only Muslim applicants of OIC member countries can apply for admission in IUT) BSc Engineering and BBA Student from Host Country under National Curriculum SSC or Equivalent: Student from only Science group can apply Minimum CGPA 4.50 out of 5.00 Must have to pass in 2022 or later HSC or Equivalent: Student from only Science group can apply Minimum CGPA 4.50 out of 5.00 Must have to pass in 2025 or 2024 Must Have A+ grades in following Subjects Physics Chemistry Mathematics Must Have minimum A grade in following Subject English Student from O/A Level or Equivalent O Level or Equivalent: Must have at least B in any two subjects among Mathematics , Physics and Chemistry and minimum C grade in the remaining subject mentioned above. Must have at least B grade in English Must have completed in 2022 or later A Level or Equivalent: Mathematics, Physics and Chemistry with Minimum grade A Must have completed in 2025 or 2024 If the transcript provides both grades and marks, then the grades will be considered only for entry requirement. If the transcript shows only marks, then marks will be converted into grades according to the following table: Marks O/A level Grade Point A*-G Grading 9-1 Grading 80-100 A/A* 9, 8, 7 5.00 70-79 B 5, 6 4.00 60-69 C 4 3.50 Technical Education Bachelor of Science in Technical Education (BScTE), Duration: 3 years The candidate must have 3 or 4 years Diploma in Engineering/Technology or the equivalent having minimum CGPA of 3.25 (out of 4.0) .",
+    "requirements": "The 2026–27 undergraduate eligibility criteria have not yet been verified from a current-cycle official circular. The currently indexed IUT admission information refers to the 2025–26 cycle; those thresholds are not presented as current rules.",
     "requirementsChanged": false,
-    "requirementsLastChecked": "2026-11-14T01:32:14+06:00",
-    "requirementsSource": "https://admission.iutoic-dhaka.edu/information/entry-requirements",
-    "requirementsStatus": "verified"
+    "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
+    "requirementsSource": "https://admission.iutoic-dhaka.edu/",
+    "requirementsStatus": "check_official",
+    "requirementsByGroup": {},
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "The 2026–27 undergraduate eligibility criteria have not yet been verified from a current-cycle official circular. The currently indexed IUT admission information refers to the 2025–26 cycle; those thresholds are not presented as current rules.",
+        "activeSource": "curated_official",
+        "updatedAt": "2026-12-17T21:15:00+06:00",
+        "sourceUrl": "https://admission.iutoic-dhaka.edu/",
+        "confidence": 1,
+        "overrideActive": false
+      }
+    }
   },
   {
     "admissionType": "Public / Centralized GST Cluster",
