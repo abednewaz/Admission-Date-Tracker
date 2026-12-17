@@ -207,7 +207,7 @@ def run_autonomous_cycle(
     run_discovery: bool = True,
     batch_size: int = 0,
     max_runtime_sec: float = 900.0,
-    sync_supabase: bool = True,
+    sync_supabase: bool = False,
     merge_curated_seeds: bool | None = None,
     registry_path: Path = REGISTRY_FILE,
     data_path: Path = DATA_FILE,
