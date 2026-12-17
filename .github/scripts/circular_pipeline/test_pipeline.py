@@ -188,6 +188,29 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
         self.assertEqual(ok.status, "published")
         self.assertGreaterEqual(ok.confidence_score, 0.70)
 
+        placeholder = dict(
+            extracted,
+            eligibilityCriteria="Please check the official admission circular for detailed eligibility requirements.",
+            gpaRequirements={},
+            subjectEligibility=None,
+            requirementsByGroup={},
+        )
+        held_placeholder = validate_extracted_circular(placeholder, registry_entry=uni)
+        self.assertFalse(held_placeholder.valid)
+        self.assertEqual(held_placeholder.status, "needs_review")
+        self.assertTrue(any("eligibility is missing" in x.lower() for x in held_placeholder.review_reasons))
+
+        leaked_groups = {
+            key: {"eligible": True, "status": "verified", "text": "Science group applicants require GPA 4.00."}
+            for key in ("science", "business", "humanities")
+        }
+        group_bleed = validate_extracted_circular(
+            dict(extracted, requirementsByGroup=leaked_groups),
+            registry_entry=uni,
+        )
+        self.assertFalse(group_bleed.valid)
+        self.assertTrue(any("assigned to multiple student groups" in x for x in group_bleed.review_reasons))
+
         # Unofficial domain MUST be rejected
         bad_domain = dict(extracted, sourceUrl="https://fake-admission-blog.xyz/sust.pdf")
         rejected = validate_extracted_circular(bad_domain, registry_entry=uni)
