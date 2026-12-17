@@ -27,14 +27,14 @@ REQUIREMENT_THRESHOLD_RE = re.compile(
     r"(?:gpa|cgpa|grade|marks|minimum|at least|not less than|must have|"
     r"required subjects?|science group|business group|humanities group|"
     r"passed in|passing year|second[- ]time|only applicants)"
-    r"[^.\\n]{0,70}(?:[0-9]|[A-D][+-]?)",
+    r"[^.\n]{0,70}(?:[0-9]|[A-D][+-]?)",
     re.I,
 )
 
 
 def _has_substantive_undergraduate_requirements(extracted: dict[str, Any]) -> bool:
     """Accept only concrete undergraduate eligibility; reject explanatory placeholders."""
-    criteria = re.sub(r"\\s+", " ", str(extracted.get("eligibilityCriteria") or "")).strip()
+    criteria = re.sub(r"\s+", " ", str(extracted.get("eligibilityCriteria") or "")).strip()
     if len(criteria) < 35 or REQUIREMENT_PLACEHOLDER_RE.search(criteria):
         return False
     gpa = extracted.get("gpaRequirements") or {}
@@ -43,7 +43,7 @@ def _has_substantive_undergraduate_requirements(extracted: dict[str, Any]) -> bo
     has_subject_threshold = bool(
         subject
         and re.search(r"(?:minimum|at least|grade|marks|gpa|cgpa|[A-D][+-]?)", subject, re.I)
-        and re.search(r"\\d|[A-D][+-]?", subject, re.I)
+        and re.search(r"\d|[A-D][+-]?", subject, re.I)
     )
     return has_gpa or bool(REQUIREMENT_THRESHOLD_RE.search(criteria)) or has_subject_threshold
 
@@ -53,7 +53,7 @@ def _has_group_requirement_bleed(extracted: dict[str, Any]) -> bool:
     if not isinstance(groups, dict):
         return False
     texts = [
-        re.sub(r"\\s+", " ", str(value.get("text") or "")).strip().lower()
+        re.sub(r"\s+", " ", str(value.get("text") or "")).strip().lower()
         for value in groups.values()
         if isinstance(value, dict) and value.get("status") == "verified" and value.get("text")
     ]
@@ -61,8 +61,8 @@ def _has_group_requirement_bleed(extracted: dict[str, Any]) -> bool:
         return False
     return not bool(
         re.search(
-            r"\\b(?:all|every|each)\\s+(?:student\\s+)?groups?\\b|"
-            r"\\bfor all applicants\\b|সকল\\s*শিক্ষার্থী",
+            r"\b(?:all|every|each)\\s+(?:student\\s+)?groups?\\b|"
+            r"\bfor all applicants\\b|সকল\s*শিক্ষার্থী",
             texts[0],
             re.I,
         )
