@@ -318,8 +318,6 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
         self.assertNotIn("cron:", notice_wf)
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class NoticeMonitorSourceTests(unittest.TestCase):
@@ -373,3 +371,5 @@ class NoticeMonitorSourceTests(unittest.TestCase):
         self.assertEqual(len(sources), 1)
         self.assertEqual(sources[0]["university"], "Foo University")
 
+if __name__ == "__main__":
+    unittest.main()
