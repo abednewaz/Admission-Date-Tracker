@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Dhaka",
-  "updatedAt": "2026-12-17T21:15:00+06:00",
+  "updatedAt": "2026-12-17T21:45:00+06:00",
   "lastDiscoveryAt": "2026-12-17T12:54:04+06:00",
   "totalCount": 45,
   "activeMonitoredCount": 43,
@@ -290,11 +290,12 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.bracu.ac.bd/",
-      "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant",
+      "admissionPortalUrl": "https://admissions.bracu.ac.bd/",
       "noticeBoardUrls": [
+        "https://admissions.bracu.ac.bd/",
         "https://www.bracu.ac.bd/ug-domestic-applicant",
         "https://www.bracu.ac.bd/admissions/undergraduate",
-        "https://www.bracu.ac.bd/admissions"
+        "https://www.bracu.ac.bd/admissions/faqs-admissions"
       ],
       "allowedDomains": [
         "bracu.ac.bd",
@@ -766,7 +767,8 @@
       "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "noticeBoardUrls": [
         "https://admission.kuet.ac.bd/",
-        "https://www.kuet.ac.bd/"
+        "https://www.kuet.ac.bd/",
+        "https://kuet.ac.bd/"
       ],
       "allowedDomains": [
         "kuet.ac.bd",
@@ -817,6 +819,8 @@
       "websiteUrl": "https://dgme.gov.bd/",
       "admissionPortalUrl": "https://dgme.teletalk.com.bd/mbbs/",
       "noticeBoardUrls": [
+        "https://dghs.gov.bd/pages/notices/",
+        "https://dghs.gov.bd/",
         "https://dgme.teletalk.com.bd/mbbs/",
         "https://dgme.teletalk.com.bd/mbbs/docs/instructions.pdf",
         "https://dgme.gov.bd/"
@@ -824,6 +828,7 @@
       "allowedDomains": [
         "dgme.gov.bd",
         "dgme.teletalk.com.bd",
+        "dghs.gov.bd",
         "foreignstudents.dgme.gov.bd"
       ],
       "discoverySource": "curated-seed",
@@ -900,12 +905,13 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.northsouth.edu/",
-      "admissionPortalUrl": "https://apply.northsouth.edu/",
+      "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
       "noticeBoardUrls": [
+        "https://apply.northsouth.edu/admission_registration.view",
         "https://apply.northsouth.edu/",
         "https://admissions.northsouth.edu/faq/7",
         "https://www.northsouth.edu/",
-        "https://admissions.northsouth.edu/"
+        "https://northsouth.edu/"
       ],
       "allowedDomains": [
         "northsouth.edu",
@@ -1011,15 +1017,23 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://seu.edu.bd/",
-      "admissionPortalUrl": "https://admission.seu.edu.bd/",
+      "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
       "noticeBoardUrls": [
+        "https://seu.edu.bd/",
+        "https://www.seu.edu.bd/",
         "https://seu.edu.bd/admissions",
         "https://seu.edu.bd/admission-requirements-undergraduate",
         "https://seu.edu.bd/admission-faqs",
-        "https://admission.seu.edu.bd/"
+        "https://english.seu.edu.bd/admission-faqs",
+        "https://english.seu.edu.bd/admission-requirements-undergraduate",
+        "https://bangla.seu.edu.bd/admission-requirements-undergraduate",
+        "https://admission.seu.edu.bd/apply/"
       ],
       "allowedDomains": [
         "seu.edu.bd",
+        "www.seu.edu.bd",
+        "english.seu.edu.bd",
+        "bangla.seu.edu.bd",
         "admission.seu.edu.bd"
       ],
       "discoverySource": "curated-seed",

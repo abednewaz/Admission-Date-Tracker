@@ -160,8 +160,12 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
                 last_error = exc
                 # Keep TLS verification enabled; retry transient transport failures only.
                 if isinstance(exc, requests.exceptions.SSLError):
-                    raise
-                if attempt >= 2 or isinstance(exc, requests.exceptions.HTTPError):
+                    # Certificate validation errors are configuration/security failures, not transient.
+                    # Retry handshake resets only; never disable TLS verification.
+                    message = str(exc).lower()
+                    if "certificate verify failed" in message or "certificateverifyfailed" in message or attempt >= 2:
+                        raise
+                elif attempt >= 2 or isinstance(exc, requests.exceptions.HTTPError):
                     raise
                 time.sleep(1.5 * (2 ** attempt))
         if last_error:
