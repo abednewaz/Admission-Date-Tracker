@@ -179,10 +179,13 @@ if (fs.existsSync('monitoring-status.json')) {
 
 const srcSnapshot = JSON.parse(fs.readFileSync('src/data/snapshot.json', 'utf8'));
 const publicSnapshot = JSON.parse(fs.readFileSync('public/data/snapshot.json', 'utf8'));
+// fetchedAt is a snapshot-generation timestamp, not the court feed's
+// lastChecked value. The sync script preserves it when source data is unchanged.
 const expectedFetchedAt =
-  (typeof systemStatus?.courtAdmissionSuspension?.lastChecked === 'string' &&
-    systemStatus.courtAdmissionSuspension.lastChecked) ||
-  (typeof srcSnapshot.fetchedAt === 'string' ? srcSnapshot.fetchedAt : null);
+  (typeof srcSnapshot.fetchedAt === 'string' ? srcSnapshot.fetchedAt : null) ||
+  (typeof systemStatus?.courtAdmissionSuspension?.lastChecked === 'string'
+    ? systemStatus.courtAdmissionSuspension.lastChecked
+    : null);
 const expected = {
   exams,
   notices,
