@@ -302,12 +302,17 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
         self.assertEqual(len(texts), 1)
         self.assertEqual(mocked_fetch.call_count, 1)
 
-    def test_workflows_do_not_share_blocking_concurrency_group_and_keep_crons_enabled(self):
+    def test_workflows_share_serialized_writer_group_and_keep_crons_enabled(self):
         wf_dir = Path(__file__).resolve().parents[1] / "workflows"
         date_wf = (wf_dir / "admission-date-check.yml").read_text(encoding="utf-8")
         notice_wf = (wf_dir / "notice-check.yml").read_text(encoding="utf-8")
-        self.assertIn("group: admission-date-check", date_wf)
-        self.assertIn("group: notice-check", notice_wf)
+        shared_group = "group: admission-tracker-main-writes"
+        self.assertIn(shared_group, date_wf)
+        self.assertIn(shared_group, notice_wf)
+        self.assertIn("cancel-in-progress: false", date_wf)
+        self.assertIn("cancel-in-progress: false", notice_wf)
+        self.assertIn("ref: main", date_wf)
+        self.assertIn("ref: main", notice_wf)
         # Daily 07:00 Asia/Dhaka (01:00 UTC) schedule without competing hourly circular scraper
         self.assertIn('cron: "0 1 * * *"', date_wf)
         self.assertNotIn("cron:", notice_wf)
