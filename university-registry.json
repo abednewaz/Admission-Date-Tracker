@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Dhaka",
-  "updatedAt": "2026-12-17T21:10:00+06:00",
+  "updatedAt": "2026-12-17T21:15:00+06:00",
   "lastDiscoveryAt": "2026-12-17T12:54:04+06:00",
   "totalCount": 45,
   "activeMonitoredCount": 43,
@@ -735,14 +735,15 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://ku.ac.bd/",
-      "admissionPortalUrl": "https://ku.ac.bd/admission",
+      "admissionPortalUrl": "https://admission.ku.ac.bd/",
       "noticeBoardUrls": [
-        "https://ku.ac.bd/news-details/2884",
-        "https://ku.ac.bd/admission",
-        "https://ku.ac.bd/uploads/form/1676267661KU%20Masters%20Ordinance%2020230101.pdf"
+        "https://admission.ku.ac.bd/",
+        "https://ku.ac.bd/?page_id=1694",
+        "https://ku.ac.bd/"
       ],
       "allowedDomains": [
-        "ku.ac.bd"
+        "ku.ac.bd",
+        "admission.ku.ac.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
