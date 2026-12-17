@@ -20,7 +20,7 @@ on:
         type: boolean
         default: false
   schedule:
-    # Daily at 07:00 AM Asia/Dhaka (UTC+6 => 01:00 UTC), before 09:00 BDT daily push reminders.
+    # Daily at 07:00 AM Asia/Dhaka (UTC+6 => 01:00 UTC), before 09:00 BDT daily push reminders. The scan may need extended time for university sites and OCR.
     - cron: "0 1 * * *"
 
 concurrency:
@@ -35,7 +35,7 @@ jobs:
   check-admission-dates:
     if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -73,7 +73,7 @@ jobs:
           if [[ "${SKIP_DISCOVERY}" == "true" ]]; then
             extra_args="--skip-discovery"
           fi
-          python .github/scripts/check_admission_dates.py --mode full --max-runtime 900 --report-file /tmp/admission-report.json ${extra_args}
+          python .github/scripts/check_admission_dates.py --mode full --max-runtime 2400 --report-file /tmp/admission-report.json ${extra_args}
 
       - name: Sync React app snapshot from monitored data
         run: node scripts/sync-snapshot.cjs
