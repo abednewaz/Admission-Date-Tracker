@@ -1,8 +1,8 @@
 {
   "version": 1,
   "timezone": "Asia/Dhaka",
-  "updatedAt": "2026-12-17T21:45:00+06:00",
-  "lastDiscoveryAt": "2026-12-17T12:54:04+06:00",
+  "updatedAt": "2026-12-17T21:44:01+06:00",
+  "lastDiscoveryAt": "2026-12-17T21:35:06+06:00",
   "totalCount": 45,
   "activeMonitoredCount": 43,
   "excludedNonTestCount": 2,
@@ -31,8 +31,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -58,8 +58,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "Ahsanullah_University_of_Science_and_Technology.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -85,8 +85,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "AIUB.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -113,11 +113,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": null,
-      "lastStatus": "failed",
-      "lastError": "https://afmc.edu.bd/admission-notice/: 404 Client Error: Not Found for url: https://afmc.edu.bd/admission-notice; https://afmc.teletalk.com.bd/: HTTPSConnectionPool(host='afmc.teletalk.com.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SS",
-      "consecutiveFailures": 3
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "consecutiveFailures": 0
     },
     {
       "slug": "aaub",
@@ -140,8 +140,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "AAUB.png",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -167,8 +167,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "BMU.png",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -195,8 +195,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "BUET.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -223,8 +223,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "BUP.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -250,8 +250,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "BUTEX.svg",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -276,8 +276,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -305,11 +305,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "BRAC.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
-      "lastError": "https://www.bracu.ac.bd/ug-domestic-applicant: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/ug-domestic-applicant; https://www.bracu.ac.bd/admissions: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/admissions",
-      "consecutiveFailures": 3
+      "lastError": "https://admissions.bracu.ac.bd/: HTTPSConnectionPool(host='admissions.bracu.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, cert",
+      "consecutiveFailures": 4
     },
     {
       "slug": "cuet",
@@ -332,8 +332,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "CUET.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -359,8 +359,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "Comilla_University.png",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -386,8 +386,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -413,8 +413,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -440,8 +440,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "EWU.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -467,8 +467,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "GUB.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -497,8 +497,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "GST_Guccho_Universities_Integrated_Admission_Test.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -523,8 +523,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "HSTU.png",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -540,21 +540,23 @@
       "admissionPortalUrl": "https://iub.ac.bd/admissions/undergraduate-admissions",
       "noticeBoardUrls": [
         "https://iub.ac.bd/",
-        "https://iub.ac.bd/admissions/undergraduate-admissions"
+        "https://iub.ac.bd/admissions/undergraduate-admissions",
+        "https://www.iub.edu.bd/"
       ],
       "allowedDomains": [
         "iub.ac.bd",
-        "admission.iub.ac.bd"
+        "admission.iub.ac.bd",
+        "iub.edu.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "Independent_University_Bangladesh.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": null,
-      "lastStatus": "failed",
-      "lastError": "https://www.iub.edu.bd/: HTTPSConnectionPool(host='www.iub.edu.bd', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='www.iub.edu.bd', port=443): Failed to establish a new connection: [Errno 113] No route to host\"",
-      "consecutiveFailures": 3
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "consecutiveFailures": 0
     },
     {
       "slug": "iiuc",
@@ -578,8 +580,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "IIUC.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -608,11 +610,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "Islamic_University_of_Technology.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": null,
-      "lastStatus": "failed",
-      "lastError": "https://admission.iutoic-dhaka.edu/: 503 Server Error: Service Unavailable for url: https://admission.iutoic-dhaka.edu/; https://admission.iutoic-dhaka.edu/information/entry-requirements: 503 Server Error: Service Unavailable for url: https://admission.iutoic-",
-      "consecutiveFailures": 3
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "consecutiveFailures": 0
     },
     {
       "slug": "iu",
@@ -633,8 +635,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -661,8 +663,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "Jagannath_University.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -695,8 +697,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "JU.png",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -722,8 +724,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -740,7 +742,8 @@
       "noticeBoardUrls": [
         "https://admission.ku.ac.bd/",
         "https://ku.ac.bd/?page_id=1694",
-        "https://ku.ac.bd/"
+        "https://ku.ac.bd/",
+        "https://ku.ac.bd/news-details/2884"
       ],
       "allowedDomains": [
         "ku.ac.bd",
@@ -750,8 +753,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "KU.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -768,7 +771,8 @@
       "noticeBoardUrls": [
         "https://admission.kuet.ac.bd/",
         "https://www.kuet.ac.bd/",
-        "https://kuet.ac.bd/"
+        "https://kuet.ac.bd/",
+        "https://admission.kuet.ac.bd"
       ],
       "allowedDomains": [
         "kuet.ac.bd",
@@ -778,11 +782,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "KUET.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer ",
-      "consecutiveFailures": 3
+      "consecutiveFailures": 4
     },
     {
       "slug": "mbstu",
@@ -803,8 +807,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -835,11 +839,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "DGME.png",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": null,
-      "lastStatus": "failed",
-      "lastError": "https://dgme.gov.bd/: HTTPSConnectionPool(host='dgme.gov.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
-      "consecutiveFailures": 3
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
+      "lastStatus": "ok",
+      "lastError": null,
+      "consecutiveFailures": 0
     },
     {
       "slug": "mist",
@@ -863,11 +867,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "MIST.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://admission.mist.ac.bd/: HTTPSConnectionPool(host='admission.mist.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer ",
-      "consecutiveFailures": 3
+      "consecutiveFailures": 4
     },
     {
       "slug": "nstu",
@@ -891,11 +895,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
       "lastSuccessAt": "2026-12-17T11:33:45+06:00",
       "lastStatus": "failed",
-      "lastError": "https://www.nstu.edu.bd/services/viewNotice: HTTPSConnectionPool(host='www.nstu.edu.bd', port=443): Max retries exceeded with url: /services/viewNotice (Caused by NewConnectionError(\"HTTPSConnection(host='www.nstu.edu.bd', port=443): Failed to establish a new ",
-      "consecutiveFailures": 1
+      "lastError": "https://admission.nstu.edu.bd/: HTTPSConnectionPool(host='admission.nstu.edu.bd', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='admission.nstu.edu.bd', port=443) at 0x77ac259ed6d0>, 'Connection to admission.n",
+      "consecutiveFailures": 2
     },
     {
       "slug": "nsu",
@@ -911,7 +915,9 @@
         "https://apply.northsouth.edu/",
         "https://admissions.northsouth.edu/faq/7",
         "https://www.northsouth.edu/",
-        "https://northsouth.edu/"
+        "https://northsouth.edu/",
+        "https://admissions.northsouth.edu/",
+        "https://admissions.northsouth.edu/requirement"
       ],
       "allowedDomains": [
         "northsouth.edu",
@@ -922,11 +928,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "nsu.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
-      "lastError": "https://admissions.northsouth.edu/: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/; https://admissions.northsouth.edu/index.php/deadline: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/index.php/deadline",
-      "consecutiveFailures": 3
+      "lastError": "https://apply.northsouth.edu/admission_registration.view: 403 Client Error: Forbidden for url: https://apply.northsouth.edu/admission_registration.view; https://apply.northsouth.edu/: 403 Client Error: Forbidden for url: https://apply.northsouth.edu/",
+      "consecutiveFailures": 4
     },
     {
       "slug": "pust",
@@ -948,8 +954,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -975,8 +981,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "RUET.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -1003,8 +1009,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "SUST.png",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -1040,11 +1046,11 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
-      "lastError": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://www.seu.edu.bd/admission: 403 Client Error: Forbidden for url: https://seu.edu.bd/admission",
-      "consecutiveFailures": 3
+      "lastError": "https://seu.edu.bd/: 403 Client Error: Forbidden for url: https://seu.edu.bd/; https://www.seu.edu.bd/: 403 Client Error: Forbidden for url: https://seu.edu.bd/",
+      "consecutiveFailures": 4
     },
     {
       "slug": "uiu",
@@ -1067,8 +1073,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "UIU.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -1094,8 +1100,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": null,
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -1122,8 +1128,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "University_of_Chittagong.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -1151,8 +1157,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "DU.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -1178,8 +1184,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "University_of_Liberal_Arts_Bangladesh.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0
@@ -1207,8 +1213,8 @@
       "verificationStatus": "verified",
       "monitoringEnabled": true,
       "logoFilename": "RU.webp",
-      "lastScannedAt": "2026-12-17T12:53:58+06:00",
-      "lastSuccessAt": "2026-12-17T12:53:58+06:00",
+      "lastScannedAt": "2026-12-17T21:35:02+06:00",
+      "lastSuccessAt": "2026-12-17T21:35:02+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "consecutiveFailures": 0

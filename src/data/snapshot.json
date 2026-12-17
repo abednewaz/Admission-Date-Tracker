@@ -3432,27 +3432,27 @@
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
       "appealStatus": "Appellate Division stay issued on 23 November 2026",
       "lastVerified": "2026-11-24T08:16:00+06:00",
-      "lastChecked": "2026-12-17T21:33:11+06:00",
+      "lastChecked": "2026-12-17T21:45:26+06:00",
       "lastStatusChange": "2026-11-24T08:16:00+06:00",
       "verificationStatus": "verified"
     }
   },
   "monitoringSummary": {
-    "runKey": "run-20261217-125358",
+    "runKey": "run-20261217-213502",
     "mode": "autonomous-daily",
     "timezone": "Asia/Dhaka",
     "status": "partial",
     "totalMonitoredUniversities": 43,
     "excludedNonTestUniversities": 2,
     "universitiesCheckedThisRun": 43,
-    "successfullyScannedUniversities": 33,
-    "failedScans": 10,
-    "newlyDetectedCirculars": 16,
+    "successfullyScannedUniversities": 37,
+    "failedScans": 6,
+    "newlyDetectedCirculars": 22,
     "autoPublishedBoxes": 0,
     "updatedCirculars": 0,
-    "heldForReview": 20,
+    "heldForReview": 22,
     "newlyDiscoveredUniversities": 0,
-    "ocrPagesProcessed": 0,
+    "ocrPagesProcessed": 9,
     "incompleteMultiUnitCount": 3,
     "incompleteMultiUnitUniversities": [
       {
@@ -3543,71 +3543,47 @@
         ]
       }
     ],
-    "lastSuccessfulScanAt": "2026-12-17T12:57:24+06:00",
-    "durationSec": 206.7,
+    "lastSuccessfulScanAt": "2026-12-17T21:44:01+06:00",
+    "durationSec": 539.57,
     "recentErrors": [
-      {
-        "university": "Armed Forces Medical College (AFMC)",
-        "shortName": "AFMC",
-        "error": "https://afmc.edu.bd/admission-notice/: 404 Client Error: Not Found for url: https://afmc.edu.bd/admission-notice; https://afmc.teletalk.com.bd/: HTTPSConnectionPool(host='afmc.teletalk.com.bd', port=443): Max retries exc",
-        "at": "2026-12-17T12:53:58+06:00"
-      },
       {
         "university": "BRAC University",
         "shortName": "BRAC",
-        "error": "https://www.bracu.ac.bd/ug-domestic-applicant: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/ug-domestic-applicant; https://www.bracu.ac.bd/admissions: 403 Client Error: Forbidden for url: https://www.brac",
-        "at": "2026-12-17T12:53:58+06:00"
-      },
-      {
-        "university": "Independent University, Bangladesh (IUB)",
-        "shortName": "IUB",
-        "error": "https://www.iub.edu.bd/: HTTPSConnectionPool(host='www.iub.edu.bd', port=443): Max retries exceeded with url: / (Caused by NewConnectionError(\"HTTPSConnection(host='www.iub.edu.bd', port=443): Failed to establish a new c",
-        "at": "2026-12-17T12:53:58+06:00"
-      },
-      {
-        "university": "Islamic University of Technology (IUT)",
-        "shortName": "IUT",
-        "error": "https://admission.iutoic-dhaka.edu/: 503 Server Error: Service Unavailable for url: https://admission.iutoic-dhaka.edu/; https://admission.iutoic-dhaka.edu/information/entry-requirements: 503 Server Error: Service Unavai",
-        "at": "2026-12-17T12:53:58+06:00"
+        "error": "https://admissions.bracu.ac.bd/: HTTPSConnectionPool(host='admissions.bracu.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, \"[SSL: CERTIFICATE_VERIFY_FAILED] certificat",
+        "at": "2026-12-17T21:35:02+06:00"
       },
       {
         "university": "Khulna University of Engineering & Technology (KUET)",
         "shortName": "KUET",
         "error": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
-        "at": "2026-12-17T12:53:58+06:00"
-      },
-      {
-        "university": "Medical Admission (DGME Central MBBS / BDS)",
-        "shortName": "DGME",
-        "error": "https://dgme.gov.bd/: HTTPSConnectionPool(host='dgme.gov.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl",
-        "at": "2026-12-17T12:53:58+06:00"
+        "at": "2026-12-17T21:35:02+06:00"
       },
       {
         "university": "Military Institute of Science and Technology (MIST)",
         "shortName": "MIST",
         "error": "https://admission.mist.ac.bd/: HTTPSConnectionPool(host='admission.mist.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
-        "at": "2026-12-17T12:53:58+06:00"
+        "at": "2026-12-17T21:35:02+06:00"
       },
       {
         "university": "Noakhali Science and Technology University (NSTU)",
         "shortName": "NSTU",
-        "error": "https://www.nstu.edu.bd/services/viewNotice: HTTPSConnectionPool(host='www.nstu.edu.bd', port=443): Max retries exceeded with url: /services/viewNotice (Caused by NewConnectionError(\"HTTPSConnection(host='www.nstu.edu.bd",
-        "at": "2026-12-17T12:53:58+06:00"
+        "error": "https://admission.nstu.edu.bd/: HTTPSConnectionPool(host='admission.nstu.edu.bd', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='admission.nstu.edu.bd', port=443) at 0x7",
+        "at": "2026-12-17T21:35:02+06:00"
       },
       {
         "university": "North South University (NSU)",
         "shortName": "NSU",
-        "error": "https://admissions.northsouth.edu/: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/; https://admissions.northsouth.edu/index.php/deadline: 403 Client Error: Forbidden for url: https://admissions.n",
-        "at": "2026-12-17T12:53:58+06:00"
+        "error": "https://apply.northsouth.edu/admission_registration.view: 403 Client Error: Forbidden for url: https://apply.northsouth.edu/admission_registration.view; https://apply.northsouth.edu/: 403 Client Error: Forbidden for url:",
+        "at": "2026-12-17T21:35:02+06:00"
       },
       {
         "university": "Southeast University (SEU)",
         "shortName": "SEU",
-        "error": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://www.seu.edu.bd/admission: 403 Client Error: Forbidden for url: https://seu.edu.bd/admission",
-        "at": "2026-12-17T12:53:58+06:00"
+        "error": "https://seu.edu.bd/: 403 Client Error: Forbidden for url: https://seu.edu.bd/; https://www.seu.edu.bd/: 403 Client Error: Forbidden for url: https://seu.edu.bd/",
+        "at": "2026-12-17T21:35:02+06:00"
       }
     ]
   },
   "source": "snapshot",
-  "fetchedAt": "2026-12-17T21:33:11+06:00"
+  "fetchedAt": "2026-12-17T21:45:26+06:00"
 }
