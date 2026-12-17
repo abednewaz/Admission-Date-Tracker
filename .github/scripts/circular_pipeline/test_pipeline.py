@@ -990,10 +990,13 @@ class AddedCanonicalUnitCoverageTests(unittest.TestCase):
 
         cases = {
             "cu": [
-                ("CU - Unit A", "unit_a"), ("CU - Unit B", "unit_b"),
-                ("CU - Sub-unit B1", "unit_b1"), ("CU - Sub-unit B2", "unit_b2"),
-                ("CU - Unit C", "unit_c"), ("CU - Unit D", "unit_d"),
-                ("CU - Sub-unit D1", "unit_d1"),
+                ("A Unit — Science, Engineering & Biological Sciences", "unit_a"),
+                ("B Unit — Arts & Humanities", "unit_b"),
+                ("B1 Sub-Unit — Fine Arts / Drama-related programmes", "unit_b1"),
+                ("B2 Sub-Unit — Fine Arts / Drama-related programmes", "unit_b2"),
+                ("C Unit — Business Administration", "unit_c"),
+                ("D Unit — Social Sciences", "unit_d"),
+                ("D1 Sub-Unit — Social Sciences / Law-related programmes", "unit_d1"),
             ],
             "bup": [
                 ("FASS — Faculty of Arts and Social Sciences", "fass"),

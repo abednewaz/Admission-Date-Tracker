@@ -1907,7 +1907,8 @@ window.ADMISSION_EXAMS = [
         "eligible": null,
         "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
       }
-    }
+    },
+    "canonicalUnitKey": "unit_a"
   },
   {
     "id": "e27",
@@ -1957,7 +1958,8 @@ window.ADMISSION_EXAMS = [
         "eligible": null,
         "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
       }
-    }
+    },
+    "canonicalUnitKey": "unit_c"
   },
   {
     "id": "e28",
@@ -2007,7 +2009,8 @@ window.ADMISSION_EXAMS = [
         "eligible": null,
         "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
       }
-    }
+    },
+    "canonicalUnitKey": "unit_b1"
   },
   {
     "id": "e29",
@@ -2057,7 +2060,8 @@ window.ADMISSION_EXAMS = [
         "eligible": null,
         "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
       }
-    }
+    },
+    "canonicalUnitKey": "unit_b2"
   },
   {
     "id": "e30",
@@ -2107,7 +2111,8 @@ window.ADMISSION_EXAMS = [
         "eligible": null,
         "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
       }
-    }
+    },
+    "canonicalUnitKey": "unit_b"
   },
   {
     "id": "e31",
@@ -2157,7 +2162,8 @@ window.ADMISSION_EXAMS = [
         "eligible": null,
         "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
       }
-    }
+    },
+    "canonicalUnitKey": "unit_d"
   },
   {
     "id": "e32",
@@ -2207,7 +2213,8 @@ window.ADMISSION_EXAMS = [
         "eligible": null,
         "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
       }
-    }
+    },
+    "canonicalUnitKey": "unit_d1"
   },
   {
     "id": "e36",
