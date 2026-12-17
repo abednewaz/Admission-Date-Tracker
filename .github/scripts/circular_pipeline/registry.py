@@ -156,9 +156,9 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "institutionType": "Public / Centralized",
         "conductsAdmissionTest": True,
         "websiteUrl": "https://ku.ac.bd/",
-        "admissionPortalUrl": "https://ku.ac.bd/admission",
-        "noticeBoardUrls": ["https://ku.ac.bd/news-details/2884", "https://ku.ac.bd/admission"],
-        "allowedDomains": ["ku.ac.bd"],
+        "admissionPortalUrl": "https://admission.ku.ac.bd/",
+        "noticeBoardUrls": ["https://admission.ku.ac.bd/","https://ku.ac.bd/?page_id=1694","https://ku.ac.bd/"],
+        "allowedDomains": ["ku.ac.bd","admission.ku.ac.bd"],
         "logoFilename": "KU.webp",
     },
     {
