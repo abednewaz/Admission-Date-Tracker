@@ -57,11 +57,11 @@ window.ADMISSION_NOTICES = [
     "manualReview": true
   },
   {
-    "university": "Jagannath University",
+    "university": "Jagannath University (JnU)",
     "title": "Admission 2026-27 · Jagannath University Admission",
     "date": "",
     "url": "https://jnuadmission.com/",
-    "source": "Jagannath University official source",
+    "source": "Jagannath University (JnU) official source",
     "summary": "Notice যে সকল শিক্ষার্থী রেজিস্ট্রেশন করেছেন কিন্তু পেমেন্ট করতে পারেননি তারা ১১-১২-২০২৬ তারিখ রাত ১১ঃ৫৯ মিনিট পর্যন্ত পেমেন্ট সম্পন্ন করতে পারবেন । যে সকল শিক্ষার্থী স্বাক্ষর পরিবর্তন করার জন্য আবেদন করেছেন তারা এডমিট কার্ড ডাউনলোড করার পূর্বে স্বাক্ষর পরিবর্তন করতে পারবেন। যে সকল শিক্ষার্থী রেজিস্ট্রেশন করেছেন কিন্তু পেমেন্ট করতে পারেননি তারা ১১-১২-২০২৬ তারিখ রাত ১১ঃ৫৯ মিনিট পর্যন্ত পেমেন্ট সম্পন্ন করতে পারবেন । যে সকল শিক্ষার্থী স্বাক্ষর পরিবর্তন করার জন্য আবেদন করেছেন তারা এডমিট কার্ড ডাউনলোড করার পূর্বে স্বাক্ষর পরিবর্তন করতে পারবেন। Unit-wise Eligibility Unit Science Humanities Business Studies A Unit-A SSC 3.00 HSC 3.00 Total 7.00 Not eligible Not eligible B Unit-B SSC 3.00 HSC 3.00 Total 6.00 SSC 3.00 HSC 3.00 Total 6.00 SSC 3.00 HSC 3.00 Total 6.00 C Unit-C SSC 3.00 HSC 3.00 Total 6.50 SSC 3.00 HSC 3.00 Total 6.50 SSC 3.00 HSC 3.00 Total 6.50 D Unit-D SSC 3.00 HSC 3.00 Total 6.00 SSC 3.00 HSC 3.00 Total 6.00 SSC 3.00 HSC 3.00 Total 6.00 E Unit E SSC 2.75 HSC 2.75 Total 5.50 SSC 2.75 HSC 2.75 Total 5.50 SSC 2.75 HSC 2.75 Total 5.50 Before you apply নিজের মোবাইল নম্বর দিয়ে রেজিস্ট্রেশন করুন। পাসওয়ার্ড SMS-এর মাধ্যমে পাঠানো হবে। পাসওয়ার্ডটি কারও সঙ্গে শেয়ার করবেন না। SSC ",
     "notify": true,
     "generatedBy": "official-notice-monitor"
