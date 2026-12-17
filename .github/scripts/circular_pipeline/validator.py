@@ -16,6 +16,59 @@ NOISE_RE = re.compile(
 )
 
 
+
+REQUIREMENT_PLACEHOLDER_RE = re.compile(
+    r"check (?:the )?official|please check|not available|not yet published|"
+    r"not verified|could not be reliably verified|do not use last year|"
+    r"exact .* eligibility|detailed .* eligibility .* (?:not|unavailable)",
+    re.I,
+)
+REQUIREMENT_THRESHOLD_RE = re.compile(
+    r"(?:gpa|cgpa|grade|marks|minimum|at least|not less than|must have|"
+    r"required subjects?|science group|business group|humanities group|"
+    r"passed in|passing year|second[- ]time|only applicants)"
+    r"[^.\\n]{0,70}(?:[0-9]|[A-D][+-]?)",
+    re.I,
+)
+
+
+def _has_substantive_undergraduate_requirements(extracted: dict[str, Any]) -> bool:
+    """Accept only concrete undergraduate eligibility; reject explanatory placeholders."""
+    criteria = re.sub(r"\\s+", " ", str(extracted.get("eligibilityCriteria") or "")).strip()
+    if len(criteria) < 35 or REQUIREMENT_PLACEHOLDER_RE.search(criteria):
+        return False
+    gpa = extracted.get("gpaRequirements") or {}
+    has_gpa = any(gpa.get(key) is not None for key in ("sscMin", "hscMin", "combinedMin"))
+    subject = str(extracted.get("subjectEligibility") or "").strip()
+    has_subject_threshold = bool(
+        subject
+        and re.search(r"(?:minimum|at least|grade|marks|gpa|cgpa|[A-D][+-]?)", subject, re.I)
+        and re.search(r"\\d|[A-D][+-]?", subject, re.I)
+    )
+    return has_gpa or bool(REQUIREMENT_THRESHOLD_RE.search(criteria)) or has_subject_threshold
+
+
+def _has_group_requirement_bleed(extracted: dict[str, Any]) -> bool:
+    groups = extracted.get("requirementsByGroup")
+    if not isinstance(groups, dict):
+        return False
+    texts = [
+        re.sub(r"\\s+", " ", str(value.get("text") or "")).strip().lower()
+        for value in groups.values()
+        if isinstance(value, dict) and value.get("status") == "verified" and value.get("text")
+    ]
+    if len(texts) < 2 or len(set(texts)) != 1:
+        return False
+    return not bool(
+        re.search(
+            r"\\b(?:all|every|each)\\s+(?:student\\s+)?groups?\\b|"
+            r"\\bfor all applicants\\b|সকল\\s*শিক্ষার্থী",
+            texts[0],
+            re.I,
+        )
+    )
+
+
 @dataclass
 class ValidationOutcome:
     valid: bool
@@ -85,6 +138,15 @@ def validate_extracted_circular(
 
     if extracted.get("ugPgAmbiguous"):
         review_reasons.append("Mixed UG/PG page could not be cleanly separated; held for manual verification.")
+
+    if not _has_substantive_undergraduate_requirements(extracted):
+        review_reasons.append(
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        )
+    if _has_group_requirement_bleed(extracted):
+        review_reasons.append(
+            "Identical eligibility text was assigned to multiple student groups without explicit all-group evidence; group requirements held for review."
+        )
 
     for field_name in ("eligibilityCriteria", "marksDistribution", "applicationInstructions"):
         val = str(extracted.get(field_name) or "")
