@@ -208,29 +208,25 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
             finally:
                 os.chdir(orig_cwd)
 
-    def test_build_sources_covers_both_public_and_private_universities(self):
-        rows = [
-            {
-                "universityName": "DU - Science Unit",
-                "admissionType": "Public University",
-                "officialUrl": "https://admission.eis.du.ac.bd/en/",
-            },
-            {
-                "universityName": "BRAC University",
-                "admissionType": "Private University",
-                "officialUrl": "https://admissions.bracu.ac.bd/",
-            },
-            {
-                "universityName": "IUT",
-                "admissionType": "International University (OIC)",
-                "officialUrl": "https://admission.iutoic-dhaka.edu/",
-            },
-        ]
-        sources = NOTICE_MODULE.build_sources(rows)
+    def test_build_sources_covers_public_private_and_oic_registry_institutions(self):
+        registry_data = {
+            "universities": [
+                {"slug": "du", "name": "DU", "institutionType": "Public", "monitoringEnabled": True, "conductsAdmissionTest": True, "noticeBoardUrls": ["https://du.edu.bd/notices"]},
+                {"slug": "brac", "name": "BRAC University", "institutionType": "Private", "monitoringEnabled": True, "conductsAdmissionTest": True, "noticeBoardUrls": ["https://bracu.ac.bd/notices"]},
+                {"slug": "iut", "name": "IUT", "institutionType": "Public / OIC", "monitoringEnabled": True, "conductsAdmissionTest": True, "noticeBoardUrls": ["https://iut.edu.bd/notices"]},
+            ]
+        }
+        sources = NOTICE_MODULE.build_sources([], registry_data=registry_data)
         types = {s["institutionType"] for s in sources}
         self.assertIn("Public", types)
         self.assertIn("Private", types)
-        self.assertIn("International", types)
+        self.assertIn("Public / OIC", types)
+
+    def test_source_is_healthy_when_reachable_even_without_a_current_notice(self):
+        flags = NOTICE_MODULE.source_health_flags(2, 0, [])
+        self.assertTrue(flags["healthy"])
+        self.assertFalse(flags["hasNotices"])
+        self.assertFalse(NOTICE_MODULE.source_health_flags(0, 0, [])["healthy"])
 
     def test_court_status_requires_corroboration_and_separates_timestamps(self):
         initial_status = {

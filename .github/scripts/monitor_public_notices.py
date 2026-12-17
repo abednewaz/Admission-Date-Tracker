@@ -456,6 +456,14 @@ def extract_html_items(url, response, university, follow_links=True):
 
     return items, bool(NOTICE_WORDS.search(page_text))
 
+def source_health_flags(fetched, notice_pages, source_items):
+    """Separate source reachability from whether a current notice was found."""
+    return {
+        "healthy": int(fetched or 0) > 0,
+        "hasNotices": int(notice_pages or 0) > 0 or bool(source_items),
+    }
+
+
 def build_sources(rows, registry_data=None):
     """Build notice feeds from the canonical active exam-taking university registry.
 
@@ -655,7 +663,7 @@ def main(argv=None):
                 unique[k] = item
         source_items = list(unique.values())
         source_items.sort(key=lambda x: (x.get("date",""), x.get("title","")), reverse=True)
-        healthy = fetched > 0 and (notice_pages > 0 or bool(source_items))
+        health_flags = source_health_flags(fetched, notice_pages, source_items)
         return key, {
             "university": name,
             "institutionType": source.get("institutionType", "Public"),
@@ -666,7 +674,7 @@ def main(argv=None):
             "noticePagesFound": notice_pages,
             "noticesExtracted": len(source_items),
             "requestErrors": errors,
-            "healthy": healthy,
+            **health_flags,
         }, source_items
 
     # Public and private universities are monitored concurrently so one slow/blocked
@@ -711,6 +719,7 @@ def main(argv=None):
             "sourcesChecked": len(sources),
             "healthySources": 0,
             "unhealthySources": len(failures),
+            "sourcesWithNotices": 0,
             "noticesExtracted": 0,
             "noticesSaved": len(existing),
             "errors": failures[:20],
@@ -786,6 +795,7 @@ def main(argv=None):
         "sourcesChecked": len(sources),
         "healthySources": healthy_sources,
         "unhealthySources": len(failures),
+        "sourcesWithNotices": sum(1 for item in health.values() if item.get("hasNotices")),
         "noticesExtracted": len(all_items),
         "noticesSaved": len(merged),
         "errors": failures[:20],
