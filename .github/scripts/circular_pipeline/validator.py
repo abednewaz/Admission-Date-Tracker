@@ -61,7 +61,7 @@ def _has_group_requirement_bleed(extracted: dict[str, Any]) -> bool:
         return False
     return not bool(
         re.search(
-            r"\b(?:all|every|each)\\s+(?:student\\s+)?groups?\\b|"
+            r"\b(?:all|every|each)\s+(?:student\s+)?groups?\b|"
             r"\bfor all applicants\\b|সকল\s*শিক্ষার্থী",
             texts[0],
             re.I,
