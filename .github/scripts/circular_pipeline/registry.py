@@ -181,7 +181,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://bup.edu.bd/",
         "admissionPortalUrl": "https://admission.bup.edu.bd/",
-        "noticeBoardUrls": ["https://admission.bup.edu.bd/", "https://bup.edu.bd/admission"],
+        "noticeBoardUrls": ["https://admission.bup.edu.bd/Admission/NoticeAll","https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf","https://admission.bup.edu.bd/Admission/Home"],
         "allowedDomains": ["bup.edu.bd", "admission.bup.edu.bd"],
         "logoFilename": "BUP.webp",
     },

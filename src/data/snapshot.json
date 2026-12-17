@@ -701,121 +701,643 @@
     },
     {
       "id": "e15",
-      "universityName": "Bangladesh University of Professionals (BUP)",
+      "universityName": "Bangladesh University of Professionals",
       "universityShortName": "BUP",
-      "unit": "Faculty of Arts and Social Science (FASS)",
-      "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-08-31",
-      "applicationDeadline": null,
+      "unit": "FASS — Faculty of Arts and Social Sciences",
+      "admissionType": "Public University",
+      "applicationOpenDate": "2026-12-01",
+      "applicationDeadline": "2027-01-05",
       "examDate": "2027-01-16",
-      "examTime": "Not published yet",
-      "examLocation": "BUP Campus, Mirpur Cantonment, Dhaka",
-      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+      "examTime": "10:30 AM – 11:30 AM",
+      "examLocation": "Dhaka City",
+      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
       "status": "Officially updated",
       "dateChanged": true,
       "previousExamDate": "2027-01-02",
-      "notes": "BUP 2026-27 written admission tests were revised: FASS on 16 Jan 2027, FST/FET/FMS on 22 Jan, FSSS on 22 Jan at 3:30 PM, and FBS on 23 Jan 2027. Applications run 1 Dec 2026 to 5 Jan 2027.",
-      "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "check_official",
-      "requirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+      "notes": "Four-year Honours programmes. Application: 1 Dec 2026–5 Jan 2027. Eligible-candidate list: 10 Jan 2027; admit card from 11 Jan 2027. Written test in Dhaka City. Selection weightage (except MBA): MCQ 55%, HSC 25%, SSC 20%.",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "HSC/equivalent passed in 2025 or 2026. Any discipline/group: Science combined SSC+HSC GPA at least 8.00; Business Studies at least 8.00; Humanities at least 7.50. GCE O-Level: at least 5 subjects and A-Level: at least 2 subjects, with 26.5 converted points. IB: at least 6 subjects and 30 points. Economics applicants need at least A- in Economics, Accounting, Statistics or Higher Mathematics in SSC or HSC. Disaster Management and Resilience applicants need A- in HSC Higher Mathematics or Statistics. English applicants need A- in English in both SSC and HSC.",
       "requirementsByGroup": {
         "science": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "Science group: combined SSC+HSC GPA at least 8.00."
         },
         "business": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "Business Studies group: combined SSC+HSC GPA at least 8.00."
         },
         "humanities": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "Humanities group: combined SSC+HSC GPA at least 7.50."
         },
         "madrasa": {
           "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "text": "The 2026–27 circular does not separately state a Dakhil/Alim equivalence route. Confirm eligibility directly with BUP before applying."
         },
         "technical": {
           "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "text": "The 2026–27 circular does not separately state a Technical Board equivalence route. Confirm eligibility directly with BUP before applying."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "GCE: at least 5 O-Level subjects and 2 A-Level subjects, with at least 26.5 converted points in total. Grades below D (old system) or 4 (9–1 system) are excluded."
         },
         "others": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "International Baccalaureate: at least 6 subjects and 30 points. Other foreign qualifications require an equivalence certificate from the Ministry of Education, an Education Board or UGC Bangladesh."
+        }
+      },
+      "unitLabel": "FASS — Faculty of Arts and Social Sciences",
+      "canonicalUnitKey": "fass",
+      "eligibleCandidatesListDate": "2027-01-10",
+      "admitCardDate": "2027-01-11",
+      "applicationFee": "BDT 1,200 per faculty",
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "requirementsLastChecked": "2026-12-17T15:53:24.681Z",
+      "sourceLastChecked": "2026-12-17T15:53:24.681Z",
+      "lastUpdated": "2026-12-17T15:53:24.681Z",
+      "confidence": 1,
+      "autoDetected": false,
+      "isVerified": true,
+      "manualReview": false,
+      "eligibilityCriteria": "HSC/equivalent passed in 2025 or 2026. Any discipline/group: Science combined SSC+HSC GPA at least 8.00; Business Studies at least 8.00; Humanities at least 7.50. GCE O-Level: at least 5 subjects and A-Level: at least 2 subjects, with 26.5 converted points. IB: at least 6 subjects and 30 points. Economics applicants need at least A- in Economics, Accounting, Statistics or Higher Mathematics in SSC or HSC. Disaster Management and Resilience applicants need A- in HSC Higher Mathematics or Statistics. English applicants need A- in English in both SSC and HSC.",
+      "subjectEligibility": "Economics: A- in Economics/Accounting/Statistics/Higher Mathematics at SSC or HSC. Disaster Management and Resilience: A- in HSC Higher Mathematics or Statistics. English: A- in English at both SSC and HSC.",
+      "marksDistribution": "100-mark MCQ: English 40, General Knowledge 40, Bangla 20.",
+      "testFormat": "Written MCQ",
+      "specialConditions": "0.50 mark is deducted for each incorrect MCQ. At least 40% marks in English are required. Written tests are held in Dhaka City. Calculators are permitted only for FST, FET and FMS. Foreign qualifications other than O/A Level and IB require an equivalence certificate from the relevant Bangladesh authority.",
+      "gpaRequirements": {},
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationDeadline": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examTime": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationFee": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirements": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirementsByGroup": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "subjectEligibility": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "marksDistribution": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
         }
       }
     },
     {
-      "id": "auto-bup-fst-fet-fms",
-      "universityName": "Bangladesh University of Professionals (BUP)",
+      "id": "auto-bup-fst",
+      "universityName": "Bangladesh University of Professionals",
       "universityShortName": "BUP",
-      "unit": "Faculty of Science and Technology (FST) / Faculty of Engineering and Technology (FET) / Faculty of Medical Studies (FMS)",
-      "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-08-31",
-      "applicationDeadline": null,
-      "examDate": "2027-01-02",
-      "examTime": "Not published yet",
-      "examLocation": "BUP Campus, Mirpur Cantonment, Dhaka",
-      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+      "unit": "FST — Faculty of Science and Technology (Environmental Science)",
+      "admissionType": "Public University",
+      "applicationOpenDate": "2026-12-01",
+      "applicationDeadline": "2027-01-05",
+      "examDate": "2027-01-22",
+      "examTime": "10:30 AM – 11:30 AM",
+      "examLocation": "Dhaka City",
+      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
       "status": "Automatically updated from official source",
       "dateChanged": true,
-      "previousExamDate": "2027-01-22",
-      "notes": "Auto-detected admission-test date from official source: https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-      "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "check_official",
-      "requirements": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
-      "requirementsByGroup": {},
-      "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
-      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-      "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
-      "fieldProvenance": {
-        "requirements": {
-          "aiValue": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
-          "activeSource": "curated_official",
-          "updatedAt": "2026-12-17T21:15:00+06:00",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-          "confidence": 1,
-          "overrideActive": false
+      "previousExamDate": "2027-01-02",
+      "notes": "Four-year B.Sc. (Hons) in Environmental Science. Applicants must answer Biology plus any two of Mathematics, Physics and Chemistry. Calculators are allowed for FST/FET/FMS. One BDT 1,200 fee covers all three FST, FET and FMS faculties.",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "Science discipline/group only under the national curriculum. Combined SSC+HSC GPA at least 9.00; minimum A in Physics, Chemistry and Biology; minimum A- in HSC English. Biology must be an HSC compulsory or optional (4th) subject. GCE O/A: at least 5 O-Level and 2 A-Level subjects with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Science discipline/group only: combined SSC+HSC GPA at least 9.00; subject-grade conditions apply."
+        },
+        "business": {
+          "eligible": false,
+          "text": "The circular restricts national-curriculum applicants to the Science discipline/group; Business Studies applicants are not eligible under this route."
+        },
+        "humanities": {
+          "eligible": false,
+          "text": "The circular restricts national-curriculum applicants to the Science discipline/group; Humanities applicants are not eligible under this route."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Dakhil/Alim equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Technical Board equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "GCE: at least 5 O-Level subjects and 2 A-Level subjects, with at least 26.5 converted points in total. Grades below D (old system) or 4 (9–1 system) are excluded."
+        },
+        "others": {
+          "eligible": true,
+          "text": "International Baccalaureate: at least 6 subjects and 30 points. Other foreign qualifications require an equivalence certificate from the Ministry of Education, an Education Board or UGC Bangladesh."
         }
+      },
+      "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "requirementsLastChecked": "2026-12-17T15:53:24.681Z",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationDeadline": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examTime": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationFee": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirements": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirementsByGroup": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "subjectEligibility": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "marksDistribution": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        }
+      },
+      "unitLabel": "FST — Faculty of Science and Technology (Environmental Science)",
+      "canonicalUnitKey": "fst",
+      "eligibleCandidatesListDate": "2027-01-10",
+      "admitCardDate": "2027-01-11",
+      "applicationFee": "BDT 1,200 (one fee covers FST, FET and FMS)",
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "sourceLastChecked": "2026-12-17T15:53:24.681Z",
+      "lastUpdated": "2026-12-17T15:53:24.681Z",
+      "confidence": 1,
+      "autoDetected": false,
+      "isVerified": true,
+      "manualReview": false,
+      "eligibilityCriteria": "Science discipline/group only under the national curriculum. Combined SSC+HSC GPA at least 9.00; minimum A in Physics, Chemistry and Biology; minimum A- in HSC English. Biology must be an HSC compulsory or optional (4th) subject. GCE O/A: at least 5 O-Level and 2 A-Level subjects with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "subjectEligibility": "Physics, Chemistry and Biology: minimum A; HSC English: minimum A-. Biology must be present at HSC as a compulsory or optional (4th) subject.",
+      "marksDistribution": "60-mark, 1-hour MCQ. Sections: Mathematics 20, Biology 20, Physics 20, Chemistry 20. Attempt 3 of 4 sections; Biology is compulsory plus any 2 other sections.",
+      "testFormat": "Written MCQ",
+      "specialConditions": "0.50 mark is deducted for each incorrect MCQ. At least 40% marks in English are required. Written tests are held in Dhaka City. Calculators are permitted only for FST, FET and FMS. Foreign qualifications other than O/A Level and IB require an equivalence certificate from the relevant Bangladesh authority.",
+      "gpaRequirements": {
+        "combinedMin": 9
+      }
+    },
+    {
+      "id": "auto-bup-fet",
+      "universityName": "Bangladesh University of Professionals",
+      "universityShortName": "BUP",
+      "unit": "FET — Faculty of Engineering and Technology",
+      "admissionType": "Public University",
+      "applicationOpenDate": "2026-12-01",
+      "applicationDeadline": "2027-01-05",
+      "examDate": "2027-01-22",
+      "examTime": "10:30 AM – 11:30 AM",
+      "examLocation": "Dhaka City",
+      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "status": "Automatically updated from official source",
+      "dateChanged": true,
+      "previousExamDate": "2027-01-02",
+      "notes": "Four-year engineering programmes: Information and Communication Engineering, Computer Science and Engineering, Data Science, and Cybersecurity Engineering. One BDT 1,200 fee covers all three FST, FET and FMS faculties.",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "Science discipline/group only under the national curriculum. Combined SSC+HSC GPA at least 9.00; minimum A in Physics, Chemistry and Mathematics; minimum A- in HSC English. Mathematics must be an HSC compulsory or optional (4th) subject. GCE O/A: at least 5 O-Level and 2 A-Level subjects with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Science discipline/group only: combined SSC+HSC GPA at least 9.00; subject-grade conditions apply."
+        },
+        "business": {
+          "eligible": false,
+          "text": "The circular restricts national-curriculum applicants to the Science discipline/group; Business Studies applicants are not eligible under this route."
+        },
+        "humanities": {
+          "eligible": false,
+          "text": "The circular restricts national-curriculum applicants to the Science discipline/group; Humanities applicants are not eligible under this route."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Dakhil/Alim equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Technical Board equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "GCE: at least 5 O-Level subjects and 2 A-Level subjects, with at least 26.5 converted points in total. Grades below D (old system) or 4 (9–1 system) are excluded."
+        },
+        "others": {
+          "eligible": true,
+          "text": "International Baccalaureate: at least 6 subjects and 30 points. Other foreign qualifications require an equivalence certificate from the Ministry of Education, an Education Board or UGC Bangladesh."
+        }
+      },
+      "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "requirementsLastChecked": "2026-12-17T15:53:24.681Z",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationDeadline": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examTime": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationFee": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirements": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirementsByGroup": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "subjectEligibility": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "marksDistribution": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        }
+      },
+      "unitLabel": "FET — Faculty of Engineering and Technology",
+      "canonicalUnitKey": "fet",
+      "eligibleCandidatesListDate": "2027-01-10",
+      "admitCardDate": "2027-01-11",
+      "applicationFee": "BDT 1,200 (one fee covers FST, FET and FMS)",
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "sourceLastChecked": "2026-12-17T15:53:24.681Z",
+      "lastUpdated": "2026-12-17T15:53:24.681Z",
+      "confidence": 1,
+      "autoDetected": false,
+      "isVerified": true,
+      "manualReview": false,
+      "eligibilityCriteria": "Science discipline/group only under the national curriculum. Combined SSC+HSC GPA at least 9.00; minimum A in Physics, Chemistry and Mathematics; minimum A- in HSC English. Mathematics must be an HSC compulsory or optional (4th) subject. GCE O/A: at least 5 O-Level and 2 A-Level subjects with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "subjectEligibility": "Physics, Chemistry and Mathematics: minimum A; HSC English: minimum A-. Mathematics must be present at HSC as a compulsory or optional (4th) subject.",
+      "marksDistribution": "60-mark, 1-hour MCQ. Sections: Mathematics 20, Biology 20, Physics 20, Chemistry 20. Attempt Mathematics, Physics and either Biology or Chemistry.",
+      "testFormat": "Written MCQ",
+      "specialConditions": "0.50 mark is deducted for each incorrect MCQ. At least 40% marks in English are required. Written tests are held in Dhaka City. Calculators are permitted only for FST, FET and FMS. Foreign qualifications other than O/A Level and IB require an equivalence certificate from the relevant Bangladesh authority.",
+      "gpaRequirements": {
+        "combinedMin": 9
+      }
+    },
+    {
+      "id": "auto-bup-fms",
+      "universityName": "Bangladesh University of Professionals",
+      "universityShortName": "BUP",
+      "unit": "FMS — Faculty of Medical Studies (B.Pharm)",
+      "admissionType": "Public University",
+      "applicationOpenDate": "2026-12-01",
+      "applicationDeadline": "2027-01-05",
+      "examDate": "2027-01-22",
+      "examTime": "10:30 AM – 11:30 AM",
+      "examLocation": "Dhaka City",
+      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "status": "Automatically updated from official source",
+      "dateChanged": true,
+      "previousExamDate": "2027-01-02",
+      "notes": "Four-year Bachelor of Pharmacy (B.Pharm). Applicants must answer Biology plus any two of Mathematics, Physics and Chemistry. Calculators are allowed for FST/FET/FMS. One BDT 1,200 fee covers all three FST, FET and FMS faculties.",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "Science discipline/group only under the national curriculum. Combined SSC+HSC GPA at least 9.00; minimum A in Physics, Chemistry and Biology; minimum A- in HSC English. Biology must be an HSC compulsory or optional (4th) subject. GCE O/A: at least 5 O-Level and 2 A-Level subjects with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Science discipline/group only: combined SSC+HSC GPA at least 9.00; subject-grade conditions apply."
+        },
+        "business": {
+          "eligible": false,
+          "text": "The circular restricts national-curriculum applicants to the Science discipline/group; Business Studies applicants are not eligible under this route."
+        },
+        "humanities": {
+          "eligible": false,
+          "text": "The circular restricts national-curriculum applicants to the Science discipline/group; Humanities applicants are not eligible under this route."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Dakhil/Alim equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Technical Board equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "GCE: at least 5 O-Level subjects and 2 A-Level subjects, with at least 26.5 converted points in total. Grades below D (old system) or 4 (9–1 system) are excluded."
+        },
+        "others": {
+          "eligible": true,
+          "text": "International Baccalaureate: at least 6 subjects and 30 points. Other foreign qualifications require an equivalence certificate from the Ministry of Education, an Education Board or UGC Bangladesh."
+        }
+      },
+      "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "requirementsLastChecked": "2026-12-17T15:53:24.681Z",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationDeadline": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examTime": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationFee": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirements": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirementsByGroup": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "subjectEligibility": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "marksDistribution": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        }
+      },
+      "unitLabel": "FMS — Faculty of Medical Studies (B.Pharm)",
+      "canonicalUnitKey": "fms",
+      "eligibleCandidatesListDate": "2027-01-10",
+      "admitCardDate": "2027-01-11",
+      "applicationFee": "BDT 1,200 (one fee covers FST, FET and FMS)",
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "sourceLastChecked": "2026-12-17T15:53:24.681Z",
+      "lastUpdated": "2026-12-17T15:53:24.681Z",
+      "confidence": 1,
+      "autoDetected": false,
+      "isVerified": true,
+      "manualReview": false,
+      "eligibilityCriteria": "Science discipline/group only under the national curriculum. Combined SSC+HSC GPA at least 9.00; minimum A in Physics, Chemistry and Biology; minimum A- in HSC English. Biology must be an HSC compulsory or optional (4th) subject. GCE O/A: at least 5 O-Level and 2 A-Level subjects with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "subjectEligibility": "Physics, Chemistry and Biology: minimum A; HSC English: minimum A-. Biology must be present at HSC as a compulsory or optional (4th) subject.",
+      "marksDistribution": "60-mark, 1-hour MCQ. Sections: Mathematics 20, Biology 20, Physics 20, Chemistry 20. Attempt 3 of 4 sections; Biology is compulsory plus any 2 other sections.",
+      "testFormat": "Written MCQ",
+      "specialConditions": "0.50 mark is deducted for each incorrect MCQ. At least 40% marks in English are required. Written tests are held in Dhaka City. Calculators are permitted only for FST, FET and FMS. Foreign qualifications other than O/A Level and IB require an equivalence certificate from the relevant Bangladesh authority.",
+      "gpaRequirements": {
+        "combinedMin": 9
       }
     },
     {
       "id": "auto-bup-fsss",
-      "universityName": "Bangladesh University of Professionals (BUP)",
+      "universityName": "Bangladesh University of Professionals",
       "universityShortName": "BUP",
-      "unit": "Faculty of Security and Strategic Studies (FSSS)",
-      "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-08-31",
-      "applicationDeadline": null,
+      "unit": "FSSS — Faculty of Security and Strategic Studies",
+      "admissionType": "Public University",
+      "applicationOpenDate": "2026-12-01",
+      "applicationDeadline": "2027-01-05",
       "examDate": "2027-01-22",
-      "examTime": "Not published yet",
-      "examLocation": "BUP Campus, Mirpur Cantonment, Dhaka",
-      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+      "examTime": "03:30 PM – 04:30 PM",
+      "examLocation": "Dhaka City",
+      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
       "status": "Officially updated",
       "dateChanged": true,
       "previousExamDate": "2027-01-08",
-      "notes": "BUP 2026-27 written admission test: FSSS on 22 Jan 2027 at 3:30 PM. Applications run 1 Dec 2026 to 5 Jan 2027.",
-      "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "check_official",
-      "requirements": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
-      "requirementsByGroup": {},
-      "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
-      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-      "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
-      "fieldProvenance": {
-        "requirements": {
-          "aiValue": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
-          "activeSource": "curated_official",
-          "updatedAt": "2026-12-17T21:15:00+06:00",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-          "confidence": 1,
-          "overrideActive": false
+      "notes": "Four-year Honours programmes include International Relations, LLB, Mass Communication & Journalism, and Peace, Conflict and Human Rights Studies. Written test in Dhaka City. Selection weightage (except MBA): MCQ 55%, HSC 25%, SSC 20%.",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "HSC/equivalent passed in 2025 or 2026. Any discipline/group: Science combined SSC+HSC GPA at least 8.50; Business Studies at least 8.00; Humanities at least 8.00. GCE O-Level: at least 5 subjects and A-Level: at least 2 subjects, with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Science group: combined SSC+HSC GPA at least 8.50."
+        },
+        "business": {
+          "eligible": true,
+          "text": "Business Studies group: combined SSC+HSC GPA at least 8.00."
+        },
+        "humanities": {
+          "eligible": true,
+          "text": "Humanities group: combined SSC+HSC GPA at least 8.00."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Dakhil/Alim equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Technical Board equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "GCE: at least 5 O-Level subjects and 2 A-Level subjects, with at least 26.5 converted points in total. Grades below D (old system) or 4 (9–1 system) are excluded."
+        },
+        "others": {
+          "eligible": true,
+          "text": "International Baccalaureate: at least 6 subjects and 30 points. Other foreign qualifications require an equivalence certificate from the Ministry of Education, an Education Board or UGC Bangladesh."
         }
-      }
+      },
+      "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "requirementsLastChecked": "2026-12-17T15:53:24.681Z",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationDeadline": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examTime": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationFee": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirements": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirementsByGroup": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "subjectEligibility": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "marksDistribution": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        }
+      },
+      "unitLabel": "FSSS — Faculty of Security and Strategic Studies",
+      "canonicalUnitKey": "fsss",
+      "eligibleCandidatesListDate": "2027-01-10",
+      "admitCardDate": "2027-01-11",
+      "applicationFee": "BDT 1,200 per faculty",
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "sourceLastChecked": "2026-12-17T15:53:24.681Z",
+      "lastUpdated": "2026-12-17T15:53:24.681Z",
+      "confidence": 1,
+      "autoDetected": false,
+      "isVerified": true,
+      "manualReview": false,
+      "eligibilityCriteria": "HSC/equivalent passed in 2025 or 2026. Any discipline/group: Science combined SSC+HSC GPA at least 8.50; Business Studies at least 8.00; Humanities at least 8.00. GCE O-Level: at least 5 subjects and A-Level: at least 2 subjects, with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "subjectEligibility": "No additional HSC subject-grade threshold is specified beyond the group-wise combined GPA requirement.",
+      "marksDistribution": "100-mark MCQ: English 40, General Knowledge 40, Bangla 20.",
+      "testFormat": "Written MCQ",
+      "specialConditions": "0.50 mark is deducted for each incorrect MCQ. At least 40% marks in English are required. Written tests are held in Dhaka City. Calculators are permitted only for FST, FET and FMS. Foreign qualifications other than O/A Level and IB require an equivalence certificate from the relevant Bangladesh authority.",
+      "gpaRequirements": {}
     },
     {
       "id": "jnu-2026-27-a",
@@ -1710,87 +2232,256 @@
     },
     {
       "id": "e37",
-      "universityName": "Bangladesh University of Professionals (BUP)",
+      "universityName": "Bangladesh University of Professionals",
       "universityShortName": "BUP",
-      "unit": "Faculty of Business Studies (FBS) — Written Examination 1",
-      "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-08-31",
-      "applicationDeadline": null,
+      "unit": "FBS — Written Test 1 (Finance & Banking, Marketing, AIS, Management Studies)",
+      "admissionType": "Public University",
+      "applicationOpenDate": "2026-12-01",
+      "applicationDeadline": "2027-01-05",
       "examDate": "2027-01-23",
-      "examTime": "Not published yet",
-      "examLocation": "BUP Campus, Mirpur Cantonment, Dhaka",
-      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+      "examTime": "10:30 AM – 11:30 AM",
+      "examLocation": "Dhaka City",
+      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
       "status": "Officially updated",
       "dateChanged": true,
       "previousExamDate": "2027-01-01",
-      "notes": "BUP 2026-27 FBS written admission tests are on 23 Jan 2027: 10:30 AM for F&B, Marketing, AIS and Management; 3:30 PM for BBA-General and MBA. Applications run 1 Dec 2026 to 5 Jan 2027.",
-      "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "check_official",
-      "requirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+      "notes": "Undergraduate FBS Written Test 1 covers BBA in Finance & Banking, Marketing, Accounting & Information Systems, and Management Studies. Written test in Dhaka City. Selection weightage (except MBA): MCQ 55%, HSC 25%, SSC 20%.",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "HSC/equivalent passed in 2025 or 2026. Any discipline/group: Science combined SSC+HSC GPA at least 8.50; Business Studies at least 8.00; Humanities at least 7.50. GCE O-Level: at least 5 subjects and A-Level: at least 2 subjects, with 26.5 converted points. IB: at least 6 subjects and 30 points.",
       "requirementsByGroup": {
         "science": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "Science group: combined SSC+HSC GPA at least 8.50."
         },
         "business": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "Business Studies group: combined SSC+HSC GPA at least 8.00."
         },
         "humanities": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "Humanities group: combined SSC+HSC GPA at least 7.50."
         },
         "madrasa": {
           "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "text": "The 2026–27 circular does not separately state a Dakhil/Alim equivalence route. Confirm eligibility directly with BUP before applying."
         },
         "technical": {
           "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "text": "The 2026–27 circular does not separately state a Technical Board equivalence route. Confirm eligibility directly with BUP before applying."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "GCE: at least 5 O-Level subjects and 2 A-Level subjects, with at least 26.5 converted points in total. Grades below D (old system) or 4 (9–1 system) are excluded."
         },
         "others": {
-          "eligible": null,
-          "text": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility."
+          "eligible": true,
+          "text": "International Baccalaureate: at least 6 subjects and 30 points. Other foreign qualifications require an equivalence certificate from the Ministry of Education, an Education Board or UGC Bangladesh."
+        }
+      },
+      "unitLabel": "FBS — Written Test 1 (Finance & Banking, Marketing, AIS, Management Studies)",
+      "canonicalUnitKey": "fbs_written_1",
+      "eligibleCandidatesListDate": "2027-01-10",
+      "admitCardDate": "2027-01-11",
+      "applicationFee": "BDT 1,200 per faculty",
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "requirementsLastChecked": "2026-12-17T15:53:24.681Z",
+      "sourceLastChecked": "2026-12-17T15:53:24.681Z",
+      "lastUpdated": "2026-12-17T15:53:24.681Z",
+      "confidence": 1,
+      "autoDetected": false,
+      "isVerified": true,
+      "manualReview": false,
+      "eligibilityCriteria": "HSC/equivalent passed in 2025 or 2026. Any discipline/group: Science combined SSC+HSC GPA at least 8.50; Business Studies at least 8.00; Humanities at least 7.50. GCE O-Level: at least 5 subjects and A-Level: at least 2 subjects, with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "subjectEligibility": "No additional HSC subject-grade threshold is specified beyond the group-wise combined GPA requirement. The admission test's 40-mark subject section differs for Business and non-Business candidates.",
+      "marksDistribution": "75-mark MCQ: English 25, General Knowledge 10; Business candidates: Finance/Marketing/Accounting/Business Organization & Management 40; Non-Business candidates: Mathematics & Analytical Ability 40.",
+      "testFormat": "Written MCQ",
+      "specialConditions": "0.50 mark is deducted for each incorrect MCQ. At least 40% marks in English are required. Written tests are held in Dhaka City. Calculators are permitted only for FST, FET and FMS. Foreign qualifications other than O/A Level and IB require an equivalence certificate from the relevant Bangladesh authority.",
+      "gpaRequirements": {},
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationDeadline": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examTime": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationFee": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirements": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirementsByGroup": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "subjectEligibility": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "marksDistribution": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
         }
       }
     },
     {
       "id": "auto-bup-fbs-2",
-      "universityName": "Bangladesh University of Professionals (BUP)",
+      "universityName": "Bangladesh University of Professionals",
       "universityShortName": "BUP",
-      "unit": "Faculty of Business Studies (FBS) — Written Examination 2",
-      "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-08-31",
-      "applicationDeadline": null,
+      "unit": "FBS — BBA-General (Undergraduate) Written Test 2",
+      "admissionType": "Public University",
+      "applicationOpenDate": "2026-12-01",
+      "applicationDeadline": "2027-01-05",
       "examDate": "2027-01-23",
-      "examTime": "Not published yet",
-      "examLocation": "BUP Campus, Mirpur Cantonment, Dhaka",
-      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
+      "examTime": "03:30 PM – 04:30 PM",
+      "examLocation": "Dhaka City",
+      "officialUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
       "status": "Officially updated",
       "dateChanged": true,
       "previousExamDate": "2027-01-09",
-      "notes": "BUP 2026-27 FBS written admission tests are on 23 Jan 2027. Applications run 1 Dec 2026 to 5 Jan 2027.",
-      "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "check_official",
-      "requirements": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
-      "requirementsByGroup": {},
-      "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
-      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-      "requirementsLastChecked": "2026-12-17T21:15:00+06:00",
-      "fieldProvenance": {
-        "requirements": {
-          "aiValue": "Current 2026–27 faculty/group eligibility has not yet been verified from the official BUP undergraduate circular. Minimum GPA and subject requirements are not presented as confirmed until the current circular is checked.",
-          "activeSource": "curated_official",
-          "updatedAt": "2026-12-17T21:15:00+06:00",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/20260831_1788165883.pdf",
-          "confidence": 1,
-          "overrideActive": false
+      "notes": "Undergraduate BBA-General only. The same sitting also lists MBA, but MBA is postgraduate and is intentionally excluded from this undergraduate tracker. Written test in Dhaka City. Selection weightage (except MBA): MCQ 55%, HSC 25%, SSC 20%.",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "HSC/equivalent passed in 2025 or 2026. Any discipline/group: Science combined SSC+HSC GPA at least 8.50; Business Studies at least 8.00; Humanities at least 7.50. GCE O-Level: at least 5 subjects and A-Level: at least 2 subjects, with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Science group: combined SSC+HSC GPA at least 8.50."
+        },
+        "business": {
+          "eligible": true,
+          "text": "Business Studies group: combined SSC+HSC GPA at least 8.00."
+        },
+        "humanities": {
+          "eligible": true,
+          "text": "Humanities group: combined SSC+HSC GPA at least 7.50."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Dakhil/Alim equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "The 2026–27 circular does not separately state a Technical Board equivalence route. Confirm eligibility directly with BUP before applying."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "GCE: at least 5 O-Level subjects and 2 A-Level subjects, with at least 26.5 converted points in total. Grades below D (old system) or 4 (9–1 system) are excluded."
+        },
+        "others": {
+          "eligible": true,
+          "text": "International Baccalaureate: at least 6 subjects and 30 points. Other foreign qualifications require an equivalence certificate from the Ministry of Education, an Education Board or UGC Bangladesh."
         }
-      }
+      },
+      "previousRequirements": "BUP has announced the 2026-27 admission-test dates, but the full current undergraduate eligibility circular was not available in the sources I could reliably verify. Do not use last year's GPA figures as current rules. Please check the official BUP admission circular for the exact faculty/group eligibility.",
+      "requirementsSource": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+      "requirementsLastChecked": "2026-12-17T15:53:24.681Z",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationDeadline": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examDate": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "examTime": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "applicationFee": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirements": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "requirementsByGroup": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "subjectEligibility": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        },
+        "marksDistribution": {
+          "activeSource": "official_circular_pdf",
+          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+          "confidence": 1,
+          "checkedAt": "2026-12-17T15:53:24.681Z"
+        }
+      },
+      "unitLabel": "FBS — BBA-General (Undergraduate) Written Test 2",
+      "canonicalUnitKey": "fbs_bba_general",
+      "eligibleCandidatesListDate": "2027-01-10",
+      "admitCardDate": "2027-01-11",
+      "applicationFee": "BDT 1,200 for BBA-General",
+      "admissionPortalUrl": "https://admission.bup.edu.bd/",
+      "sourceLastChecked": "2026-12-17T15:53:24.681Z",
+      "lastUpdated": "2026-12-17T15:53:24.681Z",
+      "confidence": 1,
+      "autoDetected": false,
+      "isVerified": true,
+      "manualReview": false,
+      "eligibilityCriteria": "HSC/equivalent passed in 2025 or 2026. Any discipline/group: Science combined SSC+HSC GPA at least 8.50; Business Studies at least 8.00; Humanities at least 7.50. GCE O-Level: at least 5 subjects and A-Level: at least 2 subjects, with 26.5 converted points. IB: at least 6 subjects and 30 points.",
+      "subjectEligibility": "No additional HSC subject-grade threshold is specified beyond the group-wise combined GPA requirement.",
+      "marksDistribution": "75-mark MCQ: English 25, General Knowledge 10, Mathematics & Analytical Ability 40.",
+      "testFormat": "Written MCQ",
+      "specialConditions": "0.50 mark is deducted for each incorrect MCQ. At least 40% marks in English are required. Written tests are held in Dhaka City. Calculators are permitted only for FST, FET and FMS. Foreign qualifications other than O/A Level and IB require an equivalence certificate from the relevant Bangladesh authority.",
+      "gpaRequirements": {}
     },
     {
       "id": "e39",
@@ -3585,5 +4276,5 @@
     ]
   },
   "source": "snapshot",
-  "fetchedAt": "2026-12-17T21:47:51+06:00"
+  "fetchedAt": "2026-12-17T15:53:24.683Z"
 }

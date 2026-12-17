@@ -983,5 +983,40 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertEqual(rows[0]["examDateStatus"], "confirmed")
         self.assertEqual(rows[0]["examDateType"], "exact")
 
+
+class AddedCanonicalUnitCoverageTests(unittest.TestCase):
+    def test_cu_and_bup_canonical_unit_catalogues_are_complete(self):
+        from circular_pipeline.unit_registry import check_university_unit_completeness, resolve_canonical_unit
+
+        cases = {
+            "cu": [
+                ("CU - Unit A", "unit_a"), ("CU - Unit B", "unit_b"),
+                ("CU - Sub-unit B1", "unit_b1"), ("CU - Sub-unit B2", "unit_b2"),
+                ("CU - Unit C", "unit_c"), ("CU - Unit D", "unit_d"),
+                ("CU - Sub-unit D1", "unit_d1"),
+            ],
+            "bup": [
+                ("FASS — Faculty of Arts and Social Sciences", "fass"),
+                ("FST — Faculty of Science and Technology", "fst"),
+                ("FET — Faculty of Engineering and Technology", "fet"),
+                ("FMS — Faculty of Medical Studies", "fms"),
+                ("FSSS — Faculty of Security and Strategic Studies", "fsss"),
+                ("FBS — Written Test 1 (Finance & Banking, Marketing, AIS, Management Studies)", "fbs_written_1"),
+                ("FBS — BBA-General (Undergraduate) Written Test 2", "fbs_bba_general"),
+            ],
+        }
+        for slug, unit_cases in cases.items():
+            rows = []
+            for label, key in unit_cases:
+                spec = resolve_canonical_unit(slug, label)
+                self.assertIsNotNone(spec, msg=f"{slug}: {label} did not resolve")
+                self.assertEqual(spec.canonical_key, key, msg=f"{slug}: {label}")
+                rows.append({"universityShortName": slug.upper(), "universityName": slug.upper(), "unit": label, "canonicalUnitKey": key, "cycle": "2026-27"})
+            university = {"slug": slug, "name": slug.upper(), "shortName": slug.upper(), "allowedDomains": []}
+            completeness = check_university_unit_completeness(university, rows)
+            self.assertTrue(completeness.complete, msg=f"{slug}: {completeness.warnings}")
+            self.assertEqual(completeness.expected_count, len(unit_cases))
+
+
 if __name__ == "__main__":
     unittest.main()
