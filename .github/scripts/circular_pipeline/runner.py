@@ -115,9 +115,14 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
     if parsed.scheme not in ("https", "http"):
         raise ValueError(f"Unsupported URL scheme: {url}")
     headers = {
-        "User-Agent": "Admission-Date-Tracker/2.0 (+https://www.admissiontracker.site/)",
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
         "Accept": "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
+        "Cache-Control": "no-cache",
+        "Referer": f"{parsed.scheme}://{parsed.netloc}/",
     }
     if etag:
         headers["If-None-Match"] = etag
@@ -125,21 +130,42 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
         headers["If-Modified-Since"] = last_modified
 
     if requests is not None:
-        resp = requests.get(url, headers=headers, timeout=(10, 20), allow_redirects=True, verify=True)
-        if resp.status_code == 304:
-            return {"status": 304, "unchanged": True, "url": url, "etag": etag, "lastModified": last_modified}
-        resp.raise_for_status()
-        ctype = str(resp.headers.get("Content-Type") or "").lower()
-        return {
-            "status": int(resp.status_code),
-            "unchanged": False,
-            "url": str(resp.url or url),
-            "contentType": ctype,
-            "etag": resp.headers.get("ETag"),
-            "lastModified": resp.headers.get("Last-Modified"),
-            "raw": resp.content,
-            "text": resp.text if "pdf" not in ctype else "",
-        }
+        last_error: Exception | None = None
+        for attempt in range(3):
+            try:
+                resp = requests.get(url, headers=headers, timeout=(12, 25), allow_redirects=True, verify=True)
+                if resp.status_code == 304:
+                    return {"status": 304, "unchanged": True, "url": url, "etag": etag, "lastModified": last_modified}
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+                    retry_after = resp.headers.get("Retry-After")
+                    try:
+                        delay = min(12.0, max(1.0, float(retry_after))) if retry_after else 1.5 * (2 ** attempt)
+                    except (TypeError, ValueError):
+                        delay = 1.5 * (2 ** attempt)
+                    time.sleep(delay)
+                    continue
+                resp.raise_for_status()
+                ctype = str(resp.headers.get("Content-Type") or "").lower()
+                return {
+                    "status": int(resp.status_code),
+                    "unchanged": False,
+                    "url": str(resp.url or url),
+                    "contentType": ctype,
+                    "etag": resp.headers.get("ETag"),
+                    "lastModified": resp.headers.get("Last-Modified"),
+                    "raw": resp.content,
+                    "text": resp.text if "pdf" not in ctype else "",
+                }
+            except Exception as exc:
+                last_error = exc
+                # Keep TLS verification enabled; retry transient transport failures only.
+                if isinstance(exc, requests.exceptions.SSLError):
+                    raise
+                if attempt >= 2 or isinstance(exc, requests.exceptions.HTTPError):
+                    raise
+                time.sleep(1.5 * (2 ** attempt))
+        if last_error:
+            raise last_error
 
     req = Request(url, headers=headers)
     with urlopen(req, timeout=20) as resp:
