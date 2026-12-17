@@ -528,9 +528,9 @@ class CorrectnessUpgradeTests(unittest.TestCase):
                 },
                 reg_path,
             )
-            html_v1 = "<html><body><h1>DUET Undergraduate Admission 2026-27</h1><p>Application deadline: 05 December 2026. Exam Date: 22 December 2026 at 10:00 AM. Eligibility: SSC GPA 3.50.</p></body></html>"
+            html_v1 = "<html><body><h1>DUET Undergraduate Admission 2026-27</h1><p>Application deadline: 05 December 2026. Exam Date: 22 December 2026 at 10:00 AM. Eligibility: Candidates must have minimum SSC GPA 3.50 and HSC GPA 3.50 in the Science group.</p></body></html>"
             # Minor whitespace change alters hash but identical extracted fields
-            html_v2 = "<html><body><h1>DUET Undergraduate Admission 2026-27</h1><p>Application deadline: 05 December 2026.   Exam Date: 22 December 2026 at 10:00 AM. Eligibility: SSC GPA 3.50.</p></body></html>"
+            html_v2 = "<html><body><h1>DUET Undergraduate Admission 2026-27</h1><p>Application deadline: 05 December 2026.   Exam Date: 22 December 2026 at 10:00 AM. Eligibility: Candidates must have minimum SSC GPA 3.50 and HSC GPA 3.50 in the Science group.</p></body></html>"
             current = {"html": html_v1}
 
             def fetch(url, **_kw):
@@ -765,9 +765,9 @@ class CorrectnessUpgradeTests(unittest.TestCase):
 
             def conflict_fetch(url, **_kw):
                 if "/notice" in url:
-                    html = "<html><body><h1>DUET Undergraduate 2026-27</h1><p>Application deadline: 05 January 2027. Exam Date: 20 January 2027. Eligibility: SSC GPA 3.50.</p></body></html>"
+                    html = "<html><body><h1>DUET Undergraduate 2026-27</h1><p>Application deadline: 05 January 2027. Exam Date: 20 January 2027. Eligibility: Candidates must have minimum SSC GPA 3.50 and HSC GPA 3.50 in the Science group.</p></body></html>"
                 else:
-                    html = "<html><body><h1>DUET Undergraduate 2026-27</h1><p>Application deadline: 05 January 2027. Exam Date: 25 January 2027. Eligibility: SSC GPA 3.50.</p></body></html>"
+                    html = "<html><body><h1>DUET Undergraduate 2026-27</h1><p>Application deadline: 05 January 2027. Exam Date: 25 January 2027. Eligibility: Candidates must have minimum SSC GPA 3.50 and HSC GPA 3.50 in the Science group.</p></body></html>"
                 return {"status": 200, "unchanged": False, "url": url, "contentType": "text/html", "raw": html.encode("utf-8"), "text": html}
 
             report = run_autonomous_cycle(
