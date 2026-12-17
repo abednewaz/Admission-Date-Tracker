@@ -320,3 +320,56 @@ class CourtStatusAndNoticeMonitorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NoticeMonitorSourceTests(unittest.TestCase):
+    def test_notice_monitor_uses_active_test_taking_registry_sources(self):
+        registry = {
+            "universities": [
+                {
+                    "slug": "alpha",
+                    "name": "Alpha University",
+                    "institutionType": "Public",
+                    "monitoringEnabled": True,
+                    "conductsAdmissionTest": True,
+                    "noticeBoardUrls": [
+                        "https://alpha.edu.bd/notices/",
+                        "https://alpha.edu.bd/admission/",
+                    ],
+                    "allowedDomains": ["alpha.edu.bd"],
+                },
+                {
+                    "slug": "excluded",
+                    "name": "Excluded Institution",
+                    "institutionType": "Public",
+                    "monitoringEnabled": False,
+                    "conductsAdmissionTest": False,
+                    "noticeBoardUrls": ["https://excluded.edu.bd/notices/"],
+                },
+                {
+                    "slug": "no-test",
+                    "name": "No-Test Institution",
+                    "institutionType": "Public",
+                    "monitoringEnabled": True,
+                    "conductsAdmissionTest": False,
+                    "noticeBoardUrls": ["https://no-test.edu.bd/notices/"],
+                },
+            ]
+        }
+        sources = NOTICE_MODULE.build_sources([], registry_data=registry)
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["university"], "Alpha University")
+        self.assertEqual(sources[0]["seed"], "https://alpha.edu.bd/notices")
+        self.assertEqual(sources[0]["fallbackSeeds"], ["https://alpha.edu.bd/admission"])
+        self.assertEqual(sources[0]["slug"], "alpha")
+
+    def test_notice_monitor_falls_back_to_data_rows_without_registry(self):
+        rows = [{
+            "admissionType": "Public",
+            "officialUrl": "https://foo.edu.bd/notice",
+            "universityName": "Foo University",
+        }]
+        sources = NOTICE_MODULE.build_sources(rows, registry_data={"universities": []})
+        self.assertEqual(len(sources), 1)
+        self.assertEqual(sources[0]["university"], "Foo University")
+

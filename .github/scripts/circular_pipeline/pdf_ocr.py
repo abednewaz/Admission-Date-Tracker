@@ -355,9 +355,19 @@ def _run_tesseract_ocr(content: bytes, max_pages: int = MAX_OCR_PAGES) -> tuple[
                 proc_img = png_bytes
 
             try:
-                page_text = pytesseract.image_to_string(proc_img, lang="eng+ben")
+                page_text = pytesseract.image_to_string(
+                    proc_img, lang="eng+ben", timeout=OCR_PAGE_TIMEOUT_SEC
+                )
             except Exception:
-                page_text = pytesseract.image_to_string(proc_img, lang="eng")
+                try:
+                    page_text = pytesseract.image_to_string(
+                        proc_img, lang="eng", timeout=OCR_FALLBACK_TIMEOUT_SEC
+                    )
+                except Exception as exc:
+                    warnings.append(
+                        f"Tesseract OCR failed or timed out on page {page.number + 1}: {type(exc).__name__}."
+                    )
+                    page_text = ""
             if page_text:
                 ocr_chunks.append(page_text)
             pages_processed += 1

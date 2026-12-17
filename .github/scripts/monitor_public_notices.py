@@ -12,6 +12,7 @@ import requests
 from bs4 import BeautifulSoup
 
 DATA_FILE = Path("data.js")
+REGISTRY_FILE = Path("university-registry.json")
 STATE_FILE = Path("notice-state.json")
 NOTICES_FILE = Path("notices.js")
 TIMEOUT = (8, 12)
@@ -455,7 +456,51 @@ def extract_html_items(url, response, university, follow_links=True):
 
     return items, bool(NOTICE_WORDS.search(page_text))
 
-def build_sources(rows):
+def build_sources(rows, registry_data=None):
+    """Build notice feeds from the canonical active exam-taking university registry.
+
+    data.js officialUrl values are application links, not reliable notice-board
+    feeds. The registry's noticeBoardUrls are the canonical crawl seeds.
+    """
+    if registry_data is None:
+        try:
+            registry_data = json.loads(REGISTRY_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            registry_data = None
+
+    if isinstance(registry_data, dict):
+        registry_sources = []
+        for university in registry_data.get("universities", []):
+            if university.get("monitoringEnabled", True) is False:
+                continue
+            if university.get("conductsAdmissionTest", True) is False:
+                continue
+            raw_urls = university.get("noticeBoardUrls") or []
+            if not raw_urls:
+                raw_urls = [
+                    university.get("admissionPortalUrl"),
+                    university.get("websiteUrl"),
+                ]
+            urls = []
+            for raw_url in raw_urls:
+                url = clean_url(str(raw_url or ""))
+                parsed = urlparse(url)
+                if parsed.scheme in {"http", "https"} and parsed.netloc and url not in urls:
+                    urls.append(url)
+            if not urls:
+                continue
+            registry_sources.append({
+                "university": university.get("name") or university.get("shortName") or "University",
+                "seed": urls[0],
+                "fallbackSeeds": urls[1:3],
+                "institutionType": university.get("institutionType", "Public"),
+                "slug": university.get("slug", ""),
+                "allowedDomains": list(university.get("allowedDomains") or []),
+            })
+        if registry_sources:
+            return registry_sources
+
+    # Compatibility fallback for older/local checkouts without a usable registry.
     grouped = {}
     for row in rows:
         admission_type = str(row.get("admissionType", "")).strip()
@@ -478,7 +523,6 @@ def build_sources(rows):
         name = str(row.get("universityName", ""))
         if name and len(name) < len(entry["university"]):
             entry["university"] = name
-    # Prefer a clean institution label when unit names are repeated.
     aliases = {
         "jnu - unit a":"Jagannath University",
         "du - iba unit":"University of Dhaka","du - science unit (a unit)":"University of Dhaka",
@@ -567,7 +611,7 @@ def main(argv=None):
         name, seed = source["university"], source["seed"]
         key = origin(seed).lower()
         source_deadline = min(overall_deadline, time.monotonic() + SOURCE_TIME_BUDGET_SEC)
-        seeds = [seed] + SOURCE_FALLBACKS.get(urlparse(seed).netloc.lower(), [])
+        seeds = [seed] + list(source.get("fallbackSeeds", [])) + SOURCE_FALLBACKS.get(urlparse(seed).netloc.lower(), [])
         candidates = []
         primary_origin = origin(seed).lower()
         for seed_url in seeds:
