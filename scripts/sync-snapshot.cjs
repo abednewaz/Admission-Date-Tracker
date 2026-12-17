@@ -32,21 +32,32 @@ if (fs.existsSync('monitoring-status.json')) {
 }
 
 const systemStatus = sandbox.window.ADMISSION_SYSTEM_STATUS || current.systemStatus || {};
-const fetchedAt =
-  (systemStatus.courtAdmissionSuspension &&
-    typeof systemStatus.courtAdmissionSuspension.lastChecked === 'string' &&
-    systemStatus.courtAdmissionSuspension.lastChecked) ||
-  (typeof current.fetchedAt === 'string' ? current.fetchedAt : null);
-
-const payload = {
+const payloadBase = {
   exams,
   notices: sandbox.window.ADMISSION_NOTICES || [],
   medicalColleges: current.medicalColleges || { public: [], private: [] },
   systemStatus,
   ...(monitoringSummary ? { monitoringSummary } : {}),
   source: 'snapshot',
-  ...(fetchedAt ? { fetchedAt } : {}),
 };
+
+const currentBase = {
+  exams: current.exams || [],
+  notices: current.notices || [],
+  medicalColleges: current.medicalColleges || { public: [], private: [] },
+  systemStatus: current.systemStatus || {},
+  ...(current.monitoringSummary ? { monitoringSummary: current.monitoringSummary } : {}),
+  source: 'snapshot',
+};
+
+// Update the timestamp only when snapshot content changes. Otherwise an
+// integrity check would create a timestamp-only diff on every run.
+const contentUnchanged = JSON.stringify(currentBase) === JSON.stringify(payloadBase);
+const fetchedAt = contentUnchanged && typeof current.fetchedAt === 'string'
+  ? current.fetchedAt
+  : new Date().toISOString();
+
+const payload = { ...payloadBase, fetchedAt };
 
 if (!payload.exams.length) throw new Error('Refusing to publish an empty admission dataset');
 fs.writeFileSync(snapshotPath, JSON.stringify(payload, null, 2) + '\n');
