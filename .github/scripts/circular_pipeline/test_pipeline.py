@@ -46,6 +46,22 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertFalse(by_slug["nu-excluded"]["conductsAdmissionTest"])
             self.assertFalse(by_slug["nu-excluded"]["monitoringEnabled"])
 
+    def test_curated_registry_includes_verified_fallback_sources_for_failed_universities(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data_path = root / "data.js"
+            data_path.write_text("window.ADMISSION_EXAMS = [];\n", encoding="utf-8")
+            reg = ensure_registry(registry_path=root / "registry.json", data_path=data_path)
+            by_slug = {u["slug"]: u for u in reg["universities"]}
+            self.assertIn("https://www.bracu.ac.bd/ug-domestic-applicant", by_slug["bracu"]["noticeBoardUrls"])
+            self.assertIn("https://www.kuet.ac.bd/notices/all", by_slug["kuet"]["noticeBoardUrls"])
+            self.assertIn("https://www.admission.mist.ac.bd/", by_slug["mist"]["noticeBoardUrls"])
+            self.assertIn("https://admissions.northsouth.edu/faq/7", by_slug["nsu"]["noticeBoardUrls"])
+            self.assertIn("https://admission.seu.edu.bd/", by_slug["seu"]["noticeBoardUrls"])
+            self.assertIn("admission.seu.edu.bd", by_slug["seu"]["allowedDomains"])
+            self.assertIn("https://www.brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
+            self.assertIn("https://www.nstu.edu.bd/services/viewNotice", by_slug["nstu"]["noticeBoardUrls"])
+
     def test_discovery_verifies_admission_test_university_and_excludes_gpa_only(self):
         def fake_fetch(url: str) -> tuple[str, str]:
             if "ugc.gov.bd" in url:
@@ -280,6 +296,23 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
 
             save_data_exams([], data_path)
             save_notices_list([], notices_path)
+            state_path.write_text(
+                json.dumps({
+                    "cursor": 0,
+                    "sources": {},
+                    "reviewQueue": [{
+                        "university": "DUET",
+                        "slug": "duet",
+                        "unitKey": None,
+                        "cycle": "2026-27",
+                        "sourceUrl": "https://admission.duet.ac.bd/",
+                        "status": "needs_review",
+                        "reasons": ["stale review item"],
+                        "detectedAt": "2026-11-01T10:00:00+06:00",
+                    }],
+                }),
+                encoding="utf-8",
+            )
 
             reg = {
                 "universities": [
@@ -353,6 +386,7 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
             self.assertEqual(len(exams), 1)
             self.assertEqual(exams[0]["universityShortName"], "DUET")
             self.assertEqual(exams[0]["examDate"], "2027-01-25")
+            self.assertEqual(load_monitoring_state(state_path)["reviewQueue"], [])
 
             # Verify Supabase serialization rows match SQL column schema
             sb_unis = build_university_rows(reg["universities"])
@@ -379,6 +413,23 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
 
 
 class CorrectnessUpgradeTests(unittest.TestCase):
+    def test_mixed_ug_pg_html_lines_are_separated_without_false_ambiguity(self):
+        from circular_pipeline.extractor import classify_ug_pg_scope
+
+        text = (
+            "Undergraduate Admission 2026-27\n"
+            "Application deadline: 20 December 2026\n"
+            "Eligibility: SSC GPA 3.50 and HSC GPA 3.50.\n"
+            "MBA Admission\n"
+            "Application deadline: 15 December 2026\n"
+            "Minimum bachelor CGPA 2.50."
+        )
+        result = classify_ug_pg_scope(text)
+        self.assertEqual(result["ugPgScope"], "mixed_ug_pg")
+        self.assertFalse(result["ugPgAmbiguous"])
+        self.assertIn("Undergraduate Admission", result["ugText"])
+        self.assertNotIn("MBA Admission", result["ugText"])
+
     def test_t01_t02_ju_has_seven_boxes_including_c1_and_separate_iba_ju(self):
         repo_root = Path(__file__).resolve().parents[3]
         exams = load_data_exams(repo_root / "data.js")
