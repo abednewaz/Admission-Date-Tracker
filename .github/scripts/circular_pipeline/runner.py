@@ -98,9 +98,7 @@ POSTGRAD_ONLY_SIGNAL_RE = re.compile(
     re.I,
 )
 ADMISSION_PROCESS_SIGNAL_RE = re.compile(
-    r"(?:admission\s+(?:test|circular|notice|process)|undergraduate\s+admission|"
-    r"application\s+(?:open|deadline|starts?|ends?)|apply\s+now|ভর্তি\s*(?:পরীক্ষা|বিজ্ঞপ্তি)|"
-    r"ভর্তির\s*আবেদন|আবেদন\s*(?:শুরু|শেষ))",
+    r"(?:admission|application|apply\s+now|ভর্তি|আবেদন)",
     re.I,
 )
 
