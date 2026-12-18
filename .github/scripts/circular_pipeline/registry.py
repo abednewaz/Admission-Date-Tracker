@@ -405,7 +405,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "institutionType": "Private",
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.northsouth.edu/",
-        "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
+        "admissionPortalUrl": "https://apply.northsouth.edu/",
         "noticeBoardUrls": ["https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html","https://apply.northsouth.edu/","https://www.northsouth.edu/"],
         "allowedDomains": ["northsouth.edu","admissions.northsouth.edu","apply.northsouth.edu"],
         "logoFilename": "nsu.webp",
@@ -689,7 +689,7 @@ def ensure_registry(
             prev_notices = [
                 u for u in (prev.get("noticeBoardUrls") or [])
                 if "ju-admission.org" not in str(u)
-                and "www.kuet.ac.bd/notices/all" not in str(u)
+                and "www.kuet.ac.bd" not in str(u)
                 and "www.admission.mist.ac.bd" not in str(u)
                 and "www.brur.ac.bd" not in str(u)
                 and "admission.duet.ac.bd" not in str(u)
@@ -701,7 +701,7 @@ def ensure_registry(
             prev_portal = prev.get("admissionPortalUrl")
             if prev_portal and any(
                 bad in str(prev_portal)
-                for bad in ("ju-admission.org", "admission.duet.ac.bd")
+                for bad in ("ju-admission.org", "admission.duet.ac.bd", "admission_registration.view")
             ):
                 prev_portal = None
             notice_urls = list(dict.fromkeys([*(seed.get("noticeBoardUrls") or []), *prev_notices]))
