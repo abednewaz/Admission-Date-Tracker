@@ -3853,5 +3853,241 @@ window.ADMISSION_EXAMS = [
     "notes": "IBA is a separate institute-level admission destination under RU B Unit. After the B Unit MCQ, the top 500 candidates meeting the English threshold sit the IBA written test.",
     "requirementsChanged": true,
     "requirementsLastChecked": "2026-12-02T21:57:44+06:00"
+  },
+  {
+    "id": "auto-aiub-undergraduate-spring",
+    "universityName": "American International University-Bangladesh (AIUB)",
+    "universityShortName": "AIUB",
+    "unit": "Undergraduate — Spring",
+    "canonicalUnitKey": null,
+    "admissionType": "Private",
+    "applicationOpenDate": "Not published yet",
+    "applicationDeadline": "Not published yet",
+    "admitCardDate": null,
+    "examDate": "2026-12-02",
+    "examDateStart": "2026-12-02",
+    "examDateEnd": "2026-12-02",
+    "examDateStatus": "tentative",
+    "examDateType": "written",
+    "examTime": "12:00 PM",
+    "examShift": null,
+    "examLocation": "Not published yet",
+    "officialUrl": "https://study.aiub.edu/admission",
+    "status": "Automatically published from verified official circular",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "notes": "Verified official circular detected at https://study.aiub.edu/admission",
+    "cycle": "Spring",
+    "requirementsStatus": "verified",
+    "requirements": "minimum GPA of 3.50 (on a scale of 5) separately. In the HSC examination, applicants must have a minimum GPA of 3.50 in Chemistry and Biology and a minimum GPA of 3.00 in Physics and Mathematics. For A-levels, a Grade 'B' is recommended for Chemistry and Biology, and a minimum Grade 'C' is required for Physics and Mathematics.",
+    "requirementsSource": "https://study.aiub.edu/admission",
+    "requirementsLastChecked": "2026-12-18T13:28:51+06:00",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "business": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "humanities": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "technical": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "others": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      }
+    },
+    "documentTitle": "Admission Circular | AIUB",
+    "publicationDate": null,
+    "evidencePageNumber": null,
+    "ocrMethod": "digital",
+    "fieldProvenance": {
+      "examDate": {
+        "aiValue": "2026-12-02",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-18T13:28:51+06:00",
+        "sourceUrl": "https://study.aiub.edu/admission",
+        "documentHash": "33646cb52ce0dc0e33db1be9345e9e03d84eeed7d8f402691be4dea8d2036b82",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examTime": {
+        "aiValue": "12:00 PM",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-18T13:28:51+06:00",
+        "sourceUrl": "https://study.aiub.edu/admission",
+        "documentHash": "33646cb52ce0dc0e33db1be9345e9e03d84eeed7d8f402691be4dea8d2036b82",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "requirements": {
+        "aiValue": "minimum GPA of 3.50 (on a scale of 5) separately. In the HSC examination, applicants must have a minimum GPA of 3.50 in Chemistry and Biology and a minimum GPA of 3.00 in Physics and Mathematics. For A-levels, a Grade 'B' is recommended for Chemistry and Biology, and a minimum Grade 'C' is required for Physics and Mathematics.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-18T13:28:51+06:00",
+        "sourceUrl": "https://study.aiub.edu/admission",
+        "documentHash": "33646cb52ce0dc0e33db1be9345e9e03d84eeed7d8f402691be4dea8d2036b82",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      }
+    },
+    "manualOverrides": {},
+    "confidenceScore": 0.85,
+    "sourceDocumentHash": "33646cb52ce0dc0e33db1be9345e9e03d84eeed7d8f402691be4dea8d2036b82",
+    "revisionNumber": 1,
+    "revisionHistory": [],
+    "lastVerifiedAt": "2026-12-18T13:28:51+06:00",
+    "gpaRequirements": {
+      "sscMin": 2.5,
+      "hscMin": 2.5,
+      "summary": "minimum GPA of 3.50 (on a scale of 5) separately. In the HSC examination, applicants must have a minimum GPA of 3.50 in Chemistry and Biology and a minimum GPA of 3.00 in Physics and Mathematics. For A-levels, a Grade 'B' is recommended for Chemistry and Biology, and a minimum Grade 'C' is required for Physics and Mathematics."
+    },
+    "subjectEligibility": "Chemistry and Biology and a minimum GPA of 3.00 in Physics and Mathematics. For A-levels, a Grade 'B' is recommended for Chemistry and Biology, and a minimum Grade 'C' is required for Physics and Mathematics.",
+    "requiredDocuments": "Required Documents for Form Submission:\nAttested Photocopy of all Board Mark Sheets and Certificates/Testimonial. Three copies of Recent Formal Colored & Clear Passport Sized Photographs.",
+    "specialConditions": "quota are requested to bring all these original papers during their admission."
+  },
+  {
+    "id": "auto-uiu-united",
+    "universityName": "United International University (UIU)",
+    "universityShortName": "UIU",
+    "unit": "United",
+    "canonicalUnitKey": "united",
+    "admissionType": "Private",
+    "applicationOpenDate": "Not published yet",
+    "applicationDeadline": "Not published yet",
+    "admitCardDate": null,
+    "examDate": "2027-01-15",
+    "examDateStart": "2027-01-15",
+    "examDateEnd": "2027-01-15",
+    "examDateStatus": "confirmed",
+    "examDateType": "written",
+    "examTime": "11:59 PM",
+    "examShift": null,
+    "examLocation": "Not published yet",
+    "officialUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+    "status": "Automatically published from verified official circular",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "notes": "Verified official circular detected at https://admission.uiu.ac.bd/admission/Home.aspx",
+    "cycle": "Spring",
+    "requirementsStatus": "verified",
+    "requirements": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
+    "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
+    "requirementsLastChecked": "2026-12-18T13:28:51+06:00",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "business": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "humanities": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "technical": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "oLevelALevel": {
+        "eligible": true,
+        "text": "O-level students must have completed a minimum of 5 subjects with Average Grade Point of 2.50 or above and A-level students a minimum of 2 “A” Level Candidates: Candidates with A-level must have a minimum grade of “B” in Chemistry and Biology, and a minimum grade of “C” in Physics and   Mathematics in both",
+        "status": "verified",
+        "requiredSubjects": [
+          "Chemistry",
+          "Biology",
+          "Physics",
+          "Mathematics"
+        ]
+      },
+      "others": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      }
+    },
+    "documentTitle": "UIU - Admission Home",
+    "publicationDate": null,
+    "evidencePageNumber": null,
+    "ocrMethod": "digital",
+    "fieldProvenance": {
+      "examDate": {
+        "aiValue": "2027-01-15",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-18T13:28:51+06:00",
+        "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+        "documentHash": "4cbdfad72d3b6d006a3e137328ff7d47733cd62bbbd807421f36b95a7a0afb76",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examTime": {
+        "aiValue": "11:59 PM",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-18T13:28:51+06:00",
+        "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+        "documentHash": "4cbdfad72d3b6d006a3e137328ff7d47733cd62bbbd807421f36b95a7a0afb76",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "requirements": {
+        "aiValue": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-18T13:28:51+06:00",
+        "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+        "documentHash": "4cbdfad72d3b6d006a3e137328ff7d47733cd62bbbd807421f36b95a7a0afb76",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      }
+    },
+    "manualOverrides": {},
+    "confidenceScore": 1.0,
+    "sourceDocumentHash": "4cbdfad72d3b6d006a3e137328ff7d47733cd62bbbd807421f36b95a7a0afb76",
+    "revisionNumber": 1,
+    "revisionHistory": [],
+    "lastVerifiedAt": "2026-12-18T13:28:51+06:00",
+    "gpaRequirements": {
+      "sscMin": 2.0,
+      "summary": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations."
+    },
+    "subjectEligibility": "Physics and Mathematics in HSC/Diploma/A-Level or\nequivalent exams. 4. The students, who are sons/daughters of freedom fighters, will be\neligible for getting admission if they have a minimum GPA of 5.00\ntotalling the GPA of SSC and HSC Examinations.",
+    "applicationInstructions": "How to apply\nComplete Payment Process\n( if you have a payment ID, Please click here to complete your payment )\nVerify or Complete Payment\nNotices\n|\nRule for Credit Transfer students\n|\nGED is not accepted for admission\n|\nStudents achieving certificate/degree from abroad must contact the Admission Office\n|\nThe students graduated from the Universities mentioned are not eligible to"
   }
 ];
