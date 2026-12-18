@@ -79,7 +79,7 @@ IGNORED_IMAGE_RE = re.compile(r"(?:logo|icon|favicon|avatar|badge|sprite|banner-
 PIPELINE_VERSION = 5
 
 ADMISSION_CYCLE_SIGNAL_RE = re.compile(
-    r"(?:2026\s*[-/–—]\s*(?:27|2027)|2027|২০২৬\s*[-/–—]\s*(?:২৭|২০২৭)|২০২৭)",
+    r"(?:2026\s*[-/–—]\s*(?:27|2027)|২০২৬\s*[-/–—]\s*(?:২৭|২০২৭))",
     re.I,
 )
 UNDERGRAD_ADMISSION_SIGNAL_RE = re.compile(
