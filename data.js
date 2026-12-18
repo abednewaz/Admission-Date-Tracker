@@ -4183,4 +4183,4 @@ window.ADMISSION_EXAMS = [
     "previousRequirements": "Students completing undergraduate programs from UIU having a minimum CGPA of 2.00 will be eligible to get admission to any graduate programs without appearing at the Admission Test. 6. Different departments may have some additional requirements",
     "requirementsChanged": true
   }
-]
+];
