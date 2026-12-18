@@ -162,7 +162,7 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
         CanonicalUnitSpec(
             canonical_key="unit_a",
             unit_label="Science Unit",
-            aliases=("science unit", "a unit", "unit a", "ka unit", "ক ইউনিট", "বিজ্ঞান ইউনিট"),
+            aliases=("a unit", "unit a", "ka unit", "ক ইউনিট", "বিজ্ঞান ইউনিট"),
         ),
         CanonicalUnitSpec(
             canonical_key="unit_b",
@@ -209,7 +209,7 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
         CanonicalUnitSpec(
             canonical_key="unit_c",
             unit_label="Science (Engg, Life Sci, Agri)",
-            aliases=("c unit", "unit c", "science", "সি ইউনিট"),
+            aliases=("c unit", "unit c", "science (engg, life sci, agri)", "সি ইউনিট"),
         ),
         CanonicalUnitSpec(
             canonical_key="ru_iba",
@@ -222,11 +222,11 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
         ),
     ),
     "jnu": (
-        CanonicalUnitSpec(canonical_key="unit_a", unit_label="A Unit — Mathematical & Physical Sciences", aliases=("a unit", "unit a", "unit-a", "এ ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_b", unit_label="B Unit — Social Sciences", aliases=("b unit", "unit b", "unit-b", "বি ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_c", unit_label="C Unit — Arts & Humanities, Law and ICLC", aliases=("c unit", "unit c", "unit-c", "সি ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_d", unit_label="D Unit — Biological Sciences", aliases=("d unit", "unit d", "unit-d", "ডি ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_e", unit_label="E Unit — Business Studies", aliases=("e unit", "unit e", "unit-e", "ই ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_a", unit_label="A Unit — Science & Life and Earth Sciences", aliases=("a unit", "unit a", "unit-a", "এ ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_b", unit_label="B Unit — Arts & Law", aliases=("b unit", "unit b", "unit-b", "বি ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_c", unit_label="C Unit — Business Studies", aliases=("c unit", "unit c", "unit-c", "সি ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_d", unit_label="D Unit — Social Sciences", aliases=("d unit", "unit d", "unit-d", "ডি ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_e", unit_label="E Unit — Fine Arts", aliases=("e unit", "unit e", "unit-e", "ই ইউনিট")),
     ),
     "ku": (
         CanonicalUnitSpec(canonical_key="unit_a", unit_label="A Unit — Science, Engineering & Technology", aliases=("a unit", "unit a", "এ ইউনিট")),
@@ -358,9 +358,14 @@ def resolve_canonical_unit(
             return None
         # Special case: "Jahangirnagar University — IBA-JU" with "BBA — IBA-JU Admission Test" might match only iba_ju;
         # guard against combined text naming multiple distinct regular units in a single row check
+        special_matches = [spec for spec in matched if not spec.is_regular_unit]
+        if len(special_matches) == 1:
+            return special_matches[0]
+        if len(special_matches) > 1:
+            return None
         if len(matched) == 1:
             return matched[0]
-        # If multiple specs matched because raw text literally refers to a special institute (e.g. IBA-JU) + something else, reject ambiguity unless it's specifically row matching
+        # Multiple regular-unit matches are ambiguous and must fail closed.
         return None
 
     for key, pat in GENERIC_UNIT_PATTERNS:
@@ -409,7 +414,7 @@ def check_university_unit_completeness(
     *,
     cycle_prefix: str | None = None,
 ) -> UnitCompletenessReport:
-    """Verify whether all expected canonical units for a university exist and are verified (critical for JU's 6 boxes)."""
+    """Verify every expected canonical unit, including JU's seven separate boxes."""
     slug = str(uni.get("slug") or "").strip().lower()
     specs = get_university_unit_specs(slug)
     if not specs:

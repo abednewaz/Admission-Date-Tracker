@@ -65,6 +65,7 @@ jobs:
         run: |
           python .github/scripts/circular_pipeline/test_pipeline.py
           python .github/scripts/test_check_admission_dates.py
+          python .github/scripts/test_gemini_reviewer.py
 
       - name: Validate automation scripts and workflow YAML syntax
         run: |

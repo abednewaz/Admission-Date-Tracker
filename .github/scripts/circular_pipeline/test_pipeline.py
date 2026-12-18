@@ -25,9 +25,196 @@ from circular_pipeline.publisher import (
     upsert_admission_box,
 )
 from circular_pipeline.registry import ensure_registry, save_registry
-from circular_pipeline.runner import run_autonomous_cycle
+from circular_pipeline.runner import _is_admission_circular_candidate, run_autonomous_cycle
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
+
+
+class CandidateSourceFilteringTests(unittest.TestCase):
+    def test_accepts_current_cycle_undergraduate_circular(self):
+        text = (
+            "Undergraduate Admission Circular Session 2026-27. "
+            "Application starts 10 November 2026. Eligibility: SSC and HSC GPA."
+        )
+        self.assertTrue(_is_admission_circular_candidate(text, "Admission Circular", "https://uni.edu.bd/circular.pdf"))
+
+    def test_accepts_bangla_undergraduate_admission_notice(self):
+        text = "স্নাতক ভর্তি বিজ্ঞপ্তি শিক্ষাবর্ষ ২০২৬-২৭। অনলাইনে আবেদন শুরু।"
+        self.assertTrue(_is_admission_circular_candidate(text, "ভর্তি বিজ্ঞপ্তি", "https://uni.ac.bd/notice.pdf"))
+
+    def test_rejects_admission_test_results(self):
+        text = "Admission Test Result (MESM-2027). Merit list and selected candidates."
+        self.assertFalse(_is_admission_circular_candidate(text, "Result", "https://admission.uni.edu.bd/result.pdf"))
+
+    def test_rejects_postgraduate_only_notice(self):
+        text = "MBA Admission Circular Session 2026-27. Application deadline 10 January 2027."
+        self.assertFalse(_is_admission_circular_candidate(text, "MBA Notice", "https://uni.edu.bd/mba.pdf"))
+
+    def test_review_queue_does_not_cache_transient_gemini_timeout(self):
+        from datetime import datetime, timezone
+        import time
+        from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker
+        from circular_pipeline.runner import process_review_queue_with_gemini
+
+        html = (
+            "<html><head><title>Undergraduate Admission Circular</title></head><body>"
+            "<h1>Undergraduate Admission Circular Session 2026-27</h1>"
+            "<p>Application starts 10 November 2026. Eligibility requires SSC and HSC GPA.</p>"
+            "</body></html>"
+        )
+        queue = [{
+            "slug": "testuni",
+            "university": "Test University",
+            "sourceUrl": "https://uni.edu.bd/admission/notice/",
+            "status": "needs_review",
+            "reasons": ["Needs eligibility verification"],
+        }]
+        state = {}
+        breaker = GeminiQuotaBreaker(
+            max_reviews=3, max_calls=3, min_interval_sec=0,
+            sleep_fn=lambda _seconds: None, clock_fn=lambda: 1.0,
+        )
+        result = process_review_queue_with_gemini(
+            review_queue=queue,
+            state=state,
+            exams=[],
+            notices=[],
+            active_unis_by_slug={
+                "testuni": {
+                    "slug": "testuni",
+                    "name": "Test University",
+                    "shortName": "Test",
+                    "allowedDomains": ["uni.edu.bd"],
+                }
+            },
+            started_dhaka=datetime.now(timezone.utc),
+            deadline=time.monotonic() + 30,
+            api_key="test-key",
+            breaker=breaker,
+            fetch_html_fn=lambda url, **_kwargs: {
+                "raw": html.encode("utf-8"),
+                "text": html,
+                "contentType": "text/html",
+                "url": url,
+            },
+            download_pdf_fn=lambda _url: None,
+            fetch_image_fn=lambda _url: {},
+            gemini_review_fn=lambda **_kwargs: ([], ["Gemini transport error: Read timed out"]),
+        )
+
+        self.assertEqual(result["geminiReviewsAttempted"], 1)
+        self.assertEqual(len(result["reviewQueue"]), 1)
+        self.assertEqual(result["reviewQueue"][0]["status"], "needs_review")
+        self.assertEqual(state.get("geminiReviewedHashes", {}), {})
+    def test_review_queue_rejects_irrelevant_legacy_homepage_without_gemini_call(self):
+        from datetime import datetime, timezone
+        import time
+        from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker
+        from circular_pipeline.runner import process_review_queue_with_gemini
+
+        html = (
+            "<html><head><title>University</title></head><body>"
+            "<h1>Academic Regulations 2026-27</h1>"
+            "<p>Rules for enrolled undergraduate students and academic administration.</p>"
+            "</body></html>"
+        )
+        queue = [{
+            "slug": "testuni",
+            "university": "Test University",
+            "sourceUrl": "https://uni.edu.bd/homepage/",
+            "status": "needs_review",
+            "reasons": ["Cycle or eligibility unclear"],
+        }]
+        breaker = GeminiQuotaBreaker(
+            max_reviews=3, max_calls=3, min_interval_sec=0,
+            sleep_fn=lambda _seconds: None, clock_fn=lambda: 1.0,
+        )
+        result = process_review_queue_with_gemini(
+            review_queue=queue,
+            state={},
+            exams=[],
+            notices=[],
+            active_unis_by_slug={
+                "testuni": {
+                    "slug": "testuni",
+                    "name": "Test University",
+                    "shortName": "Test",
+                    "allowedDomains": ["uni.edu.bd"],
+                }
+            },
+            started_dhaka=datetime.now(timezone.utc),
+            deadline=time.monotonic() + 30,
+            api_key="test-key",
+            breaker=breaker,
+            fetch_html_fn=lambda url, **_kwargs: {
+                "raw": html.encode("utf-8"),
+                "text": html,
+                "contentType": "text/html",
+                "url": url,
+            },
+            download_pdf_fn=lambda _url: None,
+            fetch_image_fn=lambda _url: {},
+            gemini_review_fn=lambda **_kwargs: self.fail("Gemini must not review an irrelevant homepage"),
+        )
+
+        self.assertEqual(result["reviewQueue"], [])
+        self.assertEqual(result["geminiReviewsAttempted"], 0)
+        self.assertEqual(len(result["rejectedItems"]), 1)
+        self.assertEqual(result["geminiReviewResolvedItems"], 1)
+    def test_du_ru_and_jnu_completeness_resolves_all_canonical_units(self):
+        from circular_pipeline.unit_registry import (
+            check_university_unit_completeness,
+            get_university_unit_specs,
+        )
+
+        cases = [
+            ("du", "DU", "University of Dhaka", ["du.ac.bd"]),
+            ("ru", "RU", "University of Rajshahi", ["ru.ac.bd"]),
+            ("jnu", "JnU", "Jagannath University", ["jnu.ac.bd"]),
+        ]
+        for slug, short_name, university_name, domains in cases:
+            rows = []
+            for spec in get_university_unit_specs(slug):
+                row_short = spec.short_name_override or short_name
+                row_name = spec.university_name_override or f"{short_name} - {spec.unit_label}"
+                if slug == "du" and spec.canonical_key == "unit_a":
+                    row_name = "DU - Science Unit (A Unit)"
+                elif slug == "du" and spec.canonical_key == "unit_b":
+                    row_name = "DU - Arts, Law & Social Science (B Unit)"
+                rows.append({
+                    "universityShortName": row_short,
+                    "universityName": row_name,
+                    "unit": spec.unit_label,
+                    "cycle": "2026-27 / HSC Batch 2026",
+                    "officialUrl": f"https://admission.{domains[0]}/",
+                })
+            report = check_university_unit_completeness(
+                {"slug": slug, "shortName": short_name, "name": university_name, "allowedDomains": domains},
+                rows,
+                cycle_prefix="2026-27",
+            )
+            self.assertTrue(report.complete, f"{slug}: {report.missing_labels}")
+            self.assertEqual(report.verified_count, report.expected_count)
+    def test_jnu_canonical_unit_labels_match_2026_27_faculties(self):
+        from circular_pipeline.unit_registry import get_university_unit_specs
+
+        labels = {spec.canonical_key: spec.unit_label for spec in get_university_unit_specs("jnu")}
+        self.assertEqual(labels["unit_a"], "A Unit — Science & Life and Earth Sciences")
+        self.assertEqual(labels["unit_b"], "B Unit — Arts & Law")
+        self.assertEqual(labels["unit_c"], "C Unit — Business Studies")
+        self.assertEqual(labels["unit_d"], "D Unit — Social Sciences")
+        self.assertEqual(labels["unit_e"], "E Unit — Fine Arts")
+    def test_rejects_generic_homepage_and_old_regulations(self):
+        self.assertFalse(_is_admission_circular_candidate(
+            "Welcome to the university homepage. Academic regulations and campus news.",
+            "Homepage",
+            "https://uni.edu.bd/homepage/",
+        ))
+        self.assertFalse(_is_admission_circular_candidate(
+            "Academic Regulations 2026-27. Rules for enrolled undergraduate students.",
+            "Academic Regulations",
+            "https://uni.edu.bd/regulations.pdf",
+        ))
 
 
 class RegistryAndDiscoveryTests(unittest.TestCase):
@@ -72,13 +259,14 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             reg = ensure_registry(registry_path=root / "registry.json", data_path=data_path)
             by_slug = {u["slug"]: u for u in reg["universities"]}
             self.assertIn("https://www.bracu.ac.bd/ug-domestic-applicant", by_slug["bracu"]["noticeBoardUrls"])
-            self.assertIn("https://www.kuet.ac.bd/notices/all", by_slug["kuet"]["noticeBoardUrls"])
-            self.assertIn("https://www.admission.mist.ac.bd/", by_slug["mist"]["noticeBoardUrls"])
-            self.assertIn("https://admissions.northsouth.edu/faq/7", by_slug["nsu"]["noticeBoardUrls"])
+            self.assertIn("https://admission.kuet.ac.bd/", by_slug["kuet"]["noticeBoardUrls"])
+            self.assertIn("https://admission.mist.ac.bd/", by_slug["mist"]["noticeBoardUrls"])
+            self.assertIn("https://apply.northsouth.edu/", by_slug["nsu"]["noticeBoardUrls"])
             self.assertIn("https://admission.seu.edu.bd/", by_slug["seu"]["noticeBoardUrls"])
             self.assertIn("admission.seu.edu.bd", by_slug["seu"]["allowedDomains"])
-            self.assertIn("https://www.brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
+            self.assertIn("https://brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
             self.assertIn("https://www.nstu.edu.bd/services/viewNotice", by_slug["nstu"]["noticeBoardUrls"])
+            self.assertIn("https://admission.duetbd.org/", by_slug["duet"]["noticeBoardUrls"])
 
     def test_discovery_verifies_admission_test_university_and_excludes_gpa_only(self):
         def fake_fetch(url: str) -> tuple[str, str]:

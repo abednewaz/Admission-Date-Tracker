@@ -121,7 +121,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.kuet.ac.bd/",
         "admissionPortalUrl": "https://admission.kuet.ac.bd/",
-        "noticeBoardUrls": ["https://www.kuet.ac.bd/notices/all","https://www.kuet.ac.bd/","https://admission.kuet.ac.bd/","https://kuet.ac.bd/"],
+        "noticeBoardUrls": ["https://admission.kuet.ac.bd/"],
         "allowedDomains": ["kuet.ac.bd","admission.kuet.ac.bd"],
         "logoFilename": "KUET.webp",
     },
@@ -193,7 +193,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.mist.ac.bd/",
         "admissionPortalUrl": "https://admission.mist.ac.bd/",
-        "noticeBoardUrls": ["https://www.admission.mist.ac.bd/","https://account.mist.ac.bd/study-with-us/undergraduate","https://mic.mist.ac.bd/study-with-us/undergraduate","https://admission.mist.ac.bd/","https://www.mist.ac.bd/","https://mist.ac.bd/"],
+        "noticeBoardUrls": ["https://admission.mist.ac.bd/","https://mic.mist.ac.bd/study-with-us/undergraduate","https://www.mist.ac.bd/"],
         "allowedDomains": ["mist.ac.bd","admission.mist.ac.bd"],
         "logoFilename": "MIST.webp",
     },
@@ -316,9 +316,9 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "institutionType": "Public",
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.duet.ac.bd/",
-        "admissionPortalUrl": "https://admission.duet.ac.bd/",
-        "noticeBoardUrls": ["https://www.duet.ac.bd/notices", "https://admission.duet.ac.bd/"],
-        "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+        "admissionPortalUrl": "https://admission.duetbd.org/",
+        "noticeBoardUrls": ["https://www.duet.ac.bd/public/index.php/admission", "https://admission.duetbd.org/"],
+        "allowedDomains": ["duet.ac.bd", "admission.duetbd.org"],
     },
     {
         "slug": "iu",
@@ -383,7 +383,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://brur.ac.bd/",
         "admissionPortalUrl": "https://brur.ac.bd/admission/",
-        "noticeBoardUrls": ["https://www.brur.ac.bd/admission/undergraduate", "https://brur.ac.bd/notices/", "https://brur.ac.bd/admission/"],
+        "noticeBoardUrls": ["https://brur.ac.bd/admission/undergraduate"],
         "allowedDomains": ["brur.ac.bd"],
     },
     {
@@ -405,8 +405,8 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "institutionType": "Private",
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.northsouth.edu/",
-        "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
-        "noticeBoardUrls": ["https://admissions.northsouth.edu/faq/7","https://www.northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html","https://apply.northsouth.edu/admission_registration.view","https://apply.northsouth.edu/","https://www.northsouth.edu/","https://northsouth.edu/"],
+        "admissionPortalUrl": "https://apply.northsouth.edu/",
+        "noticeBoardUrls": ["https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html","https://apply.northsouth.edu/","https://www.northsouth.edu/"],
         "allowedDomains": ["northsouth.edu","admissions.northsouth.edu","apply.northsouth.edu"],
         "logoFilename": "nsu.webp",
     },
@@ -418,7 +418,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.bracu.ac.bd/",
         "admissionPortalUrl": "https://admissions.bracu.ac.bd/",
-        "noticeBoardUrls": ["https://www.bracu.ac.bd/ug-domestic-applicant","https://admissions.bracu.ac.bd/","https://www.bracu.ac.bd/admissions/undergraduate","https://www.bracu.ac.bd/admissions/faqs-admissions"],
+        "noticeBoardUrls": ["https://www.bracu.ac.bd/admissions","https://www.bracu.ac.bd/ug-domestic-applicant","https://www.bracu.ac.bd/admissions/undergraduate"],
         "allowedDomains": ["bracu.ac.bd","admissions.bracu.ac.bd"],
         "logoFilename": "BRAC.webp",
     },
@@ -540,7 +540,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://seu.edu.bd/",
         "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
-        "noticeBoardUrls": ["https://admission.seu.edu.bd/","https://seu.edu.bd/public/admissions","https://seu.edu.bd/admission-faqs","https://seu.edu.bd/admission-requirements-undergraduate","https://english.seu.edu.bd/admission-faqs","https://bangla.seu.edu.bd/admission-faqs","https://seu.edu.bd/"],
+        "noticeBoardUrls": ["https://seu.edu.bd/admissions","https://english.seu.edu.bd/admission-faqs","https://admission.seu.edu.bd/"],
         "allowedDomains": ["seu.edu.bd","www.seu.edu.bd","english.seu.edu.bd","bangla.seu.edu.bd","admission.seu.edu.bd"],
     },
     {
@@ -686,10 +686,23 @@ def ensure_registry(
             seed_by_short[seed["shortName"].lower()] = slug
 
             prev = merged.get(slug, {})
-            prev_notices = [u for u in (prev.get("noticeBoardUrls") or []) if "ju-admission.org" not in str(u)]
+            prev_notices = [
+                u for u in (prev.get("noticeBoardUrls") or [])
+                if "ju-admission.org" not in str(u)
+                and "www.kuet.ac.bd" not in str(u)
+                and "www.admission.mist.ac.bd" not in str(u)
+                and "www.brur.ac.bd" not in str(u)
+                and "admission.duet.ac.bd" not in str(u)
+                and "www.duet.ac.bd/notices" not in str(u)
+                and "admissions.northsouth.edu/faq/7" not in str(u)
+                and "seu.edu.bd/public/admissions" not in str(u)
+            ]
             prev_domains = [d for d in (prev.get("allowedDomains") or []) if str(d).lower() != "ju-admission.org"]
             prev_portal = prev.get("admissionPortalUrl")
-            if prev_portal and "ju-admission.org" in str(prev_portal):
+            if prev_portal and any(
+                bad in str(prev_portal)
+                for bad in ("ju-admission.org", "admission.duet.ac.bd", "admission_registration.view")
+            ):
                 prev_portal = None
             notice_urls = list(dict.fromkeys([*(seed.get("noticeBoardUrls") or []), *prev_notices]))
             allowed_domains = list(dict.fromkeys([*(seed.get("allowedDomains") or []), *prev_domains]))

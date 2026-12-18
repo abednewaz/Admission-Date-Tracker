@@ -76,7 +76,53 @@ IGNORED_IMAGE_RE = re.compile(r"(?:logo|icon|favicon|avatar|badge|sprite|banner-
 
 # Bump when extraction, validation, or source-selection logic changes so cached pages
 # are re-fetched and re-evaluated instead of silently retaining old review outcomes.
-PIPELINE_VERSION = 4
+PIPELINE_VERSION = 5
+
+ADMISSION_CYCLE_SIGNAL_RE = re.compile(
+    r"(?:2026\s*[-/–—]\s*(?:27|2027)|২০২৬\s*[-/–—]\s*(?:২৭|২০২৭))",
+    re.I,
+)
+UNDERGRAD_ADMISSION_SIGNAL_RE = re.compile(
+    r"(?:undergraduate|ug\s+admission|1st\s*year|first\s*year|bachelor|honou?rs|b\.?sc|bba|mbbs|bds|"
+    r"admission\s+test|admission\s+circular|ভর্তি\s*পরীক্ষা|ভর্তি\s*বিজ্ঞপ্তি|"
+    r"ভর্তির\s*আবেদন|স্নাতক|১ম\s*বর্ষ|প্রথম\s*বর্ষ)",
+    re.I,
+)
+NON_CIRCULAR_RESULT_SIGNAL_RE = re.compile(
+    r"(?:admission\s+(?:test\s+)?result|merit\s+list|waiting\s+list|seat\s+plan|"
+    r"admit\s*card|ফলাফল|মেধা\s*তালিকা|অপেক্ষমাণ\s*তালিকা|আসন\s*বিন্যাস|প্রবেশপত্র)",
+    re.I,
+)
+POSTGRAD_ONLY_SIGNAL_RE = re.compile(
+    r"(?:\b(?:mba|emba|m\.?sc|m\.?eng|m\.?phil|phd|masters?)\b|স্নাতকোত্তর|মাস্টার্স)",
+    re.I,
+)
+ADMISSION_PROCESS_SIGNAL_RE = re.compile(
+    r"(?:admission|application|apply\s+now|ভর্তি|আবেদন)",
+    re.I,
+)
+
+
+def _is_admission_circular_candidate(text: str, title: str = "", url: str = "") -> bool:
+    """Reject unrelated pages, result notices, and PG notices before they consume review slots."""
+    combined = repair_unicode_text(" ".join((str(title or ""), str(url or ""), str(text or ""))))
+    admission_context = repair_unicode_text(" ".join((str(title or ""), str(text or ""))))
+    if not combined.strip() or not ADMISSION_CYCLE_SIGNAL_RE.search(combined):
+        return False
+    if not ADMISSION_PROCESS_SIGNAL_RE.search(admission_context):
+        return False
+    if NON_CIRCULAR_RESULT_SIGNAL_RE.search(combined):
+        return False
+    if POSTGRAD_ONLY_SIGNAL_RE.search(combined) and not re.search(
+        r"(?:undergraduate|1st\s*year|bachelor|honou?rs|mbbs|bds|স্নাতক\s*সম্মান|১ম\s*বর্ষ)",
+        combined,
+        re.I,
+    ):
+        return False
+    return bool(UNDERGRAD_ADMISSION_SIGNAL_RE.search(combined))
+
+
+
 
 
 def _dedupe_review_queue(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -709,6 +755,32 @@ def process_review_queue_with_gemini(
         stats["ocrPagesProcessed"] += int(fetched.get("ocrPages") or 0)
         doc_hash = str(fetched["docHash"])
         cache_key = f"{slug}|{src_url}"
+        source_text = str(fetched.get("text") or "")
+        if len(source_text.strip()) >= 80 and not _is_admission_circular_candidate(
+            source_text, str(fetched.get("docTitle") or ""), str(fetched.get("docUrl") or src_url)
+        ):
+            rejection = "Official source content is not a current-cycle undergraduate admission circular."
+            cached_rev = reviewed_cache.get(cache_key) or {}
+            reviewed_cache[cache_key] = {
+                "contentHash": doc_hash,
+                "schemaVersion": GEMINI_REVIEW_SCHEMA_VERSION,
+                "reviewedAt": now_iso,
+                "model": breaker.verified_model or DEFAULT_GEMINI_REVIEW_MODEL,
+                "outcome": "rejected",
+                "attempts": int(cached_rev.get("attempts") or 0) + 1,
+            }
+            for idx in item_indices:
+                review_queue[idx]["status"] = "rejected"
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+                review_queue[idx]["reasons"] = [rejection]
+            stats["rejectedItems"].append({
+                "slug": slug,
+                "university": uni["name"],
+                "sourceUrl": src_url,
+                "reasons": [rejection],
+            })
+            continue
         cached_rev = reviewed_cache.get(cache_key)
         if (
             isinstance(cached_rev, dict)
@@ -716,6 +788,9 @@ def process_review_queue_with_gemini(
             and int(cached_rev.get("schemaVersion") or 0) == GEMINI_REVIEW_SCHEMA_VERSION
         ):
             stats["geminiDuplicatesSuppressed"] += 1
+            if cached_rev.get("outcome") in ("rejected", "resolved"):
+                for idx in item_indices:
+                    review_queue[idx]["status"] = "rejected"
             continue
 
         stats["geminiReviewsAttempted"] += 1
@@ -741,6 +816,18 @@ def process_review_queue_with_gemini(
             for idx in item_indices:
                 review_queue[idx]["lastQuotaErrorAt"] = now_iso
             break
+
+        transient_review_failure = not unit_payloads and any(
+            re.search(r"(?:transport error|timed out|connection error|connection reset|remote disconnected)", str(err), re.I)
+            for err in rev_errors
+        )
+        if transient_review_failure:
+            for idx in item_indices:
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+                review_queue[idx]["reasons"] = [str(err) for err in rev_errors if str(err).strip()][:4]
+            # Transient network failures must never be cached as a completed review.
+            continue
 
         require_unit_key = bool(get_university_unit_specs(slug))
         valid_candidates: list[dict[str, Any]] = []
@@ -896,6 +983,10 @@ def process_review_queue_with_gemini(
             source_url=r_url,
             allow_unassigned_source_clear=r_unassigned,
         )
+    review_queue = [
+        item for item in review_queue
+        if isinstance(item, dict) and item.get("status") == "needs_review"
+    ]
     stats["geminiReviewResolvedItems"] = max(0, before_len - len(review_queue))
     stats["pendingItems"] = [
         {
@@ -1117,19 +1208,22 @@ def run_autonomous_cycle(
                             ),
                         )
                         stats["ocrPagesProcessed"] += ext.ocr_pages_processed
-                        candidate_texts.append(
-                            (
-                                pdf_res.final_url,
-                                "pdf",
-                                pdf_res.content_hash,
-                                ext.is_scanned_pdf,
-                                ext.ocr_method,
-                                ext.text,
-                                ext.page_count,
-                                ext.ocr_pages_processed,
-                                f"{uni['shortName']} PDF Circular",
+                        if _is_admission_circular_candidate(
+                            ext.text, f"{uni['shortName']} PDF Circular", pdf_res.final_url
+                        ):
+                            candidate_texts.append(
+                                (
+                                    pdf_res.final_url,
+                                    "pdf",
+                                    pdf_res.content_hash,
+                                    ext.is_scanned_pdf,
+                                    ext.ocr_method,
+                                    ext.text,
+                                    ext.page_count,
+                                    ext.ocr_pages_processed,
+                                    f"{uni['shortName']} PDF Circular",
+                                )
                             )
-                        )
                         source_cache_map[src_url] = {
                             "hash": pdf_res.content_hash,
                             "etag": pdf_res.etag,
@@ -1145,9 +1239,10 @@ def run_autonomous_cycle(
                     doc_title = parser.title or f"{uni['shortName']} Official Circular"
 
                     if html_hash != cached.get("hash") and len(clean_html_text) >= 120:
-                        candidate_texts.append(
-                            (page.get("url") or src_url, "html", html_hash, False, "digital", clean_html_text, 1, 0, doc_title)
-                        )
+                        if _is_admission_circular_candidate(clean_html_text, doc_title, page.get("url") or src_url):
+                            candidate_texts.append(
+                                (page.get("url") or src_url, "html", html_hash, False, "digital", clean_html_text, 1, 0, doc_title)
+                            )
                         source_cache_map[src_url] = {
                             "hash": html_hash,
                             "etag": page.get("etag"),
@@ -1162,7 +1257,7 @@ def run_autonomous_cycle(
                         if parsed_u.scheme != "https":
                             continue
                         if abs_u.lower().endswith(".pdf") or ".pdf?" in abs_u.lower():
-                            if CIRCULAR_LINK_RE.search(f"{abs_u} {label}") or len(pdf_links) < 1:
+                            if CIRCULAR_LINK_RE.search(f"{abs_u} {label}") and re.search(r"(?:admission|circular|prospectus|ভর্তি|বিজ্ঞপ্তি|নোটিশ)", f"{abs_u} {label}", re.I):
                                 if abs_u not in pdf_links:
                                     pdf_links.append(abs_u)
 
@@ -1187,19 +1282,22 @@ def run_autonomous_cycle(
                             ),
                         )
                         stats["ocrPagesProcessed"] += ext.ocr_pages_processed
-                        candidate_texts.append(
-                            (
-                                pdf_res.final_url,
-                                "pdf",
-                                pdf_res.content_hash,
-                                ext.is_scanned_pdf,
-                                ext.ocr_method,
-                                ext.text,
-                                ext.page_count,
-                                ext.ocr_pages_processed,
-                                f"{uni['shortName']} PDF Circular",
+                        if _is_admission_circular_candidate(
+                            ext.text, f"{uni['shortName']} PDF Circular", pdf_res.final_url
+                        ):
+                            candidate_texts.append(
+                                (
+                                    pdf_res.final_url,
+                                    "pdf",
+                                    pdf_res.content_hash,
+                                    ext.is_scanned_pdf,
+                                    ext.ocr_method,
+                                    ext.text,
+                                    ext.page_count,
+                                    ext.ocr_pages_processed,
+                                    f"{uni['shortName']} PDF Circular",
+                                )
                             )
-                        )
                         source_cache_map[pdf_url] = {
                             "hash": pdf_res.content_hash,
                             "etag": pdf_res.etag,
