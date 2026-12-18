@@ -540,7 +540,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://seu.edu.bd/",
         "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
-        "noticeBoardUrls": ["https://admission.seu.edu.bd/","https://seu.edu.bd/public/admissions","https://seu.edu.bd/public/admission-faqs","https://seu.edu.bd/admission-requirements-undergraduate","https://english.seu.edu.bd/admission-faqs","https://bangla.seu.edu.bd/admission-faqs","https://seu.edu.bd/"],
+        "noticeBoardUrls": ["https://admission.seu.edu.bd/","https://seu.edu.bd/public/admissions","https://seu.edu.bd/admission-faqs","https://seu.edu.bd/admission-requirements-undergraduate","https://english.seu.edu.bd/admission-faqs","https://bangla.seu.edu.bd/admission-faqs","https://seu.edu.bd/"],
         "allowedDomains": ["seu.edu.bd","www.seu.edu.bd","english.seu.edu.bd","bangla.seu.edu.bd","admission.seu.edu.bd"],
     },
     {
