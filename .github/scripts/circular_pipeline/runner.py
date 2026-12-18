@@ -97,6 +97,12 @@ POSTGRAD_ONLY_SIGNAL_RE = re.compile(
     r"(?:\b(?:mba|emba|m\.?sc|m\.?eng|m\.?phil|phd|masters?)\b|স্নাতকোত্তর|মাস্টার্স)",
     re.I,
 )
+ADMISSION_PROCESS_SIGNAL_RE = re.compile(
+    r"(?:admission\s+(?:test|circular|notice|process)|undergraduate\s+admission|"
+    r"application\s+(?:open|deadline|starts?|ends?)|apply\s+now|ভর্তি\s*(?:পরীক্ষা|বিজ্ঞপ্তি)|"
+    r"ভর্তির\s*আবেদন|আবেদন\s*(?:শুরু|শেষ))",
+    re.I,
+)
 
 
 def _is_admission_circular_candidate(text: str, title: str = "", url: str = "") -> bool:
@@ -112,7 +118,7 @@ def _is_admission_circular_candidate(text: str, title: str = "", url: str = "") 
         re.I,
     ):
         return False
-    return bool(UNDERGRAD_ADMISSION_SIGNAL_RE.search(combined))
+    return bool(UNDERGRAD_ADMISSION_SIGNAL_RE.search(combined) and ADMISSION_PROCESS_SIGNAL_RE.search(combined))
 
 
 
