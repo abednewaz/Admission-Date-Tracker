@@ -699,7 +699,10 @@ def ensure_registry(
             ]
             prev_domains = [d for d in (prev.get("allowedDomains") or []) if str(d).lower() != "ju-admission.org"]
             prev_portal = prev.get("admissionPortalUrl")
-            if prev_portal and "ju-admission.org" in str(prev_portal):
+            if prev_portal and any(
+                bad in str(prev_portal)
+                for bad in ("ju-admission.org", "admission.duet.ac.bd")
+            ):
                 prev_portal = None
             notice_urls = list(dict.fromkeys([*(seed.get("noticeBoardUrls") or []), *prev_notices]))
             allowed_domains = list(dict.fromkeys([*(seed.get("allowedDomains") or []), *prev_domains]))
