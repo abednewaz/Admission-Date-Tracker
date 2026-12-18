@@ -222,11 +222,11 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
         ),
     ),
     "jnu": (
-        CanonicalUnitSpec(canonical_key="unit_a", unit_label="A Unit — Mathematical & Physical Sciences", aliases=("a unit", "unit a", "unit-a", "এ ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_b", unit_label="B Unit — Social Sciences", aliases=("b unit", "unit b", "unit-b", "বি ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_c", unit_label="C Unit — Arts & Humanities, Law and ICLC", aliases=("c unit", "unit c", "unit-c", "সি ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_d", unit_label="D Unit — Biological Sciences", aliases=("d unit", "unit d", "unit-d", "ডি ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_e", unit_label="E Unit — Business Studies", aliases=("e unit", "unit e", "unit-e", "ই ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_a", unit_label="A Unit — Science & Life and Earth Sciences", aliases=("a unit", "unit a", "unit-a", "এ ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_b", unit_label="B Unit — Arts & Law", aliases=("b unit", "unit b", "unit-b", "বি ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_c", unit_label="C Unit — Business Studies", aliases=("c unit", "unit c", "unit-c", "সি ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_d", unit_label="D Unit — Social Sciences", aliases=("d unit", "unit d", "unit-d", "ডি ইউনিট")),
+        CanonicalUnitSpec(canonical_key="unit_e", unit_label="E Unit — Fine Arts", aliases=("e unit", "unit e", "unit-e", "ই ইউনিট")),
     ),
     "ku": (
         CanonicalUnitSpec(canonical_key="unit_a", unit_label="A Unit — Science, Engineering & Technology", aliases=("a unit", "unit a", "এ ইউনিট")),
