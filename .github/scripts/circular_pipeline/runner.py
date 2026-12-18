@@ -788,6 +788,9 @@ def process_review_queue_with_gemini(
             and int(cached_rev.get("schemaVersion") or 0) == GEMINI_REVIEW_SCHEMA_VERSION
         ):
             stats["geminiDuplicatesSuppressed"] += 1
+            if cached_rev.get("outcome") in ("rejected", "resolved"):
+                for idx in item_indices:
+                    review_queue[idx]["status"] = "rejected"
             continue
 
         stats["geminiReviewsAttempted"] += 1
@@ -813,6 +816,18 @@ def process_review_queue_with_gemini(
             for idx in item_indices:
                 review_queue[idx]["lastQuotaErrorAt"] = now_iso
             break
+
+        transient_review_failure = not unit_payloads and any(
+            re.search(r"(?:transport error|timed out|connection error|connection reset|remote disconnected)", str(err), re.I)
+            for err in rev_errors
+        )
+        if transient_review_failure:
+            for idx in item_indices:
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+                review_queue[idx]["reasons"] = [str(err) for err in rev_errors if str(err).strip()][:4]
+            # Transient network failures must never be cached as a completed review.
+            continue
 
         require_unit_key = bool(get_university_unit_specs(slug))
         valid_candidates: list[dict[str, Any]] = []
