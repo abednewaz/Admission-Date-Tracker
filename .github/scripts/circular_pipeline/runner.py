@@ -47,6 +47,55 @@ CIRCULAR_LINK_RE = re.compile(
 )
 
 
+def _dedupe_review_queue(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep one latest review item for each university/source/unit/cycle/reason identity."""
+    unique: dict[tuple[Any, ...], dict[str, Any]] = {}
+    for item in entries:
+        if not isinstance(item, dict):
+            continue
+        reasons = tuple(str(x) for x in (item.get("reasons") or []))
+        conflicts = tuple(sorted(str(x) for x in (item.get("conflictingSources") or [])))
+        key = (
+            str(item.get("slug") or ""),
+            str(item.get("sourceUrl") or ""),
+            str(item.get("unitKey") or ""),
+            normalize_cycle(item.get("cycle")),
+            str(item.get("status") or ""),
+            reasons,
+            conflicts,
+        )
+        unique[key] = item
+    return list(unique.values())
+
+
+def _clear_resolved_review_items(
+    entries: list[dict[str, Any]],
+    *,
+    slug: str,
+    extracted: dict[str, Any],
+    source_url: str,
+) -> list[dict[str, Any]]:
+    """Remove only review items that match a successfully created/updated box."""
+    target_unit = str(extracted.get("canonicalUnitKey") or "").strip()
+    target_cycle = normalize_cycle(extracted.get("cycle"))
+    remaining: list[dict[str, Any]] = []
+    for item in entries:
+        if str(item.get("slug") or "") != slug:
+            remaining.append(item)
+            continue
+        item_unit = str(item.get("unitKey") or "").strip()
+        item_cycle = normalize_cycle(item.get("cycle"))
+        same_cycle = not item_cycle or not target_cycle or item_cycle == target_cycle
+        same_unit = item_unit == target_unit
+        same_source_single_unit = (
+            not item_unit and not target_unit and str(item.get("sourceUrl") or "") == source_url
+        )
+        if same_cycle and ((same_unit and bool(target_unit)) or same_source_single_unit):
+            continue
+        remaining.append(item)
+    return remaining
+
+
 class _HtmlScraper(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
@@ -242,7 +291,11 @@ def run_autonomous_cycle(
         discovery_report = discover_and_verify_universities(registry)
 
     all_unis = registry.get("universities") or []
-    active_unis = [u for u in all_unis if u.get("conductsAdmissionTest") and u.get("monitoringEnabled")]
+    priority_slugs = {"bracu": 0, "kuet": 1, "mist": 2, "nsu": 3, "brur": 4, "nstu": 5, "seu": 6}
+    active_unis = sorted(
+        (u for u in all_unis if u.get("conductsAdmissionTest") and u.get("monitoringEnabled")),
+        key=lambda u: (priority_slugs.get(str(u.get("slug") or ""), 99), str(u.get("shortName") or "").lower()),
+    )
     excluded_unis = [u for u in all_unis if not u.get("conductsAdmissionTest")]
 
     if batch_size > 0 and len(active_unis) > batch_size:
@@ -406,6 +459,7 @@ def run_autonomous_cycle(
                         document_title=doc_title,
                         page_number=None,
                         ocr_method=ocr_method,
+                        use_gemini_refinement=bool(os.environ.get("GEMINI_API_KEY", "").strip()),
                     )
                     ambiguous_segs = bundle.get("ambiguousSegments") or []
                     if ambiguous_segs:
@@ -534,6 +588,12 @@ def run_autonomous_cycle(
                     )
 
                 if action in ("created", "updated"):
+                    review_queue = _clear_resolved_review_items(
+                        review_queue,
+                        slug=slug,
+                        extracted=extracted,
+                        source_url=cand["docUrl"],
+                    )
                     unit_lbl = extracted.get("canonicalUnitLabel") or ""
                     unit_prefix = f" ({unit_lbl})" if unit_lbl else ""
                     summary = (
@@ -577,7 +637,7 @@ def run_autonomous_cycle(
             )
 
     state["lastRunKey"] = run_key
-    state["reviewQueue"] = review_queue[-80:]
+    state["reviewQueue"] = _dedupe_review_queue(review_queue)[-80:]
 
     if data_modified:
         save_data_exams(exams, data_path)
