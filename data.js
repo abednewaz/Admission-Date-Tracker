@@ -380,7 +380,8 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-11-17T21:11:19+06:00",
     "requirementsSource": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
     "requirementsStatus": "verified",
-    "autoDateCheck": false
+    "autoDateCheck": false,
+    "canonicalUnitKey": "iba_du"
   },
   {
     "id": "e9",
@@ -484,7 +485,8 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-11-17T21:11:27+06:00",
     "requirementsSource": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
     "requirementsStatus": "verified",
-    "autoDateCheck": false
+    "autoDateCheck": false,
+    "canonicalUnitKey": "unit_a"
   },
   {
     "id": "e11",
@@ -588,7 +590,8 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-11-17T21:11:27+06:00",
     "requirementsSource": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
     "requirementsStatus": "verified",
-    "autoDateCheck": false
+    "autoDateCheck": false,
+    "canonicalUnitKey": "unit_b"
   },
   {
     "id": "e13",
@@ -642,7 +645,8 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-11-17T21:11:27+06:00",
     "requirementsSource": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
     "requirementsStatus": "verified",
-    "autoDateCheck": false
+    "autoDateCheck": false,
+    "canonicalUnitKey": "unit_cha"
   },
   {
     "id": "e14",
@@ -696,7 +700,8 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-11-17T21:11:27+06:00",
     "requirementsSource": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
     "requirementsStatus": "verified",
-    "autoDateCheck": false
+    "autoDateCheck": false,
+    "canonicalUnitKey": "unit_c"
   },
   {
     "id": "e15",
@@ -1715,7 +1720,8 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-12-02T21:55:31+06:00",
     "requirementsSource": "https://admission.ru.ac.bd",
     "requirementsStatus": "verified",
-    "requirements": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+    "requirements": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply.",
+    "canonicalUnitKey": "unit_b"
   },
   {
     "id": "e20",
@@ -1771,7 +1777,8 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-12-02T21:55:31+06:00",
     "requirementsSource": "https://admission.ru.ac.bd",
     "requirementsStatus": "verified",
-    "requirements": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
+    "requirements": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply.",
+    "canonicalUnitKey": "unit_c"
   },
   {
     "id": "e22",
@@ -1877,7 +1884,8 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-12-02T21:55:33+06:00",
     "requirementsSource": "https://admission.ru.ac.bd",
     "requirementsStatus": "verified",
-    "requirements": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+    "requirements": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply.",
+    "canonicalUnitKey": "unit_a"
   },
   {
     "id": "e26",
@@ -3872,7 +3880,8 @@ window.ADMISSION_EXAMS = [
     },
     "notes": "IBA is a separate institute-level admission destination under RU B Unit. After the B Unit MCQ, the top 500 candidates meeting the English threshold sit the IBA written test.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-02T21:57:44+06:00"
+    "requirementsLastChecked": "2026-12-02T21:57:44+06:00",
+    "canonicalUnitKey": "ru_iba"
   },
   {
     "id": "auto-aiub-undergraduate-spring",
