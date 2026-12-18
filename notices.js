@@ -34,8 +34,8 @@ window.ADMISSION_NOTICES = [
     "manualReview": true
   },
   {
-    "university": "Jagannath University",
-    "title": "Jagannath University Undergraduate Admission Circular 2026-2027 (Apply Online & Routine)",
+    "university": "Jagannath University (JnU)",
+    "title": "Jagannath University Undergraduate Admission Circular 2026-2027…",
     "date": "2026-11-11",
     "url": "https://students.bd/en/notice/jagannath-university-undergraduate-admission-circular-2026-2027",
     "source": "Third-party listing (students.bd) — verify with the official JnU portal",
@@ -63,6 +63,16 @@ window.ADMISSION_NOTICES = [
     "url": "https://jnuadmission.com/",
     "source": "Jagannath University (JnU) official source",
     "summary": "Notice যে সকল শিক্ষার্থী রেজিস্ট্রেশন করেছেন কিন্তু পেমেন্ট করতে পারেননি তারা ১১-১২-২০২৬ তারিখ রাত ১১ঃ৫৯ মিনিট পর্যন্ত পেমেন্ট সম্পন্ন করতে পারবেন । যে সকল শিক্ষার্থী স্বাক্ষর পরিবর্তন করার জন্য আবেদন করেছেন তারা এডমিট কার্ড ডাউনলোড করার পূর্বে স্বাক্ষর পরিবর্তন করতে পারবেন। যে সকল শিক্ষার্থী রেজিস্ট্রেশন করেছেন কিন্তু পেমেন্ট করতে পারেননি তারা ১১-১২-২০২৬ তারিখ রাত ১১ঃ৫৯ মিনিট পর্যন্ত পেমেন্ট সম্পন্ন করতে পারবেন । যে সকল শিক্ষার্থী স্বাক্ষর পরিবর্তন করার জন্য আবেদন করেছেন তারা এডমিট কার্ড ডাউনলোড করার পূর্বে স্বাক্ষর পরিবর্তন করতে পারবেন। Unit-wise Eligibility Unit Science Humanities Business Studies A Unit-A SSC 3.00 HSC 3.00 Total 7.00 Not eligible Not eligible B Unit-B SSC 3.00 HSC 3.00 Total 6.00 SSC 3.00 HSC 3.00 Total 6.00 SSC 3.00 HSC 3.00 Total 6.00 C Unit-C SSC 3.00 HSC 3.00 Total 6.50 SSC 3.00 HSC 3.00 Total 6.50 SSC 3.00 HSC 3.00 Total 6.50 D Unit-D SSC 3.00 HSC 3.00 Total 6.00 SSC 3.00 HSC 3.00 Total 6.00 SSC 3.00 HSC 3.00 Total 6.00 E Unit E SSC 2.75 HSC 2.75 Total 5.50 SSC 2.75 HSC 2.75 Total 5.50 SSC 2.75 HSC 2.75 Total 5.50 Before you apply নিজের মোবাইল নম্বর দিয়ে রেজিস্ট্রেশন করুন। পাসওয়ার্ড SMS-এর মাধ্যমে পাঠানো হবে। পাসওয়ার্ডটি কারও সঙ্গে শেয়ার করবেন না। SSC ",
+    "notify": true,
+    "generatedBy": "official-notice-monitor"
+  },
+  {
+    "university": "GST Cluster — 20 Public Universities",
+    "title": "Official Web Site - JUST ADMISSION 2026-2027",
+    "date": "",
+    "url": "https://admission.just.edu.bd/Home/Index",
+    "source": "GST Cluster — 20 Public Universities official source",
+    "summary": "যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন ২০২৬-২০২৭ সকল নোটিশ ২০২৬-২০২৭ শিক্ষাবর্ষে স্নাতক ১ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - ১৫-১২-২০২৬ তারিখ (মঙ্গলবার) - দুপুর ১২:০০ মিনিট আবেদন শেষ - ১৫-০১-২০২৭ তারিখ (শুক্রবার) - রাত ১১:৫৯ মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) ১৯/০৩/২০২৭ খ্রি. (শুক্রবার) বেলা ১১:০০ টা হতে দুপুর ১২:০০ টা ইউনিট B (মানবিক) ২০/০৩/২০২৭ খ্রি. (শনিবার) বেলা ১১:০০ টা হতে দুপুর ১২:০০ টা ইউনিট A (বিজ্ঞান) ২৭/০৩/২০২৭ খ্রি. (শনিবার) বেলা ১১:০০ টা হতে দুপুর ১২:০০ টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল ০৩:০০ টা হতে বিকাল ০৪:০০ টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন",
     "notify": true,
     "generatedBy": "official-notice-monitor"
   },
