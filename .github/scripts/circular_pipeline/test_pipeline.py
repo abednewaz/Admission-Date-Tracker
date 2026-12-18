@@ -167,6 +167,7 @@ class PdfDownloadAndOcrTests(unittest.TestCase):
 
         res = extract_pdf_content(
             b"%PDF-1.7\n...",
+            allow_gemini_ocr=True,
             digital_extractor=sparse_digital,
             ocr_extractor=tesseract_empty,
             gemini_extractor=gemini_text,
@@ -1680,6 +1681,610 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
             state = load_monitoring_state(state_path)
             self.assertEqual(len(state["reviewQueue"]), 1)
             self.assertEqual(state["reviewQueue"][0]["sourceUrl"], "https://admission.duet.ac.bd/notice")
+
+
+class BlockerRegressionTests(unittest.TestCase):
+    def test_ocr_timeout_constants_and_real_tesseract_fallback_paths(self):
+        import types
+        from circular_pipeline import pdf_ocr
+
+        self.assertIsInstance(pdf_ocr.OCR_PAGE_TIMEOUT_SEC, int)
+        self.assertIsInstance(pdf_ocr.OCR_FALLBACK_TIMEOUT_SEC, int)
+        self.assertGreaterEqual(pdf_ocr.OCR_PAGE_TIMEOUT_SEC, 1)
+        self.assertGreaterEqual(pdf_ocr.OCR_FALLBACK_TIMEOUT_SEC, 1)
+
+        recorded_calls: list[tuple[str, int]] = []
+        fail_bilingual = {"flag": False}
+
+        class FakeMatrix:
+            def __init__(self, x, y):
+                self.x = x
+                self.y = y
+
+        class FakePixmap:
+            def tobytes(self, fmt="png"):
+                return b"\x89PNG\r\n\x1a\n" + fmt.encode("ascii")
+
+        class FakePage:
+            number = 0
+
+            def get_pixmap(self, matrix=None, alpha=False):
+                return FakePixmap()
+
+        class FakeDoc:
+            def __len__(self):
+                return 1
+
+            def __getitem__(self, item):
+                pages = [FakePage()]
+                return pages[item]
+
+            def close(self):
+                return None
+
+        fake_fitz = types.SimpleNamespace(
+            Matrix=FakeMatrix,
+            open=lambda stream=None, filetype=None: FakeDoc(),
+        )
+
+        class FakeImageObj:
+            def filter(self, _flt):
+                return self
+
+        fake_pil_image = types.SimpleNamespace(open=lambda _bio: FakeImageObj())
+        fake_pil_ops = types.SimpleNamespace(
+            grayscale=lambda img: img,
+            autocontrast=lambda img, cutoff=1: img,
+        )
+        fake_pil_filter = types.SimpleNamespace(SHARPEN="SHARPEN")
+        fake_pil = types.SimpleNamespace(
+            Image=fake_pil_image,
+            ImageOps=fake_pil_ops,
+            ImageFilter=fake_pil_filter,
+        )
+
+        def fake_image_to_string(_img, *, lang="eng", timeout=None):
+            recorded_calls.append((lang, timeout))
+            if fail_bilingual["flag"] and lang == "eng+ben":
+                raise TimeoutError("simulated bilingual timeout")
+            return f"Extracted {lang} admission text 2026-27"
+
+        fake_pytesseract = types.SimpleNamespace(image_to_string=fake_image_to_string)
+
+        stub_mods = {
+            "fitz": fake_fitz,
+            "PIL": fake_pil,
+            "PIL.Image": fake_pil_image,
+            "PIL.ImageOps": fake_pil_ops,
+            "PIL.ImageFilter": fake_pil_filter,
+            "pytesseract": fake_pytesseract,
+        }
+
+        with mock.patch.dict(sys.modules, stub_mods):
+            # 1) Normal bilingual timeout path on scanned PDF & image
+            text_pdf, pages_pdf, warnings_pdf = pdf_ocr._run_tesseract_ocr(b"%PDF-1.4 fake")
+            self.assertEqual(pages_pdf, 1)
+            self.assertEqual(warnings_pdf, [])
+            self.assertIn("Extracted eng+ben", text_pdf)
+
+            img_res = pdf_ocr.extract_image_content(b"\x89PNG\r\n\x1a\nfake-image")
+            self.assertIn("Extracted eng+ben", img_res.text)
+            self.assertEqual(img_res.ocr_method, "tesseract")
+
+            self.assertEqual(
+                recorded_calls[:2],
+                [
+                    ("eng+ben", pdf_ocr.OCR_PAGE_TIMEOUT_SEC),
+                    ("eng+ben", pdf_ocr.OCR_PAGE_TIMEOUT_SEC),
+                ],
+            )
+
+            # 2) Bilingual exception/timeout triggers OCR_FALLBACK_TIMEOUT_SEC with lang="eng"
+            recorded_calls.clear()
+            fail_bilingual["flag"] = True
+
+            fb_pdf, fb_pages, fb_warnings = pdf_ocr._run_tesseract_ocr(b"%PDF-1.4 fake")
+            self.assertEqual(fb_pages, 1)
+            self.assertEqual(fb_warnings, [])
+            self.assertIn("Extracted eng admission text", fb_pdf)
+
+            fb_img = pdf_ocr.extract_image_content(b"\x89PNG\r\n\x1a\nfake-image")
+            self.assertIn("Extracted eng admission text", fb_img.text)
+
+            self.assertEqual(
+                recorded_calls,
+                [
+                    ("eng+ben", pdf_ocr.OCR_PAGE_TIMEOUT_SEC),
+                    ("eng", pdf_ocr.OCR_FALLBACK_TIMEOUT_SEC),
+                    ("eng+ben", pdf_ocr.OCR_PAGE_TIMEOUT_SEC),
+                    ("eng", pdf_ocr.OCR_FALLBACK_TIMEOUT_SEC),
+                ],
+            )
+
+    def test_global_max_three_quota_shared_across_queue_pdf_image_and_refinement(self):
+        from circular_pipeline import extractor
+        from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker, review_circular_with_gemini
+        from circular_pipeline.pdf_ocr import extract_pdf_content, gemini_ocr_image, gemini_ocr_pdf
+
+        calls = {"get": 0, "post": 0}
+
+        def fake_http(url, *, method="GET", **_kw):
+            if method == "GET":
+                calls["get"] += 1
+                return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
+            calls["post"] += 1
+            if calls["post"] == 1:
+                return 200, {}, {"candidates": [{"content": {"parts": [{"text": json.dumps({"documentStatus": "ambiguous", "ambiguityReasons": ["Need human verify"]})}]}}]}
+            return 200, {}, {"candidates": [{"content": {"parts": [{"text": "Undergraduate Admission Test 2026-27 exam date 20 January 2027"}]}}]}
+
+        breaker = GeminiQuotaBreaker(max_reviews=3, min_interval_sec=0.0, sleep_fn=lambda _s: None)
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "allowedDomains": ["duet.ac.bd"]}
+
+        # Call 1: Queued circular review
+        review_circular_with_gemini(
+            uni=uni,
+            source_url="https://admission.duet.ac.bd/c1.pdf",
+            circular_pdf_url="https://admission.duet.ac.bd/c1.pdf",
+            document_title="DUET Circular",
+            extracted_text="DUET Undergraduate 2026-27",
+            is_scanned_doc=True,
+            ocr_method="tesseract",
+            existing_reasons=["Missing deadline"],
+            unit_hint=None,
+            breaker=breaker,
+            api_key="test-key",
+            pdf_bytes=b"%PDF-1.4 q1",
+            http_json_fn=fake_http,
+        )
+        # Call 2: Crawl PDF OCR
+        pdf_txt = gemini_ocr_pdf(b"%PDF-1.4 crawl", api_key="test-key", breaker=breaker, http_json_fn=fake_http)
+        self.assertIn("20 January 2027", pdf_txt)
+        # Call 3: Image OCR
+        img_txt = gemini_ocr_image(b"\x89PNG\r\n\x1a\nimg", api_key="test-key", breaker=breaker, http_json_fn=fake_http)
+        self.assertIn("20 January 2027", img_txt)
+
+        # Calls 4+: Exhausted global cap=3 -> must NOT touch HTTP POST
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=False):
+            refined = extractor._gemini_refine("Admission circular text " * 20, "DUET", breaker=breaker, http_json_fn=fake_http)
+        self.assertIsNone(refined)
+        blocked_pdf = gemini_ocr_pdf(b"%PDF-1.4 blocked", api_key="test-key", breaker=breaker, http_json_fn=fake_http)
+        self.assertIsNone(blocked_pdf)
+
+        # Unguarded default extract_pdf_content stays deterministic without opting in
+        det = extract_pdf_content(
+            b"%PDF-1.4 det",
+            digital_extractor=lambda _b: ("", [], 1, []),
+            ocr_extractor=lambda _b, _m: ("", 1, []),
+            gemini_extractor=lambda _b: (_ for _ in ()).throw(AssertionError("Default must not call gemini_extractor")),
+        )
+        self.assertEqual(det.ocr_method, "tesseract")
+
+        self.assertEqual(calls["get"], 1)
+        self.assertEqual(calls["post"], 3)
+        self.assertEqual(breaker.reviews_used, 3)
+
+    def test_crawl_and_queue_share_max_three_and_429_continues_monitoring(self):
+        from circular_pipeline.pdf_ocr import PdfDownloadResult
+
+        unis = [
+            {
+                "slug": f"uni{i}",
+                "name": f"Test University {i}",
+                "shortName": f"TU{i}",
+                "institutionType": "Public",
+                "conductsAdmissionTest": True,
+                "monitoringEnabled": True,
+                "admissionPortalUrl": f"https://admission.tu{i}.ac.bd/",
+                "noticeBoardUrls": [f"https://admission.tu{i}.ac.bd/circular.pdf" if i <= 3 else f"https://admission.tu{i}.ac.bd/"],
+                "allowedDomains": [f"tu{i}.ac.bd", f"admission.tu{i}.ac.bd"],
+            }
+            for i in range(1, 5)
+        ]
+
+        # Test A: 1 queued item + 3 scanned crawl PDFs share global max=3 (3rd scanned PDF falls back deterministically)
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            reg_path, data_path, notices_path, state_path, status_path = (
+                tpath / "reg.json",
+                tpath / "data.js",
+                tpath / "notices.js",
+                tpath / "state.json",
+                tpath / "status.json",
+            )
+            save_registry({"universities": unis}, reg_path)
+            save_data_exams([], data_path)
+            save_notices_list([], notices_path)
+            save_monitoring_state(
+                {
+                    "cursor": 0,
+                    "pipelineVersion": 4,
+                    "sources": {},
+                    "reviewQueue": [
+                        {
+                            "university": "Test University 4",
+                            "slug": "uni4",
+                            "sourceUrl": "https://admission.tu4.ac.bd/",
+                            "status": "needs_review",
+                            "reasons": ["Held"],
+                        }
+                    ],
+                    "geminiReviewedHashes": {},
+                    "lastRunKey": None,
+                },
+                state_path,
+            )
+
+            post_calls = {"count": 0}
+
+            def fake_http_cap(url, *, method="GET", **_kw):
+                if method == "GET":
+                    return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
+                post_calls["count"] += 1
+                if post_calls["count"] == 1:
+                    return 200, {}, {"candidates": [{"content": {"parts": [{"text": json.dumps({"documentStatus": "ambiguous", "ambiguityReasons": ["Still held"]})}]}}]}
+                return 200, {}, {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "text": (
+                                            "Undergraduate Admission Circular Session: 2026-27. "
+                                            "Application deadline: 20 December 2026. Exam Date: 15 January 2027 at 10:00 AM. "
+                                            "Application fee: BDT 1,000. Eligibility: Candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00."
+                                        )
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+
+            def fake_html(url, **_kw):
+                if url.endswith(".pdf"):
+                    return {"status": 200, "unchanged": False, "url": url, "contentType": "application/pdf", "raw": b"%PDF-1.4", "text": ""}
+                html = (
+                    "<html><body><h1>TU4 Undergraduate 2026-27</h1>"
+                    "<p>Application deadline: 25 December 2026. Exam Date: 28 January 2027 at 10:00 AM. "
+                    "Eligibility: Minimum SSC GPA 4.00 and HSC GPA 4.00 required.</p></body></html>"
+                )
+                return {"status": 200, "unchanged": False, "url": url, "contentType": "text/html", "raw": html.encode("utf-8"), "text": html}
+
+            def fake_pdf(url, **_kw):
+                # Force scanned path in extract_pdf_content (invalid pymupdf/pypdf falls back to scanned OCR)
+                raw = f"%PDF-1.4 scanned-{url}".encode("utf-8")
+                return PdfDownloadResult(url=url, final_url=url, status_code=200, content_hash=hashlib.sha256(raw).hexdigest(), content=raw)
+
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                report = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=False,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    fetch_html_fn=fake_html,
+                    download_pdf_fn=fake_pdf,
+                    gemini_http_json_fn=fake_http_cap,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+
+            self.assertEqual(post_calls["count"], 3)
+            self.assertEqual(report["geminiReviewsAttempted"], 3)
+            self.assertEqual(report["successfullyScannedUniversities"], 4)
+
+        # Test B: HTTP 429 during normal university crawl trips breaker without stopping remaining universities
+        with tempfile.TemporaryDirectory() as tmp2:
+            tpath = Path(tmp2)
+            reg_path, data_path, notices_path, state_path, status_path = (
+                tpath / "reg.json",
+                tpath / "data.js",
+                tpath / "notices.js",
+                tpath / "state.json",
+                tpath / "status.json",
+            )
+            sub_unis = [
+                unis[0],
+                {
+                    "slug": "uni4",
+                    "name": "Test University 4",
+                    "shortName": "TU4",
+                    "institutionType": "Public",
+                    "conductsAdmissionTest": True,
+                    "monitoringEnabled": True,
+                    "admissionPortalUrl": "https://admission.tu4.ac.bd/",
+                    "noticeBoardUrls": ["https://admission.tu4.ac.bd/"],
+                    "allowedDomains": ["tu4.ac.bd", "admission.tu4.ac.bd"],
+                },
+            ]
+            save_registry({"universities": sub_unis}, reg_path)
+            save_data_exams([], data_path)
+            save_notices_list([], notices_path)
+            save_monitoring_state({"cursor": 0, "pipelineVersion": 4, "sources": {}, "reviewQueue": []}, state_path)
+
+            def fake_429_crawl(url, *, method="GET", **_kw):
+                if method == "GET":
+                    return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
+                return 429, {}, {"error": {"message": "You exceeded your current quota (requests_per_day free_tier_requests)."}}
+
+            def fake_html2(url, **_kw):
+                if "tu1.ac.bd" in url:
+                    return {"status": 200, "unchanged": False, "url": url, "contentType": "application/pdf", "raw": b"%PDF-1.4", "text": ""}
+                html = (
+                    "<html><body><h1>TU4 Undergraduate Admission 2026-27</h1>"
+                    "<p>Application deadline: 22 December 2026. Exam Date: 30 January 2027 at 10:00 AM. "
+                    "Eligibility: Candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00 in Science group.</p></body></html>"
+                )
+                return {"status": 200, "unchanged": False, "url": url, "contentType": "text/html", "raw": html.encode("utf-8"), "text": html}
+
+            def fake_pdf2(url, **_kw):
+                raw = b"%PDF-1.4 scanned-uni1"
+                return PdfDownloadResult(url=url, final_url=url, status_code=200, content_hash=hashlib.sha256(raw).hexdigest(), content=raw)
+
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                rep_429 = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=False,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    fetch_html_fn=fake_html2,
+                    download_pdf_fn=fake_pdf2,
+                    gemini_http_json_fn=fake_429_crawl,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+
+            self.assertTrue(rep_429["geminiQuotaLimited"])
+            self.assertEqual(rep_429["successfullyScannedUniversities"], 2)
+            exams = load_data_exams(data_path)
+            self.assertEqual(len(exams), 1)
+            self.assertEqual(exams[0]["universityShortName"], "TU4")
+
+    def test_review_queue_only_never_triggers_deploy_or_broadcast_workflow_steps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp)
+            reg_path, data_path, notices_path, state_path, status_path = (
+                tpath / "reg.json",
+                tpath / "data.js",
+                tpath / "notices.js",
+                tpath / "state.json",
+                tpath / "status.json",
+            )
+            uni = {
+                "slug": "duet",
+                "name": "DUET",
+                "shortName": "DUET",
+                "institutionType": "Public",
+                "conductsAdmissionTest": True,
+                "monitoringEnabled": True,
+                "admissionPortalUrl": "https://admission.duet.ac.bd/",
+                "noticeBoardUrls": ["https://admission.duet.ac.bd/"],
+                "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+            }
+            save_registry({"universities": [uni]}, reg_path)
+            save_data_exams([], data_path)
+            save_notices_list([], notices_path)
+            save_monitoring_state(
+                {
+                    "cursor": 0,
+                    "pipelineVersion": 4,
+                    "sources": {},
+                    "reviewQueue": [
+                        {
+                            "university": "DUET",
+                            "slug": "duet",
+                            "sourceUrl": "https://admission.duet.ac.bd/verified-ug.pdf",
+                            "status": "needs_review",
+                            "reasons": ["Held"],
+                        },
+                        {
+                            "university": "DUET",
+                            "slug": "duet",
+                            "sourceUrl": "https://admission.duet.ac.bd/rejected-mba.pdf",
+                            "status": "needs_review",
+                            "reasons": ["Unclear degree level"],
+                        },
+                        {
+                            "university": "DUET",
+                            "slug": "duet",
+                            "sourceUrl": "https://admission.duet.ac.bd/pending-unclear.pdf",
+                            "status": "needs_review",
+                            "reasons": ["Missing eligibility threshold"],
+                        },
+                    ],
+                },
+                state_path,
+            )
+
+            from circular_pipeline.pdf_ocr import PdfDownloadResult
+
+            def mock_pdf(url, **_kw):
+                if "rejected-mba" in url:
+                    raw = b"%PDF-1.4 mba"
+                elif "pending-unclear" in url:
+                    raw = b"%PDF-1.4 pending"
+                else:
+                    raw = b"%PDF-1.4 ug"
+                return PdfDownloadResult(url=url, final_url=url, status_code=200, content_hash=hashlib.sha256(raw).hexdigest(), content=raw)
+
+            post_seq = {"n": 0}
+
+            def mock_ok_http(url, *, method="GET", **_kw):
+                if method == "GET":
+                    return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
+                post_seq["n"] += 1
+                if post_seq["n"] == 1:
+                    gem_out = {
+                        "isUndergraduateCircular": True,
+                        "isPostgraduateOnly": False,
+                        "ugPgAmbiguous": False,
+                        "documentStatus": "clear",
+                        "cycle": "2026-27",
+                        "units": [
+                            {
+                                "unitName": "Undergraduate",
+                                "applicationDeadline": "2027-01-05",
+                                "examDate": "2027-01-25",
+                                "examTime": "10:00 AM",
+                                "gpaRequirements": {"sscMin": 4.0, "hscMin": 4.0},
+                                "eligibilityCriteria": "Candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00 in Science group.",
+                                "fieldEvidence": {
+                                    "cycle": {"quote": "DUET Undergraduate Admission 2026-27", "pageNumber": 1},
+                                    "applicationDeadline": {"quote": "Application deadline: 05 January 2027", "pageNumber": 1},
+                                    "examDate": {"quote": "Exam Date: 25 January 2027", "pageNumber": 1},
+                                    "examTime": {"quote": "10:00 AM", "pageNumber": 1},
+                                    "gpaRequirements": {"quote": "SSC GPA 4.00 and HSC GPA 4.00", "pageNumber": 1},
+                                    "eligibilityCriteria": {"quote": "Candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00 in Science group.", "pageNumber": 1},
+                                },
+                            }
+                        ],
+                    }
+                elif post_seq["n"] == 2:
+                    gem_out = {
+                        "isUndergraduateCircular": False,
+                        "isPostgraduateOnly": True,
+                        "ugPgAmbiguous": False,
+                        "documentStatus": "postgraduate_only",
+                        "ambiguityReasons": ["Executive MBA admission circular only."],
+                        "cycle": "2026-27",
+                        "units": [],
+                    }
+                else:
+                    gem_out = {
+                        "isUndergraduateCircular": True,
+                        "isPostgraduateOnly": False,
+                        "ugPgAmbiguous": False,
+                        "documentStatus": "insufficient_information",
+                        "ambiguityReasons": ["Notice omits GPA eligibility requirement."],
+                        "cycle": "2026-27",
+                        "units": [],
+                    }
+                return 200, {}, {"candidates": [{"content": {"parts": [{"text": json.dumps(gem_out)}]}}]}
+
+            with mock.patch("circular_pipeline.runner.trigger_vercel_deploy_hook") as hook_mock, mock.patch(
+                "circular_pipeline.runner.sync_all_to_supabase"
+            ) as sb_mock:
+                with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                    res = run_autonomous_cycle(
+                        run_discovery=False,
+                        sync_supabase=True,
+                        review_queue_only=True,
+                        trigger_deploy_hook=True,
+                        max_gemini_reviews=3,
+                        registry_path=reg_path,
+                        data_path=data_path,
+                        notices_path=notices_path,
+                        state_path=state_path,
+                        status_path=status_path,
+                        download_pdf_fn=mock_pdf,
+                        gemini_http_json_fn=mock_ok_http,
+                        gemini_sleep_fn=lambda _s: None,
+                    )
+                hook_mock.assert_not_called()
+                sb_mock.assert_not_called()
+
+            self.assertEqual(res["geminiReviewsAttempted"], 3)
+            self.assertEqual(res["autoPublishedBoxes"], 1)
+            self.assertEqual(res["vercelDeployHook"], {"triggered": False, "reason": "disabled-review-queue-only"})
+            self.assertEqual(res["supabaseSync"], {"synced": False, "reason": "disabled-review-queue-only"})
+
+            rev_rep = res["geminiReviewReport"]
+            self.assertEqual(len(rev_rep["verifiedItems"]), 1)
+            self.assertEqual(len(rev_rep["rejectedItems"]), 1)
+            self.assertEqual(len(rev_rep["pendingItems"]), 1)
+            self.assertEqual(rev_rep["rejectedItems"][0]["sourceUrl"], "https://admission.duet.ac.bd/rejected-mba.pdf")
+            self.assertEqual(rev_rep["pendingItems"][0]["sourceUrl"], "https://admission.duet.ac.bd/pending-unclear.pdf")
+
+        wf_path = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "admission-date-check.yml"
+        wf_text = wf_path.read_text(encoding="utf-8")
+        self.assertIn('ENABLE_VERCEL_DEPLOY_HOOK: "false"', wf_text)
+        self.assertIn('ENABLE_SUPABASE_SYNC: "false"', wf_text)
+        self.assertNotIn('ENABLE_VERCEL_DEPLOY_HOOK: "true"', wf_text)
+        self.assertNotIn("gh release", wf_text)
+        self.assertNotIn("action-gh-release", wf_text)
+        header_section = wf_text.split("concurrency:", 1)[0]
+        self.assertIn("workflow_dispatch:", header_section)
+        self.assertIn('cron: "0 1 * * *"', header_section)
+        self.assertNotIn("\n  push:", header_section)
+        # Verify collect_notices, commit_updates, and broadcast steps are all explicitly gated out when review_queue_only is true
+        import re as _re
+        step_blocks = _re.split(r"\n\s{6}- name:\s+", wf_text)[1:]
+        gated_names = []
+        for block in step_blocks:
+            title = block.splitlines()[0].strip()
+            has_guard = "!(github.event_name == 'workflow_dispatch' && inputs.review_queue_only)" in block
+            if any(tok in block for tok in ("git commit", "git push", "id: commit_updates", "id: collect_notices", "push-broadcast")):
+                self.assertTrue(has_guard, msg=f"Workflow step '{title}' has side effects and lacks review_queue_only guard")
+                gated_names.append(title)
+        self.assertEqual(len(gated_names), 3)
+
+    def test_github_code_only_push_cannot_activate_notice_check_or_writing_workflows(self):
+        import fnmatch
+        import re as _re
+
+        repo_root = Path(__file__).resolve().parents[3]
+        wf_dir = repo_root / ".github" / "workflows"
+        intended_push_paths = (
+            ".github/scripts/check_admission_dates.py",
+            ".github/scripts/circular_pipeline/extractor.py",
+            ".github/scripts/circular_pipeline/gemini_reviewer.py",
+            ".github/scripts/circular_pipeline/pdf_ocr.py",
+            ".github/scripts/circular_pipeline/runner.py",
+            ".github/scripts/circular_pipeline/test_pipeline.py",
+            ".github/workflows/admission-date-check.yml",
+            ".github/workflows/notice-check.yml",
+        )
+
+        # Verify notice-check.yml preserves manual dispatch + notice-data push paths but excludes check_admission_dates.py and itself
+        notice_wf = (wf_dir / "notice-check.yml").read_text(encoding="utf-8")
+        notice_on = notice_wf.split("concurrency:", 1)[0]
+        self.assertIn("workflow_dispatch:", notice_on)
+        self.assertNotIn(".github/scripts/check_admission_dates.py", notice_on)
+        self.assertNotIn(".github/workflows/notice-check.yml", notice_on)
+
+        # Inspect every workflow under .github/workflows/ for push trigger side effects
+        for wf_file in sorted(wf_dir.glob("*.yml")):
+            text = wf_file.read_text(encoding="utf-8")
+            header = _re.split(r"\n(?:concurrency|permissions|jobs):", text, maxsplit=1)[0]
+            has_push = bool(_re.search(r"^\s{2}push:", header, _re.M))
+            if not has_push:
+                continue
+
+            is_writing_workflow = (
+                "contents: write" in text
+                or "id-token: write" in text
+                or "git push" in text
+                or "push-broadcast" in text
+            )
+            if not is_writing_workflow:
+                # Read-only CI check (e.g. repository-integrity.yml) is permitted on push
+                self.assertIn("contents: read", text)
+                continue
+
+            # Writing workflows with on:push must define paths: and match ZERO intended_push_paths
+            paths_match = _re.search(r"^\s{4}paths:\s*\n((?:\s{6}-\s+.*\n)+)", header, _re.M)
+            self.assertIsNotNone(
+                paths_match,
+                msg=f"Writing workflow {wf_file.name} has an unconstrained push trigger!",
+            )
+            path_patterns = [
+                line.strip().lstrip("-").strip().strip("'\"")
+                for line in paths_match.group(1).splitlines()
+                if line.strip().startswith("-")
+            ]
+            for changed_file in intended_push_paths:
+                matched = any(fnmatch.fnmatch(changed_file, pat) for pat in path_patterns)
+                self.assertFalse(
+                    matched,
+                    msg=f"Modified file '{changed_file}' unexpectedly matches push.paths in writing workflow '{wf_file.name}'",
+                )
 
 
 if __name__ == "__main__":

@@ -24,6 +24,9 @@ except ImportError:  # pragma: no cover - stdlib fallback for minimal test sandb
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_OCR_PAGES = 20
 DEFAULT_TIMEOUT_SEC = (12, 30)
+# Bounded per-page Tesseract OCR timeouts (seconds) so multi-page scanned circulars never hang CI runs.
+OCR_PAGE_TIMEOUT_SEC = max(1, int(os.environ.get("OCR_PAGE_TIMEOUT_SEC", "20") or "20"))
+OCR_FALLBACK_TIMEOUT_SEC = max(1, int(os.environ.get("OCR_FALLBACK_TIMEOUT_SEC", "12") or "12"))
 DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_OCR_MODEL", "gemini-4-hydrogen")
 
 BROWSER_HEADERS = {
@@ -376,73 +379,115 @@ def _run_tesseract_ocr(content: bytes, max_pages: int = MAX_OCR_PAGES) -> tuple[
         doc.close()
 
 
+def _detect_image_mime_type(content: bytes) -> str:
+    if content.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if content.startswith(b"RIFF") and b"WEBP" in content[:16]:
+        return "image/webp"
+    return "image/jpeg"
+
+
 def gemini_ocr_pdf(
     content: bytes,
     *,
     api_key: str | None = None,
     model: str = DEFAULT_GEMINI_MODEL,
+    breaker: Any = None,
+    http_json_fn: Any = None,
 ) -> str | None:
-    """Optional runner-only Gemini multimodal OCR fallback for hard scanned Bangla/English circular PDFs."""
-    key = api_key or os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key or not content or len(content) > 12 * 1024 * 1024:
+    """Guarded Gemini multimodal OCR fallback for hard scanned Bangla/English circular PDFs."""
+    key = (api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")).strip()
+    if not key or not content or len(content) > MAX_PDF_BYTES:
         return None
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    payload = {
-        "contents": [
-            {
-                "parts": [
-                    {
-                        "text": (
-                            "Transcribe all undergraduate admission circular details verbatim in plain text "
-                            "(preserving Bangla and English text, dates, fees, units, GPA rules, marks distribution, "
-                            "syllabus, required documents, and application steps). Do not invent anything missing."
-                        )
-                    },
-                    {
-                        "inlineData": {
-                            "mimeType": "application/pdf",
-                            "data": base64.b64encode(content).decode("ascii"),
-                        }
-                    },
-                ]
-            }
-        ]
-    }
-    body = json.dumps(payload).encode("utf-8")
-    try:
-        if requests is not None:
-            resp = requests.post(
-                endpoint,
-                headers={"Content-Type": "application/json", "x-goog-api-key": key},
-                data=body,
-                timeout=45,
-            )
-            if not resp.ok:
-                return None
-            data = resp.json()
-        else:
-            req = Request(
-                endpoint,
-                data=body,
-                headers={"Content-Type": "application/json", "x-goog-api-key": key},
-                method="POST",
-            )
-            with urlopen(req, timeout=45) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        candidates = data.get("candidates") or []
-        parts = (((candidates[0] or {}).get("content") or {}).get("parts") or []) if candidates else []
-        text = "\n".join(str(p.get("text") or "") for p in parts if isinstance(p, dict))
-        cleaned = repair_unicode_text(text)
-        return cleaned or None
-    except Exception:
+
+    from .gemini_reviewer import (
+        MAX_INLINE_PDF_BYTES,
+        GeminiQuotaBreaker,
+        _default_http_json,
+        call_gemini_ocr_text,
+    )
+
+    active_breaker = breaker if breaker is not None else GeminiQuotaBreaker(max_reviews=1)
+    if not active_breaker.can_review_more():
         return None
+
+    pdf_bytes: bytes | None = content if len(content) <= MAX_INLINE_PDF_BYTES else None
+    page_images: list[tuple[str, bytes]] = []
+    if pdf_bytes is None:
+        page_images = render_pdf_key_pages_as_images(content, max_pages=8)
+        if not page_images:
+            return None
+
+    prompt = (
+        "Transcribe all undergraduate admission circular details verbatim in plain text "
+        "(preserving Bangla and English text, dates, fees, units, GPA rules, marks distribution, "
+        "syllabus, required documents, and application steps). Do not invent anything missing."
+    )
+    text_out, _ = call_gemini_ocr_text(
+        prompt=prompt,
+        api_key=key,
+        breaker=active_breaker,
+        pdf_bytes=pdf_bytes,
+        page_images=page_images,
+        http_json_fn=http_json_fn or _default_http_json,
+        preferred_model=model,
+    )
+    cleaned = repair_unicode_text(text_out or "")
+    return cleaned or None
+
+
+def gemini_ocr_image(
+    content: bytes,
+    *,
+    mime_type: str | None = None,
+    api_key: str | None = None,
+    model: str = DEFAULT_GEMINI_MODEL,
+    breaker: Any = None,
+    http_json_fn: Any = None,
+) -> str | None:
+    """Guarded Gemini multimodal OCR fallback for scanned PNG/JPG/WEBP admission circular images."""
+    key = (api_key if api_key is not None else os.environ.get("GEMINI_API_KEY", "")).strip()
+    if not key or not content:
+        return None
+
+    from .gemini_reviewer import (
+        MAX_INLINE_IMAGE_BYTES,
+        GeminiQuotaBreaker,
+        _default_http_json,
+        call_gemini_ocr_text,
+    )
+
+    if len(content) > MAX_INLINE_IMAGE_BYTES:
+        return None
+
+    active_breaker = breaker if breaker is not None else GeminiQuotaBreaker(max_reviews=1)
+    if not active_breaker.can_review_more():
+        return None
+
+    detected_mime = mime_type or _detect_image_mime_type(content)
+    prompt = (
+        "Transcribe all undergraduate admission circular details visible in this official image verbatim in plain text "
+        "(preserving Bangla and English text, dates, fees, units, GPA rules, marks distribution, "
+        "syllabus, required documents, and application steps). Do not invent anything missing."
+    )
+    text_out, _ = call_gemini_ocr_text(
+        prompt=prompt,
+        api_key=key,
+        breaker=active_breaker,
+        pdf_bytes=None,
+        page_images=[(detected_mime, content)],
+        http_json_fn=http_json_fn or _default_http_json,
+        preferred_model=model,
+    )
+    cleaned = repair_unicode_text(text_out or "")
+    return cleaned or None
 
 
 def extract_pdf_content(
     content: bytes,
     *,
     max_ocr_pages: int = MAX_OCR_PAGES,
-    allow_gemini_ocr: bool = True,
+    allow_gemini_ocr: bool = False,
     digital_extractor: Callable[[bytes], tuple[str, list[list[list[str]]], int, list[str]]] | None = None,
     ocr_extractor: Callable[[bytes, int], tuple[str, int, list[str]]] | None = None,
     gemini_extractor: Callable[[bytes], str | None] | None = None,
@@ -526,9 +571,12 @@ def extract_pdf_content(
 def extract_image_content(
     content: bytes,
     *,
+    mime_type: str | None = None,
+    allow_gemini_ocr: bool = False,
     ocr_extractor: Callable[[bytes], str] | None = None,
+    gemini_extractor: Callable[[bytes], str | None] | None = None,
 ) -> PdfExtractionResult:
-    """Run bilingual (eng+ben) OCR on an official notice-board circular image."""
+    """Run bilingual (eng+ben) OCR on an official notice-board circular image with optional guarded Gemini fallback."""
     warnings: list[str] = []
     if not content:
         return PdfExtractionResult(
@@ -540,6 +588,7 @@ def extract_image_content(
             warnings=["Empty image payload."],
         )
     text = ""
+    method = "tesseract"
     if ocr_extractor is not None:
         text = repair_unicode_text(ocr_extractor(content))
     else:
@@ -565,13 +614,21 @@ def extract_image_content(
         except Exception as exc:
             warnings.append(f"Image Tesseract OCR unavailable or failed: {exc}")
 
+    if len(MEANINGFUL_TEXT_RE.findall(text)) < 40 and allow_gemini_ocr:
+        had_tesseract = bool(text.strip())
+        gem_fn = gemini_extractor or (lambda img_bytes: gemini_ocr_image(img_bytes, mime_type=mime_type))
+        gem_text = gem_fn(content)
+        if gem_text:
+            text = repair_unicode_text("\n\n".join(part for part in (text, gem_text) if part))
+            method = "hybrid" if had_tesseract else "gemini"
+
     return PdfExtractionResult(
         text=text,
         tables=[],
         page_count=1,
         ocr_pages_processed=1,
         is_scanned_pdf=True,
-        ocr_method="tesseract",
+        ocr_method=method,
         warnings=warnings,
     )
 

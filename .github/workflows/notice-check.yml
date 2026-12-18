@@ -14,9 +14,7 @@ on:
       - notices.js
       - system-status.js
       - notice-state.json
-      - .github/scripts/check_admission_dates.py
       - .github/scripts/monitor_public_notices.py
-      - .github/workflows/notice-check.yml
   # Scheduled notice checks are unified under daily Asia/Dhaka admission-date-check.yml to prevent competing runs.
 
 concurrency:

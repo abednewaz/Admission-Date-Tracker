@@ -32,6 +32,7 @@ from .pdf_ocr import (
     download_pdf,
     extract_image_content,
     extract_pdf_content,
+    gemini_ocr_pdf,
     render_pdf_key_pages_as_images,
     repair_unicode_text,
 )
@@ -631,9 +632,24 @@ def process_review_queue_with_gemini(
         "updatedCirculars": 0,
         "dataModified": False,
         "noticesModified": False,
+        "verifiedItems": [],
+        "rejectedItems": [],
+        "pendingItems": [],
     }
 
     if not api_key or not breaker.can_review_more():
+        pending_snapshot = [
+            {
+                "slug": str(it.get("slug") or ""),
+                "university": str(it.get("university") or ""),
+                "sourceUrl": str(it.get("sourceUrl") or ""),
+                "unitKey": it.get("unitKey"),
+                "reasons": list(it.get("reasons") or [])[:2],
+            }
+            for it in review_queue
+            if isinstance(it, dict) and it.get("status") == "needs_review"
+        ]
+        stats["pendingItems"] = pending_snapshot
         return {"reviewQueue": review_queue, **stats}
 
     # Group eligible needs_review entries by (slug, sourceUrl) so one circular review covers all units.
@@ -730,6 +746,7 @@ def process_review_queue_with_gemini(
         valid_candidates: list[dict[str, Any]] = []
         validation_failures: list[str] = list(rev_errors)
 
+        rejected_statuses = 0
         for extracted in unit_payloads:
             outcome = validate_extracted_circular(
                 extracted,
@@ -749,6 +766,8 @@ def process_review_queue_with_gemini(
                     }
                 )
             else:
+                if outcome.status == "rejected":
+                    rejected_statuses += 1
                 validation_failures.extend(outcome.errors or outcome.review_reasons or outcome.warnings)
 
         # Enforce conflict detection when multiple candidates exist for the same unit & cycle
@@ -789,6 +808,16 @@ def process_review_queue_with_gemini(
 
                 any_verified_box = True
                 stats["geminiReviewsSucceeded"] += 1
+                stats["verifiedItems"].append(
+                    {
+                        "slug": slug,
+                        "university": uni["name"],
+                        "sourceUrl": cand["docUrl"],
+                        "unitKey": extracted.get("canonicalUnitKey"),
+                        "action": action,
+                        "examDate": extracted.get("examDate"),
+                    }
+                )
                 if action == "created":
                     stats["autoPublishedBoxes"] += len(affected)
                     stats["dataModified"] = True
@@ -820,23 +849,43 @@ def process_review_queue_with_gemini(
                     ):
                         stats["noticesModified"] = True
 
+        # Determine if this circular was explicitly rejected (e.g., postgraduate-only or validator rejection)
+        is_explicit_rejection = not any_verified_box and (
+            (bool(unit_payloads) and rejected_statuses == len(unit_payloads))
+            or any(
+                "postgraduate-only" in str(r).lower() or "unofficial" in str(r).lower()
+                for r in validation_failures
+            )
+        )
+
         # Record reviewed hash to suppress duplicate retries on unchanged unresolvable circulars.
         reviewed_cache[cache_key] = {
             "contentHash": doc_hash,
             "schemaVersion": GEMINI_REVIEW_SCHEMA_VERSION,
             "reviewedAt": now_iso,
             "model": breaker.verified_model or DEFAULT_GEMINI_REVIEW_MODEL,
-            "outcome": "resolved" if any_verified_box and not validation_failures else "held",
+            "outcome": "resolved" if any_verified_box and not validation_failures else ("rejected" if is_explicit_rejection else "held"),
             "attempts": int((cached_rev or {}).get("attempts") or 0) + 1,
         }
 
         if not any_verified_box or validation_failures:
+            deduped_reasons = list(dict.fromkeys(str(r) for r in validation_failures if str(r).strip()))
             for idx in item_indices:
                 review_queue[idx]["lastReviewedAt"] = now_iso
                 review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
-                if validation_failures:
-                    deduped_reasons = list(dict.fromkeys(str(r) for r in validation_failures if str(r).strip()))
+                if deduped_reasons:
                     review_queue[idx]["reasons"] = deduped_reasons[:4]
+                if is_explicit_rejection:
+                    review_queue[idx]["status"] = "rejected"
+            if is_explicit_rejection:
+                stats["rejectedItems"].append(
+                    {
+                        "slug": slug,
+                        "university": uni["name"],
+                        "sourceUrl": src_url,
+                        "reasons": deduped_reasons[:3],
+                    }
+                )
 
     before_len = len(review_queue)
     for r_slug, r_extracted, r_url, r_unassigned in resolved_keys_to_clear:
@@ -848,6 +897,17 @@ def process_review_queue_with_gemini(
             allow_unassigned_source_clear=r_unassigned,
         )
     stats["geminiReviewResolvedItems"] = max(0, before_len - len(review_queue))
+    stats["pendingItems"] = [
+        {
+            "slug": str(it.get("slug") or ""),
+            "university": str(it.get("university") or ""),
+            "sourceUrl": str(it.get("sourceUrl") or ""),
+            "unitKey": it.get("unitKey"),
+            "reasons": list(it.get("reasons") or [])[:2],
+        }
+        for it in review_queue
+        if isinstance(it, dict) and it.get("status") == "needs_review"
+    ]
     return {"reviewQueue": review_queue, **stats}
 
 
@@ -956,6 +1016,22 @@ def run_autonomous_cycle(
         sleep_fn=gemini_sleep_fn,
     )
 
+    gemini_review_report: dict[str, Any] = {
+        "verifiedItems": [],
+        "rejectedItems": [],
+        "pendingItems": [
+            {
+                "slug": str(it.get("slug") or ""),
+                "university": str(it.get("university") or ""),
+                "sourceUrl": str(it.get("sourceUrl") or ""),
+                "unitKey": it.get("unitKey"),
+                "reasons": list(it.get("reasons") or [])[:2],
+            }
+            for it in review_queue
+            if isinstance(it, dict) and it.get("status") == "needs_review"
+        ],
+    }
+
     if review_queue and api_key and breaker.max_reviews > 0:
         rq_res = process_review_queue_with_gemini(
             review_queue=review_queue,
@@ -974,6 +1050,11 @@ def run_autonomous_cycle(
             gemini_http_json_fn=gemini_http_json_fn,
         )
         review_queue = rq_res["reviewQueue"]
+        gemini_review_report = {
+            "verifiedItems": list(rq_res.get("verifiedItems") or []),
+            "rejectedItems": list(rq_res.get("rejectedItems") or []),
+            "pendingItems": list(rq_res.get("pendingItems") or []),
+        }
         for skey in (
             "geminiReviewsAttempted",
             "geminiReviewsSucceeded",
@@ -1025,7 +1106,16 @@ def run_autonomous_cycle(
                         known_hash=cached.get("hash"),
                     )
                     if not pdf_res.error and not pdf_res.unchanged and pdf_res.content:
-                        ext = extract_pdf_content(pdf_res.content)
+                        ext = extract_pdf_content(
+                            pdf_res.content,
+                            allow_gemini_ocr=bool(api_key and breaker.can_review_more()),
+                            gemini_extractor=lambda raw_pdf: gemini_ocr_pdf(
+                                raw_pdf,
+                                api_key=api_key,
+                                breaker=breaker,
+                                http_json_fn=gemini_http_json_fn,
+                            ),
+                        )
                         stats["ocrPagesProcessed"] += ext.ocr_pages_processed
                         candidate_texts.append(
                             (
@@ -1086,7 +1176,16 @@ def run_autonomous_cycle(
                         )
                         if pdf_res.error or pdf_res.unchanged or not pdf_res.content:
                             continue
-                        ext = extract_pdf_content(pdf_res.content)
+                        ext = extract_pdf_content(
+                            pdf_res.content,
+                            allow_gemini_ocr=bool(api_key and breaker.can_review_more()),
+                            gemini_extractor=lambda raw_pdf: gemini_ocr_pdf(
+                                raw_pdf,
+                                api_key=api_key,
+                                breaker=breaker,
+                                http_json_fn=gemini_http_json_fn,
+                            ),
+                        )
                         stats["ocrPagesProcessed"] += ext.ocr_pages_processed
                         candidate_texts.append(
                             (
@@ -1120,6 +1219,7 @@ def run_autonomous_cycle(
                         page_number=None,
                         ocr_method=ocr_method,
                         use_gemini_refinement=False,
+                        breaker=breaker,
                     )
                     ambiguous_segs = bundle.get("ambiguousSegments") or []
                     if ambiguous_segs:
@@ -1390,12 +1490,13 @@ def run_autonomous_cycle(
         "geminiModel": breaker.verified_model or DEFAULT_GEMINI_REVIEW_MODEL,
         "geminiModelStatus": breaker.model_check.status if breaker.model_check else ("missing_key" if not api_key else "not_invoked"),
         "geminiMaxReviewsPerRun": breaker.max_reviews,
-        "geminiReviewsAttempted": stats["geminiReviewsAttempted"],
+        "geminiReviewsAttempted": max(stats["geminiReviewsAttempted"], breaker.reviews_used),
         "geminiReviewsSucceeded": stats["geminiReviewsSucceeded"],
         "geminiReviewResolvedItems": stats["geminiReviewResolvedItems"],
         "geminiDuplicatesSuppressed": stats["geminiDuplicatesSuppressed"],
         "geminiQuotaLimited": breaker.quota_exhausted,
         "geminiCircuitBreakerReason": breaker.breaker_reason or None,
+        "geminiReviewReport": gemini_review_report,
         "reviewQueueRemaining": len(state.get("reviewQueue") or []),
         "incompleteMultiUnitCount": len(incomplete_multi_unit),
         "incompleteMultiUnitUniversities": incomplete_multi_unit,
@@ -1421,8 +1522,11 @@ def run_autonomous_cycle(
     }
     save_monitoring_status(monitoring_summary, status_path)
 
-    sync_res = {"synced": False, "reason": "disabled"}
-    if sync_supabase:
+    sync_res = {
+        "synced": False,
+        "reason": "disabled-review-queue-only" if review_queue_only else "disabled",
+    }
+    if sync_supabase and not review_queue_only:
         run_record = {
             "run_key": run_key,
             "mode": monitoring_summary["mode"],
@@ -1454,8 +1558,11 @@ def run_autonomous_cycle(
             run_record=run_record,
         )
 
-    deploy_res = {"triggered": False, "reason": "disabled"}
-    if trigger_deploy_hook and (stats["autoPublishedBoxes"] > 0 or stats["updatedCirculars"] > 0):
+    deploy_res = {
+        "triggered": False,
+        "reason": "disabled-review-queue-only" if review_queue_only else "disabled",
+    }
+    if trigger_deploy_hook and not review_queue_only and (stats["autoPublishedBoxes"] > 0 or stats["updatedCirculars"] > 0):
         deploy_res = trigger_vercel_deploy_hook()
 
     return {

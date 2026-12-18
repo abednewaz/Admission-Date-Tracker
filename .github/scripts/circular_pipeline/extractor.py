@@ -700,10 +700,26 @@ def _detect_exam_status_and_type(text: str, is_range: bool) -> tuple[str, str]:
     return status, dtype
 
 
-def _gemini_refine(text: str, university_name: str) -> dict[str, Any] | None:
+def _gemini_refine(
+    text: str,
+    university_name: str,
+    *,
+    breaker: Any = None,
+    http_json_fn: Any = None,
+) -> dict[str, Any] | None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or len(text) < 80:
         return None
+    from .gemini_reviewer import (
+        GeminiQuotaBreaker,
+        _default_http_json,
+        call_gemini_generate_json,
+    )
+
+    active_breaker = breaker if breaker is not None else GeminiQuotaBreaker(max_reviews=1)
+    if not active_breaker.can_review_more():
+        return None
+
     prompt = (
         f"Extract ONLY factual undergraduate admission details explicitly present in this circular for {university_name}. "
         "Return strict JSON with keys: cycle, applicationOpenDate, applicationDeadline, admitCardDate, examDate, "
@@ -714,40 +730,15 @@ def _gemini_refine(text: str, university_name: str) -> dict[str, Any] | None:
         "NEVER guess or invent values.\n\n"
         + text[:18000]
     )
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{DEFAULT_GEMINI_MODEL}:generateContent"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0},
-    }
-    body = json.dumps(payload).encode("utf-8")
-    try:
-        if requests is not None:
-            resp = requests.post(
-                endpoint,
-                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-                data=body,
-                timeout=35,
-            )
-            if not resp.ok:
-                return None
-            raw = resp.json()
-        else:
-            req = Request(
-                endpoint,
-                data=body,
-                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-                method="POST",
-            )
-            with urlopen(req, timeout=35) as resp:
-                raw = json.loads(resp.read().decode("utf-8"))
-        text_out = (
-            (((raw.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text")
-            or ""
-        )
-        parsed = json.loads(text_out)
-        return parsed if isinstance(parsed, dict) else None
-    except (URLError, ValueError, KeyError, IndexError, TypeError):
-        return None
+    active_breaker.mark_review_attempt()
+    parsed, _ = call_gemini_generate_json(
+        parts=[{"text": prompt}],
+        api_key=api_key,
+        breaker=active_breaker,
+        http_json_fn=http_json_fn or _default_http_json,
+        preferred_model=DEFAULT_GEMINI_MODEL,
+    )
+    return parsed if isinstance(parsed, dict) else None
 
 
 def _extract_fields_from_text_block(
@@ -1028,6 +1019,7 @@ def extract_circular_unit_payloads(
     page_number: int | None = None,
     ocr_method: str = "digital",
     use_gemini_refinement: bool = False,
+    breaker: Any = None,
 ) -> dict[str, Any]:
     """
     Extract strictly unit-isolated payloads when a circular targets one or more identifiable units.
@@ -1099,7 +1091,7 @@ def extract_circular_unit_payloads(
         and len(analysis_text) >= 500
     )
     if use_gemini_refinement and os.environ.get("GEMINI_API_KEY", "").strip() and needs_refinement:
-        _apply_gemini_safe_fill(unit_payloads[0], analysis_text, university_name)
+        _apply_gemini_safe_fill(unit_payloads[0], analysis_text, university_name, breaker=breaker)
 
     return {
         "document": doc_summary,
@@ -1111,8 +1103,14 @@ def extract_circular_unit_payloads(
     }
 
 
-def _apply_gemini_safe_fill(extracted: dict[str, Any], norm_text: str, university_name: str) -> None:
-    gem = _gemini_refine(norm_text, university_name)
+def _apply_gemini_safe_fill(
+    extracted: dict[str, Any],
+    norm_text: str,
+    university_name: str,
+    *,
+    breaker: Any = None,
+) -> None:
+    gem = _gemini_refine(norm_text, university_name, breaker=breaker)
     if not gem:
         return
     dates = find_dates_with_context(norm_text)
@@ -1159,6 +1157,7 @@ def extract_circular_fields(
     circular_pdf_url: str | None = None,
     use_gemini_refinement: bool = True,
     uni_slug: str = "",
+    breaker: Any = None,
 ) -> dict[str, Any]:
     """Extract structured undergraduate admission fields from HTML or PDF/OCR text."""
     ug_pg = classify_ug_pg_scope(text)
@@ -1183,6 +1182,6 @@ def extract_circular_fields(
         extracted["ambiguousSegments"] = bundle["ambiguousSegments"]
 
     if use_gemini_refinement and os.environ.get("GEMINI_API_KEY", "").strip():
-        _apply_gemini_safe_fill(extracted, normalize_for_extraction(analysis_text), university_name)
+        _apply_gemini_safe_fill(extracted, normalize_for_extraction(analysis_text), university_name, breaker=breaker)
 
     return extracted

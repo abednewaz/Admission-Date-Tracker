@@ -169,7 +169,7 @@ def save_data(rows):
 def parse_pdf(content):
     try:
         from circular_pipeline.pdf_ocr import extract_pdf_content
-        res = extract_pdf_content(content)
+        res = extract_pdf_content(content, allow_gemini_ocr=False)
         if res.text:
             return res.text
     except Exception:
@@ -1873,10 +1873,16 @@ def main(argv=None):
             run_discovery=not args.skip_discovery,
             batch_size=int(args.batch_size or 0),
             max_runtime_sec=auto_budget,
-            sync_supabase=os.environ.get("ENABLE_SUPABASE_SYNC", "").strip().lower() == "true",
+            sync_supabase=(
+                os.environ.get("ENABLE_SUPABASE_SYNC", "").strip().lower() == "true"
+                and not args.review_queue_only
+            ),
             review_queue_only=bool(args.review_queue_only),
             max_gemini_reviews=int(args.max_gemini_reviews),
-            trigger_deploy_hook=os.environ.get("ENABLE_VERCEL_DEPLOY_HOOK", "").strip().lower() == "true",
+            trigger_deploy_hook=(
+                os.environ.get("ENABLE_VERCEL_DEPLOY_HOOK", "").strip().lower() == "true"
+                and not args.review_queue_only
+            ),
             origin_state_url=origin_url,
         )
         report["autonomousReport"] = {

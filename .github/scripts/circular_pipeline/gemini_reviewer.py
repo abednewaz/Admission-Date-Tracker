@@ -369,16 +369,17 @@ def _is_daily_or_hard_quota_error(status: int, message: str) -> bool:
     return False
 
 
-def call_gemini_generate_json(
+def call_gemini_generate(
     *,
     parts: list[dict[str, Any]],
     api_key: str,
     breaker: GeminiQuotaBreaker,
     http_json_fn: Callable[..., tuple[int, dict[str, str], dict[str, Any] | str | None]] = _default_http_json,
     preferred_model: str = DEFAULT_GEMINI_REVIEW_MODEL,
-) -> tuple[dict[str, Any] | None, str | None]:
+    response_mime_type: str | None = "application/json",
+) -> tuple[str | None, str | None]:
     """
-    Execute a single Free-Tier JSON Gemini call guarded by model verification,
+    Execute a single Free-Tier Gemini generateContent call guarded by model verification,
     RPM pacing, bounded retry on short transient 429s, and circuit breaking on quota exhaustion.
     """
     if not breaker.can_call_api():
@@ -397,12 +398,12 @@ def call_gemini_generate_json(
 
     model_id = breaker.verified_model or preferred_model
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent"
+    gen_cfg: dict[str, Any] = {"temperature": 0.0}
+    if response_mime_type:
+        gen_cfg["responseMimeType"] = response_mime_type
     payload = {
         "contents": [{"role": "user", "parts": parts}],
-        "generationConfig": {
-            "responseMimeType": "application/json",
-            "temperature": 0.0,
-        },
+        "generationConfig": gen_cfg,
     }
 
     for attempt in range(2):
@@ -450,15 +451,71 @@ def call_gemini_generate_json(
         raw_text = "\n".join(str(p.get("text") or "") for p in content_parts if isinstance(p, dict)).strip()
         if not raw_text:
             return None, "Gemini returned an empty response."
-        try:
-            parsed = _parse_json_response(raw_text)
-        except ValueError as exc:
-            return None, f"Gemini returned invalid JSON: {exc}"
-        if not isinstance(parsed, dict):
-            return None, "Gemini JSON root must be an object."
-        return parsed, None
+        return raw_text, None
 
     return None, breaker.breaker_reason or "Gemini request did not complete."
+
+
+def call_gemini_generate_json(
+    *,
+    parts: list[dict[str, Any]],
+    api_key: str,
+    breaker: GeminiQuotaBreaker,
+    http_json_fn: Callable[..., tuple[int, dict[str, str], dict[str, Any] | str | None]] = _default_http_json,
+    preferred_model: str = DEFAULT_GEMINI_REVIEW_MODEL,
+) -> tuple[dict[str, Any] | None, str | None]:
+    """Execute a Free-Tier JSON Gemini call guarded by GeminiQuotaBreaker."""
+    raw_text, err = call_gemini_generate(
+        parts=parts,
+        api_key=api_key,
+        breaker=breaker,
+        http_json_fn=http_json_fn,
+        preferred_model=preferred_model,
+        response_mime_type="application/json",
+    )
+    if err or not raw_text:
+        return None, err or "Gemini returned an empty response."
+    try:
+        parsed = _parse_json_response(raw_text)
+    except ValueError as exc:
+        return None, f"Gemini returned invalid JSON: {exc}"
+    if not isinstance(parsed, dict):
+        return None, "Gemini JSON root must be an object."
+    return parsed, None
+
+
+def call_gemini_ocr_text(
+    *,
+    prompt: str,
+    api_key: str,
+    breaker: GeminiQuotaBreaker,
+    pdf_bytes: bytes | None = None,
+    page_images: list[tuple[str, bytes]] | None = None,
+    http_json_fn: Callable[..., tuple[int, dict[str, str], dict[str, Any] | str | None]] = _default_http_json,
+    preferred_model: str = DEFAULT_GEMINI_REVIEW_MODEL,
+) -> tuple[str | None, str | None]:
+    """Execute a Free-Tier multimodal OCR transcription call through the shared GeminiQuotaBreaker."""
+    clean_key = str(api_key or "").strip()
+    if not clean_key:
+        return None, "GEMINI_API_KEY is not configured."
+    if not breaker.can_review_more():
+        return None, breaker.breaker_reason or "Gemini per-run review cap or quota limit reached."
+    parts = build_gemini_multimodal_parts(
+        prompt=prompt,
+        pdf_bytes=pdf_bytes,
+        page_images=page_images,
+    )
+    if len(parts) <= 1:
+        return None, "No inline PDF or image attachment within Free-Tier payload bounds."
+    breaker.mark_review_attempt()
+    return call_gemini_generate(
+        parts=parts,
+        api_key=clean_key,
+        breaker=breaker,
+        http_json_fn=http_json_fn,
+        preferred_model=preferred_model,
+        response_mime_type=None,
+    )
 
 
 def _parse_json_response(raw_text: str) -> Any:
@@ -896,6 +953,9 @@ def review_circular_with_gemini(
     http_json_fn: Callable[..., tuple[int, dict[str, str], dict[str, Any] | str | None]] = _default_http_json,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Review an actual original circular (PDF/image/HTML) using Gemini and verify evidence."""
+    if not breaker.can_review_more():
+        return [], [breaker.breaker_reason or "Gemini per-run review cap or quota limit reached."]
+
     has_media = bool(pdf_bytes or page_images)
     prompt = _build_review_prompt(
         uni=uni,

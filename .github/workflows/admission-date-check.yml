@@ -1,14 +1,6 @@
 name: Autonomous Daily Admission Circular Monitor
 
 on:
-  push:
-    branches-ignore:
-      - "fix/**"
-    paths:
-      - ".github/scripts/check_admission_dates.py"
-      - ".github/scripts/monitor_public_notices.py"
-      - ".github/scripts/circular_pipeline/**"
-      - ".github/workflows/admission-date-check.yml"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -78,7 +70,8 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
-          ENABLE_VERCEL_DEPLOY_HOOK: "true"
+          ENABLE_VERCEL_DEPLOY_HOOK: "false"
+          ENABLE_SUPABASE_SYNC: "false"
           SKIP_DISCOVERY: ${{ inputs.skip_discovery || false }}
           REVIEW_QUEUE_ONLY: ${{ inputs.review_queue_only || false }}
           GEMINI_MAX_REVIEW_ITEMS: ${{ inputs.max_gemini_reviews || '3' }}
@@ -122,6 +115,7 @@ jobs:
           retention-days: 7
 
       - name: Collect newly generated notices for post-commit broadcast
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.review_queue_only) }}
         id: collect_notices
         run: |
           python - <<'PY'
@@ -160,6 +154,7 @@ jobs:
           PY
 
       - name: Commit and push detected admission & registry updates
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.review_queue_only) }}
         id: commit_updates
         run: |
           tracked_files=(
@@ -215,7 +210,7 @@ jobs:
           exit 1
 
       - name: Broadcast automatically generated verified notices after push
-        if: success() && github.ref == 'refs/heads/main'
+        if: ${{ success() && github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.review_queue_only) }}
         env:
           DRY_RUN: ${{ inputs.dry_run || false }}
         run: |
@@ -301,6 +296,14 @@ jobs:
                   f"- **OCR pages processed**: {auto.get('ocrPagesProcessed', 0)} | **Newly discovered universities**: {auto.get('newlyDiscoveredUniversities', 0)}",
                   f"- **Duration**: {r.get('durationSec')}s",
               ])
+              rev_rep = auto.get("geminiReviewReport") or {}
+              if rev_rep:
+                  verified = rev_rep.get("verifiedItems") or []
+                  rejected = rev_rep.get("rejectedItems") or []
+                  pending = rev_rep.get("pendingItems") or []
+                  lines.append(
+                      f"- **Review outcomes**: verified={len(verified)}, rejected={len(rejected)}, pending={len(pending)}"
+                  )
           else:
               lines.append("- **Monitor report**: not generated before termination/failure")
           if b_path.exists():
