@@ -755,6 +755,32 @@ def process_review_queue_with_gemini(
         stats["ocrPagesProcessed"] += int(fetched.get("ocrPages") or 0)
         doc_hash = str(fetched["docHash"])
         cache_key = f"{slug}|{src_url}"
+        source_text = str(fetched.get("text") or "")
+        if len(source_text.strip()) >= 80 and not _is_admission_circular_candidate(
+            source_text, str(fetched.get("docTitle") or ""), str(fetched.get("docUrl") or src_url)
+        ):
+            rejection = "Official source content is not a current-cycle undergraduate admission circular."
+            cached_rev = reviewed_cache.get(cache_key) or {}
+            reviewed_cache[cache_key] = {
+                "contentHash": doc_hash,
+                "schemaVersion": GEMINI_REVIEW_SCHEMA_VERSION,
+                "reviewedAt": now_iso,
+                "model": breaker.verified_model or DEFAULT_GEMINI_REVIEW_MODEL,
+                "outcome": "rejected",
+                "attempts": int(cached_rev.get("attempts") or 0) + 1,
+            }
+            for idx in item_indices:
+                review_queue[idx]["status"] = "rejected"
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+                review_queue[idx]["reasons"] = [rejection]
+            stats["rejectedItems"].append({
+                "slug": slug,
+                "university": uni["name"],
+                "sourceUrl": src_url,
+                "reasons": [rejection],
+            })
+            continue
         cached_rev = reviewed_cache.get(cache_key)
         if (
             isinstance(cached_rev, dict)
@@ -942,6 +968,10 @@ def process_review_queue_with_gemini(
             source_url=r_url,
             allow_unassigned_source_clear=r_unassigned,
         )
+    review_queue = [
+        item for item in review_queue
+        if isinstance(item, dict) and item.get("status") == "needs_review"
+    ]
     stats["geminiReviewResolvedItems"] = max(0, before_len - len(review_queue))
     stats["pendingItems"] = [
         {
