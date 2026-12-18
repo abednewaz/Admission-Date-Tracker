@@ -412,6 +412,19 @@ GROUP_SPECS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
 )
 
+# A group name alone is not proof of group-specific eligibility. Require an
+# applicant/student/candidate context so program names such as "Bachelor of
+# Science in Science & Engineering" cannot populate the Science eligibility card.
+GROUP_APPLICANT_PATTERNS: dict[str, re.Pattern[str]] = {
+    "science": re.compile(r"\\bscience\\s+(?:group|background|stream)\\s+(?:applicants?|students?|candidates?)\\b|\\b(?:applicants?|students?|candidates?)\\s+(?:from|of)\\s+science\\s+(?:group|background|stream)\\b|বিজ্ঞান\\s*(?:বিভাগ|শাখা)\\s*(?:এর)?\\s*(?:শিক্ষার্থী|প্রার্থী)", re.I),
+    "business": re.compile(r"\\b(?:business\\s*studies|commerce|business)\\s+(?:group\\s+)?(?:applicants?|students?|candidates?)\\b|\\b(?:applicants?|students?|candidates?)\\s+(?:from|of)\\s+(?:business|commerce)(?:\\s+studies)?\\s+group\\b|ব্যবসায়\\s*শিক্ষা\\s*(?:বিভাগের)?\\s*(?:শিক্ষার্থী|প্রার্থী)", re.I),
+    "humanities": re.compile(r"\\b(?:humanities|arts)\\s+(?:group\\s+)?(?:applicants?|students?|candidates?)\\b|\\b(?:applicants?|students?|candidates?)\\s+(?:from|of)\\s+(?:humanities|arts)(?:\\s+group)?\\b|মানবিক\\s*(?:বিভাগের)?\\s*(?:শিক্ষার্থী|প্রার্থী)", re.I),
+    "madrasa": re.compile(r"\\b(?:madrasa|madrasah|alim|dakhil)(?:\\s+students?)?\\s+(?:applicants?|candidates?)\\b|\\b(?:applicants?|candidates?)\\s+(?:from|of)\\s+(?:madrasa|madrasah|alim|dakhil)\\b|মাদ্রাসা\\s*(?:শিক্ষার্থী|প্রার্থী)", re.I),
+    "technical": re.compile(r"\\b(?:technical|vocational|diploma)(?:\\s+in\\s+engineering)?\\s+(?:group\\s+)?(?:applicants?|students?|candidates?)\\b|\\b(?:applicants?|students?|candidates?)\\s+(?:from|with)\\s+(?:technical|vocational|diploma)\\b|কারিগরি\\s*(?:শিক্ষার্থী|প্রার্থী)", re.I),
+    "oLevelALevel": re.compile(r"\\b(?:o[ -]?level|a[ -]?level|gce)\\s+(?:applicants?|students?|candidates?)\\b|\\b(?:applicants?|students?|candidates?)\\s+(?:with|from)\\s+(?:o[ -]?level|a[ -]?level|gce)\\b|ও[ -]?লেভেল|এ[ -]?লেভেল", re.I),
+    "others": re.compile(r"\\b(?:other\\s+board|foreign\\s+board|equivalent\\s+qualification)\\s+(?:applicants?|students?|candidates?)\\b|\\b(?:applicants?|students?|candidates?)\\s+(?:from|with)\\s+(?:other|foreign|equivalent)\\s+(?:board|qualification)\\b|সমমান\\s*(?:বোর্ডের)?\\s*(?:শিক্ষার্থী|প্রার্থী)", re.I),
+}
+
 NOT_ELIGIBLE_RE = re.compile(
     r"\b(?:not\s+eligible|ineligible|not\s+applicable|not\s+allowed|only\s+science\s+students\s+may\s+apply)\b|"
     r"যোগ্য\s+নয়|আবেদন\s+করতে\s+পারবে\s+না",
@@ -439,7 +452,7 @@ def extract_requirements_by_group(text: str) -> dict[str, dict[str, Any]]:
     for group_key, group_pat in GROUP_SPECS:
         matched_clauses: list[str] = []
         for clause in clauses:
-            if group_pat.search(clause):
+            if group_pat.search(clause) and GROUP_APPLICANT_PATTERNS[group_key].search(clause):
                 # Avoid cross-group bleeding on semicolon-separated clauses when a specific group is isolated
                 sub_parts = [p.strip() for p in re.split(r"\s*;\s*", clause) if p.strip()]
                 matching_subs = [p for p in sub_parts if group_pat.search(p)]
