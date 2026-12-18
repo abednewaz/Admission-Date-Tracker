@@ -1,5 +1,5 @@
 {
-  "runKey": "run-20261218-152541",
+  "runKey": "run-20261218-162857",
   "mode": "autonomous-daily",
   "timezone": "Asia/Dhaka",
   "status": "partial",
@@ -8,21 +8,735 @@
   "universitiesCheckedThisRun": 43,
   "successfullyScannedUniversities": 36,
   "failedScans": 7,
-  "newlyDetectedCirculars": 94,
+  "newlyDetectedCirculars": 32,
   "autoPublishedBoxes": 0,
   "updatedCirculars": 1,
-  "heldForReview": 110,
+  "heldForReview": 31,
   "newlyDiscoveredUniversities": 0,
-  "ocrPagesProcessed": 84,
+  "ocrPagesProcessed": 7,
   "geminiModel": "gemini-4-hydrogen",
-  "geminiModelStatus": "missing_key",
+  "geminiModelStatus": "verified",
   "geminiMaxReviewsPerRun": 3,
-  "geminiReviewsAttempted": 0,
+  "geminiReviewsAttempted": 3,
   "geminiReviewsSucceeded": 0,
   "geminiReviewResolvedItems": 0,
   "geminiDuplicatesSuppressed": 0,
   "geminiQuotaLimited": false,
   "geminiCircuitBreakerReason": null,
+  "geminiReviewReport": {
+    "verifiedItems": [],
+    "rejectedItems": [],
+    "pendingItems": [
+      {
+        "slug": "bup",
+        "university": "Bangladesh University of Professionals (BUP)",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/Admission%20Test%20Result%20(MESM-2027).pdf",
+        "unitKey": null,
+        "reasons": [
+          "Gemini transport error: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)"
+        ]
+      },
+      {
+        "slug": "butex",
+        "university": "Bangladesh University of Textiles (BUTEX)",
+        "sourceUrl": "https://www.butex.edu.bd/homepage/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "butex",
+        "university": "Bangladesh University of Textiles (BUTEX)",
+        "sourceUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "butex",
+        "university": "Bangladesh University of Textiles (BUTEX)",
+        "sourceUrl": "https://www.butex.edu.bd/wp-content/uploads/2026/11/20261119_%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF-%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "cou",
+        "university": "Comilla University (CoU)",
+        "sourceUrl": "https://www.cou.ac.bd/storage/app/public/upload/admission/1796104153.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Gemini transport error: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)"
+        ]
+      },
+      {
+        "slug": "cu",
+        "university": "University of Chittagong (CU)",
+        "sourceUrl": "https://cu.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Unit ownership unclear or missing for multi-unit university (CU); held for review."
+        ]
+      },
+      {
+        "slug": "cu",
+        "university": "University of Chittagong (CU)",
+        "sourceUrl": "https://cu.ac.bd/wp-content/uploads/2026/12/Notice_Reg_-Office_15.12.26.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Gemini transport error: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)"
+        ]
+      },
+      {
+        "slug": "cu",
+        "university": "University of Chittagong (CU)",
+        "sourceUrl": "https://cu.ac.bd/wp-content/uploads/2026/12/Notice_Reg_Office_-Kalima_15.12.26.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "cu",
+        "university": "University of Chittagong (CU)",
+        "sourceUrl": "https://cu.ac.bd/wp-content/uploads/2026/12/Admission_Correction-_26-27.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "cuet",
+        "university": "Chittagong University of Engineering & Technology (CUET)",
+        "sourceUrl": "https://cuet.ac.bd/admission",
+        "unitKey": null,
+        "reasons": [
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "diu",
+        "university": "Daffodil International University (DIU)",
+        "sourceUrl": "https://daffodilvarsity.edu.bd/admission",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "diu",
+        "university": "Daffodil International University (DIU)",
+        "sourceUrl": "https://webbackend.daffodilvarsity.edu.bd/photos/pdf/admission-checklist.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "diu",
+        "university": "Daffodil International University (DIU)",
+        "sourceUrl": "https://webbackend.daffodilvarsity.edu.bd/photos/pdf/Admission-Flow-Chart19.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "du",
+        "university": "University of Dhaka (DU)",
+        "sourceUrl": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
+        "unitKey": "unit_a",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "du",
+        "university": "University of Dhaka (DU)",
+        "sourceUrl": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
+        "unitKey": "unit_cha",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "du",
+        "university": "University of Dhaka (DU)",
+        "sourceUrl": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
+        "unitKey": "iba_du",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ewu",
+        "university": "East West University (EWU)",
+        "sourceUrl": "https://www.ewubd.edu/storage/app/media/Policies/Sustainability%20Cimate%20Action%20Policy.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ewu",
+        "university": "East West University (EWU)",
+        "sourceUrl": "https://admission.ewubd.edu/",
+        "unitKey": null,
+        "reasons": [
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "gub",
+        "university": "Green University of Bangladesh (GUB)",
+        "sourceUrl": "https://green.edu.bd/MAIN-SITE-GUB/public/admission-req-local-students",
+        "unitKey": null,
+        "reasons": [
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "hstu",
+        "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+        "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "hstu",
+        "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+        "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_03_09_26_notice.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "hstu",
+        "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+        "sourceUrl": "https://hstu.ac.bd/uploads/notice/2026/aug/evening_MBA_result_23_08_26.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "hstu",
+        "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+        "sourceUrl": "https://hstu.ac.bd/admission/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "iiuc",
+        "university": "International Islamic University Chittagong (IIUC)",
+        "sourceUrl": "https://web.iiuc.ac.bd/home/choose-apply",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "iu",
+        "university": "Islamic University, Bangladesh (IU)",
+        "sourceUrl": "https://iu.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "iu",
+        "university": "Islamic University, Bangladesh (IU)",
+        "sourceUrl": "https://iu.ac.bd/public/images/notice/7b230317152b42d09d91e44f77c75cc6.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "iut",
+        "university": "Islamic University of Technology (IUT)",
+        "sourceUrl": "https://www.iutoic-dhaka.edu/uploads/pdf/1789617563_1084.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juadmission.org/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+        "unitKey": "unit_c1",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+        "unitKey": "unit_b",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+        "unitKey": "unit_c",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+        "unitKey": "iba_ju",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juniv.edu/discussion/18716",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Unit ownership unclear or missing for multi-unit university (JU); held for review."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_6_1797332775ab91.pdf",
+        "unitKey": "iba_ju",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juniv.edu/discussion/18670",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Unit ownership unclear or missing for multi-unit university (JU); held for review."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://www.iba-ju.edu.bd/admission",
+        "unitKey": "iba_ju",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
+        "unitKey": "unit_c1",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
+        "unitKey": "unit_b",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
+        "unitKey": "unit_c",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ju",
+        "university": "Jahangirnagar University (JU)",
+        "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
+        "unitKey": "iba_ju",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "just",
+        "university": "Jashore University of Science and Technology (JUST)",
+        "sourceUrl": "https://just.edu.bd/notices",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ku",
+        "university": "Khulna University (KU)",
+        "sourceUrl": "https://ku.ac.bd/?page_id=1694",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ku",
+        "university": "Khulna University (KU)",
+        "sourceUrl": "https://ku.ac.bd/uploads/form/1674121984KU%20UG%20Examination%20Ordinance_01_01_2023.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ku",
+        "university": "Khulna University (KU)",
+        "sourceUrl": "https://ku.ac.bd/uploads/form/1674122081KU%20UG%20Program%20Ordinance_01_01_2023.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites.",
+          "Unit ownership unclear or missing for multi-unit university (KU); held for review."
+        ]
+      },
+      {
+        "slug": "ku",
+        "university": "Khulna University (KU)",
+        "sourceUrl": "https://ku.ac.bd/uploads/noticeboardfiles/M.Sc.(Engg.)CSE%20Admission%20Requirement%202026-2027_Corrected.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ku",
+        "university": "Khulna University (KU)",
+        "sourceUrl": "https://ku.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ku",
+        "university": "Khulna University (KU)",
+        "sourceUrl": "https://ku.ac.bd/news-details/2884",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Unit ownership unclear or missing for multi-unit university (KU); held for review."
+        ]
+      },
+      {
+        "slug": "pust",
+        "university": "Pabna University of Science and Technology (PUST)",
+        "sourceUrl": "https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "pust",
+        "university": "Pabna University of Science and Technology (PUST)",
+        "sourceUrl": "https://pust.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "pust",
+        "university": "Pabna University of Science and Technology (PUST)",
+        "sourceUrl": "https://pust.ac.bd/includes/images/notices/notice_regi.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "pust",
+        "university": "Pabna University of Science and Technology (PUST)",
+        "sourceUrl": "https://pust.ac.bd/includes/images/notices/16%20december%20notice.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "pust",
+        "university": "Pabna University of Science and Technology (PUST)",
+        "sourceUrl": "https://pust.ac.bd/includes/images/notices/14%20december%20notice.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ru",
+        "university": "University of Rajshahi (RU)",
+        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
+        "unitKey": "unit_c",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ru",
+        "university": "University of Rajshahi (RU)",
+        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
+        "unitKey": "unit_b",
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ruet",
+        "university": "Rajshahi University of Engineering & Technology (RUET)",
+        "sourceUrl": "https://admission.ruet.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "uap",
+        "university": "University of Asia Pacific (UAP)",
+        "sourceUrl": "https://admission.uap-bd.edu/Admission/Home.aspx",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "uap",
+        "university": "University of Asia Pacific (UAP)",
+        "sourceUrl": "https://admission.uap-bd.edu/ApplicationDocs/UAP_Admission_User_Manual.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "uiu",
+        "university": "United International University (UIU)",
+        "sourceUrl": "https://www.uiu.ac.bd/admission/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "ulab",
+        "university": "University of Liberal Arts Bangladesh (ULAB)",
+        "sourceUrl": "https://admissions.ulab.edu.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "nstu",
+        "university": "Noakhali Science and Technology University (NSTU)",
+        "sourceUrl": "https://nstu.edu.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "bmu",
+        "university": "Bangladesh Maritime University (BMU)",
+        "sourceUrl": "https://bmu.edu.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "bup",
+        "university": "Bangladesh University of Professionals (BUP)",
+        "sourceUrl": "https://admission.bup.edu.bd/Admission/NoticeAll",
+        "unitKey": null,
+        "reasons": [
+          "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "dgme-medical",
+        "university": "Medical Admission (DGME Central MBBS / BDS)",
+        "sourceUrl": "https://dghs.gov.bd/pages/notices/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "dgme-medical",
+        "university": "Medical Admission (DGME Central MBBS / BDS)",
+        "sourceUrl": "https://dghs.gov.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ewu",
+        "university": "East West University (EWU)",
+        "sourceUrl": "https://www.ewubd.edu/undergraduate-dates-deadline",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "gst-cluster",
+        "university": "GST Cluster — 20 Public Universities",
+        "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Unit ownership unclear or missing for multi-unit university (GST); held for review."
+        ]
+      },
+      {
+        "slug": "hstu",
+        "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+        "sourceUrl": "https://hstu.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "iub",
+        "university": "Independent University, Bangladesh (IUB)",
+        "sourceUrl": "https://iub.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "jnu",
+        "university": "Jagannath University (JnU)",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/caf6afd89fe463d41b66f06330d89048.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "jnu",
+        "university": "Jagannath University (JnU)",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/4033e3c87caf459bb5f5da0424c88eaa.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "jnu",
+        "university": "Jagannath University (JnU)",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/e1e3fa457b33c264baa170e65e1c7a4f.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "pust",
+        "university": "Pabna University of Science and Technology (PUST)",
+        "sourceUrl": "https://pust.ac.bd/admission",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ru",
+        "university": "University of Rajshahi (RU)",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Unit ownership unclear or missing for multi-unit university (RU); held for review."
+        ]
+      },
+      {
+        "slug": "sust",
+        "university": "Shahjalal University of Science & Technology (SUST)",
+        "sourceUrl": "https://admission.sust.edu.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Unit ownership unclear or missing for multi-unit university (SUST); held for review."
+        ]
+      }
+    ]
+  },
   "reviewQueueRemaining": 80,
   "incompleteMultiUnitCount": 3,
   "incompleteMultiUnitUniversities": [
@@ -114,50 +828,50 @@
       ]
     }
   ],
-  "lastSuccessfulScanAt": "2026-12-18T15:36:43+06:00",
-  "durationSec": 662.35,
+  "lastSuccessfulScanAt": "2026-12-18T16:40:59+06:00",
+  "durationSec": 722.24,
   "recentErrors": [
     {
       "university": "BRAC University",
       "shortName": "BRAC",
       "error": "https://www.bracu.ac.bd/ug-domestic-applicant: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/ug-domestic-applicant; https://admissions.bracu.ac.bd/: HTTPSConnectionPool(host='admissions.bracu.ac.bd', port=",
-      "at": "2026-12-18T15:25:41+06:00"
+      "at": "2026-12-18T16:28:57+06:00"
     },
     {
       "university": "Khulna University of Engineering & Technology (KUET)",
       "shortName": "KUET",
       "error": "https://www.kuet.ac.bd/notices/all: HTTPSConnectionPool(host='www.kuet.ac.bd', port=443): Max retries exceeded with url: /notices/all (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] cert",
-      "at": "2026-12-18T15:25:41+06:00"
+      "at": "2026-12-18T16:28:57+06:00"
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "shortName": "MIST",
       "error": "https://www.admission.mist.ac.bd/: HTTPSConnectionPool(host='www.admission.mist.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certif",
-      "at": "2026-12-18T15:25:41+06:00"
+      "at": "2026-12-18T16:28:57+06:00"
     },
     {
       "university": "North South University (NSU)",
       "shortName": "NSU",
       "error": "https://admissions.northsouth.edu/faq/7: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/faq/7; https://www.northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shift",
-      "at": "2026-12-18T15:25:41+06:00"
+      "at": "2026-12-18T16:28:57+06:00"
     },
     {
       "university": "Begum Rokeya University, Rangpur (BRUR)",
       "shortName": "BRUR",
       "error": "https://www.brur.ac.bd/admission/undergraduate: HTTPSConnectionPool(host='www.brur.ac.bd', port=443): Max retries exceeded with url: /admission/undergraduate (Caused by NameResolutionError(\"HTTPSConnection(host='www.brur",
-      "at": "2026-12-18T15:25:41+06:00"
+      "at": "2026-12-18T16:28:57+06:00"
     },
     {
       "university": "Southeast University (SEU)",
       "shortName": "SEU",
       "error": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://seu.edu.bd/public/admissions: 403 Client Error: Forbidden for url: https://seu.edu.bd/public/admissions",
-      "at": "2026-12-18T15:25:41+06:00"
+      "at": "2026-12-18T16:28:57+06:00"
     },
     {
       "university": "Dhaka University of Engineering & Technology (DUET)",
       "shortName": "DUET",
       "error": "https://www.duet.ac.bd/notices: 404 Client Error: Not Found for url: https://www.duet.ac.bd/notices; https://admission.duet.ac.bd/: HTTPSConnectionPool(host='admission.duet.ac.bd', port=443): Max retries exceeded with ur",
-      "at": "2026-12-18T15:25:41+06:00"
+      "at": "2026-12-18T16:28:57+06:00"
     }
   ],
   "universities": [
@@ -167,7 +881,7 @@
       "shortName": "BRAC",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://www.bracu.ac.bd/ug-domestic-applicant: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/ug-domestic-applicant; https://admissions.bracu.ac.bd/: HTTPSConnectionPool(host='admissions.bracu.ac.bd', port=443): Max retries exceeded with url: / (",
@@ -180,7 +894,7 @@
       "shortName": "KUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://www.kuet.ac.bd/notices/all: HTTPSConnectionPool(host='www.kuet.ac.bd', port=443): Max retries exceeded with url: /notices/all (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get loc",
@@ -193,7 +907,7 @@
       "shortName": "MIST",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://www.admission.mist.ac.bd/: HTTPSConnectionPool(host='www.admission.mist.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local",
@@ -206,7 +920,7 @@
       "shortName": "NSU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://admissions.northsouth.edu/faq/7: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/faq/7; https://www.northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html: 403 Client Error: Forbidden for ",
@@ -219,7 +933,7 @@
       "shortName": "BRUR",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
       "lastSuccessAt": "2026-12-17T22:06:36+06:00",
       "lastStatus": "failed",
       "lastError": "https://www.brur.ac.bd/admission/undergraduate: HTTPSConnectionPool(host='www.brur.ac.bd', port=443): Max retries exceeded with url: /admission/undergraduate (Caused by NameResolutionError(\"HTTPSConnection(host='www.brur.ac.bd', port=443): Failed to resolve 'w",
@@ -232,8 +946,8 @@
       "shortName": "NSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.nstu.edu.bd/",
@@ -245,7 +959,7 @@
       "shortName": "SEU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://seu.edu.bd/public/admissions: 403 Client Error: Forbidden for url: https://seu.edu.bd/public/admissions",
@@ -258,8 +972,8 @@
       "shortName": "AAUB",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.aaub.edu.bd/",
@@ -271,8 +985,8 @@
       "shortName": "ACAS",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://acas.edu.bd/",
@@ -284,8 +998,8 @@
       "shortName": "AFMC",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.afmc.edu.bd/",
@@ -297,8 +1011,8 @@
       "shortName": "AIUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://study.aiub.edu/admission",
@@ -310,8 +1024,8 @@
       "shortName": "AUST",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.aust.edu/",
@@ -323,8 +1037,8 @@
       "shortName": "BMU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://bmu.edu.bd/admission/admission-notice",
@@ -336,8 +1050,8 @@
       "shortName": "BUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://ugadmission.buet.ac.bd/",
@@ -349,8 +1063,8 @@
       "shortName": "BUP",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.bup.edu.bd/",
@@ -380,8 +1094,8 @@
       "shortName": "BUTEX",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.butex.edu.bd/",
@@ -393,8 +1107,8 @@
       "shortName": "CoU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.cou.ac.bd/index.php/admission",
@@ -406,8 +1120,8 @@
       "shortName": "CU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.cu.ac.bd/",
@@ -437,8 +1151,8 @@
       "shortName": "CUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://cuet.ac.bd/admission",
@@ -450,8 +1164,8 @@
       "shortName": "DGME",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://dgme.teletalk.com.bd/mbbs/",
@@ -463,8 +1177,8 @@
       "shortName": "DIU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.daffodilvarsity.edu.bd/",
@@ -476,8 +1190,8 @@
       "shortName": "DU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.eis.du.ac.bd/",
@@ -512,7 +1226,7 @@
       "shortName": "DUET",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
       "lastSuccessAt": "2026-12-18T12:16:09+06:00",
       "lastStatus": "failed",
       "lastError": "https://www.duet.ac.bd/notices: 404 Client Error: Not Found for url: https://www.duet.ac.bd/notices; https://admission.duet.ac.bd/: HTTPSConnectionPool(host='admission.duet.ac.bd', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTT",
@@ -525,8 +1239,8 @@
       "shortName": "EWU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.ewubd.edu/undergraduate-dates-deadline",
@@ -538,8 +1252,8 @@
       "shortName": "GST",
       "institutionType": "Public / Centralized GST Cluster",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://gstadmission.ac.bd/",
@@ -566,8 +1280,8 @@
       "shortName": "GUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
@@ -579,8 +1293,8 @@
       "shortName": "HSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://hstu.ac.bd/admission",
@@ -592,8 +1306,8 @@
       "shortName": "IIUC",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://web.iiuc.ac.bd/",
@@ -605,8 +1319,8 @@
       "shortName": "IU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://iu.ac.bd/",
@@ -618,8 +1332,8 @@
       "shortName": "IUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://iub.ac.bd/admissions/undergraduate-admissions",
@@ -631,8 +1345,8 @@
       "shortName": "IUT",
       "institutionType": "Public / OIC",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
@@ -644,8 +1358,8 @@
       "shortName": "JnU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.jnu.ac.bd/",
@@ -686,8 +1400,8 @@
       "shortName": "JU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.juniv.edu/",
@@ -717,8 +1431,8 @@
       "shortName": "JUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.just.edu.bd/Home/Index",
@@ -730,8 +1444,8 @@
       "shortName": "KU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.ku.ac.bd/",
@@ -758,8 +1472,8 @@
       "shortName": "MBSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://mbstu.ac.bd/",
@@ -771,8 +1485,8 @@
       "shortName": "PUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.pust.ac.bd/admission",
@@ -784,8 +1498,8 @@
       "shortName": "RU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.ru.ac.bd/",
@@ -820,8 +1534,8 @@
       "shortName": "RUET",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.ruet.ac.bd/",
@@ -833,8 +1547,8 @@
       "shortName": "SUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.sust.edu.bd/",
@@ -860,8 +1574,8 @@
       "shortName": "UAP",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.uap-bd.edu/",
@@ -873,8 +1587,8 @@
       "shortName": "UIU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
@@ -886,8 +1600,8 @@
       "shortName": "ULAB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-18T15:25:41+06:00",
-      "lastSuccessAt": "2026-12-18T15:25:41+06:00",
+      "lastScannedAt": "2026-12-18T16:28:57+06:00",
+      "lastSuccessAt": "2026-12-18T16:28:57+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admissions.ulab.edu.bd/",
