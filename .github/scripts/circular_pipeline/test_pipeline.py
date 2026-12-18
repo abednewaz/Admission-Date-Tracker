@@ -50,6 +50,61 @@ class CandidateSourceFilteringTests(unittest.TestCase):
         text = "MBA Admission Circular Session 2026-27. Application deadline 10 January 2027."
         self.assertFalse(_is_admission_circular_candidate(text, "MBA Notice", "https://uni.edu.bd/mba.pdf"))
 
+    def test_review_queue_rejects_irrelevant_legacy_homepage_without_gemini_call(self):
+        from datetime import datetime, timezone
+        import time
+        from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker
+        from circular_pipeline.runner import process_review_queue_with_gemini
+
+        html = (
+            "<html><head><title>University</title></head><body>"
+            "<h1>Academic Regulations 2026-27</h1>"
+            "<p>Rules for enrolled undergraduate students and academic administration.</p>"
+            "</body></html>"
+        )
+        queue = [{
+            "slug": "testuni",
+            "university": "Test University",
+            "sourceUrl": "https://uni.edu.bd/homepage/",
+            "status": "needs_review",
+            "reasons": ["Cycle or eligibility unclear"],
+        }]
+        breaker = GeminiQuotaBreaker(
+            max_reviews=3, max_calls=3, min_interval_sec=0,
+            sleep_fn=lambda _seconds: None, clock_fn=lambda: 1.0,
+        )
+        result = process_review_queue_with_gemini(
+            review_queue=queue,
+            state={},
+            exams=[],
+            notices=[],
+            active_unis_by_slug={
+                "testuni": {
+                    "slug": "testuni",
+                    "name": "Test University",
+                    "shortName": "Test",
+                    "allowedDomains": ["uni.edu.bd"],
+                }
+            },
+            started_dhaka=datetime.now(timezone.utc),
+            deadline=time.monotonic() + 30,
+            api_key="test-key",
+            breaker=breaker,
+            fetch_html_fn=lambda url, **_kwargs: {
+                "raw": html.encode("utf-8"),
+                "text": html,
+                "contentType": "text/html",
+                "url": url,
+            },
+            download_pdf_fn=lambda _url: None,
+            fetch_image_fn=lambda _url: {},
+            gemini_review_fn=lambda **_kwargs: self.fail("Gemini must not review an irrelevant homepage"),
+        )
+
+        self.assertEqual(result["reviewQueue"], [])
+        self.assertEqual(result["geminiReviewsAttempted"], 0)
+        self.assertEqual(len(result["rejectedItems"]), 1)
+        self.assertEqual(result["geminiReviewResolvedItems"], 1)
     def test_rejects_generic_homepage_and_old_regulations(self):
         self.assertFalse(_is_admission_circular_candidate(
             "Welcome to the university homepage. Academic regulations and campus news.",
