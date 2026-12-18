@@ -435,7 +435,9 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         with mock.patch.dict("os.environ", {"GEMINI_API_KEY": "test-key"}):
             with mock.patch("circular_pipeline.extractor._apply_gemini_safe_fill") as refine:
                 extract_circular_unit_payloads(
-                    "MBA Admission 2026-27\\nMinimum bachelor CGPA 2.50\\nApplication deadline 20 December 2026",
+                    """MBA Admission 2026-27
+Minimum CGPA 2.50
+Application deadline 20 December 2026""",
                     uni_slug="nsu",
                     university_name="North South University",
                     source_url="https://admissions.northsouth.edu/faq/7",
