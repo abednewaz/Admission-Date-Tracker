@@ -429,6 +429,7 @@ class CorrectnessUpgradeTests(unittest.TestCase):
         self.assertFalse(result["ugPgAmbiguous"])
         self.assertIn("Undergraduate Admission", result["ugText"])
         self.assertNotIn("MBA Admission", result["ugText"])
+        self.assertNotIn("Minimum bachelor CGPA", result["ugText"])
 
     def test_t01_t02_ju_has_seven_boxes_including_c1_and_separate_iba_ju(self):
         repo_root = Path(__file__).resolve().parents[3]
