@@ -25,9 +25,42 @@ from circular_pipeline.publisher import (
     upsert_admission_box,
 )
 from circular_pipeline.registry import ensure_registry, save_registry
-from circular_pipeline.runner import run_autonomous_cycle
+from circular_pipeline.runner import _is_admission_circular_candidate, run_autonomous_cycle
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
+
+
+class CandidateSourceFilteringTests(unittest.TestCase):
+    def test_accepts_current_cycle_undergraduate_circular(self):
+        text = (
+            "Undergraduate Admission Circular Session 2026-27. "
+            "Application starts 10 November 2026. Eligibility: SSC and HSC GPA."
+        )
+        self.assertTrue(_is_admission_circular_candidate(text, "Admission Circular", "https://uni.edu.bd/circular.pdf"))
+
+    def test_accepts_bangla_undergraduate_admission_notice(self):
+        text = "স্নাতক ভর্তি বিজ্ঞপ্তি শিক্ষাবর্ষ ২০২৬-২৭। অনলাইনে আবেদন শুরু।"
+        self.assertTrue(_is_admission_circular_candidate(text, "ভর্তি বিজ্ঞপ্তি", "https://uni.ac.bd/notice.pdf"))
+
+    def test_rejects_admission_test_results(self):
+        text = "Admission Test Result (MESM-2027). Merit list and selected candidates."
+        self.assertFalse(_is_admission_circular_candidate(text, "Result", "https://admission.uni.edu.bd/result.pdf"))
+
+    def test_rejects_postgraduate_only_notice(self):
+        text = "MBA Admission Circular Session 2026-27. Application deadline 10 January 2027."
+        self.assertFalse(_is_admission_circular_candidate(text, "MBA Notice", "https://uni.edu.bd/mba.pdf"))
+
+    def test_rejects_generic_homepage_and_old_regulations(self):
+        self.assertFalse(_is_admission_circular_candidate(
+            "Welcome to the university homepage. Academic regulations and campus news.",
+            "Homepage",
+            "https://uni.edu.bd/homepage/",
+        ))
+        self.assertFalse(_is_admission_circular_candidate(
+            "Academic Regulations 2026-27. Rules for enrolled undergraduate students.",
+            "Academic Regulations",
+            "https://uni.edu.bd/regulations.pdf",
+        ))
 
 
 class RegistryAndDiscoveryTests(unittest.TestCase):
