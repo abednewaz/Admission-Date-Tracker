@@ -105,6 +105,40 @@ class CandidateSourceFilteringTests(unittest.TestCase):
         self.assertEqual(result["geminiReviewsAttempted"], 0)
         self.assertEqual(len(result["rejectedItems"]), 1)
         self.assertEqual(result["geminiReviewResolvedItems"], 1)
+    def test_du_ru_and_jnu_completeness_resolves_all_canonical_units(self):
+        from circular_pipeline.unit_registry import (
+            check_university_unit_completeness,
+            get_university_unit_specs,
+        )
+
+        cases = [
+            ("du", "DU", "University of Dhaka", ["du.ac.bd"]),
+            ("ru", "RU", "University of Rajshahi", ["ru.ac.bd"]),
+            ("jnu", "JnU", "Jagannath University", ["jnu.ac.bd"]),
+        ]
+        for slug, short_name, university_name, domains in cases:
+            rows = []
+            for spec in get_university_unit_specs(slug):
+                row_short = spec.short_name_override or short_name
+                row_name = spec.university_name_override or f"{short_name} - {spec.unit_label}"
+                if slug == "du" and spec.canonical_key == "unit_a":
+                    row_name = "DU - Science Unit (A Unit)"
+                elif slug == "du" and spec.canonical_key == "unit_b":
+                    row_name = "DU - Arts, Law & Social Science (B Unit)"
+                rows.append({
+                    "universityShortName": row_short,
+                    "universityName": row_name,
+                    "unit": spec.unit_label,
+                    "cycle": "2026-27 / HSC Batch 2026",
+                    "officialUrl": f"https://admission.{domains[0]}/",
+                })
+            report = check_university_unit_completeness(
+                {"slug": slug, "shortName": short_name, "name": university_name, "allowedDomains": domains},
+                rows,
+                cycle_prefix="2026-27",
+            )
+            self.assertTrue(report.complete, f"{slug}: {report.missing_labels}")
+            self.assertEqual(report.verified_count, report.expected_count)
     def test_jnu_canonical_unit_labels_match_2026_27_faculties(self):
         from circular_pipeline.unit_registry import get_university_unit_specs
 
