@@ -76,7 +76,46 @@ IGNORED_IMAGE_RE = re.compile(r"(?:logo|icon|favicon|avatar|badge|sprite|banner-
 
 # Bump when extraction, validation, or source-selection logic changes so cached pages
 # are re-fetched and re-evaluated instead of silently retaining old review outcomes.
-PIPELINE_VERSION = 4
+PIPELINE_VERSION = 5
+
+ADMISSION_CYCLE_SIGNAL_RE = re.compile(
+    r"(?:2026\s*[-/–—]\s*(?:27|2027)|2027|২০২৬\s*[-/–—]\s*(?:২৭|২০২৭)|২০২৭)",
+    re.I,
+)
+UNDERGRAD_ADMISSION_SIGNAL_RE = re.compile(
+    r"(?:undergraduate|1st\s*year|first\s*year|bachelor|honou?rs|b\.?sc|bba|mbbs|bds|"
+    r"admission\s+test|admission\s+circular|ভর্তি\s*পরীক্ষা|ভর্তি\s*বিজ্ঞপ্তি|"
+    r"ভর্তির\s*আবেদন|স্নাতক|১ম\s*বর্ষ|প্রথম\s*বর্ষ)",
+    re.I,
+)
+NON_CIRCULAR_RESULT_SIGNAL_RE = re.compile(
+    r"(?:admission\s+(?:test\s+)?result|merit\s+list|waiting\s+list|seat\s+plan|"
+    r"admit\s*card|ফলাফল|মেধা\s*তালিকা|অপেক্ষমাণ\s*তালিকা|আসন\s*বিন্যাস|প্রবেশপত্র)",
+    re.I,
+)
+POSTGRAD_ONLY_SIGNAL_RE = re.compile(
+    r"(?:\b(?:mba|emba|m\.?sc|m\.?eng|m\.?phil|phd|masters?)\b|স্নাতকোত্তর|মাস্টার্স)",
+    re.I,
+)
+
+
+def _is_admission_circular_candidate(text: str, title: str = "", url: str = "") -> bool:
+    """Reject unrelated pages, result notices, and PG notices before they consume review slots."""
+    combined = repair_unicode_text(" ".join((str(title or ""), str(url or ""), str(text or ""))))
+    if not combined.strip() or not ADMISSION_CYCLE_SIGNAL_RE.search(combined):
+        return False
+    if NON_CIRCULAR_RESULT_SIGNAL_RE.search(combined):
+        return False
+    if POSTGRAD_ONLY_SIGNAL_RE.search(combined) and not re.search(
+        r"(?:undergraduate|1st\s*year|bachelor|honou?rs|mbbs|bds|স্নাতক\s*সম্মান|১ম\s*বর্ষ)",
+        combined,
+        re.I,
+    ):
+        return False
+    return bool(UNDERGRAD_ADMISSION_SIGNAL_RE.search(combined))
+
+
+
 
 
 def _dedupe_review_queue(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -1145,9 +1184,10 @@ def run_autonomous_cycle(
                     doc_title = parser.title or f"{uni['shortName']} Official Circular"
 
                     if html_hash != cached.get("hash") and len(clean_html_text) >= 120:
-                        candidate_texts.append(
-                            (page.get("url") or src_url, "html", html_hash, False, "digital", clean_html_text, 1, 0, doc_title)
-                        )
+                        if _is_admission_circular_candidate(clean_html_text, doc_title, page.get("url") or src_url):
+                            candidate_texts.append(
+                                (page.get("url") or src_url, "html", html_hash, False, "digital", clean_html_text, 1, 0, doc_title)
+                            )
                         source_cache_map[src_url] = {
                             "hash": html_hash,
                             "etag": page.get("etag"),
@@ -1162,7 +1202,7 @@ def run_autonomous_cycle(
                         if parsed_u.scheme != "https":
                             continue
                         if abs_u.lower().endswith(".pdf") or ".pdf?" in abs_u.lower():
-                            if CIRCULAR_LINK_RE.search(f"{abs_u} {label}") or len(pdf_links) < 1:
+                            if CIRCULAR_LINK_RE.search(f"{abs_u} {label}") and re.search(r"(?:admission|circular|prospectus|ভর্তি|বিজ্ঞপ্তি|নোটিশ)", f"{abs_u} {label}", re.I):
                                 if abs_u not in pdf_links:
                                     pdf_links.append(abs_u)
 
