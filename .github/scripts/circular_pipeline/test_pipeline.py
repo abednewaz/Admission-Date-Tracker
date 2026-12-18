@@ -65,7 +65,7 @@ class CandidateSourceFilteringTests(unittest.TestCase):
         queue = [{
             "slug": "testuni",
             "university": "Test University",
-            "sourceUrl": "https://uni.edu.bd/admission/notice.pdf",
+            "sourceUrl": "https://uni.edu.bd/admission/notice/",
             "status": "needs_review",
             "reasons": ["Needs eligibility verification"],
         }]
