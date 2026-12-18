@@ -559,8 +559,14 @@ def classify_ug_pg_scope(text: str) -> dict[str, Any]:
             else:
                 ambiguous_blocks.append(block)
         elif u:
-            ug_blocks.append(block)
-            current_mode = "ug"
+            # "Bachelor" also appears in postgraduate eligibility (e.g. MBA entry rules).
+            # Once a PG section is active, keep generic bachelor references in that section
+            # unless the line itself explicitly starts an undergraduate section.
+            if current_mode == "pg" and not head_u:
+                pg_blocks.append(block)
+            else:
+                ug_blocks.append(block)
+                current_mode = "ug"
         elif p:
             pg_blocks.append(block)
             current_mode = "pg"
