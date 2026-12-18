@@ -534,7 +534,9 @@ def classify_ug_pg_scope(text: str) -> dict[str, Any]:
         }
 
     # Mixed UG + PG page: try strict section-level isolation
-    blocks = [b.strip() for b in re.split(r"\n\s*\n+|\s*\|\|\s*", norm) if b.strip()]
+    # HTML scraping emits one logical row per newline; blank-line-only splitting
+    # merged UG and PG sections into one ambiguous block and blocked valid UG circulars.
+    blocks = [b.strip() for b in re.split(r"\n+|\s*\|\|\s*", norm) if b.strip()]
     ug_blocks: list[str] = []
     pg_blocks: list[str] = []
     ambiguous_blocks: list[str] = []
@@ -685,7 +687,9 @@ def _gemini_refine(text: str, university_name: str) -> dict[str, Any] | None:
         "Return strict JSON with keys: cycle, applicationOpenDate, applicationDeadline, admitCardDate, examDate, "
         "examTime, examShift, examLocation, applicationFee, units (array), eligibilityCriteria, subjectEligibility, "
         "marksDistribution, syllabus, applicationInstructions, requiredDocuments, specialConditions. "
-        "Use null for any missing field. Dates MUST be YYYY-MM-DD (or 'YYYY-MM-DD to YYYY-MM-DD' ONLY for explicit ranges). NEVER guess or invent values.\n\n"
+        "For every text field, quote an exact contiguous excerpt from the source; do not paraphrase. "
+        "Use null for any missing field. Dates MUST be YYYY-MM-DD (or 'YYYY-MM-DD to YYYY-MM-DD' ONLY for explicit ranges). "
+        "NEVER guess or invent values.\n\n"
         + text[:18000]
     )
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{DEFAULT_GEMINI_MODEL}:generateContent"
@@ -1065,7 +1069,13 @@ def extract_circular_unit_payloads(
             doc_summary["canonicalUnitLabel"] = single_spec.unit_label
         unit_payloads.append(doc_summary)
 
-    if use_gemini_refinement and os.environ.get("GEMINI_API_KEY", "").strip() and len(unit_payloads) == 1:
+    refinement_fields = (
+        "cycle", "applicationOpenDate", "applicationDeadline", "admitCardDate",
+        "examDate", "applicationFee", "eligibilityCriteria", "subjectEligibility",
+        "marksDistribution", "units",
+    )
+    needs_refinement = any(not unit_payloads[0].get(key) for key in refinement_fields) if len(unit_payloads) == 1 else False
+    if use_gemini_refinement and os.environ.get("GEMINI_API_KEY", "").strip() and needs_refinement:
         _apply_gemini_safe_fill(unit_payloads[0], analysis_text, university_name)
 
     return {
@@ -1088,6 +1098,7 @@ def _apply_gemini_safe_fill(extracted: dict[str, Any], norm_text: str, universit
         cand = gem.get(date_key)
         if not extracted.get(date_key) and isinstance(cand, str) and cand in all_text_dates:
             extracted[date_key] = cand
+    source_norm = re.sub(r"\s+", " ", normalize_for_extraction(norm_text)).casefold()
     for str_key in (
         "cycle",
         "examTime",
@@ -1104,9 +1115,17 @@ def _apply_gemini_safe_fill(extracted: dict[str, Any], norm_text: str, universit
     ):
         cand = gem.get(str_key)
         if not extracted.get(str_key) and isinstance(cand, str) and cand.strip():
-            extracted[str_key] = cand.strip()[:420]
+            candidate_norm = re.sub(r"\s+", " ", normalize_for_extraction(cand)).casefold()
+            # Never let Gemini introduce a requirement or detail absent from the official source.
+            if candidate_norm and candidate_norm in source_norm:
+                extracted[str_key] = cand.strip()[:420]
     if not extracted.get("units") and isinstance(gem.get("units"), list):
-        extracted["units"] = [str(u).strip() for u in gem["units"] if str(u).strip()][:10]
+        verified_units = []
+        for unit in gem["units"]:
+            candidate_norm = re.sub(r"\s+", " ", normalize_for_extraction(str(unit))).casefold()
+            if candidate_norm and candidate_norm in source_norm:
+                verified_units.append(str(unit).strip())
+        extracted["units"] = verified_units[:10]
 
 
 def extract_circular_fields(
