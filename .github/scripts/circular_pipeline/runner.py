@@ -48,7 +48,7 @@ CIRCULAR_LINK_RE = re.compile(
 
 # Bump when extraction, validation, or source-selection logic changes so cached pages
 # are re-fetched and re-evaluated instead of silently retaining old review outcomes.
-PIPELINE_VERSION = 2
+PIPELINE_VERSION = 3
 
 
 def _dedupe_review_queue(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
