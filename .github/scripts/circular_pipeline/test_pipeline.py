@@ -780,6 +780,17 @@ Application deadline 20 December 2026""",
         self.assertFalse(amb_out.valid)
         self.assertEqual(amb_out.status, "needs_review")
 
+    def test_group_names_in_program_titles_do_not_create_false_eligibility(self):
+        from circular_pipeline.extractor import extract_requirements_by_group
+
+        text = (
+            "Bachelor of Science in Science & Engineering (BSCSE) [141 Credits] "
+            "in Data Science achieve a minimum GPA of 3.50."
+        )
+        groups = extract_requirements_by_group(text)
+        self.assertEqual(groups["science"]["status"], "not_published")
+        self.assertEqual(groups["science"]["text"], "")
+
     def test_t17_seven_group_eligibility_independence_never_copies_across_groups(self):
         from circular_pipeline.extractor import extract_requirements_by_group
 
