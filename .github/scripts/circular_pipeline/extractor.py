@@ -1078,12 +1078,13 @@ def extract_circular_unit_payloads(
             doc_summary["canonicalUnitLabel"] = single_spec.unit_label
         unit_payloads.append(doc_summary)
 
-    refinement_fields = (
-        "cycle", "applicationOpenDate", "applicationDeadline", "admitCardDate",
-        "examDate", "applicationFee", "eligibilityCriteria", "subjectEligibility",
-        "marksDistribution", "units",
+    needs_refinement = (
+        len(unit_payloads) == 1
+        and bool(ug_pg.get("isUndergraduate"))
+        and not bool(ug_pg.get("ugPgAmbiguous"))
+        and not bool(unit_payloads[0].get("eligibilityCriteria"))
+        and len(analysis_text) >= 500
     )
-    needs_refinement = any(not unit_payloads[0].get(key) for key in refinement_fields) if len(unit_payloads) == 1 else False
     if use_gemini_refinement and os.environ.get("GEMINI_API_KEY", "").strip() and needs_refinement:
         _apply_gemini_safe_fill(unit_payloads[0], analysis_text, university_name)
 
