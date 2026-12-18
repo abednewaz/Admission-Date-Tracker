@@ -546,23 +546,26 @@ def classify_ug_pg_scope(text: str) -> dict[str, Any]:
         u = bool(UNDERGRAD_RE.search(block))
         p = bool(POSTGRAD_RE.search(block))
         # Special case: explicit section title at start of block
-        head = block[:45]
+        head = block[:80]
         head_u = bool(UNDERGRAD_RE.search(head))
+        head_explicit_u = bool(
+            re.search(r"\b(?:undergraduate|undergrad|B\.?Sc\.?|B\.?A\.?|BBA|LLB|BArch)\b", head, re.I)
+        )
         head_p = bool(POSTGRAD_RE.search(head))
         if u and p:
-            if head_u and not head_p:
+            if head_explicit_u and not head_p:
                 ug_blocks.append(block)
                 current_mode = "ug"
-            elif head_p and not head_u:
+            elif head_p and not head_explicit_u:
                 pg_blocks.append(block)
                 current_mode = "pg"
             else:
                 ambiguous_blocks.append(block)
         elif u:
             # "Bachelor" also appears in postgraduate eligibility (e.g. MBA entry rules).
-            # Once a PG section is active, keep generic bachelor references in that section
-            # unless the line itself explicitly starts an undergraduate section.
-            if current_mode == "pg" and not head_u:
+            # Only an explicit undergraduate section label/program acronym can switch
+            # the parser back from a PG section; generic bachelor references cannot.
+            if current_mode == "pg" and not head_explicit_u:
                 pg_blocks.append(block)
             else:
                 ug_blocks.append(block)
