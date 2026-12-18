@@ -46,6 +46,10 @@ CIRCULAR_LINK_RE = re.compile(
     re.I,
 )
 
+# Bump when extraction, validation, or source-selection logic changes so cached pages
+# are re-fetched and re-evaluated instead of silently retaining old review outcomes.
+PIPELINE_VERSION = 2
+
 
 def _dedupe_review_queue(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Keep one latest review item for each university/source/unit/cycle/reason identity."""
@@ -94,6 +98,14 @@ def _clear_resolved_review_items(
             continue
         remaining.append(item)
     return remaining
+
+
+def _prepare_source_cache(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Invalidate old source hashes once when the extraction pipeline changes."""
+    if state.get("pipelineVersion") != PIPELINE_VERSION:
+        state["sources"] = {}
+        state["pipelineVersion"] = PIPELINE_VERSION
+    return state.setdefault("sources", {})
 
 
 class _HtmlScraper(HTMLParser):
@@ -306,7 +318,7 @@ def run_autonomous_cycle(
         selected_unis = active_unis
         state["cursor"] = 0
 
-    source_cache_map: dict[str, dict[str, Any]] = state.setdefault("sources", {})
+    source_cache_map: dict[str, dict[str, Any]] = _prepare_source_cache(state)
     review_queue: list[dict[str, Any]] = list(state.get("reviewQueue") or [])
     circular_docs_to_sync: list[dict[str, Any]] = []
     recent_errors: list[dict[str, str]] = []
