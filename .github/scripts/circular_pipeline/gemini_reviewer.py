@@ -34,7 +34,7 @@ try:
 except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
-GEMINI_REVIEW_SCHEMA_VERSION = 1
+GEMINI_REVIEW_SCHEMA_VERSION = 2
 DEFAULT_GEMINI_REVIEW_MODEL = os.environ.get(
     "GEMINI_REVIEW_MODEL",
     os.environ.get("GEMINI_OCR_MODEL", "gemini-4-hydrogen"),
