@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 import time
@@ -18,7 +19,22 @@ except ImportError:  # pragma: no cover
 
 from .discovery import discover_and_verify_universities
 from .extractor import extract_circular_unit_payloads
-from .pdf_ocr import download_pdf, extract_pdf_content, repair_unicode_text
+from .gemini_reviewer import (
+    DEFAULT_GEMINI_REVIEW_MODEL,
+    DEFAULT_MAX_GEMINI_REVIEWS_PER_RUN,
+    GEMINI_REVIEW_SCHEMA_VERSION,
+    MAX_INLINE_PDF_BYTES,
+    GeminiQuotaBreaker,
+    _default_http_json,
+    review_circular_with_gemini,
+)
+from .pdf_ocr import (
+    download_pdf,
+    extract_image_content,
+    extract_pdf_content,
+    render_pdf_key_pages_as_images,
+    repair_unicode_text,
+)
 from .publisher import (
     DATA_FILE,
     NOTICES_FILE,
@@ -37,18 +53,29 @@ from .publisher import (
 )
 from .registry import DHAKA_TZ, REGISTRY_FILE, ensure_registry, save_registry
 from .supabase_sync import sync_all_to_supabase, trigger_vercel_deploy_hook
-from .unit_registry import check_university_unit_completeness, get_university_unit_specs
-from .validator import validate_extracted_circular
+from .unit_registry import (
+    check_university_unit_completeness,
+    get_university_unit_specs,
+    resolve_canonical_unit,
+    row_belongs_to_university_family,
+)
+from .validator import (
+    _has_substantive_undergraduate_requirements,
+    is_official_domain,
+    validate_extracted_circular,
+)
 
 CIRCULAR_LINK_RE = re.compile(
     r"(?:circular|notice|admission|undergraduate|1st\s*year|schedule|prospectus|instruction|"
     r"ভর্তি|বিজ্ঞপ্তি|নোটিশ|স্নাতক)",
     re.I,
 )
+IMAGE_EXT_RE = re.compile(r"\.(?:png|jpe?g|webp)(?:\?|$)", re.I)
+IGNORED_IMAGE_RE = re.compile(r"(?:logo|icon|favicon|avatar|badge|sprite|banner-bg|arrow|spacer)", re.I)
 
 # Bump when extraction, validation, or source-selection logic changes so cached pages
 # are re-fetched and re-evaluated instead of silently retaining old review outcomes.
-PIPELINE_VERSION = 3
+PIPELINE_VERSION = 4
 
 
 def _dedupe_review_queue(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -78,6 +105,7 @@ def _clear_resolved_review_items(
     slug: str,
     extracted: dict[str, Any],
     source_url: str,
+    allow_unassigned_source_clear: bool = False,
 ) -> list[dict[str, Any]]:
     """Remove only review items that match a successfully created/updated box."""
     target_unit = str(extracted.get("canonicalUnitKey") or "").strip()
@@ -91,13 +119,69 @@ def _clear_resolved_review_items(
         item_cycle = normalize_cycle(item.get("cycle"))
         same_cycle = not item_cycle or not target_cycle or item_cycle == target_cycle
         same_unit = item_unit == target_unit
-        same_source_single_unit = (
-            not item_unit and not target_unit and str(item.get("sourceUrl") or "") == source_url
-        )
-        if same_cycle and ((same_unit and bool(target_unit)) or same_source_single_unit):
+        same_source = str(item.get("sourceUrl") or "") == source_url
+        same_source_single_unit = not item_unit and not target_unit and same_source
+        unassigned_source_resolved = allow_unassigned_source_clear and not item_unit and same_source
+        if same_cycle and ((same_unit and bool(target_unit)) or same_source_single_unit or unassigned_source_resolved):
             continue
         remaining.append(item)
     return remaining
+
+
+def verify_box_in_generated_data(
+    exams: list[dict[str, Any]],
+    *,
+    uni: dict[str, Any],
+    extracted: dict[str, Any],
+    action: str,
+    affected: list[dict[str, Any]],
+) -> bool:
+    """
+    Condition 9 gate: verify an actual informative box for this circular now exists
+    inside the generated exams list before any pending review item can be removed.
+    """
+    if action == "skipped":
+        return False
+    if action in ("created", "updated") and not affected:
+        return False
+
+    slug = str(uni.get("slug") or "").strip().lower()
+    target_cycle = normalize_cycle(extracted.get("cycle"))
+    target_unit = str(extracted.get("canonicalUnitKey") or "").strip()
+    is_multi_unit = bool(get_university_unit_specs(slug))
+
+    candidates = affected if affected else exams
+    for row in candidates:
+        if not isinstance(row, dict) or row not in exams:
+            continue
+        if not row_belongs_to_university_family(row, uni):
+            continue
+        row_cycle = normalize_cycle(row.get("cycle"))
+        if target_cycle and row_cycle and row_cycle != target_cycle:
+            continue
+        if is_multi_unit and target_unit:
+            row_unit_key = str(row.get("canonicalUnitKey") or "").strip()
+            if not row_unit_key:
+                resolved = resolve_canonical_unit(slug, str(row.get("unit") or ""))
+                row_unit_key = resolved.canonical_key if resolved else ""
+            if row_unit_key != target_unit:
+                continue
+
+        # Must be genuinely informative (real UG requirements + at least one schedule/fee datum)
+        req_check_payload = {
+            "eligibilityCriteria": row.get("requirements"),
+            "gpaRequirements": row.get("gpaRequirements") or extracted.get("gpaRequirements") or {},
+            "subjectEligibility": row.get("subjectEligibility") or extracted.get("subjectEligibility"),
+        }
+        has_substantive_req = row.get("requirementsStatus") == "verified" and _has_substantive_undergraduate_requirements(req_check_payload)
+        has_schedule_or_fee = any(
+            row.get(k) not in (None, "", "Not published yet", "Better check Yourself")
+            for k in ("examDate", "applicationDeadline", "applicationOpenDate", "admitCardDate", "applicationFee")
+        )
+        if has_substantive_req and has_schedule_or_fee:
+            return True
+
+    return False
 
 
 def _prepare_source_cache(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -108,10 +192,31 @@ def _prepare_source_cache(state: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return state.setdefault("sources", {})
 
 
+def _load_origin_monitoring_state(origin_url: str) -> dict[str, Any] | None:
+    """Read-only fetch of committed repository monitoring-state.json (zero Supabase access)."""
+    clean_url = str(origin_url or "").strip()
+    if not clean_url.startswith("https://"):
+        return None
+    try:
+        if requests is not None:
+            resp = requests.get(clean_url, timeout=15, headers={"User-Agent": "AdmissionTrackerBot/2.0"})
+            if not resp.ok:
+                return None
+            parsed = resp.json()
+        else:
+            req = Request(clean_url, headers={"User-Agent": "AdmissionTrackerBot/2.0"})
+            with urlopen(req, timeout=15) as resp:
+                parsed = json.loads(resp.read().decode("utf-8"))
+        return parsed if isinstance(parsed, dict) else None
+    except Exception:
+        return None
+
+
 class _HtmlScraper(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.links: list[tuple[str, str]] = []
+        self.images: list[tuple[str, str]] = []
         self._in_href: str | None = None
         self._buf: list[str] = []
         self._skip_depth = 0
@@ -122,6 +227,7 @@ class _HtmlScraper(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
+        attr_map = dict(attrs)
         if t in ("script", "style", "noscript", "nav", "footer"):
             self._skip_depth += 1
         if t == "title":
@@ -131,10 +237,15 @@ class _HtmlScraper(HTMLParser):
         if t in ("td", "th") and self._skip_depth == 0:
             self._text.append(" | ")
         if t == "a":
-            href = (dict(attrs).get("href") or "").strip()
+            href = (attr_map.get("href") or "").strip()
             if href:
                 self._in_href = href
                 self._buf = []
+        if t == "img" and self._skip_depth == 0:
+            src = (attr_map.get("src") or "").strip()
+            alt = (attr_map.get("alt") or attr_map.get("title") or "").strip()
+            if src:
+                self.images.append((src, alt))
 
     def handle_endtag(self, tag: str) -> None:
         t = tag.lower()
@@ -267,6 +378,479 @@ def _has_schedule_conflict(candidates: list[dict[str, Any]]) -> tuple[bool, list
     return bool(reasons), reasons
 
 
+def _default_fetch_image(url: str) -> dict[str, Any]:
+    parsed = urlparse(url)
+    if parsed.scheme != "https":
+        return {"error": f"Unsupported image URL scheme: {url}"}
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "image/png,image/jpeg,image/webp,*/*;q=0.8",
+    }
+    try:
+        if requests is not None:
+            resp = requests.get(url, headers=headers, timeout=(12, 25), allow_redirects=True, verify=True)
+            resp.raise_for_status()
+            ctype = str(resp.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+            raw = resp.content
+        else:
+            req = Request(url, headers=headers)
+            with urlopen(req, timeout=25) as resp:
+                ctype = str(resp.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                raw = resp.read(6 * 1024 * 1024 + 1)
+        if not raw or len(raw) > 6 * 1024 * 1024:
+            return {"error": "Empty or oversized image circular"}
+        if ctype not in ("image/png", "image/jpeg", "image/jpg", "image/webp"):
+            low = url.lower()
+            if low.endswith(".png"):
+                ctype = "image/png"
+            elif low.endswith((".jpg", ".jpeg")):
+                ctype = "image/jpeg"
+            elif low.endswith(".webp"):
+                ctype = "image/webp"
+            else:
+                return {"error": f"Unsupported image content-type: {ctype}"}
+        if ctype == "image/jpg":
+            ctype = "image/jpeg"
+        return {
+            "url": url,
+            "contentType": ctype,
+            "raw": raw,
+            "hash": hashlib.sha256(raw).hexdigest(),
+        }
+    except Exception as exc:
+        return {"error": str(exc)}
+
+
+def _prioritize_review_url_score(item: dict[str, Any]) -> tuple[int, int]:
+    url = str(item.get("sourceUrl") or "").lower()
+    is_pdf = 0 if (url.endswith(".pdf") or ".pdf?" in url) else 1
+    is_admission_hint = 0 if CIRCULAR_LINK_RE.search(url) else 1
+    return (is_pdf, is_admission_hint)
+
+
+def _fetch_original_circular_for_review(
+    *,
+    uni: dict[str, Any],
+    source_url: str,
+    fetch_html_fn: Callable[..., dict[str, Any]],
+    download_pdf_fn: Callable[..., Any],
+    fetch_image_fn: Callable[..., dict[str, Any]],
+) -> dict[str, Any]:
+    """Fetch the original PDF, scanned image, or HTML notice + linked official PDF/image."""
+    allowed = list(uni.get("allowedDomains") or [])
+    if not is_official_domain(source_url, allowed):
+        return {"error": f"Source URL domain is not in official allowlist: {source_url}"}
+
+    low_url = source_url.lower()
+    if low_url.endswith(".pdf") or ".pdf?" in low_url:
+        pdf_res = download_pdf_fn(source_url)
+        if pdf_res.error or not pdf_res.content:
+            return {"error": pdf_res.error or "Failed to download PDF"}
+        if not is_official_domain(pdf_res.final_url, allowed):
+            return {"error": f"PDF redirect landed outside official allowlist: {pdf_res.final_url}"}
+        ext = extract_pdf_content(pdf_res.content, allow_gemini_ocr=False)
+        page_images: list[tuple[str, bytes]] = []
+        send_pdf: bytes | None = pdf_res.content
+        if len(pdf_res.content) > MAX_INLINE_PDF_BYTES or ext.page_count > 16:
+            page_images = render_pdf_key_pages_as_images(pdf_res.content, max_pages=8)
+            send_pdf = None
+        return {
+            "docUrl": pdf_res.final_url,
+            "circularPdfUrl": pdf_res.final_url,
+            "docType": "pdf",
+            "docHash": pdf_res.content_hash,
+            "docTitle": f"{uni['shortName']} PDF Circular",
+            "text": ext.text,
+            "pageCount": ext.page_count,
+            "ocrPages": ext.ocr_pages_processed,
+            "isScanned": ext.is_scanned_pdf,
+            "ocrMethod": ext.ocr_method,
+            "pdfBytes": send_pdf,
+            "pageImages": page_images,
+        }
+
+    if IMAGE_EXT_RE.search(low_url):
+        img_res = fetch_image_fn(source_url)
+        if img_res.get("error") or not img_res.get("raw"):
+            return {"error": img_res.get("error") or "Failed to download circular image"}
+        ext_img = extract_image_content(img_res["raw"])
+        return {
+            "docUrl": img_res.get("url") or source_url,
+            "circularPdfUrl": None,
+            "docType": "image",
+            "docHash": img_res["hash"],
+            "docTitle": f"{uni['shortName']} Circular Image",
+            "text": ext_img.text,
+            "pageCount": 1,
+            "ocrPages": ext_img.ocr_pages_processed,
+            "isScanned": True,
+            "ocrMethod": "gemini-vision",
+            "pdfBytes": None,
+            "pageImages": [(img_res["contentType"], img_res["raw"])],
+        }
+
+    # HTML notice page: also check for a linked official circular PDF or embedded circular image scan
+    page = fetch_html_fn(source_url)
+    raw_bytes = page.get("raw") or str(page.get("text") or "").encode("utf-8")
+    ctype = str(page.get("contentType") or "").lower()
+    final_url = str(page.get("url") or source_url)
+    if not is_official_domain(final_url, allowed):
+        return {"error": f"HTML redirect landed outside official allowlist: {final_url}"}
+
+    if "pdf" in ctype:
+        content_hash = hashlib.sha256(raw_bytes).hexdigest()
+        ext = extract_pdf_content(raw_bytes, allow_gemini_ocr=False)
+        page_images = []
+        send_pdf = raw_bytes
+        if len(raw_bytes) > MAX_INLINE_PDF_BYTES or ext.page_count > 16:
+            page_images = render_pdf_key_pages_as_images(raw_bytes, max_pages=8)
+            send_pdf = None
+        return {
+            "docUrl": final_url,
+            "circularPdfUrl": final_url,
+            "docType": "pdf",
+            "docHash": content_hash,
+            "docTitle": f"{uni['shortName']} PDF Circular",
+            "text": ext.text,
+            "pageCount": ext.page_count,
+            "ocrPages": ext.ocr_pages_processed,
+            "isScanned": ext.is_scanned_pdf,
+            "ocrMethod": ext.ocr_method,
+            "pdfBytes": send_pdf,
+            "pageImages": page_images,
+        }
+
+    html_text = str(page.get("text") or "")
+    parser = _HtmlScraper()
+    parser.feed(html_text)
+    clean_text = parser.text
+    doc_title = parser.title or f"{uni['shortName']} Official Circular"
+
+    # Prefer linked official circular PDF if present on the notice page
+    for href, label in parser.links:
+        abs_u = urljoin(final_url, href)
+        if not is_official_domain(abs_u, allowed):
+            continue
+        if (abs_u.lower().endswith(".pdf") or ".pdf?" in abs_u.lower()) and CIRCULAR_LINK_RE.search(f"{abs_u} {label}"):
+            pdf_res = download_pdf_fn(abs_u)
+            if not pdf_res.error and pdf_res.content and is_official_domain(pdf_res.final_url, allowed):
+                ext = extract_pdf_content(pdf_res.content, allow_gemini_ocr=False)
+                page_images = []
+                send_pdf = pdf_res.content
+                if len(pdf_res.content) > MAX_INLINE_PDF_BYTES or ext.page_count > 16:
+                    page_images = render_pdf_key_pages_as_images(pdf_res.content, max_pages=8)
+                    send_pdf = None
+                return {
+                    "docUrl": pdf_res.final_url,
+                    "circularPdfUrl": pdf_res.final_url,
+                    "docType": "pdf",
+                    "docHash": pdf_res.content_hash,
+                    "docTitle": doc_title,
+                    "text": repair_unicode_text(clean_text + "\n\n" + ext.text),
+                    "pageCount": ext.page_count,
+                    "ocrPages": ext.ocr_pages_processed,
+                    "isScanned": ext.is_scanned_pdf,
+                    "ocrMethod": ext.ocr_method,
+                    "pdfBytes": send_pdf,
+                    "pageImages": page_images,
+                }
+
+    # Otherwise check embedded scanned circular images on the HTML page
+    attached_images: list[tuple[str, bytes]] = []
+    ocr_chunks: list[str] = []
+    img_hashes: list[str] = []
+    img_ocr_pages = 0
+    for src, alt in parser.images:
+        abs_img = urljoin(final_url, src)
+        if not is_official_domain(abs_img, allowed):
+            continue
+        if IGNORED_IMAGE_RE.search(abs_img) and not CIRCULAR_LINK_RE.search(f"{abs_img} {alt}"):
+            continue
+        if IMAGE_EXT_RE.search(abs_img):
+            img_res = fetch_image_fn(abs_img)
+            if not img_res.get("error") and img_res.get("raw"):
+                attached_images.append((img_res["contentType"], img_res["raw"]))
+                img_hashes.append(img_res["hash"])
+                ext_img = extract_image_content(img_res["raw"])
+                img_ocr_pages += ext_img.ocr_pages_processed
+                if ext_img.text:
+                    ocr_chunks.append(ext_img.text)
+                if len(attached_images) >= 3:
+                    break
+
+    combined_text = repair_unicode_text("\n\n".join(part for part in [clean_text, *ocr_chunks] if part))
+    combined_hash = hashlib.sha256(raw_bytes + "|".join(img_hashes).encode("utf-8")).hexdigest()
+    return {
+        "docUrl": final_url,
+        "circularPdfUrl": None,
+        "docType": "image" if attached_images and len(clean_text) < 250 else "html",
+        "docHash": combined_hash,
+        "docTitle": doc_title,
+        "text": combined_text,
+        "pageCount": max(1, len(attached_images)),
+        "ocrPages": img_ocr_pages,
+        "isScanned": bool(attached_images),
+        "ocrMethod": "gemini-vision" if attached_images else "digital",
+        "pdfBytes": None,
+        "pageImages": attached_images,
+    }
+
+
+def process_review_queue_with_gemini(
+    *,
+    review_queue: list[dict[str, Any]],
+    state: dict[str, Any],
+    exams: list[dict[str, Any]],
+    notices: list[dict[str, Any]],
+    active_unis_by_slug: dict[str, dict[str, Any]],
+    started_dhaka: datetime,
+    deadline: float,
+    api_key: str,
+    breaker: GeminiQuotaBreaker,
+    fetch_html_fn: Callable[..., dict[str, Any]],
+    download_pdf_fn: Callable[..., Any],
+    fetch_image_fn: Callable[..., dict[str, Any]],
+    gemini_review_fn: Callable[..., tuple[list[dict[str, Any]], list[str]]] = review_circular_with_gemini,
+    gemini_http_json_fn: Callable[..., tuple[int, dict[str, str], dict[str, Any] | str | None]] = _default_http_json,
+) -> dict[str, Any]:
+    """
+    Process pending needs_review entries stored in monitoring-state.json using Gemini.
+    Never modifies Supabase; removes queued entries ONLY after verified box creation/update.
+    """
+    reviewed_cache: dict[str, dict[str, Any]] = state.setdefault("geminiReviewedHashes", {})
+    stats = {
+        "geminiReviewsAttempted": 0,
+        "geminiReviewsSucceeded": 0,
+        "geminiReviewResolvedItems": 0,
+        "geminiDuplicatesSuppressed": 0,
+        "ocrPagesProcessed": 0,
+        "autoPublishedBoxes": 0,
+        "updatedCirculars": 0,
+        "dataModified": False,
+        "noticesModified": False,
+    }
+
+    if not api_key or not breaker.can_review_more():
+        return {"reviewQueue": review_queue, **stats}
+
+    # Group eligible needs_review entries by (slug, sourceUrl) so one circular review covers all units.
+    grouped_indices: dict[tuple[str, str], list[int]] = {}
+    for idx, item in enumerate(review_queue):
+        if not isinstance(item, dict) or item.get("status") != "needs_review":
+            continue
+        slug = str(item.get("slug") or "").strip().lower()
+        src_url = str(item.get("sourceUrl") or "").strip()
+        uni = active_unis_by_slug.get(slug)
+        if not uni or not src_url:
+            continue
+        if not is_official_domain(src_url, list(uni.get("allowedDomains") or [])):
+            continue
+        grouped_indices.setdefault((slug, src_url), []).append(idx)
+
+    ordered_groups = sorted(
+        grouped_indices.items(),
+        key=lambda pair: _prioritize_review_url_score(review_queue[pair[1][0]]),
+    )
+
+    now_iso = started_dhaka.isoformat(timespec="seconds")
+    resolved_keys_to_clear: list[tuple[str, dict[str, Any], str]] = []
+
+    for (slug, src_url), item_indices in ordered_groups:
+        if time.monotonic() >= deadline or not breaker.can_review_more():
+            break
+
+        uni = active_unis_by_slug[slug]
+        combined_reasons: list[str] = []
+        unit_hints: list[str] = []
+        for idx in item_indices:
+            it = review_queue[idx]
+            for r in it.get("reasons") or []:
+                if str(r) not in combined_reasons:
+                    combined_reasons.append(str(r))
+            if it.get("unitKey"):
+                unit_hints.append(str(it["unitKey"]))
+
+        try:
+            fetched = _fetch_original_circular_for_review(
+                uni=uni,
+                source_url=src_url,
+                fetch_html_fn=fetch_html_fn,
+                download_pdf_fn=download_pdf_fn,
+                fetch_image_fn=fetch_image_fn,
+            )
+        except Exception as exc:
+            fetched = {"error": str(exc)}
+
+        if fetched.get("error"):
+            for idx in item_indices:
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+            continue
+
+        stats["ocrPagesProcessed"] += int(fetched.get("ocrPages") or 0)
+        doc_hash = str(fetched["docHash"])
+        cache_key = f"{slug}|{src_url}"
+        cached_rev = reviewed_cache.get(cache_key)
+        if (
+            isinstance(cached_rev, dict)
+            and cached_rev.get("contentHash") == doc_hash
+            and int(cached_rev.get("schemaVersion") or 0) == GEMINI_REVIEW_SCHEMA_VERSION
+        ):
+            stats["geminiDuplicatesSuppressed"] += 1
+            continue
+
+        stats["geminiReviewsAttempted"] += 1
+        unit_payloads, rev_errors = gemini_review_fn(
+            uni=uni,
+            source_url=src_url,
+            circular_pdf_url=fetched.get("circularPdfUrl"),
+            document_title=fetched.get("docTitle"),
+            extracted_text=str(fetched.get("text") or ""),
+            is_scanned_doc=bool(fetched.get("isScanned")),
+            ocr_method=str(fetched.get("ocrMethod") or "digital"),
+            existing_reasons=combined_reasons,
+            unit_hint=", ".join(unit_hints) if unit_hints else None,
+            breaker=breaker,
+            api_key=api_key,
+            pdf_bytes=fetched.get("pdfBytes"),
+            page_images=fetched.get("pageImages"),
+            http_json_fn=gemini_http_json_fn,
+        )
+
+        # If quota/model circuit breaker tripped before/during call, do NOT cache as reviewed so future runs retry.
+        if breaker.quota_exhausted:
+            for idx in item_indices:
+                review_queue[idx]["lastQuotaErrorAt"] = now_iso
+            break
+
+        require_unit_key = bool(get_university_unit_specs(slug))
+        valid_candidates: list[dict[str, Any]] = []
+        validation_failures: list[str] = list(rev_errors)
+
+        for extracted in unit_payloads:
+            outcome = validate_extracted_circular(
+                extracted,
+                registry_entry=uni,
+                is_scanned_pdf=bool(fetched.get("isScanned")),
+                ocr_method=str(extracted.get("ocrMethod") or "gemini"),
+                require_unit_key=require_unit_key,
+            )
+            if outcome.valid:
+                valid_candidates.append(
+                    {
+                        "extracted": extracted,
+                        "confidence": outcome.confidence_score,
+                        "docHash": doc_hash,
+                        "docUrl": fetched.get("docUrl") or src_url,
+                        "ocrMethod": str(extracted.get("ocrMethod") or "gemini"),
+                    }
+                )
+            else:
+                validation_failures.extend(outcome.errors or outcome.review_reasons or outcome.warnings)
+
+        # Enforce conflict detection when multiple candidates exist for the same unit & cycle
+        by_unit_cycle: dict[tuple[str, str], list[dict[str, Any]]] = {}
+        for cand in valid_candidates:
+            uk = str(cand["extracted"].get("canonicalUnitKey") or "__default__")
+            ck = normalize_cycle(cand["extracted"].get("cycle")) or "__unknown__"
+            by_unit_cycle.setdefault((uk, ck), []).append(cand)
+
+        any_verified_box = False
+        for (_uk, _ck), cands in by_unit_cycle.items():
+            conflict, conflict_reasons = _has_schedule_conflict(cands)
+            if conflict:
+                validation_failures.extend(conflict_reasons)
+                continue
+            for cand in cands:
+                extracted = cand["extracted"]
+                action, affected = upsert_admission_box(
+                    exams,
+                    uni=uni,
+                    extracted=extracted,
+                    confidence_score=cand["confidence"],
+                    content_hash=cand["docHash"],
+                    now_iso=now_iso,
+                )
+                verified = verify_box_in_generated_data(
+                    exams,
+                    uni=uni,
+                    extracted=extracted,
+                    action=action,
+                    affected=affected,
+                )
+                if not verified:
+                    validation_failures.append(
+                        f"Box verification failed after upsert (action={action}); item retained in review queue."
+                    )
+                    continue
+
+                any_verified_box = True
+                stats["geminiReviewsSucceeded"] += 1
+                if action == "created":
+                    stats["autoPublishedBoxes"] += len(affected)
+                    stats["dataModified"] = True
+                elif action == "updated":
+                    stats["updatedCirculars"] += len(affected)
+                    stats["dataModified"] = True
+
+                clear_unassigned = not bool(validation_failures)
+                resolved_keys_to_clear.append((slug, extracted, src_url, clear_unassigned))
+                if fetched.get("docUrl") and fetched["docUrl"] != src_url:
+                    resolved_keys_to_clear.append((slug, extracted, str(fetched["docUrl"]), clear_unassigned))
+
+                if action in ("created", "updated"):
+                    unit_lbl = extracted.get("canonicalUnitLabel") or ""
+                    unit_prefix = f" ({unit_lbl})" if unit_lbl else ""
+                    summary = (
+                        f"Verified official circular processed via Gemini review ({cand['ocrMethod']}){unit_prefix}. "
+                        + (f"Exam date: {extracted['examDate']}. " if extracted.get("examDate") else "")
+                        + (f"Deadline: {extracted['applicationDeadline']}." if extracted.get("applicationDeadline") else "")
+                    ).strip()
+                    if append_verified_notice(
+                        notices,
+                        uni=uni,
+                        title=f"{uni['shortName']}{unit_prefix} Admission Circular {extracted.get('cycle') or '2026-27'} Updated",
+                        url=cand["docUrl"],
+                        notice_date=started_dhaka.date().isoformat(),
+                        summary=summary,
+                        important=True,
+                    ):
+                        stats["noticesModified"] = True
+
+        # Record reviewed hash to suppress duplicate retries on unchanged unresolvable circulars.
+        reviewed_cache[cache_key] = {
+            "contentHash": doc_hash,
+            "schemaVersion": GEMINI_REVIEW_SCHEMA_VERSION,
+            "reviewedAt": now_iso,
+            "model": breaker.verified_model or DEFAULT_GEMINI_REVIEW_MODEL,
+            "outcome": "resolved" if any_verified_box and not validation_failures else "held",
+            "attempts": int((cached_rev or {}).get("attempts") or 0) + 1,
+        }
+
+        if not any_verified_box or validation_failures:
+            for idx in item_indices:
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+                if validation_failures:
+                    deduped_reasons = list(dict.fromkeys(str(r) for r in validation_failures if str(r).strip()))
+                    review_queue[idx]["reasons"] = deduped_reasons[:4]
+
+    before_len = len(review_queue)
+    for r_slug, r_extracted, r_url, r_unassigned in resolved_keys_to_clear:
+        review_queue = _clear_resolved_review_items(
+            review_queue,
+            slug=r_slug,
+            extracted=r_extracted,
+            source_url=r_url,
+            allow_unassigned_source_clear=r_unassigned,
+        )
+    stats["geminiReviewResolvedItems"] = max(0, before_len - len(review_queue))
+    return {"reviewQueue": review_queue, **stats}
+
+
 def run_autonomous_cycle(
     *,
     run_discovery: bool = True,
@@ -274,6 +858,10 @@ def run_autonomous_cycle(
     max_runtime_sec: float = 900.0,
     sync_supabase: bool = False,
     merge_curated_seeds: bool | None = None,
+    review_queue_only: bool = False,
+    max_gemini_reviews: int = DEFAULT_MAX_GEMINI_REVIEWS_PER_RUN,
+    trigger_deploy_hook: bool = False,
+    origin_state_url: str | None = None,
     registry_path: Path = REGISTRY_FILE,
     data_path: Path = DATA_FILE,
     notices_path: Path = NOTICES_FILE,
@@ -281,8 +869,12 @@ def run_autonomous_cycle(
     status_path: Path = STATUS_FILE,
     fetch_html_fn: Callable[..., dict[str, Any]] = _default_fetch_html,
     download_pdf_fn: Callable[..., Any] = download_pdf,
+    fetch_image_fn: Callable[..., dict[str, Any]] = _default_fetch_image,
+    gemini_review_fn: Callable[..., tuple[list[dict[str, Any]], list[str]]] = review_circular_with_gemini,
+    gemini_http_json_fn: Callable[..., tuple[int, dict[str, str], dict[str, Any] | str | None]] = _default_http_json,
+    gemini_sleep_fn: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
-    """Execute one daily Asia/Dhaka monitoring, discovery, PDF/OCR extraction, validation, conflict check, and publishing cycle."""
+    """Execute one daily Asia/Dhaka monitoring, discovery, PDF/OCR extraction, Gemini review, validation, conflict check, and publishing cycle."""
     started_utc = datetime.now(timezone.utc)
     started_dhaka = datetime.now(DHAKA_TZ)
     deadline = time.monotonic() + max(30.0, float(max_runtime_sec))
@@ -295,11 +887,20 @@ def run_autonomous_cycle(
     )
     registry = ensure_registry(registry_path=registry_path, data_path=data_path, merge_curated=should_merge_curated)
     state = load_monitoring_state(state_path)
+    if origin_state_url and not (state.get("reviewQueue") or []):
+        remote_state = _load_origin_monitoring_state(origin_state_url)
+        if remote_state and isinstance(remote_state.get("reviewQueue"), list):
+            state["reviewQueue"] = remote_state["reviewQueue"]
+            if isinstance(remote_state.get("geminiReviewedHashes"), dict):
+                state["geminiReviewedHashes"] = {
+                    **remote_state["geminiReviewedHashes"],
+                    **(state.get("geminiReviewedHashes") or {}),
+                }
     exams = load_data_exams(data_path)
     notices = load_notices_list(notices_path)
 
     discovery_report = {"newlyDiscovered": [], "newlyExcluded": [], "errors": []}
-    if run_discovery:
+    if run_discovery and not review_queue_only:
         discovery_report = discover_and_verify_universities(registry)
 
     all_unis = registry.get("universities") or []
@@ -308,9 +909,12 @@ def run_autonomous_cycle(
         (u for u in all_unis if u.get("conductsAdmissionTest") and u.get("monitoringEnabled")),
         key=lambda u: (priority_slugs.get(str(u.get("slug") or ""), 99), str(u.get("shortName") or "").lower()),
     )
+    active_unis_by_slug = {str(u.get("slug") or "").strip().lower(): u for u in active_unis if u.get("slug")}
     excluded_unis = [u for u in all_unis if not u.get("conductsAdmissionTest")]
 
-    if batch_size > 0 and len(active_unis) > batch_size:
+    if review_queue_only:
+        selected_unis = []
+    elif batch_size > 0 and len(active_unis) > batch_size:
         cursor = int(state.get("cursor") or 0) % len(active_unis)
         selected_unis = (active_unis[cursor:] + active_unis[:cursor])[:batch_size]
         state["cursor"] = (cursor + batch_size) % len(active_unis)
@@ -336,10 +940,54 @@ def run_autonomous_cycle(
         "heldForReview": 0,
         "ocrPagesProcessed": 0,
         "newlyDiscoveredUniversities": len(discovery_report.get("newlyDiscovered") or []),
+        "geminiReviewsAttempted": 0,
+        "geminiReviewsSucceeded": 0,
+        "geminiReviewResolvedItems": 0,
+        "geminiDuplicatesSuppressed": 0,
     }
 
     data_modified = False
     notices_modified = False
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    breaker = GeminiQuotaBreaker(
+        max_reviews=int(max_gemini_reviews),
+        min_interval_sec=0.0 if gemini_sleep_fn is not time.sleep else 4.5,
+        sleep_fn=gemini_sleep_fn,
+    )
+
+    if review_queue and api_key and breaker.max_reviews > 0:
+        rq_res = process_review_queue_with_gemini(
+            review_queue=review_queue,
+            state=state,
+            exams=exams,
+            notices=notices,
+            active_unis_by_slug=active_unis_by_slug,
+            started_dhaka=started_dhaka,
+            deadline=deadline,
+            api_key=api_key,
+            breaker=breaker,
+            fetch_html_fn=fetch_html_fn,
+            download_pdf_fn=download_pdf_fn,
+            fetch_image_fn=fetch_image_fn,
+            gemini_review_fn=gemini_review_fn,
+            gemini_http_json_fn=gemini_http_json_fn,
+        )
+        review_queue = rq_res["reviewQueue"]
+        for skey in (
+            "geminiReviewsAttempted",
+            "geminiReviewsSucceeded",
+            "geminiReviewResolvedItems",
+            "geminiDuplicatesSuppressed",
+            "ocrPagesProcessed",
+            "autoPublishedBoxes",
+            "updatedCirculars",
+        ):
+            stats[skey] += int(rq_res.get(skey) or 0)
+        if rq_res.get("dataModified"):
+            data_modified = True
+        if rq_res.get("noticesModified"):
+            notices_modified = True
 
     for uni in selected_unis:
         if time.monotonic() >= deadline:
@@ -471,7 +1119,7 @@ def run_autonomous_cycle(
                         document_title=doc_title,
                         page_number=None,
                         ocr_method=ocr_method,
-                        use_gemini_refinement=bool(os.environ.get("GEMINI_API_KEY", "").strip()),
+                        use_gemini_refinement=False,
                     )
                     ambiguous_segs = bundle.get("ambiguousSegments") or []
                     if ambiguous_segs:
@@ -579,27 +1227,39 @@ def run_autonomous_cycle(
                     content_hash=cand["docHash"],
                     now_iso=started_dhaka.isoformat(timespec="seconds"),
                 )
-                if action == "created":
+                verified = verify_box_in_generated_data(
+                    exams,
+                    uni=uni,
+                    extracted=extracted,
+                    action=action,
+                    affected=affected,
+                )
+                if action == "created" and verified:
                     stats["autoPublishedBoxes"] += len(affected)
                     data_modified = True
-                elif action == "updated":
+                elif action == "updated" and verified:
                     stats["updatedCirculars"] += len(affected)
                     data_modified = True
-                elif action == "skipped":
+                elif action == "skipped" or (action in ("created", "updated") and not verified):
                     stats["heldForReview"] += 1
                     review_queue.append(
                         {
                             "university": uni["name"],
                             "slug": slug,
+                            "unitKey": extracted.get("canonicalUnitKey"),
                             "sourceUrl": cand["docUrl"],
                             "status": "needs_review",
                             "confidence": cand["confidence"],
-                            "reasons": ["Unit resolution skipped because canonical unit could not be uniquely determined."],
+                            "reasons": [
+                                "Unit resolution skipped because canonical unit could not be uniquely determined."
+                                if action == "skipped"
+                                else "Box verification failed after publication attempt; item retained in review queue."
+                            ],
                             "detectedAt": started_dhaka.isoformat(timespec="seconds"),
                         }
                     )
 
-                if action == "unchanged":
+                if verified:
                     review_queue = _clear_resolved_review_items(
                         review_queue,
                         slug=slug,
@@ -607,13 +1267,7 @@ def run_autonomous_cycle(
                         source_url=cand["docUrl"],
                     )
 
-                if action in ("created", "updated"):
-                    review_queue = _clear_resolved_review_items(
-                        review_queue,
-                        slug=slug,
-                        extracted=extracted,
-                        source_url=cand["docUrl"],
-                    )
+                if action in ("created", "updated") and verified:
                     unit_lbl = extracted.get("canonicalUnitLabel") or ""
                     unit_prefix = f" ({unit_lbl})" if unit_lbl else ""
                     summary = (
@@ -709,10 +1363,17 @@ def run_autonomous_cycle(
         run_status = "partial"
 
     last_success_iso = completed_dhaka.isoformat(timespec="seconds") if stats["successfullyScannedUniversities"] > 0 else None
+    if last_success_iso is None and review_queue_only and status_path.exists():
+        try:
+            prev_status = json.loads(status_path.read_text(encoding="utf-8"))
+            if isinstance(prev_status, dict):
+                last_success_iso = prev_status.get("lastSuccessfulScanAt") or None
+        except Exception:
+            last_success_iso = None
 
     monitoring_summary = {
         "runKey": run_key,
-        "mode": "autonomous-daily",
+        "mode": "review-queue-only" if review_queue_only else "autonomous-daily",
         "timezone": "Asia/Dhaka",
         "status": run_status,
         "totalMonitoredUniversities": stats["totalMonitoredUniversities"],
@@ -726,6 +1387,16 @@ def run_autonomous_cycle(
         "heldForReview": stats["heldForReview"],
         "newlyDiscoveredUniversities": stats["newlyDiscoveredUniversities"],
         "ocrPagesProcessed": stats["ocrPagesProcessed"],
+        "geminiModel": breaker.verified_model or DEFAULT_GEMINI_REVIEW_MODEL,
+        "geminiModelStatus": breaker.model_check.status if breaker.model_check else ("missing_key" if not api_key else "not_invoked"),
+        "geminiMaxReviewsPerRun": breaker.max_reviews,
+        "geminiReviewsAttempted": stats["geminiReviewsAttempted"],
+        "geminiReviewsSucceeded": stats["geminiReviewsSucceeded"],
+        "geminiReviewResolvedItems": stats["geminiReviewResolvedItems"],
+        "geminiDuplicatesSuppressed": stats["geminiDuplicatesSuppressed"],
+        "geminiQuotaLimited": breaker.quota_exhausted,
+        "geminiCircuitBreakerReason": breaker.breaker_reason or None,
+        "reviewQueueRemaining": len(state.get("reviewQueue") or []),
         "incompleteMultiUnitCount": len(incomplete_multi_unit),
         "incompleteMultiUnitUniversities": incomplete_multi_unit,
         "lastSuccessfulScanAt": last_success_iso,
@@ -754,7 +1425,7 @@ def run_autonomous_cycle(
     if sync_supabase:
         run_record = {
             "run_key": run_key,
-            "mode": "autonomous-daily",
+            "mode": monitoring_summary["mode"],
             "timezone": "Asia/Dhaka",
             "status": run_status,
             "total_monitored_universities": stats["totalMonitoredUniversities"],
@@ -783,8 +1454,8 @@ def run_autonomous_cycle(
             run_record=run_record,
         )
 
-    deploy_res = {"triggered": False, "reason": "no-new-publications"}
-    if stats["autoPublishedBoxes"] > 0 or stats["updatedCirculars"] > 0:
+    deploy_res = {"triggered": False, "reason": "disabled"}
+    if trigger_deploy_hook and (stats["autoPublishedBoxes"] > 0 or stats["updatedCirculars"] > 0):
         deploy_res = trigger_vercel_deploy_hook()
 
     return {

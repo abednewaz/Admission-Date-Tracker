@@ -1635,6 +1635,22 @@ def main(argv=None):
         action="store_true",
         help="Skip periodic official-directory discovery in autonomous mode.",
     )
+    parser.add_argument(
+        "--review-queue-only",
+        action="store_true",
+        help="Only run Gemini review-queue processing against pending monitoring-state items without scraping all universities.",
+    )
+    parser.add_argument(
+        "--max-gemini-reviews",
+        type=int,
+        default=int(os.environ.get("GEMINI_MAX_REVIEW_ITEMS", "3") or "3"),
+        help="Maximum unique pending circulars sent to Gemini per run (default 3).",
+    )
+    parser.add_argument(
+        "--origin-state",
+        action="store_true",
+        help="If local reviewQueue is empty, read pending items read-only from origin/main monitoring-state.json (never Supabase).",
+    )
     args = parser.parse_args(argv)
     mode = args.mode
     started_at = datetime.now(timezone.utc)
@@ -1848,11 +1864,20 @@ def main(argv=None):
     if mode in ("autonomous", "full"):
         from circular_pipeline.runner import run_autonomous_cycle
         auto_budget = max(120.0, overall_deadline - time.monotonic() - 30.0)
+        origin_url = (
+            "https://raw.githubusercontent.com/abednewaz/Admission-Date-Tracker/main/monitoring-state.json"
+            if args.origin_state
+            else None
+        )
         auto_res = run_autonomous_cycle(
             run_discovery=not args.skip_discovery,
             batch_size=int(args.batch_size or 0),
             max_runtime_sec=auto_budget,
             sync_supabase=os.environ.get("ENABLE_SUPABASE_SYNC", "").strip().lower() == "true",
+            review_queue_only=bool(args.review_queue_only),
+            max_gemini_reviews=int(args.max_gemini_reviews),
+            trigger_deploy_hook=os.environ.get("ENABLE_VERCEL_DEPLOY_HOOK", "").strip().lower() == "true",
+            origin_state_url=origin_url,
         )
         report["autonomousReport"] = {
             k: v for k, v in auto_res.items() if k != "universities"

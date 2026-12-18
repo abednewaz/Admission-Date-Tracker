@@ -521,3 +521,106 @@ def extract_pdf_content(
         ocr_method=method,
         warnings=warnings,
     )
+
+
+def extract_image_content(
+    content: bytes,
+    *,
+    ocr_extractor: Callable[[bytes], str] | None = None,
+) -> PdfExtractionResult:
+    """Run bilingual (eng+ben) OCR on an official notice-board circular image."""
+    warnings: list[str] = []
+    if not content:
+        return PdfExtractionResult(
+            text="",
+            page_count=1,
+            ocr_pages_processed=0,
+            is_scanned_pdf=True,
+            ocr_method="image-ocr",
+            warnings=["Empty image payload."],
+        )
+    text = ""
+    if ocr_extractor is not None:
+        text = repair_unicode_text(ocr_extractor(content))
+    else:
+        try:
+            import pytesseract  # type: ignore
+
+            try:
+                proc_img = _preprocess_pil_image(content)
+            except Exception:
+                from PIL import Image  # type: ignore
+
+                proc_img = Image.open(io.BytesIO(content))
+
+            try:
+                raw = pytesseract.image_to_string(
+                    proc_img, lang="eng+ben", timeout=OCR_PAGE_TIMEOUT_SEC
+                )
+            except Exception:
+                raw = pytesseract.image_to_string(
+                    proc_img, lang="eng", timeout=OCR_FALLBACK_TIMEOUT_SEC
+                )
+            text = repair_unicode_text(raw)
+        except Exception as exc:
+            warnings.append(f"Image Tesseract OCR unavailable or failed: {exc}")
+
+    return PdfExtractionResult(
+        text=text,
+        tables=[],
+        page_count=1,
+        ocr_pages_processed=1,
+        is_scanned_pdf=True,
+        ocr_method="tesseract",
+        warnings=warnings,
+    )
+
+
+def render_pdf_key_pages_as_images(
+    content: bytes,
+    *,
+    max_pages: int = 8,
+    scale: float = 1.6,
+) -> list[tuple[str, bytes]]:
+    """Render first and keyword-rich PDF pages to compact JPEG bytes for multimodal Gemini review."""
+    if not content or max_pages <= 0:
+        return []
+    try:
+        import fitz  # type: ignore
+    except ImportError:
+        return []
+
+    key_re = re.compile(
+        r"admission|exam|deadline|eligibility|gpa|unit|marks|fee|admit|session|"
+        r"ভর্তি|পরীক্ষা|আবেদন|যোগ্যতা|জিপিএ|ইউনিট|মান|ফি|প্রবেশপত্র|শিক্ষাবর্ষ",
+        re.I,
+    )
+    doc = fitz.open(stream=content, filetype="pdf")
+    try:
+        total = len(doc)
+        if total == 0:
+            return []
+        selected: list[int] = [0]
+        if total > 1:
+            selected.append(1)
+        for idx in range(2, total):
+            if len(selected) >= max_pages:
+                break
+            page_txt = doc[idx].get_text("text") or ""
+            if key_re.search(page_txt):
+                selected.append(idx)
+        for idx in range(total):
+            if len(selected) >= max_pages:
+                break
+            if idx not in selected:
+                selected.append(idx)
+
+        images: list[tuple[str, bytes]] = []
+        for idx in sorted(set(selected))[:max_pages]:
+            pix = doc[idx].get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
+            jpeg_bytes = pix.tobytes("jpeg")
+            images.append(("image/jpeg", jpeg_bytes))
+        return images
+    finally:
+        doc.close()
+

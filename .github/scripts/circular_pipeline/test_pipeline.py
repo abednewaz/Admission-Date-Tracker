@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -19,6 +20,7 @@ from circular_pipeline.publisher import (
     load_data_exams,
     load_monitoring_state,
     save_data_exams,
+    save_monitoring_state,
     save_notices_list,
     upsert_admission_box,
 )
@@ -1114,6 +1116,570 @@ class AddedCanonicalUnitCoverageTests(unittest.TestCase):
             completeness = check_university_unit_completeness(university, rows)
             self.assertTrue(completeness.complete, msg=f"{slug}: {completeness.warnings}")
             self.assertEqual(completeness.expected_count, len(unit_cases))
+
+
+class GeminiReviewerLifecycleTests(unittest.TestCase):
+    def _setup_temp_workspace(self, tmpdir: str, universities: list[dict], review_queue: list[dict], exams: list[dict] | None = None):
+        tpath = Path(tmpdir)
+        reg_path = tpath / "reg.json"
+        data_path = tpath / "data.js"
+        notices_path = tpath / "notices.js"
+        state_path = tpath / "state.json"
+        status_path = tpath / "status.json"
+        save_registry({"universities": universities}, reg_path)
+        save_data_exams(exams or [], data_path)
+        save_notices_list([], notices_path)
+        save_monitoring_state(
+            {
+                "cursor": 0,
+                "pipelineVersion": 4,
+                "sources": {},
+                "reviewQueue": review_queue,
+                "geminiReviewedHashes": {},
+                "lastRunKey": None,
+            },
+            state_path,
+        )
+        return reg_path, data_path, notices_path, state_path, status_path
+
+    def test_gemini_model_verification_rejects_paid_and_selects_free_fallback(self):
+        from circular_pipeline.gemini_reviewer import verify_gemini_model_access
+
+        # Reject paid/deprecated models outright before any network call
+        paid_chk = verify_gemini_model_access("dummy-key", preferred_model="gemini-4-carbon")
+        self.assertFalse(paid_chk.verified)
+        self.assertEqual(paid_chk.status, "unavailable")
+
+        dep_chk = verify_gemini_model_access("dummy-key", preferred_model="gemini-2.0-flash")
+        self.assertFalse(dep_chk.verified)
+
+        # Fallback only to free-tier generateContent model, never Pro/Carbon/Neon
+        def mock_models_http(_url, **_kw):
+            return (
+                200,
+                {},
+                {
+                    "models": [
+                        {"name": "models/gemini-4-neon", "supportedGenerationMethods": ["generateContent"]},
+                        {"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": ["generateContent"]},
+                    ]
+                },
+            )
+
+        fb = verify_gemini_model_access(
+            "dummy-key",
+            preferred_model="gemini-4-hydrogen",
+            http_json_fn=mock_models_http,
+        )
+        self.assertTrue(fb.verified)
+        self.assertEqual(fb.model_id, "gemini-3.5-flash-lite")
+        self.assertEqual(fb.status, "fallback_verified")
+
+    def test_gemini_review_lifecycle_clears_queue_only_after_verified_box_created(self):
+        from circular_pipeline.pdf_ocr import PdfDownloadResult
+        from circular_pipeline.runner import verify_box_in_generated_data
+
+        uni = {
+            "slug": "butex",
+            "name": "Bangladesh University of Textiles (BUTEX)",
+            "shortName": "BUTEX",
+            "institutionType": "Public",
+            "conductsAdmissionTest": True,
+            "monitoringEnabled": True,
+            "admissionPortalUrl": "https://www.butex.edu.bd/",
+            "noticeBoardUrls": ["https://www.butex.edu.bd/"],
+            "allowedDomains": ["butex.edu.bd", "www.butex.edu.bd"],
+        }
+        queue = [
+            {
+                "university": uni["name"],
+                "slug": "butex",
+                "sourceUrl": "https://www.butex.edu.bd/circular-2026.pdf",
+                "status": "needs_review",
+                "confidence": 0.55,
+                "reasons": ["Scanned Bangla circular PDF lacked clear threshold"],
+                "detectedAt": "2026-12-18T09:00:00+06:00",
+            },
+            {
+                "university": uni["name"],
+                "slug": "butex",
+                "sourceUrl": "https://www.butex.edu.bd/notice-poster.png",
+                "status": "needs_review",
+                "confidence": 0.45,
+                "reasons": ["Image notice requires vision review"],
+                "detectedAt": "2026-12-18T09:00:00+06:00",
+            },
+        ]
+
+        seen_payloads: list[dict] = []
+
+        def mock_download_pdf(url, **_kw):
+            raw = b"%PDF-1.4 scanned-butex-circular"
+            return PdfDownloadResult(
+                url=url,
+                final_url=url,
+                status_code=200,
+                unchanged=False,
+                content_hash=hashlib.sha256(raw).hexdigest(),
+                file_size_bytes=len(raw),
+                content=raw,
+            )
+
+        def mock_fetch_image(url):
+            raw = b"\x89PNG\r\n\x1a\nfake-png-bytes"
+            return {
+                "url": url,
+                "contentType": "image/png",
+                "raw": raw,
+                "hash": hashlib.sha256(raw).hexdigest(),
+            }
+
+        def mock_http_json(url, *, method="GET", headers=None, payload=None, timeout=45):
+            if method == "GET":
+                return (
+                    200,
+                    {},
+                    {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]},
+                )
+            seen_payloads.append(payload)
+            parts = payload["contents"][0]["parts"]
+            has_inline_media = any("inlineData" in p for p in parts)
+            self.assertTrue(has_inline_media, "Gemini must receive original PDF/image bytes directly")
+            mime = next(p["inlineData"]["mimeType"] for p in parts if "inlineData" in p)
+            if mime == "application/pdf":
+                gem_out = {
+                    "isUndergraduateCircular": True,
+                    "isPostgraduateOnly": False,
+                    "ugPgAmbiguous": False,
+                    "documentStatus": "clear",
+                    "cycle": "2026-27",
+                    "units": [
+                        {
+                            "unitName": "Undergraduate",
+                            "applicationOpenDate": "2026-12-20",
+                            "applicationDeadline": "2027-01-10",
+                            "examDate": "2027-01-29",
+                            "examDateStatus": "confirmed",
+                            "examDateType": "exact",
+                            "examTime": "10:00 AM",
+                            "applicationFee": "BDT 1,000",
+                            "gpaRequirements": {"sscMin": 4.5, "hscMin": 4.5},
+                            "eligibilityCriteria": "Science group candidates need minimum SSC GPA 4.50 and HSC GPA 4.50.",
+                            "fieldEvidence": {
+                                "cycle": {"quote": "শিক্ষাবর্ষ ২০২৬-২৭ স্নাতক ভর্তি বিজ্ঞপ্তি", "pageNumber": 1},
+                                "applicationOpenDate": {"quote": "আবেদন শুরু ২০ ডিসেম্বর ২০২৬", "pageNumber": 1},
+                                "applicationDeadline": {"quote": "আবেদনের শেষ তারিখ ১০ জানুয়ারি ২০২৭", "pageNumber": 1},
+                                "examDate": {"quote": "ভর্তি পরীক্ষা ২৯ জানুয়ারি ২০২৭", "pageNumber": 1},
+                                "examTime": {"quote": "সকাল 10:00 AM", "pageNumber": 1},
+                                "applicationFee": {"quote": "আবেদন ফি ১০০০ টাকা", "pageNumber": 1},
+                                "gpaRequirements": {"quote": "এসএসসি জিপিএ 4.5 এবং এইচএসসি 4.5", "pageNumber": 1},
+                                "eligibilityCriteria": {"quote": "বিজ্ঞান বিভাগে ন্যূনতম জিপিএ 4.50 থাকতে হবে", "pageNumber": 1},
+                            },
+                        }
+                    ],
+                }
+            else:
+                # Image notice returns incomplete missing threshold so Condition 8+9 must keep it queued
+                gem_out = {
+                    "isUndergraduateCircular": True,
+                    "isPostgraduateOnly": False,
+                    "ugPgAmbiguous": False,
+                    "documentStatus": "insufficient_information",
+                    "ambiguityReasons": ["Notice poster only mentions date postponed without eligibility threshold."],
+                    "cycle": "2026-27",
+                    "units": [],
+                }
+            return (
+                200,
+                {},
+                {"candidates": [{"content": {"parts": [{"text": json.dumps(gem_out, ensure_ascii=False)}]}}]},
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            reg_path, data_path, notices_path, state_path, status_path = self._setup_temp_workspace(tmp, [uni], queue)
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                report = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_download_pdf,
+                    fetch_image_fn=mock_fetch_image,
+                    gemini_http_json_fn=mock_http_json,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+
+            self.assertEqual(report["geminiModel"], "gemini-4-hydrogen")
+            self.assertEqual(report["geminiModelStatus"], "verified")
+            self.assertEqual(report["geminiReviewsAttempted"], 2)
+            self.assertEqual(report["geminiReviewsSucceeded"], 1)
+            self.assertEqual(report["geminiReviewResolvedItems"], 1)
+            self.assertEqual(report["autoPublishedBoxes"], 1)
+
+            exams = load_data_exams(data_path)
+            self.assertEqual(len(exams), 1)
+            self.assertEqual(exams[0]["examDate"], "2027-01-29")
+            self.assertEqual(exams[0]["applicationFee"], "BDT 1,000")
+
+            # Resolved PDF item removed; insufficient image poster remains queued
+            state = load_monitoring_state(state_path)
+            self.assertEqual(len(state["reviewQueue"]), 1)
+            self.assertEqual(state["reviewQueue"][0]["sourceUrl"], "https://www.butex.edu.bd/notice-poster.png")
+
+            # Direct Condition 9 test: placeholder/skipped box never counts as verified
+            self.assertFalse(
+                verify_box_in_generated_data(
+                    [{"universityName": uni["name"], "universityShortName": "BUTEX", "cycle": "2026-27", "requirementsStatus": "not_published", "requirements": "Check the official admission circular"}],
+                    uni=uni,
+                    extracted={"cycle": "2026-27"},
+                    action="unchanged",
+                    affected=[],
+                )
+            )
+
+    def test_gemini_max_reviews_cap_and_429_circuit_breaker(self):
+        from circular_pipeline.pdf_ocr import PdfDownloadResult
+
+        uni = {
+            "slug": "duet",
+            "name": "DUET",
+            "shortName": "DUET",
+            "institutionType": "Public",
+            "conductsAdmissionTest": True,
+            "monitoringEnabled": True,
+            "admissionPortalUrl": "https://admission.duet.ac.bd/",
+            "noticeBoardUrls": ["https://admission.duet.ac.bd/"],
+            "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+        }
+        queue = [
+            {
+                "university": "DUET",
+                "slug": "duet",
+                "sourceUrl": f"https://admission.duet.ac.bd/c{i}.pdf",
+                "status": "needs_review",
+                "reasons": ["Held"],
+            }
+            for i in range(1, 5)
+        ]
+
+        def mock_pdf(url, **_kw):
+            raw = f"%PDF-1.4 {url}".encode("utf-8")
+            return PdfDownloadResult(url=url, final_url=url, status_code=200, content_hash=hashlib.sha256(raw).hexdigest(), content=raw)
+
+        calls = {"post": 0}
+
+        def mock_429_http(url, *, method="GET", **_kw):
+            if method == "GET":
+                return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
+            calls["post"] += 1
+            if calls["post"] == 1:
+                return 200, {}, {"candidates": [{"content": {"parts": [{"text": json.dumps({"documentStatus": "ambiguous", "ambiguityReasons": ["Unclear"]})}]}}]}
+            # Item #2 hits Free Tier daily quota 429 -> must immediately trip circuit breaker and skip #3/#4
+            return 429, {}, {"error": {"message": "You exceeded your current quota (requests_per_day free_tier_requests)."}}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            reg_path, data_path, notices_path, state_path, status_path = self._setup_temp_workspace(tmp, [uni], queue)
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                report = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_http_json_fn=mock_429_http,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+
+            self.assertEqual(calls["post"], 2)
+            self.assertTrue(report["geminiQuotaLimited"])
+            self.assertEqual(report["reviewQueueRemaining"], 4)
+            state = load_monitoring_state(state_path)
+            # Item #1 was reviewed and cached; item #2 hit 429 so MUST NOT be suppressed on next run
+            self.assertIn("duet|https://admission.duet.ac.bd/c1.pdf", state["geminiReviewedHashes"])
+            self.assertNotIn("duet|https://admission.duet.ac.bd/c2.pdf", state["geminiReviewedHashes"])
+
+    def test_gemini_duplicate_hash_suppression_skips_unchanged_held_circular(self):
+        from circular_pipeline.pdf_ocr import PdfDownloadResult
+
+        uni = {
+            "slug": "duet",
+            "name": "DUET",
+            "shortName": "DUET",
+            "institutionType": "Public",
+            "conductsAdmissionTest": True,
+            "monitoringEnabled": True,
+            "admissionPortalUrl": "https://admission.duet.ac.bd/",
+            "noticeBoardUrls": ["https://admission.duet.ac.bd/"],
+            "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+        }
+        queue = [
+            {
+                "university": "DUET",
+                "slug": "duet",
+                "sourceUrl": "https://admission.duet.ac.bd/held.pdf",
+                "status": "needs_review",
+                "reasons": ["Held"],
+            }
+        ]
+        pdf_version = {"bytes": b"%PDF-1.4 v1-unclear"}
+        post_calls = {"count": 0}
+
+        def mock_pdf(url, **_kw):
+            raw = pdf_version["bytes"]
+            return PdfDownloadResult(url=url, final_url=url, status_code=200, content_hash=hashlib.sha256(raw).hexdigest(), content=raw)
+
+        def mock_http(url, *, method="GET", **_kw):
+            if method == "GET":
+                return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
+            post_calls["count"] += 1
+            return 200, {}, {"candidates": [{"content": {"parts": [{"text": json.dumps({"documentStatus": "ambiguous", "ambiguityReasons": ["Still ambiguous"]})}]}}]}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            reg_path, data_path, notices_path, state_path, status_path = self._setup_temp_workspace(tmp, [uni], queue)
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                r1 = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_http_json_fn=mock_http,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+                self.assertEqual(r1["geminiReviewsAttempted"], 1)
+                self.assertEqual(post_calls["count"], 1)
+
+                # Run 2 with identical PDF hash MUST suppress duplicate Gemini call
+                r2 = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_http_json_fn=mock_http,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+                self.assertEqual(r2["geminiDuplicatesSuppressed"], 1)
+                self.assertEqual(r2["geminiReviewsAttempted"], 0)
+                self.assertEqual(post_calls["count"], 1)
+
+                # Run 3 with updated PDF bytes triggers fresh Gemini review
+                pdf_version["bytes"] = b"%PDF-1.4 v2-updated"
+                r3 = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_http_json_fn=mock_http,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+                self.assertEqual(r3["geminiReviewsAttempted"], 1)
+                self.assertEqual(post_calls["count"], 2)
+
+    def test_gemini_multi_unit_review_resolves_valid_units_and_keeps_ambiguous_queued(self):
+        from circular_pipeline.pdf_ocr import PdfDownloadResult
+
+        ju = {
+            "slug": "ju",
+            "name": "Jahangirnagar University (JU)",
+            "shortName": "JU",
+            "institutionType": "Public",
+            "conductsAdmissionTest": True,
+            "monitoringEnabled": True,
+            "admissionPortalUrl": "https://admission.juniv.edu/",
+            "noticeBoardUrls": ["https://admission.juniv.edu/"],
+            "allowedDomains": ["juniv.edu", "admission.juniv.edu"],
+        }
+        queue = [
+            {"university": ju["name"], "slug": "ju", "unitKey": "unit_a", "sourceUrl": "https://admission.juniv.edu/ju.pdf", "status": "needs_review", "reasons": ["Missing req"]},
+            {"university": ju["name"], "slug": "ju", "unitKey": "iba_ju", "sourceUrl": "https://admission.juniv.edu/ju.pdf", "status": "needs_review", "reasons": ["Missing req"]},
+            {"university": ju["name"], "slug": "ju", "unitKey": "unit_b", "sourceUrl": "https://admission.juniv.edu/ju.pdf", "status": "needs_review", "reasons": ["Missing req"]},
+        ]
+
+        def mock_pdf(url, **_kw):
+            raw = b"%PDF-1.4 scanned-ju"
+            return PdfDownloadResult(url=url, final_url=url, status_code=200, content_hash=hashlib.sha256(raw).hexdigest(), content=raw)
+
+        post_calls = {"count": 0}
+
+        def mock_http(url, *, method="GET", **_kw):
+            if method == "GET":
+                return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
+            post_calls["count"] += 1
+            payload = {
+                "isUndergraduateCircular": True,
+                "isPostgraduateOnly": False,
+                "ugPgAmbiguous": False,
+                "documentStatus": "clear",
+                "cycle": "2026-27",
+                "units": [
+                    {
+                        "unitName": "A Unit",
+                        "applicationDeadline": "2026-12-22",
+                        "examDate": "2027-01-12",
+                        "eligibilityCriteria": "Science candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00.",
+                        "gpaRequirements": {"sscMin": 4.0, "hscMin": 4.0},
+                        "fieldEvidence": {
+                            "cycle": {"quote": "Session 2026-27 Undergraduate", "pageNumber": 1},
+                            "applicationDeadline": {"quote": "Deadline 22 December 2026", "pageNumber": 1},
+                            "examDate": {"quote": "A Unit exam 12 January 2027", "pageNumber": 1},
+                            "eligibilityCriteria": {"quote": "Science candidates need SSC GPA 4.00 and HSC GPA 4.00", "pageNumber": 1},
+                            "gpaRequirements": {"quote": "SSC GPA 4.00 and HSC GPA 4.00", "pageNumber": 1},
+                        },
+                    },
+                    {
+                        "unitName": "IBA-JU",
+                        "applicationDeadline": "2026-12-22",
+                        "examDate": "2027-01-15",
+                        "eligibilityCriteria": "IBA-JU BBA candidates require combined GPA 8.00.",
+                        "gpaRequirements": {"combinedMin": 8.0},
+                        "fieldEvidence": {
+                            "cycle": {"quote": "Session 2026-27 Undergraduate", "pageNumber": 2},
+                            "applicationDeadline": {"quote": "Deadline 22 December 2026", "pageNumber": 2},
+                            "examDate": {"quote": "IBA-JU exam 15 January 2027", "pageNumber": 2},
+                            "eligibilityCriteria": {"quote": "IBA-JU BBA candidates require combined GPA 8.00", "pageNumber": 2},
+                            "gpaRequirements": {"quote": "combined GPA 8.00", "pageNumber": 2},
+                        },
+                    },
+                ],
+            }
+            return 200, {}, {"candidates": [{"content": {"parts": [{"text": json.dumps(payload)}]}}]}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            reg_path, data_path, notices_path, state_path, status_path = self._setup_temp_workspace(tmp, [ju], queue)
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                report = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_http_json_fn=mock_http,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+
+            # One Gemini call covered the shared multi-unit PDF
+            self.assertEqual(post_calls["count"], 1)
+            self.assertEqual(report["autoPublishedBoxes"], 2)
+            exams = load_data_exams(data_path)
+            keys = {(r.get("universityShortName"), r.get("canonicalUnitKey")) for r in exams}
+            self.assertIn(("JU", "unit_a"), keys)
+            self.assertIn(("IBA-JU", "iba_ju"), keys)
+            # Only resolved units removed; unresolved unit_b stays queued
+            state = load_monitoring_state(state_path)
+            self.assertEqual(len(state["reviewQueue"]), 1)
+            self.assertEqual(state["reviewQueue"][0]["unitKey"], "unit_b")
+
+    def test_gemini_invalid_or_hallucinated_output_remains_in_review_queue(self):
+        uni = {
+            "slug": "duet",
+            "name": "DUET",
+            "shortName": "DUET",
+            "institutionType": "Public",
+            "conductsAdmissionTest": True,
+            "monitoringEnabled": True,
+            "admissionPortalUrl": "https://admission.duet.ac.bd/",
+            "noticeBoardUrls": ["https://admission.duet.ac.bd/"],
+            "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+        }
+        queue = [
+            {
+                "university": "DUET",
+                "slug": "duet",
+                "sourceUrl": "https://admission.duet.ac.bd/notice",
+                "status": "needs_review",
+                "reasons": ["Unclear schedule"],
+            }
+        ]
+
+        def mock_html(url, **_kw):
+            html = (
+                "<html><body><h1>DUET Undergraduate Admission 2026-27</h1>"
+                "<p>Candidates must have minimum SSC GPA 3.50 and HSC GPA 3.50 in Science group to apply for admission. Exam date will be announced later.</p>"
+                "</body></html>"
+            )
+            return {"status": 200, "unchanged": False, "url": url, "contentType": "text/html", "raw": html.encode("utf-8"), "text": html}
+
+        # Gemini hallucinates an examDate & eligibility quote NOT present in the HTML
+        def mock_bad_http(url, *, method="GET", **_kw):
+            if method == "GET":
+                return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
+            bad = {
+                "isUndergraduateCircular": True,
+                "isPostgraduateOnly": False,
+                "ugPgAmbiguous": False,
+                "documentStatus": "clear",
+                "cycle": "2026-27",
+                "units": [
+                    {
+                        "unitName": "Undergraduate",
+                        "examDate": "2027-02-25",
+                        "eligibilityCriteria": "Candidates need GPA 5.00 in all exams.",
+                        "fieldEvidence": {
+                            "cycle": {"quote": "DUET Undergraduate Admission 2026-27", "pageNumber": 1},
+                            "examDate": {"quote": "Exam held on 25 February 2027", "pageNumber": 1},
+                            "eligibilityCriteria": {"quote": "Candidates need GPA 5.00 in all exams.", "pageNumber": 1},
+                        },
+                    }
+                ],
+            }
+            return 200, {}, {"candidates": [{"content": {"parts": [{"text": json.dumps(bad)}]}}]}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            reg_path, data_path, notices_path, state_path, status_path = self._setup_temp_workspace(tmp, [uni], queue)
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                report = run_autonomous_cycle(
+                    run_discovery=False,
+                    sync_supabase=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=3,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    fetch_html_fn=mock_html,
+                    gemini_http_json_fn=mock_bad_http,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+
+            self.assertEqual(report["autoPublishedBoxes"], 0)
+            self.assertEqual(report["geminiReviewsSucceeded"], 0)
+            self.assertEqual(load_data_exams(data_path), [])
+            state = load_monitoring_state(state_path)
+            self.assertEqual(len(state["reviewQueue"]), 1)
+            self.assertEqual(state["reviewQueue"][0]["sourceUrl"], "https://admission.duet.ac.bd/notice")
 
 
 if __name__ == "__main__":
