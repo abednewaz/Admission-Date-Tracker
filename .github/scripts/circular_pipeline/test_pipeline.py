@@ -105,13 +105,14 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             reg = ensure_registry(registry_path=root / "registry.json", data_path=data_path)
             by_slug = {u["slug"]: u for u in reg["universities"]}
             self.assertIn("https://www.bracu.ac.bd/ug-domestic-applicant", by_slug["bracu"]["noticeBoardUrls"])
-            self.assertIn("https://www.kuet.ac.bd/notices/all", by_slug["kuet"]["noticeBoardUrls"])
-            self.assertIn("https://www.admission.mist.ac.bd/", by_slug["mist"]["noticeBoardUrls"])
-            self.assertIn("https://admissions.northsouth.edu/faq/7", by_slug["nsu"]["noticeBoardUrls"])
+            self.assertIn("https://admission.kuet.ac.bd/", by_slug["kuet"]["noticeBoardUrls"])
+            self.assertIn("https://admission.mist.ac.bd/", by_slug["mist"]["noticeBoardUrls"])
+            self.assertIn("https://apply.northsouth.edu/", by_slug["nsu"]["noticeBoardUrls"])
             self.assertIn("https://admission.seu.edu.bd/", by_slug["seu"]["noticeBoardUrls"])
             self.assertIn("admission.seu.edu.bd", by_slug["seu"]["allowedDomains"])
-            self.assertIn("https://www.brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
+            self.assertIn("https://brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
             self.assertIn("https://www.nstu.edu.bd/services/viewNotice", by_slug["nstu"]["noticeBoardUrls"])
+            self.assertIn("https://admission.duetbd.org/", by_slug["duet"]["noticeBoardUrls"])
 
     def test_discovery_verifies_admission_test_university_and_excludes_gpa_only(self):
         def fake_fetch(url: str) -> tuple[str, str]:
