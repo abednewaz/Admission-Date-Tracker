@@ -105,6 +105,15 @@ class CandidateSourceFilteringTests(unittest.TestCase):
         self.assertEqual(result["geminiReviewsAttempted"], 0)
         self.assertEqual(len(result["rejectedItems"]), 1)
         self.assertEqual(result["geminiReviewResolvedItems"], 1)
+    def test_jnu_canonical_unit_labels_match_2026_27_faculties(self):
+        from circular_pipeline.unit_registry import get_university_unit_specs
+
+        labels = {spec.canonical_key: spec.unit_label for spec in get_university_unit_specs("jnu")}
+        self.assertEqual(labels["unit_a"], "A Unit — Science & Life and Earth Sciences")
+        self.assertEqual(labels["unit_b"], "B Unit — Arts & Law")
+        self.assertEqual(labels["unit_c"], "C Unit — Business Studies")
+        self.assertEqual(labels["unit_d"], "D Unit — Social Sciences")
+        self.assertEqual(labels["unit_e"], "E Unit — Fine Arts")
     def test_rejects_generic_homepage_and_old_regulations(self):
         self.assertFalse(_is_admission_circular_candidate(
             "Welcome to the university homepage. Academic regulations and campus news.",
