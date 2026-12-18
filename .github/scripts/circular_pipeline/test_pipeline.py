@@ -29,6 +29,22 @@ from circular_pipeline.validator import validate_extracted_circular
 
 
 class RegistryAndDiscoveryTests(unittest.TestCase):
+    def test_pipeline_version_bump_invalidates_cached_sources_once(self):
+        from circular_pipeline.runner import PIPELINE_VERSION, _prepare_source_cache
+
+        state = {
+            "pipelineVersion": PIPELINE_VERSION - 1,
+            "sources": {"https://old.example/": {"hash": "stale"}},
+        }
+        self.assertEqual(_prepare_source_cache(state), {})
+        self.assertEqual(state["pipelineVersion"], PIPELINE_VERSION)
+
+        state["sources"]["https://current.example/"] = {"hash": "fresh"}
+        self.assertEqual(
+            _prepare_source_cache(state),
+            {"https://current.example/": {"hash": "fresh"}},
+        )
+
     def test_registry_retains_unpublished_test_universities_and_excludes_non_test(self):
         with tempfile.TemporaryDirectory() as tmp:
             reg_path = Path(tmp) / "university-registry.json"
