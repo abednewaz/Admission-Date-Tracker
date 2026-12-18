@@ -3879,24 +3879,24 @@ window.ADMISSION_EXAMS = [
     "notes": "Verified official circular detected at https://study.aiub.edu/admission",
     "cycle": "Spring",
     "requirementsStatus": "verified",
-    "requirements": "minimum GPA of 3.50 (on a scale of 5) separately. In the HSC examination, applicants must have a minimum GPA of 3.50 in Chemistry and Biology and a minimum GPA of 3.00 in Physics and Mathematics. For A-levels, a Grade 'B' is recommended for Chemistry and Biology, and a minimum Grade 'C' is required for Physics and Mathematics.",
+    "requirements": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
     "requirementsSource": "https://study.aiub.edu/admission",
-    "requirementsLastChecked": "2026-12-18T13:28:51+06:00",
+    "requirementsLastChecked": "2026-12-18T15:25:41+06:00",
     "requirementsByGroup": {
       "science": {
         "eligible": null,
-        "text": "",
-        "status": "not_published"
+        "text": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
+        "previousText": ""
       },
       "business": {
         "eligible": null,
-        "text": "",
-        "status": "not_published"
+        "text": "For Bachelor of Business Administration (BBA): A total GPA of 5.00 with a minimum GPA of 2.50 . Minimum GPA 2.5 in O Levels with no grade lower than ‘D’ among best 5 subjects and Minimum GPA 2.0 in A' level in 2 Subjects . (Scale: A=5, B=4, C=3, D=2 & E=1). Only 1 E grade is acceptable combining the best 5 subjects in ‘O’ and best 2 subjects in A level. High School Diploma/International Baccalaureate with minimum grade B",
+        "previousText": ""
       },
       "humanities": {
         "eligible": null,
-        "text": "",
-        "status": "not_published"
+        "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+        "previousText": ""
       },
       "madrasa": {
         "eligible": null,
@@ -3910,8 +3910,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": null,
-        "text": "",
-        "status": "not_published"
+        "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+        "previousText": ""
       },
       "others": {
         "eligible": null,
@@ -3968,7 +3968,9 @@ window.ADMISSION_EXAMS = [
     },
     "subjectEligibility": "Chemistry and Biology and a minimum GPA of 3.00 in Physics and Mathematics. For A-levels, a Grade 'B' is recommended for Chemistry and Biology, and a minimum Grade 'C' is required for Physics and Mathematics.",
     "requiredDocuments": "Required Documents for Form Submission:\nAttested Photocopy of all Board Mark Sheets and Certificates/Testimonial. Three copies of Recent Formal Colored & Clear Passport Sized Photographs.",
-    "specialConditions": "quota are requested to bring all these original papers during their admission."
+    "specialConditions": "quota are requested to bring all these original papers during their admission.",
+    "previousRequirements": "minimum GPA of 3.50 (on a scale of 5) separately. In the HSC examination, applicants must have a minimum GPA of 3.50 in Chemistry and Biology and a minimum GPA of 3.00 in Physics and Mathematics. For A-levels, a Grade 'B' is recommended for Chemistry and Biology, and a minimum Grade 'C' is required for Physics and Mathematics.",
+    "requirementsChanged": true
   },
   {
     "id": "auto-uiu-united",
@@ -3997,12 +3999,12 @@ window.ADMISSION_EXAMS = [
     "requirementsStatus": "verified",
     "requirements": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
     "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
-    "requirementsLastChecked": "2026-12-18T13:28:51+06:00",
+    "requirementsLastChecked": "2026-12-18T15:25:41+06:00",
     "requirementsByGroup": {
       "science": {
         "eligible": null,
-        "text": "",
-        "status": "not_published"
+        "text": "Specifically, they must achieve a minimum GPA of 3.50 (out of 5) in the Science group in both examinations. 2. In HSC/Equivalent examination : Candidates must achieve a minimum GPA of 3.50 in Chemistry and Biology and 3.00 in Physics and Mathematics",
+        "previousText": ""
       },
       "business": {
         "eligible": null,
@@ -4033,7 +4035,8 @@ window.ADMISSION_EXAMS = [
           "Biology",
           "Physics",
           "Mathematics"
-        ]
+        ],
+        "previousText": "vi) The minimum grade in a transferred/waived course should be “B”. vii) Residency requirement: a minimum of 50% credits have to be completed at UIU. viii) Disciplinary verification of such credit-transferred students has to be made from their respective former Universities. At the time of admission, the students have to bring a testimonial from his/her previous university stating that “No disciplinary action was taken against him/her”. 2 29/11/2020 GED is not accepted for admission GED result will not be accepted for admission to any undergraduate programs at UIU"
       },
       "others": {
         "eligible": null,
@@ -4059,9 +4062,9 @@ window.ADMISSION_EXAMS = [
       "examTime": {
         "aiValue": "11:59 PM",
         "activeSource": "ai",
-        "updatedAt": "2026-12-18T13:28:51+06:00",
+        "updatedAt": "2026-12-18T15:25:41+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "4cbdfad72d3b6d006a3e137328ff7d47733cd62bbbd807421f36b95a7a0afb76",
+        "documentHash": "7840d95ec6c9a8ecf22f8d0d1cf478e5842321e144674d1cfc0c515b025a509b",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4069,9 +4072,72 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "aiValue": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-18T13:28:51+06:00",
+        "updatedAt": "2026-12-18T15:25:41+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "4cbdfad72d3b6d006a3e137328ff7d47733cd62bbbd807421f36b95a7a0afb76",
+        "documentHash": "7840d95ec6c9a8ecf22f8d0d1cf478e5842321e144674d1cfc0c515b025a509b",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "cycle": {
+        "aiValue": "Spring",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-18T15:25:41+06:00",
+        "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+        "documentHash": "7840d95ec6c9a8ecf22f8d0d1cf478e5842321e144674d1cfc0c515b025a509b",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "requirementsByGroup": {
+        "aiValue": {
+          "science": {
+            "eligible": null,
+            "text": "Specifically, they must achieve a minimum GPA of 3.50 (out of 5) in the Science group in both examinations. 2. In HSC/Equivalent examination : Candidates must achieve a minimum GPA of 3.50 in Chemistry and Biology and 3.00 in Physics and Mathematics",
+            "previousText": ""
+          },
+          "business": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          },
+          "humanities": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          },
+          "madrasa": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          },
+          "technical": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          },
+          "oLevelALevel": {
+            "eligible": true,
+            "text": "O-level students must have completed a minimum of 5 subjects with Average Grade Point of 2.50 or above and A-level students a minimum of 2 “A” Level Candidates: Candidates with A-level must have a minimum grade of “B” in Chemistry and Biology, and a minimum grade of “C” in Physics and   Mathematics in both",
+            "status": "verified",
+            "requiredSubjects": [
+              "Chemistry",
+              "Biology",
+              "Physics",
+              "Mathematics"
+            ],
+            "previousText": "vi) The minimum grade in a transferred/waived course should be “B”. vii) Residency requirement: a minimum of 50% credits have to be completed at UIU. viii) Disciplinary verification of such credit-transferred students has to be made from their respective former Universities. At the time of admission, the students have to bring a testimonial from his/her previous university stating that “No disciplinary action was taken against him/her”. 2 29/11/2020 GED is not accepted for admission GED result will not be accepted for admission to any undergraduate programs at UIU"
+          },
+          "others": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          }
+        },
+        "activeSource": "ai",
+        "updatedAt": "2026-12-18T15:25:41+06:00",
+        "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+        "documentHash": "7840d95ec6c9a8ecf22f8d0d1cf478e5842321e144674d1cfc0c515b025a509b",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4079,15 +4145,17 @@ window.ADMISSION_EXAMS = [
     },
     "manualOverrides": {},
     "confidenceScore": 1.0,
-    "sourceDocumentHash": "4cbdfad72d3b6d006a3e137328ff7d47733cd62bbbd807421f36b95a7a0afb76",
-    "revisionNumber": 1,
+    "sourceDocumentHash": "7840d95ec6c9a8ecf22f8d0d1cf478e5842321e144674d1cfc0c515b025a509b",
+    "revisionNumber": 2,
     "revisionHistory": [],
-    "lastVerifiedAt": "2026-12-18T13:28:51+06:00",
+    "lastVerifiedAt": "2026-12-18T15:25:41+06:00",
     "gpaRequirements": {
       "sscMin": 2.0,
       "summary": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations."
     },
     "subjectEligibility": "Physics and Mathematics in HSC/Diploma/A-Level or\nequivalent exams. 4. The students, who are sons/daughters of freedom fighters, will be\neligible for getting admission if they have a minimum GPA of 5.00\ntotalling the GPA of SSC and HSC Examinations.",
-    "applicationInstructions": "How to apply\nComplete Payment Process\n( if you have a payment ID, Please click here to complete your payment )\nVerify or Complete Payment\nNotices\n|\nRule for Credit Transfer students\n|\nGED is not accepted for admission\n|\nStudents achieving certificate/degree from abroad must contact the Admission Office\n|\nThe students graduated from the Universities mentioned are not eligible to"
+    "applicationInstructions": "How to apply\nComplete Payment Process\n( if you have a payment ID, Please click here to complete your payment )\nVerify or Complete Payment\nNotices\n|\nRule for Credit Transfer students\n|\nGED is not accepted for admission\n|\nStudents achieving certificate/degree from abroad must contact the Admission Office\n|\nThe students graduated from the Universities mentioned are not eligible to",
+    "previousRequirements": "Students completing undergraduate programs from UIU having a minimum CGPA of 2.00 will be eligible to get admission to any graduate programs without appearing at the Admission Test. 6. Different departments may have some additional requirements",
+    "requirementsChanged": true
   }
 ];
