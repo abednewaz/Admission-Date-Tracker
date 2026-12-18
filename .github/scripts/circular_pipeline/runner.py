@@ -587,6 +587,14 @@ def run_autonomous_cycle(
                         }
                     )
 
+                if action == "unchanged":
+                    review_queue = _clear_resolved_review_items(
+                        review_queue,
+                        slug=slug,
+                        extracted=extracted,
+                        source_url=cand["docUrl"],
+                    )
+
                 if action in ("created", "updated"):
                     review_queue = _clear_resolved_review_items(
                         review_queue,
