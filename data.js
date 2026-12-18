@@ -1388,7 +1388,6 @@ window.ADMISSION_EXAMS = [
       }
     },
     "canonicalUnitKey": "unit_a",
-    "applicationFee": "BDT 1,200",
     "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
     "requirementsSource": "https://jnu.ac.bd/admission/index.html",
     "requirementsLastChecked": "2026-12-18T12:00:00+06:00"
@@ -1443,7 +1442,6 @@ window.ADMISSION_EXAMS = [
       }
     },
     "canonicalUnitKey": "unit_b",
-    "applicationFee": "BDT 1,200",
     "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
     "requirementsSource": "https://jnu.ac.bd/admission/index.html",
     "requirementsLastChecked": "2026-12-18T12:00:00+06:00"
@@ -1498,7 +1496,6 @@ window.ADMISSION_EXAMS = [
       }
     },
     "canonicalUnitKey": "unit_c",
-    "applicationFee": "BDT 1,200",
     "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
     "requirementsSource": "https://jnu.ac.bd/admission/index.html",
     "requirementsLastChecked": "2026-12-18T12:00:00+06:00"
@@ -1553,7 +1550,6 @@ window.ADMISSION_EXAMS = [
       }
     },
     "canonicalUnitKey": "unit_d",
-    "applicationFee": "BDT 1,200",
     "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
     "requirementsSource": "https://jnu.ac.bd/admission/index.html",
     "requirementsLastChecked": "2026-12-18T12:00:00+06:00"
@@ -1608,7 +1604,6 @@ window.ADMISSION_EXAMS = [
       }
     },
     "canonicalUnitKey": "unit_e",
-    "applicationFee": "BDT 1,500",
     "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
     "requirementsSource": "https://jnu.ac.bd/admission/index.html",
     "requirementsLastChecked": "2026-12-18T12:00:00+06:00"
