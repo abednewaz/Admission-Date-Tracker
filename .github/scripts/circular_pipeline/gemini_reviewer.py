@@ -417,9 +417,26 @@ def call_gemini_generate(
                 method="POST",
                 headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
                 payload=payload,
-                timeout=60,
+                timeout=120,
             )
         except Exception as exc:
+            # Gemini can take longer to process large admission PDFs. Retry one
+            # transient transport failure without tripping the quota breaker.
+            error_name = type(exc).__name__.lower()
+            error_text = str(exc).lower()
+            transient_transport = (
+                "timeout" in error_name
+                or "connectionerror" in error_name
+                or "connectionreset" in error_name
+                or "remotedisconnected" in error_name
+                or "timed out" in error_text
+                or "connection reset" in error_text
+                or "remote end closed" in error_text
+            )
+            if attempt == 0 and transient_transport and breaker.can_call_api():
+                breaker.transient_retries += 1
+                breaker.sleep_fn(5.0)
+                continue
             return None, f"Gemini transport error: {exc}"
 
         if status == 429 or (status in (401, 403)):
