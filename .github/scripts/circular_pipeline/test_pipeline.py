@@ -429,6 +429,20 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
 
 
 class CorrectnessUpgradeTests(unittest.TestCase):
+    def test_gemini_refinement_skips_postgraduate_only_documents(self):
+        from circular_pipeline.extractor import extract_circular_unit_payloads
+
+        with mock.patch.dict("os.environ", {"GEMINI_API_KEY": "test-key"}):
+            with mock.patch("circular_pipeline.extractor._apply_gemini_safe_fill") as refine:
+                extract_circular_unit_payloads(
+                    "MBA Admission 2026-27\\nMinimum bachelor CGPA 2.50\\nApplication deadline 20 December 2026",
+                    uni_slug="nsu",
+                    university_name="North South University",
+                    source_url="https://admissions.northsouth.edu/faq/7",
+                    use_gemini_refinement=True,
+                )
+                refine.assert_not_called()
+
     def test_mixed_ug_pg_html_lines_are_separated_without_false_ambiguity(self):
         from circular_pipeline.extractor import classify_ug_pg_scope
 
