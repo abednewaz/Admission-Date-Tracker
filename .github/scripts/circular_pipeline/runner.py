@@ -83,7 +83,7 @@ ADMISSION_CYCLE_SIGNAL_RE = re.compile(
     re.I,
 )
 UNDERGRAD_ADMISSION_SIGNAL_RE = re.compile(
-    r"(?:undergraduate|1st\s*year|first\s*year|bachelor|honou?rs|b\.?sc|bba|mbbs|bds|"
+    r"(?:undergraduate|ug\s+admission|1st\s*year|first\s*year|bachelor|honou?rs|b\.?sc|bba|mbbs|bds|"
     r"admission\s+test|admission\s+circular|ভর্তি\s*পরীক্ষা|ভর্তি\s*বিজ্ঞপ্তি|"
     r"ভর্তির\s*আবেদন|স্নাতক|১ম\s*বর্ষ|প্রথম\s*বর্ষ)",
     re.I,
@@ -106,7 +106,10 @@ ADMISSION_PROCESS_SIGNAL_RE = re.compile(
 def _is_admission_circular_candidate(text: str, title: str = "", url: str = "") -> bool:
     """Reject unrelated pages, result notices, and PG notices before they consume review slots."""
     combined = repair_unicode_text(" ".join((str(title or ""), str(url or ""), str(text or ""))))
+    admission_context = repair_unicode_text(" ".join((str(title or ""), str(text or ""))))
     if not combined.strip() or not ADMISSION_CYCLE_SIGNAL_RE.search(combined):
+        return False
+    if not ADMISSION_PROCESS_SIGNAL_RE.search(admission_context):
         return False
     if NON_CIRCULAR_RESULT_SIGNAL_RE.search(combined):
         return False
@@ -116,7 +119,7 @@ def _is_admission_circular_candidate(text: str, title: str = "", url: str = "") 
         re.I,
     ):
         return False
-    return bool(UNDERGRAD_ADMISSION_SIGNAL_RE.search(combined) and ADMISSION_PROCESS_SIGNAL_RE.search(combined))
+    return bool(UNDERGRAD_ADMISSION_SIGNAL_RE.search(combined))
 
 
 
