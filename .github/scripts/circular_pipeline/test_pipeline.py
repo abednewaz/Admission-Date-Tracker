@@ -1152,6 +1152,86 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
         self.assertFalse(_is_gemini_api_call_error(["Gemini flagged mixed UG/PG schedule as ambiguous; kept in review queue."]))
         self.assertFalse(_is_gemini_api_call_error(["Gemini confirmed circular is postgraduate-only or non-undergraduate."]))
 
+    def test_transport_failure_is_not_cached_and_is_retried_next_run(self):
+        from circular_pipeline.pdf_ocr import PdfDownloadResult
+
+        uni = {
+            "slug": "duet",
+            "name": "DUET",
+            "shortName": "DUET",
+            "institutionType": "Public",
+            "conductsAdmissionTest": True,
+            "monitoringEnabled": True,
+            "admissionPortalUrl": "https://admission.duet.ac.bd/",
+            "noticeBoardUrls": ["https://admission.duet.ac.bd/"],
+            "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+        }
+        queue = [{
+            "university": "DUET",
+            "slug": "duet",
+            "sourceUrl": "https://admission.duet.ac.bd/timeout.pdf",
+            "status": "needs_review",
+            "reasons": ["Held for Gemini review"],
+        }]
+        raw = b"%PDF-1.4 timeout fixture"
+        calls = {"review": 0}
+
+        def mock_pdf(url, **_kwargs):
+            return PdfDownloadResult(
+                url=url,
+                final_url=url,
+                status_code=200,
+                content_hash=hashlib.sha256(raw).hexdigest(),
+                content=raw,
+            )
+
+        def mock_review(**_kwargs):
+            calls["review"] += 1
+            return [], ["Gemini transport error: read timed out"]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            reg_path, data_path, notices_path, state_path, status_path = self._setup_temp_workspace(
+                tmp, [uni], queue
+            )
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                first = run_autonomous_cycle(
+                    run_discovery=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=1,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_review_fn=mock_review,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+                state_after_first = load_monitoring_state(state_path)
+                self.assertNotIn(
+                    "duet|https://admission.duet.ac.bd/timeout.pdf",
+                    state_after_first.get("geminiReviewedHashes", {}),
+                )
+                second = run_autonomous_cycle(
+                    run_discovery=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=1,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_review_fn=mock_review,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+
+            self.assertEqual(calls["review"], 2)
+            self.assertEqual(first["geminiReviewsAttempted"], 1)
+            self.assertEqual(first["geminiReviewsCompleted"], 0)
+            self.assertEqual(second["geminiReviewsAttempted"], 1)
+            self.assertEqual(second["geminiReviewsCompleted"], 0)
+
     def test_gemini_model_verification_rejects_paid_and_selects_free_fallback(self):
         from circular_pipeline.gemini_reviewer import verify_gemini_model_access
 
