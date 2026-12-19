@@ -1390,7 +1390,7 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
                 return (
                     200,
                     {},
-                    {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]},
+                    {"models": [{"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": ["generateContent"]}, {"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]},
                 )
             seen_payloads.append(payload)
             parts = payload["contents"][0]["parts"]
