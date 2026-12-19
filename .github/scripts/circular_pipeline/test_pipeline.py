@@ -2305,7 +2305,8 @@ class BlockerRegressionTests(unittest.TestCase):
         # Queue-only review runs must persist successful Gemini decisions and broadcast
         # newly verified notices, while never syncing Supabase or calling the deploy hook.
         self.assertIn('cron: "0 */4 * * *"', header_section)
-        self.assertIn("github.event.schedule == '0 */4 * * *'", wf_text)
+        self.assertEqual(wf_text.count("github.event.schedule == '0 */4 * * *'"), 2)
+        self.assertNotIn("github.event.schedule != '0 1 * * *'", wf_text)
         self.assertIn('cron: "0 9 19 12 *"', header_section)
         self.assertIn("geminiReviewsCompleted", wf_text)
         self.assertIn("geminiReviewsSucceeded", wf_text)
