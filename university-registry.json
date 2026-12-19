@@ -1,7 +1,7 @@
 {
   "version": 1,
   "timezone": "Asia/Dhaka",
-  "updatedAt": "2026-12-19T12:08:16+06:00",
+  "updatedAt": "2026-12-19T13:22:00+06:00",
   "lastDiscoveryAt": "2026-12-19T12:00:24+06:00",
   "totalCount": 45,
   "activeMonitoredCount": 43,
@@ -291,16 +291,16 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.bracu.ac.bd/",
-      "admissionPortalUrl": "https://admissions.bracu.ac.bd/",
+      "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant",
       "noticeBoardUrls": [
+        "https://www.bracu.ac.bd/admission-test-results-notice-spring-2027",
         "https://www.bracu.ac.bd/ug-domestic-applicant",
-        "https://admissions.bracu.ac.bd/",
-        "https://www.bracu.ac.bd/admissions/undergraduate",
-        "https://www.bracu.ac.bd/admissions/faqs-admissions"
+        "https://www.bracu.ac.bd/"
       ],
       "allowedDomains": [
         "bracu.ac.bd",
-        "admissions.bracu.ac.bd"
+        "www.bracu.ac.bd",
+        "applicant.bracu.ac.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -401,14 +401,15 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.duet.ac.bd/",
-      "admissionPortalUrl": "https://admission.duet.ac.bd/",
+      "admissionPortalUrl": "https://admission.duetbd.org/",
       "noticeBoardUrls": [
-        "https://www.duet.ac.bd/notices",
-        "https://admission.duet.ac.bd/"
+        "https://admission.duetbd.org/notice",
+        "https://admission.duetbd.org/"
       ],
       "allowedDomains": [
         "duet.ac.bd",
-        "admission.duet.ac.bd"
+        "duetbd.org",
+        "admission.duetbd.org"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -770,11 +771,7 @@
       "websiteUrl": "https://www.kuet.ac.bd/",
       "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "noticeBoardUrls": [
-        "https://www.kuet.ac.bd/notices/all",
-        "https://www.kuet.ac.bd/",
-        "https://admission.kuet.ac.bd/",
-        "https://kuet.ac.bd/",
-        "https://admission.kuet.ac.bd"
+        "https://admission.kuet.ac.bd/"
       ],
       "allowedDomains": [
         "kuet.ac.bd",
@@ -857,16 +854,13 @@
       "websiteUrl": "https://www.mist.ac.bd/",
       "admissionPortalUrl": "https://admission.mist.ac.bd/",
       "noticeBoardUrls": [
-        "https://www.admission.mist.ac.bd/",
-        "https://account.mist.ac.bd/study-with-us/undergraduate",
-        "https://mic.mist.ac.bd/study-with-us/undergraduate",
         "https://admission.mist.ac.bd/",
-        "https://www.mist.ac.bd/",
-        "https://mist.ac.bd/"
+        "https://mic.mist.ac.bd/study-with-us/undergraduate"
       ],
       "allowedDomains": [
         "mist.ac.bd",
-        "admission.mist.ac.bd"
+        "admission.mist.ac.bd",
+        "mic.mist.ac.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -917,18 +911,13 @@
       "websiteUrl": "https://www.northsouth.edu/",
       "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
       "noticeBoardUrls": [
-        "https://admissions.northsouth.edu/faq/7",
-        "https://www.northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
-        "https://apply.northsouth.edu/admission_registration.view",
-        "https://apply.northsouth.edu/",
-        "https://www.northsouth.edu/",
+        "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
         "https://northsouth.edu/",
-        "https://admissions.northsouth.edu/",
-        "https://admissions.northsouth.edu/requirement"
+        "https://apply.northsouth.edu/"
       ],
       "allowedDomains": [
         "northsouth.edu",
-        "admissions.northsouth.edu",
+        "www.northsouth.edu",
         "apply.northsouth.edu"
       ],
       "discoverySource": "curated-seed",
@@ -1032,24 +1021,13 @@
       "websiteUrl": "https://seu.edu.bd/",
       "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
       "noticeBoardUrls": [
-        "https://admission.seu.edu.bd/",
-        "https://seu.edu.bd/public/admissions",
-        "https://seu.edu.bd/admission-faqs",
-        "https://seu.edu.bd/admission-requirements-undergraduate",
-        "https://english.seu.edu.bd/admission-faqs",
-        "https://bangla.seu.edu.bd/admission-faqs",
-        "https://seu.edu.bd/",
-        "https://www.seu.edu.bd/",
         "https://seu.edu.bd/admissions",
-        "https://english.seu.edu.bd/admission-requirements-undergraduate",
-        "https://bangla.seu.edu.bd/admission-requirements-undergraduate",
-        "https://admission.seu.edu.bd/apply/"
+        "https://admission.seu.edu.bd/",
+        "https://seu.edu.bd/admission-faqs"
       ],
       "allowedDomains": [
         "seu.edu.bd",
         "www.seu.edu.bd",
-        "english.seu.edu.bd",
-        "bangla.seu.edu.bd",
         "admission.seu.edu.bd"
       ],
       "discoverySource": "curated-seed",

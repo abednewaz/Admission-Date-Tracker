@@ -1143,6 +1143,95 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
         )
         return reg_path, data_path, notices_path, state_path, status_path
 
+    def test_gemini_transport_errors_are_not_treated_as_completed_reviews(self):
+        from circular_pipeline.runner import _is_gemini_api_call_error
+
+        self.assertTrue(_is_gemini_api_call_error(["Gemini transport error: read timed out"]))
+        self.assertTrue(_is_gemini_api_call_error(["Gemini API error HTTP 503: unavailable"]))
+        self.assertTrue(_is_gemini_api_call_error(["Gemini returned invalid JSON: truncated"]))
+        self.assertFalse(_is_gemini_api_call_error(["Gemini flagged mixed UG/PG schedule as ambiguous; kept in review queue."]))
+        self.assertFalse(_is_gemini_api_call_error(["Gemini confirmed circular is postgraduate-only or non-undergraduate."]))
+
+    def test_transport_failure_is_not_cached_and_is_retried_next_run(self):
+        from circular_pipeline.pdf_ocr import PdfDownloadResult
+
+        uni = {
+            "slug": "duet",
+            "name": "DUET",
+            "shortName": "DUET",
+            "institutionType": "Public",
+            "conductsAdmissionTest": True,
+            "monitoringEnabled": True,
+            "admissionPortalUrl": "https://admission.duet.ac.bd/",
+            "noticeBoardUrls": ["https://admission.duet.ac.bd/"],
+            "allowedDomains": ["duet.ac.bd", "admission.duet.ac.bd"],
+        }
+        queue = [{
+            "university": "DUET",
+            "slug": "duet",
+            "sourceUrl": "https://admission.duet.ac.bd/timeout.pdf",
+            "status": "needs_review",
+            "reasons": ["Held for Gemini review"],
+        }]
+        raw = b"%PDF-1.4 timeout fixture"
+        calls = {"review": 0}
+
+        def mock_pdf(url, **_kwargs):
+            return PdfDownloadResult(
+                url=url,
+                final_url=url,
+                status_code=200,
+                content_hash=hashlib.sha256(raw).hexdigest(),
+                content=raw,
+            )
+
+        def mock_review(**_kwargs):
+            calls["review"] += 1
+            return [], ["Gemini transport error: read timed out"]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            reg_path, data_path, notices_path, state_path, status_path = self._setup_temp_workspace(
+                tmp, [uni], queue
+            )
+            with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "test-free-key"}, clear=False):
+                first = run_autonomous_cycle(
+                    run_discovery=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=1,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_review_fn=mock_review,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+                state_after_first = load_monitoring_state(state_path)
+                self.assertNotIn(
+                    "duet|https://admission.duet.ac.bd/timeout.pdf",
+                    state_after_first.get("geminiReviewedHashes", {}),
+                )
+                second = run_autonomous_cycle(
+                    run_discovery=False,
+                    review_queue_only=True,
+                    max_gemini_reviews=1,
+                    registry_path=reg_path,
+                    data_path=data_path,
+                    notices_path=notices_path,
+                    state_path=state_path,
+                    status_path=status_path,
+                    download_pdf_fn=mock_pdf,
+                    gemini_review_fn=mock_review,
+                    gemini_sleep_fn=lambda _s: None,
+                )
+
+            self.assertEqual(calls["review"], 2)
+            self.assertEqual(first["geminiReviewsAttempted"], 1)
+            self.assertEqual(first["geminiReviewsCompleted"], 0)
+            self.assertEqual(second["geminiReviewsAttempted"], 1)
+            self.assertEqual(second["geminiReviewsCompleted"], 0)
+
     def test_gemini_model_verification_rejects_paid_and_selects_free_fallback(self):
         from circular_pipeline.gemini_reviewer import verify_gemini_model_access
 
@@ -2047,7 +2136,7 @@ class BlockerRegressionTests(unittest.TestCase):
             self.assertEqual(len(exams), 1)
             self.assertEqual(exams[0]["universityShortName"], "TU4")
 
-    def test_review_queue_only_never_triggers_deploy_or_broadcast_workflow_steps(self):
+    def test_review_queue_only_persists_results_without_supabase_or_deploy_hook(self):
         with tempfile.TemporaryDirectory() as tmp:
             tpath = Path(tmp)
             reg_path, data_path, notices_path, state_path, status_path = (
@@ -2213,17 +2302,23 @@ class BlockerRegressionTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", header_section)
         self.assertIn('cron: "0 1 * * *"', header_section)
         self.assertNotIn("\n  push:", header_section)
-        # Verify collect_notices, commit_updates, and broadcast steps are all explicitly gated out when review_queue_only is true
+        # Queue-only review runs must persist successful Gemini decisions and broadcast
+        # newly verified notices, while never syncing Supabase or calling the deploy hook.
+        self.assertIn('cron: "0 */4 * * *"', header_section)
+        self.assertIn("github.event.schedule != '0 1 * * *'", wf_text)
+        self.assertIn("geminiReviewsCompleted", wf_text)
+        self.assertIn("geminiReviewsSucceeded", wf_text)
+        self.assertIn("rejectedItems", wf_text)
+        self.assertIn("preserve main state and retry on the next scheduled run", wf_text)
         import re as _re
         step_blocks = _re.split(r"\n\s{6}- name:\s+", wf_text)[1:]
-        gated_names = []
+        side_effect_steps = []
         for block in step_blocks:
             title = block.splitlines()[0].strip()
-            has_guard = "!(github.event_name == 'workflow_dispatch' && inputs.review_queue_only)" in block
             if any(tok in block for tok in ("git commit", "git push", "id: commit_updates", "id: collect_notices", "push-broadcast")):
-                self.assertTrue(has_guard, msg=f"Workflow step '{title}' has side effects and lacks review_queue_only guard")
-                gated_names.append(title)
-        self.assertEqual(len(gated_names), 3)
+                self.assertNotIn("!(github.event_name == 'workflow_dispatch' && inputs.review_queue_only)", block)
+                side_effect_steps.append(title)
+        self.assertEqual(len(side_effect_steps), 3)
 
     def test_github_code_only_push_cannot_activate_notice_check_or_writing_workflows(self):
         import fnmatch

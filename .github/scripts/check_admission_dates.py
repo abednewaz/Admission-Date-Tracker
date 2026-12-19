@@ -205,7 +205,7 @@ SOURCE_FALLBACKS = {
         "https://dgme.gov.bd/",
     ],
     "admission.mist.ac.bd": [
-        "https://www.admission.mist.ac.bd/",
+        "https://mic.mist.ac.bd/study-with-us/undergraduate",
     ],
     "admissions.northsouth.edu": [
         "https://admissions.northsouth.edu/index.php/deadline",
@@ -247,6 +247,14 @@ def request_source(url, max_attempts=2, deadline=None):
             try:
                 headers = dict(browser_headers)
                 headers["Referer"] = candidate
+                headers["User-Agent"] = HEADERS["User-Agent"]
+                if attempt > 0:
+                    # Some official university sites reject non-browser User-Agent strings.
+                    # Retry once with a standard browser UA; TLS verification remains enabled.
+                    headers["User-Agent"] = (
+                        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                    )
                 r = session.get(
                     candidate,
                     timeout=TIMEOUT,
@@ -254,7 +262,7 @@ def request_source(url, max_attempts=2, deadline=None):
                     verify=True,
                     headers=headers,
                 )
-                if r.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts - 1:
+                if r.status_code in (403, 429, 500, 502, 503, 504) and attempt < max_attempts - 1:
                     time.sleep(0.6 * (2 ** attempt))
                     continue
                 r.raise_for_status()

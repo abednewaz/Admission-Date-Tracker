@@ -134,6 +134,30 @@ class SecurityAndValidationTests(unittest.TestCase):
         self.assertIs(out, resp_200)
         self.assertEqual(mocked_get.call_count, 2)
 
+    def test_request_source_retries_403_with_browser_user_agent(self):
+        resp_403 = mock.Mock(status_code=403, url="https://example.edu/", headers={}, encoding="utf-8", text="Forbidden")
+        resp_200 = mock.Mock(
+            status_code=200,
+            url="https://example.edu/",
+            headers={},
+            encoding="utf-8",
+            text="OK",
+        )
+        resp_200.raise_for_status = mock.Mock()
+
+        with mock.patch.object(MODULE.session, "get", side_effect=[resp_403, resp_200]) as mocked_get, mock.patch.object(
+            MODULE.time, "sleep"
+        ):
+            out = MODULE.request_source("https://example.edu/")
+
+        self.assertIs(out, resp_200)
+        self.assertEqual(mocked_get.call_count, 2)
+        first_ua = mocked_get.call_args_list[0].kwargs["headers"]["User-Agent"]
+        second_ua = mocked_get.call_args_list[1].kwargs["headers"]["User-Agent"]
+        self.assertNotEqual(first_ua, second_ua)
+        self.assertEqual(first_ua, MODULE.HEADERS["User-Agent"])
+        self.assertIn("Mozilla/5.0", second_ua)
+
     def test_requirement_candidates_reject_nav_and_postgrad_noise(self):
         noisy = (
             "Undergraduate admission requirements Skip to content North South University "

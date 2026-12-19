@@ -600,6 +600,21 @@ def _fetch_original_circular_for_review(
     }
 
 
+def _is_gemini_api_call_error(errors: list[str]) -> bool:
+    """Return True when Gemini never produced a usable model response."""
+    prefixes = (
+        "Gemini transport error:",
+        "Gemini API error HTTP",
+        "Gemini returned an empty response.",
+        "Gemini returned invalid JSON:",
+        "Gemini JSON root must be an object.",
+        "Gemini request did not complete.",
+        "Gemini call cap reached",
+        "Gemini circuit breaker or call cap prevented API call.",
+    )
+    return any(str(error or "").strip().startswith(prefixes) for error in (errors or []))
+
+
 def process_review_queue_with_gemini(
     *,
     review_queue: list[dict[str, Any]],
@@ -624,6 +639,7 @@ def process_review_queue_with_gemini(
     reviewed_cache: dict[str, dict[str, Any]] = state.setdefault("geminiReviewedHashes", {})
     stats = {
         "geminiReviewsAttempted": 0,
+        "geminiReviewsCompleted": 0,
         "geminiReviewsSucceeded": 0,
         "geminiReviewResolvedItems": 0,
         "geminiDuplicatesSuppressed": 0,
@@ -742,6 +758,15 @@ def process_review_queue_with_gemini(
                 review_queue[idx]["lastQuotaErrorAt"] = now_iso
             break
 
+        # A transport/API/JSON failure is not a completed review. Do not cache the
+        # content hash, otherwise an unchanged circular would be permanently suppressed.
+        if _is_gemini_api_call_error(rev_errors):
+            for idx in item_indices:
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+            continue
+
+        stats["geminiReviewsCompleted"] += 1
         require_unit_key = bool(get_university_unit_specs(slug))
         valid_candidates: list[dict[str, Any]] = []
         validation_failures: list[str] = list(rev_errors)
@@ -1001,6 +1026,7 @@ def run_autonomous_cycle(
         "ocrPagesProcessed": 0,
         "newlyDiscoveredUniversities": len(discovery_report.get("newlyDiscovered") or []),
         "geminiReviewsAttempted": 0,
+        "geminiReviewsCompleted": 0,
         "geminiReviewsSucceeded": 0,
         "geminiReviewResolvedItems": 0,
         "geminiDuplicatesSuppressed": 0,
@@ -1057,6 +1083,7 @@ def run_autonomous_cycle(
         }
         for skey in (
             "geminiReviewsAttempted",
+            "geminiReviewsCompleted",
             "geminiReviewsSucceeded",
             "geminiReviewResolvedItems",
             "geminiDuplicatesSuppressed",
@@ -1491,6 +1518,7 @@ def run_autonomous_cycle(
         "geminiModelStatus": breaker.model_check.status if breaker.model_check else ("missing_key" if not api_key else "not_invoked"),
         "geminiMaxReviewsPerRun": breaker.max_reviews,
         "geminiReviewsAttempted": max(stats["geminiReviewsAttempted"], breaker.reviews_used),
+        "geminiReviewsCompleted": stats["geminiReviewsCompleted"],
         "geminiReviewsSucceeded": stats["geminiReviewsSucceeded"],
         "geminiReviewResolvedItems": stats["geminiReviewResolvedItems"],
         "geminiDuplicatesSuppressed": stats["geminiDuplicatesSuppressed"],

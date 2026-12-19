@@ -20,8 +20,10 @@ on:
         type: string
         default: "3"
   schedule:
-    # Daily at 07:00 AM Asia/Dhaka (UTC+6 => 01:00 UTC), before 09:00 BDT daily push reminders. The scan may need extended time for university sites and OCR.
+    # Full 43-university scan daily at 07:00 Asia/Dhaka.
     - cron: "0 1 * * *"
+    # Review-only runs every 4 hours; max 3 circulars per run. Completed decisions persist; transport failures remain retryable.
+    - cron: "0 */4 * * *"
 
 concurrency:
   group: admission-tracker-main-writes
@@ -73,7 +75,7 @@ jobs:
           ENABLE_VERCEL_DEPLOY_HOOK: "false"
           ENABLE_SUPABASE_SYNC: "false"
           SKIP_DISCOVERY: ${{ inputs.skip_discovery || false }}
-          REVIEW_QUEUE_ONLY: ${{ inputs.review_queue_only || false }}
+          REVIEW_QUEUE_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule != '0 1 * * *') || inputs.review_queue_only || false }}
           GEMINI_MAX_REVIEW_ITEMS: ${{ inputs.max_gemini_reviews || '3' }}
         run: |
           extra_args=""
@@ -115,7 +117,6 @@ jobs:
           retention-days: 7
 
       - name: Collect newly generated notices for post-commit broadcast
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.review_queue_only) }}
         id: collect_notices
         run: |
           python - <<'PY'
@@ -154,9 +155,30 @@ jobs:
           PY
 
       - name: Commit and push detected admission & registry updates
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.review_queue_only) }}
         id: commit_updates
+        env:
+          REVIEW_QUEUE_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule != '0 1 * * *') || inputs.review_queue_only || false }}
         run: |
+          if [[ "${REVIEW_QUEUE_ONLY}" == "true" ]]; then
+            should_commit="$(python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          report = json.loads(Path("/tmp/admission-report.json").read_text(encoding="utf-8"))
+          auto = report.get("autonomousReport") or report
+          completed = int(auto.get("geminiReviewsCompleted", 0) or 0)
+          succeeded = int(auto.get("geminiReviewsSucceeded", 0) or 0)
+          resolved = int(auto.get("geminiReviewResolvedItems", 0) or 0)
+          rejected = len((auto.get("geminiReviewReport") or {}).get("rejectedItems") or [])
+          print(f"Queue-only result: Gemini completed={completed}, verified boxes={succeeded}, resolved queue items={resolved}, rejected circulars={rejected}", file=sys.stderr)
+          print("true" if completed > 0 or succeeded > 0 or resolved > 0 or rejected > 0 else "false")
+          PY
+          )"
+            if [[ "$should_commit" == "false" ]]; then
+              echo "No completed Gemini review; preserve main state and retry on the next scheduled run."
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
           tracked_files=(
             data.js
             notices.js
@@ -210,7 +232,7 @@ jobs:
           exit 1
 
       - name: Broadcast automatically generated verified notices after push
-        if: ${{ success() && github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.review_queue_only) }}
+        if: ${{ success() && github.ref == 'refs/heads/main' }}
         env:
           DRY_RUN: ${{ inputs.dry_run || false }}
         run: |
