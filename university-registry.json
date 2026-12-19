@@ -772,7 +772,8 @@
       "websiteUrl": "https://www.kuet.ac.bd/",
       "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "noticeBoardUrls": [
-        "https://admission.kuet.ac.bd/"
+        "https://admission.kuet.ac.bd/",
+        "https://kuet.ac.bd/"
       ],
       "allowedDomains": [
         "kuet.ac.bd",
@@ -857,7 +858,8 @@
       "noticeBoardUrls": [
         "https://mic.mist.ac.bd/notices",
         "https://admission.mist.ac.bd/",
-        "https://mic.mist.ac.bd/study-with-us/undergraduate"
+        "https://mic.mist.ac.bd/study-with-us/undergraduate",
+        "https://www.mist.ac.bd/"
       ],
       "allowedDomains": [
         "mist.ac.bd",
