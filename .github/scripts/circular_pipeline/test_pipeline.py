@@ -1285,6 +1285,14 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
             self.assertEqual(second["geminiReviewsAttempted"], 1)
             self.assertEqual(second["geminiReviewsCompleted"], 0)
 
+    def test_default_gemini_model_prefers_free_flash_lite(self):
+        from circular_pipeline.gemini_reviewer import DEFAULT_GEMINI_REVIEW_MODEL, FREE_TIER_MODEL_PREFERENCE
+        from circular_pipeline.pdf_ocr import DEFAULT_GEMINI_MODEL
+
+        self.assertEqual(DEFAULT_GEMINI_REVIEW_MODEL, "gemini-3.5-flash-lite")
+        self.assertEqual(DEFAULT_GEMINI_MODEL, "gemini-3.5-flash-lite")
+        self.assertEqual(FREE_TIER_MODEL_PREFERENCE[0], "gemini-3.5-flash-lite")
+
     def test_gemini_model_verification_rejects_paid_and_selects_free_fallback(self):
         from circular_pipeline.gemini_reviewer import verify_gemini_model_access
 
@@ -1382,7 +1390,7 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
                 return (
                     200,
                     {},
-                    {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]},
+                    {"models": [{"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": ["generateContent"]}, {"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]},
                 )
             seen_payloads.append(payload)
             parts = payload["contents"][0]["parts"]
@@ -1457,7 +1465,7 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
                     gemini_sleep_fn=lambda _s: None,
                 )
 
-            self.assertEqual(report["geminiModel"], "gemini-4-hydrogen")
+            self.assertEqual(report["geminiModel"], "gemini-3.5-flash-lite")
             self.assertEqual(report["geminiModelStatus"], "verified")
             self.assertEqual(report["geminiReviewsAttempted"], 2)
             self.assertEqual(report["geminiReviewsSucceeded"], 1)

@@ -37,8 +37,8 @@ except ImportError:  # pragma: no cover
 GEMINI_REVIEW_SCHEMA_VERSION = 1
 DEFAULT_GEMINI_REVIEW_MODEL = os.environ.get(
     "GEMINI_REVIEW_MODEL",
-    os.environ.get("GEMINI_OCR_MODEL", "gemini-4-hydrogen"),
-).strip() or "gemini-4-hydrogen"
+    os.environ.get("GEMINI_OCR_MODEL", "gemini-3.5-flash-lite"),
+).strip() or "gemini-3.5-flash-lite"
 DEFAULT_MAX_GEMINI_REVIEWS_PER_RUN = max(
     0,
     int(os.environ.get("GEMINI_MAX_REVIEW_ITEMS", "3") or "3"),
@@ -74,8 +74,8 @@ FORBIDDEN_OR_PAID_MODELS = frozenset(
 
 # Free-tier eligible text+multimodal models in preference order.
 FREE_TIER_MODEL_PREFERENCE = (
-    "gemini-4-hydrogen",
     "gemini-3.5-flash-lite",
+    "gemini-4-hydrogen",
 )
 
 QUOTA_ERROR_MARKERS = (
