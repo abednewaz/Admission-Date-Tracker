@@ -205,7 +205,7 @@ SOURCE_FALLBACKS = {
         "https://dgme.gov.bd/",
     ],
     "admission.mist.ac.bd": [
-        "https://www.admission.mist.ac.bd/",
+        "https://mic.mist.ac.bd/study-with-us/undergraduate",
     ],
     "admissions.northsouth.edu": [
         "https://admissions.northsouth.edu/index.php/deadline",
@@ -247,6 +247,7 @@ def request_source(url, max_attempts=2, deadline=None):
             try:
                 headers = dict(browser_headers)
                 headers["Referer"] = candidate
+                headers["User-Agent"] = HEADERS["User-Agent"]
                 if attempt > 0:
                     # Some official university sites reject non-browser User-Agent strings.
                     # Retry once with a standard browser UA; TLS verification remains enabled.
