@@ -116,6 +116,19 @@ class SecurityAndValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             NOTICE_MODULE.fetch("ftp://example.edu/notice")
 
+    def test_source_fallbacks_use_current_official_hosts(self):
+        expected = {
+            "www.iub.edu.bd": "https://iub.ac.bd/",
+            "admission.kuet.ac.bd": "https://kuet.ac.bd/",
+            "admission.mist.ac.bd": "https://mic.mist.ac.bd/notices",
+            "admissions.northsouth.edu": "https://www.northsouth.edu/",
+            "admission.seu.edu.bd": "https://seu.edu.bd/admission-and-promotion-office",
+            "application.ru.ac.bd": "https://admission.ru.ac.bd/",
+            "admission.iutoic-dhaka.edu": "https://admission.iutoic-dhaka.edu/notice",
+        }
+        for host, url in expected.items():
+            self.assertIn(url, MODULE.SOURCE_FALLBACKS[host])
+
     def test_request_source_retries_transient_503_before_succeeding(self):
         resp_503 = mock.Mock(status_code=503, url="https://example.edu/", headers={}, encoding="utf-8", text="")
         resp_200 = mock.Mock(
