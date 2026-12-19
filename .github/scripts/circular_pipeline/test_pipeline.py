@@ -72,10 +72,15 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             reg = ensure_registry(registry_path=root / "registry.json", data_path=data_path)
             by_slug = {u["slug"]: u for u in reg["universities"]}
             self.assertIn("https://www.bracu.ac.bd/ug-domestic-applicant", by_slug["bracu"]["noticeBoardUrls"])
-            self.assertIn("https://www.kuet.ac.bd/notices/all", by_slug["kuet"]["noticeBoardUrls"])
-            self.assertIn("https://www.admission.mist.ac.bd/", by_slug["mist"]["noticeBoardUrls"])
-            self.assertIn("https://admissions.northsouth.edu/faq/7", by_slug["nsu"]["noticeBoardUrls"])
-            self.assertIn("https://admission.seu.edu.bd/", by_slug["seu"]["noticeBoardUrls"])
+            self.assertEqual(by_slug["bracu"]["admissionPortalUrl"], "https://www.bracu.ac.bd/ug-domestic-applicant")
+            self.assertIn("mic.mist.ac.bd", by_slug["mist"]["allowedDomains"])
+            self.assertNotIn("admissions.northsouth.edu", by_slug["nsu"]["allowedDomains"])
+            self.assertEqual(by_slug["kuet"]["noticeBoardUrls"], ["https://admission.kuet.ac.bd/", "https://kuet.ac.bd/"])
+            self.assertIn("https://mic.mist.ac.bd/notices", by_slug["mist"]["noticeBoardUrls"])
+            self.assertIn("https://www.mist.ac.bd/", by_slug["mist"]["noticeBoardUrls"])
+            self.assertIn("https://admission.iutoic-dhaka.edu/notice", by_slug["iut"]["noticeBoardUrls"])
+            self.assertIn("https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html", by_slug["nsu"]["noticeBoardUrls"])
+            self.assertIn("https://seu.edu.bd/admissions", by_slug["seu"]["noticeBoardUrls"])
             self.assertIn("admission.seu.edu.bd", by_slug["seu"]["allowedDomains"])
             self.assertIn("https://www.brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
             self.assertIn("https://www.nstu.edu.bd/services/viewNotice", by_slug["nstu"]["noticeBoardUrls"])
@@ -1151,6 +1156,25 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
         self.assertTrue(_is_gemini_api_call_error(["Gemini returned invalid JSON: truncated"]))
         self.assertFalse(_is_gemini_api_call_error(["Gemini flagged mixed UG/PG schedule as ambiguous; kept in review queue."]))
         self.assertFalse(_is_gemini_api_call_error(["Gemini confirmed circular is postgraduate-only or non-undergraduate."]))
+
+    def test_default_fetch_html_retries_403_responses(self):
+        from circular_pipeline import runner
+
+        resp_403 = mock.Mock(status_code=403, url="https://example.edu/", headers={}, content=b"", text="Forbidden")
+        resp_200 = mock.Mock(
+            status_code=200,
+            url="https://example.edu/",
+            headers={"Content-Type": "text/html"},
+            content=b"<html><title>OK</title></html>",
+            text="<html><title>OK</title></html>",
+        )
+        with mock.patch.object(runner.requests, "get", side_effect=[resp_403, resp_200]) as mocked_get, mock.patch.object(
+            runner.time, "sleep"
+        ):
+            out = runner._default_fetch_html("https://example.edu/")
+
+        self.assertEqual(out["status"], 200)
+        self.assertEqual(mocked_get.call_count, 2)
 
     def test_transport_failure_is_not_cached_and_is_retried_next_run(self):
         from circular_pipeline.pdf_ocr import PdfDownloadResult

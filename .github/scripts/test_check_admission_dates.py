@@ -116,6 +116,19 @@ class SecurityAndValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             NOTICE_MODULE.fetch("ftp://example.edu/notice")
 
+    def test_source_fallbacks_use_current_official_hosts(self):
+        expected = {
+            "www.iub.edu.bd": "https://iub.ac.bd/",
+            "admission.kuet.ac.bd": "https://kuet.ac.bd/",
+            "admission.mist.ac.bd": "https://mic.mist.ac.bd/notices",
+            "admissions.northsouth.edu": "https://www.northsouth.edu/",
+            "admission.seu.edu.bd": "https://seu.edu.bd/admission-and-promotion-office",
+            "application.ru.ac.bd": "https://admission.ru.ac.bd/",
+            "admission.iutoic-dhaka.edu": "https://admission.iutoic-dhaka.edu/notice",
+        }
+        for host, url in expected.items():
+            self.assertIn(url, MODULE.SOURCE_FALLBACKS[host])
+
     def test_request_source_retries_transient_503_before_succeeding(self):
         resp_503 = mock.Mock(status_code=503, url="https://example.edu/", headers={}, encoding="utf-8", text="")
         resp_200 = mock.Mock(
@@ -380,6 +393,29 @@ class NoticeMonitorSourceTests(unittest.TestCase):
         self.assertEqual(sources[0]["seed"], "https://alpha.edu.bd/notices")
         self.assertEqual(sources[0]["fallbackSeeds"], ["https://alpha.edu.bd/admission"])
         self.assertEqual(sources[0]["slug"], "alpha")
+
+    def test_notice_monitor_retries_403_with_browser_user_agent(self):
+        resp_403 = mock.Mock(status_code=403, url="https://example.edu/notices", headers={}, encoding="utf-8", text="Forbidden")
+        resp_200 = mock.Mock(
+            status_code=200,
+            url="https://example.edu/notices",
+            headers={},
+            encoding="utf-8",
+            text="OK",
+        )
+        resp_200.raise_for_status = mock.Mock()
+
+        with mock.patch.object(NOTICE_MODULE.session, "get", side_effect=[resp_403, resp_200]) as mocked_get, mock.patch.object(
+            NOTICE_MODULE.time, "sleep"
+        ):
+            out = NOTICE_MODULE.fetch("https://example.edu/notices")
+
+        self.assertIs(out, resp_200)
+        self.assertEqual(mocked_get.call_count, 2)
+        first_ua = mocked_get.call_args_list[0].kwargs["headers"]["User-Agent"]
+        second_ua = mocked_get.call_args_list[1].kwargs["headers"]["User-Agent"]
+        self.assertEqual(first_ua, NOTICE_MODULE.HEADERS["User-Agent"])
+        self.assertIn("Mozilla/5.0", second_ua)
 
     def test_notice_monitor_falls_back_to_data_rows_without_registry(self):
         rows = [{

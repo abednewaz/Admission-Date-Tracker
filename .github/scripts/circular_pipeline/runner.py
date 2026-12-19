@@ -309,7 +309,7 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
                 resp = requests.get(url, headers=headers, timeout=(12, 25), allow_redirects=True, verify=True)
                 if resp.status_code == 304:
                     return {"status": 304, "unchanged": True, "url": url, "etag": etag, "lastModified": last_modified}
-                if resp.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+                if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < 2:
                     retry_after = resp.headers.get("Retry-After")
                     try:
                         delay = min(12.0, max(1.0, float(retry_after))) if retry_after else 1.5 * (2 ** attempt)
