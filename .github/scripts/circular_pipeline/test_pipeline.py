@@ -1155,6 +1155,25 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
         self.assertFalse(_is_gemini_api_call_error(["Gemini flagged mixed UG/PG schedule as ambiguous; kept in review queue."]))
         self.assertFalse(_is_gemini_api_call_error(["Gemini confirmed circular is postgraduate-only or non-undergraduate."]))
 
+    def test_default_fetch_html_retries_403_responses(self):
+        from circular_pipeline import runner
+
+        resp_403 = mock.Mock(status_code=403, url="https://example.edu/", headers={}, content=b"", text="Forbidden")
+        resp_200 = mock.Mock(
+            status_code=200,
+            url="https://example.edu/",
+            headers={"Content-Type": "text/html"},
+            content=b"<html><title>OK</title></html>",
+            text="<html><title>OK</title></html>",
+        )
+        with mock.patch.object(runner.requests, "get", side_effect=[resp_403, resp_200]) as mocked_get, mock.patch.object(
+            runner.time, "sleep"
+        ):
+            out = runner._default_fetch_html("https://example.edu/")
+
+        self.assertEqual(out["status"], 200)
+        self.assertEqual(mocked_get.call_count, 2)
+
     def test_transport_failure_is_not_cached_and_is_retried_next_run(self):
         from circular_pipeline.pdf_ocr import PdfDownloadResult
 
