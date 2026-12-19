@@ -159,7 +159,7 @@ jobs:
       - name: Commit and push detected admission & registry updates
         id: commit_updates
         env:
-          REVIEW_QUEUE_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule != '0 1 * * *') || inputs.review_queue_only || false }}
+          REVIEW_QUEUE_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 */4 * * *') || inputs.review_queue_only || false }}
         run: |
           if [[ "${REVIEW_QUEUE_ONLY}" == "true" ]]; then
             should_commit="$(python - <<'PY'
