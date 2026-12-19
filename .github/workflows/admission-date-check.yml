@@ -24,6 +24,8 @@ on:
     - cron: "0 1 * * *"
     # Review-only runs every 4 hours; max 3 circulars per run. Completed decisions persist; transport failures remain retryable.
     - cron: "0 */4 * * *"
+    # One-time full recovery scan on 19 Dec 2026 at 15:00 Asia/Dhaka (09:00 UTC).
+    - cron: "0 9 19 12 *"
 
 concurrency:
   group: admission-tracker-main-writes
@@ -75,7 +77,7 @@ jobs:
           ENABLE_VERCEL_DEPLOY_HOOK: "false"
           ENABLE_SUPABASE_SYNC: "false"
           SKIP_DISCOVERY: ${{ inputs.skip_discovery || false }}
-          REVIEW_QUEUE_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule != '0 1 * * *') || inputs.review_queue_only || false }}
+          REVIEW_QUEUE_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule == '0 */4 * * *') || inputs.review_queue_only || false }}
           GEMINI_MAX_REVIEW_ITEMS: ${{ inputs.max_gemini_reviews || '3' }}
         run: |
           extra_args=""
