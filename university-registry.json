@@ -854,6 +854,7 @@
       "websiteUrl": "https://www.mist.ac.bd/",
       "admissionPortalUrl": "https://admission.mist.ac.bd/",
       "noticeBoardUrls": [
+        "https://mic.mist.ac.bd/notices",
         "https://admission.mist.ac.bd/",
         "https://mic.mist.ac.bd/study-with-us/undergraduate"
       ],
