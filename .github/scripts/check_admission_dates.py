@@ -205,13 +205,35 @@ SOURCE_FALLBACKS = {
         "https://dgme.gov.bd/",
     ],
     "admission.mist.ac.bd": [
-        "https://mic.mist.ac.bd/study-with-us/undergraduate",
+        "https://mic.mist.ac.bd/notices",
+        "https://www.mist.ac.bd/",
     ],
     "admissions.northsouth.edu": [
-        "https://admissions.northsouth.edu/index.php/deadline",
+        "https://www.northsouth.edu/",
+        "https://apply.northsouth.edu/",
     ],
     "www.iub.edu.bd": [
-        "https://www.admission.iub.edu.bd/",
+        "https://iub.ac.bd/",
+        "https://iub.ac.bd/admissions/undergraduate-admissions",
+    ],
+    "www.bracu.ac.bd": [
+        "https://www.bracu.ac.bd/admission-test-results-notice-spring-2027",
+        "https://www.bracu.ac.bd/",
+    ],
+    "admission.kuet.ac.bd": [
+        "https://kuet.ac.bd/",
+    ],
+    "admission.iutoic-dhaka.edu": [
+        "https://admission.iutoic-dhaka.edu/notice",
+        "https://www.iutoic-dhaka.edu/",
+    ],
+    "application.ru.ac.bd": [
+        "https://admission.ru.ac.bd/",
+        "https://www.ru.ac.bd/notices/",
+    ],
+    "admission.seu.edu.bd": [
+        "https://seu.edu.bd/admission-and-promotion-office",
+        "https://seu.edu.bd/public/admissions",
     ],
     "gstadmission.ac.bd": [
         "https://admission.just.edu.bd/Home/Index",
