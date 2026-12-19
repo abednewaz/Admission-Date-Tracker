@@ -1026,6 +1026,7 @@ def run_autonomous_cycle(
         "ocrPagesProcessed": 0,
         "newlyDiscoveredUniversities": len(discovery_report.get("newlyDiscovered") or []),
         "geminiReviewsAttempted": 0,
+        "geminiReviewsCompleted": 0,
         "geminiReviewsSucceeded": 0,
         "geminiReviewResolvedItems": 0,
         "geminiDuplicatesSuppressed": 0,
