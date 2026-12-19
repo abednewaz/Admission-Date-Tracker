@@ -1518,6 +1518,7 @@ def run_autonomous_cycle(
         "geminiModelStatus": breaker.model_check.status if breaker.model_check else ("missing_key" if not api_key else "not_invoked"),
         "geminiMaxReviewsPerRun": breaker.max_reviews,
         "geminiReviewsAttempted": max(stats["geminiReviewsAttempted"], breaker.reviews_used),
+        "geminiReviewsCompleted": stats["geminiReviewsCompleted"],
         "geminiReviewsSucceeded": stats["geminiReviewsSucceeded"],
         "geminiReviewResolvedItems": stats["geminiReviewResolvedItems"],
         "geminiDuplicatesSuppressed": stats["geminiDuplicatesSuppressed"],
