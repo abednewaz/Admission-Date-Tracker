@@ -224,8 +224,21 @@ def fetch(url, max_attempts=2, timeout=TIMEOUT):
     last_exc = None
     for attempt in range(max_attempts):
         try:
-            r = session.get(url, timeout=timeout, allow_redirects=True, verify=True)
-            if r.status_code in (429, 500, 502, 503, 504) and attempt < max_attempts - 1:
+            headers = dict(HEADERS)
+            if attempt > 0:
+                # Retry blocked official sources with a standard browser UA; keep TLS verification on.
+                headers["User-Agent"] = (
+                    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                )
+            r = session.get(
+                url,
+                timeout=timeout,
+                allow_redirects=True,
+                verify=True,
+                headers=headers,
+            )
+            if r.status_code in (403, 429, 500, 502, 503, 504) and attempt < max_attempts - 1:
                 time.sleep(0.5 * (2 ** attempt))
                 continue
             r.raise_for_status()
