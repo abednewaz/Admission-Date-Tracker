@@ -2218,6 +2218,7 @@ class BlockerRegressionTests(unittest.TestCase):
         self.assertIn('cron: "0 */4 * * *"', header_section)
         self.assertIn("github.event.schedule != '0 1 * * *'", wf_text)
         self.assertIn("geminiReviewsSucceeded", wf_text)
+        self.assertIn("rejectedItems", wf_text)
         self.assertIn("preserve main state and retry on the next scheduled run", wf_text)
         import re as _re
         step_blocks = _re.split(r"\n\s{6}- name:\s+", wf_text)[1:]
