@@ -1465,7 +1465,7 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
                     gemini_sleep_fn=lambda _s: None,
                 )
 
-            self.assertEqual(report["geminiModel"], "gemini-4-hydrogen")
+            self.assertEqual(report["geminiModel"], "gemini-3.5-flash-lite")
             self.assertEqual(report["geminiModelStatus"], "verified")
             self.assertEqual(report["geminiReviewsAttempted"], 2)
             self.assertEqual(report["geminiReviewsSucceeded"], 1)
