@@ -155,6 +155,7 @@ class SecurityAndValidationTests(unittest.TestCase):
         first_ua = mocked_get.call_args_list[0].kwargs["headers"]["User-Agent"]
         second_ua = mocked_get.call_args_list[1].kwargs["headers"]["User-Agent"]
         self.assertNotEqual(first_ua, second_ua)
+        self.assertEqual(first_ua, MODULE.HEADERS["User-Agent"])
         self.assertIn("Mozilla/5.0", second_ua)
 
     def test_requirement_candidates_reject_nav_and_postgrad_noise(self):
