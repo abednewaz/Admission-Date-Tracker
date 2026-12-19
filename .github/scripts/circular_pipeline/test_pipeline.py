@@ -2326,13 +2326,13 @@ class BlockerRegressionTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", header_section)
         self.assertIn('cron: "0 1 * * *"', header_section)
         self.assertNotIn("\n  push:", header_section)
-        # Queue-only mode remains available for an explicit manual dispatch, but
-        # scheduled Gemini usage stays at the daily free-tier review allowance.
+        # Daily scans keep the free-tier review allowance; the one-time recovery scan disables Gemini.
         self.assertIn('cron: "0 1 * * *"', header_section)
+        self.assertIn('cron: "0 9 19 12 *"', header_section)
         self.assertNotIn('cron: "0 */4 * * *"', header_section)
-        self.assertNotIn('cron: "0 9 19 12 *"', header_section)
-        self.assertNotIn("github.event.schedule", wf_text)
+        self.assertIn("GEMINI_MAX_REVIEW_ITEMS: ${{ github.event.schedule == '0 9 19 12 *' && '0' || inputs.max_gemini_reviews || '3' }}", wf_text)
         self.assertEqual(wf_text.count("REVIEW_QUEUE_ONLY: ${{ inputs.review_queue_only || false }}"), 2)
+        self.assertNotIn("github.event.schedule", "\n".join(line for line in wf_text.splitlines() if "REVIEW_QUEUE_ONLY:" in line))
         self.assertIn("geminiReviewsCompleted", wf_text)
         self.assertIn("geminiReviewsSucceeded", wf_text)
         self.assertIn("rejectedItems", wf_text)
