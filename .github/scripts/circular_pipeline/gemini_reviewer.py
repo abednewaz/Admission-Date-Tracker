@@ -150,7 +150,7 @@ class GeminiQuotaBreaker:
         return True
 
     def can_call_api(self) -> bool:
-        if self.quota_exhausted:
+        if self.quota_exhausted or self.max_reviews <= 0:
             return False
         if self.max_calls > 0 and self.calls_used >= self.max_calls:
             return False

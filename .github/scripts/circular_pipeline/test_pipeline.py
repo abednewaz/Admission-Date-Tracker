@@ -2326,13 +2326,13 @@ class BlockerRegressionTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", header_section)
         self.assertIn('cron: "0 1 * * *"', header_section)
         self.assertNotIn("\n  push:", header_section)
-        # Queue-only mode remains available for an explicit manual dispatch, but
-        # scheduled Gemini usage stays at the daily free-tier review allowance.
+        # Daily scans keep the free-tier review allowance; the one-time recovery scan disables Gemini.
         self.assertIn('cron: "0 1 * * *"', header_section)
+        self.assertIn('cron: "0 9 19 12 *"', header_section)
         self.assertNotIn('cron: "0 */4 * * *"', header_section)
-        self.assertNotIn('cron: "0 9 19 12 *"', header_section)
-        self.assertNotIn("github.event.schedule", wf_text)
+        self.assertIn("GEMINI_MAX_REVIEW_ITEMS: ${{ github.event.schedule == '0 9 19 12 *' && '0' || inputs.max_gemini_reviews || '3' }}", wf_text)
         self.assertEqual(wf_text.count("REVIEW_QUEUE_ONLY: ${{ inputs.review_queue_only || false }}"), 2)
+        self.assertNotIn("github.event.schedule", "\n".join(line for line in wf_text.splitlines() if "REVIEW_QUEUE_ONLY:" in line))
         self.assertIn("geminiReviewsCompleted", wf_text)
         self.assertIn("geminiReviewsSucceeded", wf_text)
         self.assertIn("rejectedItems", wf_text)
@@ -2410,6 +2410,28 @@ class BlockerRegressionTests(unittest.TestCase):
 
 
 class GeminiTransportRetryTests(unittest.TestCase):
+    def test_zero_review_limit_disables_all_gemini_api_calls(self):
+        from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker, call_gemini_generate
+
+        breaker = GeminiQuotaBreaker(max_reviews=0, min_interval_sec=0.0)
+        calls = []
+
+        def should_not_call(*args, **kwargs):
+            calls.append((args, kwargs))
+            raise AssertionError("Gemini API must not be called when max_reviews is zero")
+
+        result, error = call_gemini_generate(
+            parts=[{"text": "source-only scan"}],
+            api_key="test-key",
+            breaker=breaker,
+            http_json_fn=should_not_call,
+        )
+
+        self.assertIsNone(result)
+        self.assertIn("call cap prevented", error)
+        self.assertEqual(calls, [])
+        self.assertFalse(breaker.can_call_api())
+
     def test_transient_read_timeout_is_retried_once(self):
         from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker, call_gemini_generate
 
