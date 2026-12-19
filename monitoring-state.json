@@ -1360,7 +1360,7 @@
       "unitKey": null,
       "sourceUrl": "https://admission.ru.ac.bd/",
       "status": "needs_review",
-      "confidence": 1.0,
+      "confidence": 1,
       "reasons": [
         "Unit ownership unclear or missing for multi-unit university (RU); held for review."
       ],
@@ -1690,14 +1690,6 @@
       "reviewedAt": "2026-12-19T12:00:18+06:00",
       "model": "gemini-4-hydrogen",
       "outcome": "rejected",
-      "attempts": 1
-    },
-    "hstu|https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf": {
-      "contentHash": "44b1940ead9f9fce5b33fb87d369e0e642294155ebdc61528d0fef49eccb816a",
-      "schemaVersion": 1,
-      "reviewedAt": "2026-12-19T12:00:18+06:00",
-      "model": "gemini-4-hydrogen",
-      "outcome": "held",
       "attempts": 1
     }
   }
