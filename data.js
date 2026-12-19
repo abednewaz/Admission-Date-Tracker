@@ -3999,7 +3999,7 @@ window.ADMISSION_EXAMS = [
     "requirementsStatus": "verified",
     "requirements": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
     "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
-    "requirementsLastChecked": "2026-12-18T16:28:57+06:00",
+    "requirementsLastChecked": "2026-12-19T12:00:18+06:00",
     "requirementsByGroup": {
       "science": {
         "eligible": null,
@@ -4062,9 +4062,9 @@ window.ADMISSION_EXAMS = [
       "examTime": {
         "aiValue": "11:59 PM",
         "activeSource": "ai",
-        "updatedAt": "2026-12-18T16:28:57+06:00",
+        "updatedAt": "2026-12-19T12:00:18+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "33cc62acb5f89e18100df1fa701493176c4e4232106960b26702ab8da6349d8d",
+        "documentHash": "446456e54e5792eb74a458ae01168f9eb9f295891589ffa01690bbb11c77a5ea",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4072,9 +4072,9 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "aiValue": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-18T16:28:57+06:00",
+        "updatedAt": "2026-12-19T12:00:18+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "33cc62acb5f89e18100df1fa701493176c4e4232106960b26702ab8da6349d8d",
+        "documentHash": "446456e54e5792eb74a458ae01168f9eb9f295891589ffa01690bbb11c77a5ea",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4082,9 +4082,9 @@ window.ADMISSION_EXAMS = [
       "cycle": {
         "aiValue": "Spring",
         "activeSource": "ai",
-        "updatedAt": "2026-12-18T16:28:57+06:00",
+        "updatedAt": "2026-12-19T12:00:18+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "33cc62acb5f89e18100df1fa701493176c4e4232106960b26702ab8da6349d8d",
+        "documentHash": "446456e54e5792eb74a458ae01168f9eb9f295891589ffa01690bbb11c77a5ea",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4135,9 +4135,9 @@ window.ADMISSION_EXAMS = [
           }
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-18T16:28:57+06:00",
+        "updatedAt": "2026-12-19T12:00:18+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "33cc62acb5f89e18100df1fa701493176c4e4232106960b26702ab8da6349d8d",
+        "documentHash": "446456e54e5792eb74a458ae01168f9eb9f295891589ffa01690bbb11c77a5ea",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4145,10 +4145,10 @@ window.ADMISSION_EXAMS = [
     },
     "manualOverrides": {},
     "confidenceScore": 1.0,
-    "sourceDocumentHash": "33cc62acb5f89e18100df1fa701493176c4e4232106960b26702ab8da6349d8d",
-    "revisionNumber": 3,
+    "sourceDocumentHash": "446456e54e5792eb74a458ae01168f9eb9f295891589ffa01690bbb11c77a5ea",
+    "revisionNumber": 4,
     "revisionHistory": [],
-    "lastVerifiedAt": "2026-12-18T16:28:57+06:00",
+    "lastVerifiedAt": "2026-12-19T12:00:18+06:00",
     "gpaRequirements": {
       "sscMin": 2.0,
       "summary": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations."
