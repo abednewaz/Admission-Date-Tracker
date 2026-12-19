@@ -1143,6 +1143,15 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
         )
         return reg_path, data_path, notices_path, state_path, status_path
 
+    def test_gemini_transport_errors_are_not_treated_as_completed_reviews(self):
+        from circular_pipeline.runner import _is_gemini_api_call_error
+
+        self.assertTrue(_is_gemini_api_call_error(["Gemini transport error: read timed out"]))
+        self.assertTrue(_is_gemini_api_call_error(["Gemini API error HTTP 503: unavailable"]))
+        self.assertTrue(_is_gemini_api_call_error(["Gemini returned invalid JSON: truncated"]))
+        self.assertFalse(_is_gemini_api_call_error(["Gemini flagged mixed UG/PG schedule as ambiguous; kept in review queue."]))
+        self.assertFalse(_is_gemini_api_call_error(["Gemini confirmed circular is postgraduate-only or non-undergraduate."]))
+
     def test_gemini_model_verification_rejects_paid_and_selects_free_fallback(self):
         from circular_pipeline.gemini_reviewer import verify_gemini_model_access
 
@@ -2217,6 +2226,7 @@ class BlockerRegressionTests(unittest.TestCase):
         # newly verified notices, while never syncing Supabase or calling the deploy hook.
         self.assertIn('cron: "0 */4 * * *"', header_section)
         self.assertIn("github.event.schedule != '0 1 * * *'", wf_text)
+        self.assertIn("geminiReviewsCompleted", wf_text)
         self.assertIn("geminiReviewsSucceeded", wf_text)
         self.assertIn("rejectedItems", wf_text)
         self.assertIn("preserve main state and retry on the next scheduled run", wf_text)
