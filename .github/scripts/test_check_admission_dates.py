@@ -381,6 +381,29 @@ class NoticeMonitorSourceTests(unittest.TestCase):
         self.assertEqual(sources[0]["fallbackSeeds"], ["https://alpha.edu.bd/admission"])
         self.assertEqual(sources[0]["slug"], "alpha")
 
+    def test_notice_monitor_retries_403_with_browser_user_agent(self):
+        resp_403 = mock.Mock(status_code=403, url="https://example.edu/notices", headers={}, encoding="utf-8", text="Forbidden")
+        resp_200 = mock.Mock(
+            status_code=200,
+            url="https://example.edu/notices",
+            headers={},
+            encoding="utf-8",
+            text="OK",
+        )
+        resp_200.raise_for_status = mock.Mock()
+
+        with mock.patch.object(NOTICE_MODULE.session, "get", side_effect=[resp_403, resp_200]) as mocked_get, mock.patch.object(
+            NOTICE_MODULE.time, "sleep"
+        ):
+            out = NOTICE_MODULE.fetch("https://example.edu/notices")
+
+        self.assertIs(out, resp_200)
+        self.assertEqual(mocked_get.call_count, 2)
+        first_ua = mocked_get.call_args_list[0].kwargs["headers"]["User-Agent"]
+        second_ua = mocked_get.call_args_list[1].kwargs["headers"]["User-Agent"]
+        self.assertEqual(first_ua, NOTICE_MODULE.HEADERS["User-Agent"])
+        self.assertIn("Mozilla/5.0", second_ua)
+
     def test_notice_monitor_falls_back_to_data_rows_without_registry(self):
         rows = [{
             "admissionType": "Public",
