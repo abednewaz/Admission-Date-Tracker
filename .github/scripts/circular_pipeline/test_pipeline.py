@@ -2287,5 +2287,50 @@ class BlockerRegressionTests(unittest.TestCase):
                 )
 
 
+class GeminiTransportRetryTests(unittest.TestCase):
+    def test_transient_read_timeout_is_retried_once(self):
+        from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker, call_gemini_generate
+
+        calls = {"get": 0, "post": 0}
+        sleeps = []
+
+        def fake_http(url, *, method="GET", **_kwargs):
+            if method == "GET":
+                calls["get"] += 1
+                return 200, {}, {
+                    "models": [{
+                        "name": "models/gemini-4-hydrogen",
+                        "supportedGenerationMethods": ["generateContent"],
+                    }]
+                }
+            calls["post"] += 1
+            if calls["post"] == 1:
+                raise TimeoutError("read timed out")
+            return 200, {}, {
+                "candidates": [{
+                    "content": {"parts": [{"text": "verified after retry"}]}
+                }]
+            }
+
+        breaker = GeminiQuotaBreaker(
+            max_reviews=1,
+            max_calls=3,
+            min_interval_sec=0.0,
+            sleep_fn=sleeps.append,
+        )
+        result, error = call_gemini_generate(
+            parts=[{"text": "test circular"}],
+            api_key="test-key",
+            breaker=breaker,
+            http_json_fn=fake_http,
+        )
+
+        self.assertEqual(result, "verified after retry")
+        self.assertIsNone(error)
+        self.assertEqual(calls, {"get": 1, "post": 2})
+        self.assertEqual(breaker.transient_retries, 1)
+        self.assertEqual(sleeps, [3.0])
+
+
 if __name__ == "__main__":
     unittest.main()

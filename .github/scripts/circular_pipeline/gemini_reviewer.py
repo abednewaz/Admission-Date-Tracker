@@ -420,6 +420,13 @@ def call_gemini_generate(
                 timeout=60,
             )
         except Exception as exc:
+            # Retry one transient transport failure (e.g. read timeout/reset).
+            # A request may time out after reaching Gemini, but generation is read-only
+            # and the bounded retry is safer than permanently losing this review slot.
+            if attempt == 0 and breaker.can_call_api():
+                breaker.transient_retries += 1
+                breaker.sleep_fn(3.0)
+                continue
             return None, f"Gemini transport error: {exc}"
 
         if status == 429 or (status in (401, 403)):
