@@ -2213,17 +2213,21 @@ class BlockerRegressionTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", header_section)
         self.assertIn('cron: "0 1 * * *"', header_section)
         self.assertNotIn("\n  push:", header_section)
-        # Verify collect_notices, commit_updates, and broadcast steps are all explicitly gated out when review_queue_only is true
+        # Queue-only review runs must persist successful Gemini decisions and broadcast
+        # newly verified notices, while never syncing Supabase or calling the deploy hook.
+        self.assertIn('cron: "0 */4 * * *"', header_section)
+        self.assertIn("github.event.schedule != '0 1 * * *'", wf_text)
+        self.assertIn("geminiReviewsSucceeded", wf_text)
+        self.assertIn("preserve main state and retry on the next scheduled run", wf_text)
         import re as _re
         step_blocks = _re.split(r"\n\s{6}- name:\s+", wf_text)[1:]
-        gated_names = []
+        side_effect_steps = []
         for block in step_blocks:
             title = block.splitlines()[0].strip()
-            has_guard = "!(github.event_name == 'workflow_dispatch' && inputs.review_queue_only)" in block
             if any(tok in block for tok in ("git commit", "git push", "id: commit_updates", "id: collect_notices", "push-broadcast")):
-                self.assertTrue(has_guard, msg=f"Workflow step '{title}' has side effects and lacks review_queue_only guard")
-                gated_names.append(title)
-        self.assertEqual(len(gated_names), 3)
+                self.assertNotIn("!(github.event_name == 'workflow_dispatch' && inputs.review_queue_only)", block)
+                side_effect_steps.append(title)
+        self.assertEqual(len(side_effect_steps), 3)
 
     def test_github_code_only_push_cannot_activate_notice_check_or_writing_workflows(self):
         import fnmatch
