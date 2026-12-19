@@ -2047,7 +2047,7 @@ class BlockerRegressionTests(unittest.TestCase):
             self.assertEqual(len(exams), 1)
             self.assertEqual(exams[0]["universityShortName"], "TU4")
 
-    def test_review_queue_only_never_triggers_deploy_or_broadcast_workflow_steps(self):
+    def test_review_queue_only_persists_results_without_supabase_or_deploy_hook(self):
         with tempfile.TemporaryDirectory() as tmp:
             tpath = Path(tmp)
             reg_path, data_path, notices_path, state_path, status_path = (
