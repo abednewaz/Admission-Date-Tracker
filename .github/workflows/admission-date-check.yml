@@ -160,8 +160,8 @@ jobs:
           REVIEW_QUEUE_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule != '0 1 * * *') || inputs.review_queue_only || false }}
         run: |
           if [[ "${REVIEW_QUEUE_ONLY}" == "true" ]]; then
-            python - <<'PY'
-          import json, sys
+            should_commit="$(python - <<'PY'
+          import json
           from pathlib import Path
           report = json.loads(Path("/tmp/admission-report.json").read_text(encoding="utf-8"))
           auto = report.get("autonomousReport") or report
@@ -169,16 +169,13 @@ jobs:
           resolved = int(auto.get("geminiReviewResolvedItems", 0) or 0)
           rejected = len((auto.get("geminiReviewReport") or {}).get("rejectedItems") or [])
           print(f"Queue-only result: Gemini verified boxes={succeeded}, resolved queue items={resolved}, rejected circulars={rejected}")
-          if succeeded == 0 and resolved == 0 and rejected == 0:
-              print("No completed Gemini review; preserve main state and retry on the next scheduled run.")
-              sys.exit(42)
+          print("true" if succeeded > 0 or resolved > 0 or rejected > 0 else "false")
           PY
-            rc=$?
-            if [[ "$rc" -eq 42 ]]; then
+          )"
+            if [[ "$should_commit" == "false" ]]; then
+              echo "No completed Gemini review; preserve main state and retry on the next scheduled run."
               echo "pushed=false" >> "$GITHUB_OUTPUT"
               exit 0
-            elif [[ "$rc" -ne 0 ]]; then
-              exit "$rc"
             fi
           fi
           tracked_files=(
