@@ -161,7 +161,7 @@ jobs:
         run: |
           if [[ "${REVIEW_QUEUE_ONLY}" == "true" ]]; then
             should_commit="$(python - <<'PY'
-          import json
+          import json, sys
           from pathlib import Path
           report = json.loads(Path("/tmp/admission-report.json").read_text(encoding="utf-8"))
           auto = report.get("autonomousReport") or report
@@ -169,7 +169,7 @@ jobs:
           succeeded = int(auto.get("geminiReviewsSucceeded", 0) or 0)
           resolved = int(auto.get("geminiReviewResolvedItems", 0) or 0)
           rejected = len((auto.get("geminiReviewReport") or {}).get("rejectedItems") or [])
-          print(f"Queue-only result: Gemini completed={completed}, verified boxes={succeeded}, resolved queue items={resolved}, rejected circulars={rejected}")
+          print(f"Queue-only result: Gemini completed={completed}, verified boxes={succeeded}, resolved queue items={resolved}, rejected circulars={rejected}", file=sys.stderr)
           print("true" if completed > 0 or succeeded > 0 or resolved > 0 or rejected > 0 else "false")
           PY
           )"
