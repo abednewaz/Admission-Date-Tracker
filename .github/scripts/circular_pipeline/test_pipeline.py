@@ -2388,6 +2388,7 @@ class GeminiTransportRetryTests(unittest.TestCase):
 
         calls = {"get": 0, "post": 0}
         sleeps = []
+        post_timeouts = []
 
         def fake_http(url, *, method="GET", **_kwargs):
             if method == "GET":
@@ -2399,6 +2400,7 @@ class GeminiTransportRetryTests(unittest.TestCase):
                     }]
                 }
             calls["post"] += 1
+            post_timeouts.append(_kwargs.get("timeout"))
             if calls["post"] == 1:
                 raise TimeoutError("read timed out")
             return 200, {}, {
@@ -2425,6 +2427,7 @@ class GeminiTransportRetryTests(unittest.TestCase):
         self.assertEqual(calls, {"get": 1, "post": 2})
         self.assertEqual(breaker.transient_retries, 1)
         self.assertEqual(sleeps, [3.0])
+        self.assertEqual(post_timeouts, [120, 120])
 
 
 if __name__ == "__main__":
