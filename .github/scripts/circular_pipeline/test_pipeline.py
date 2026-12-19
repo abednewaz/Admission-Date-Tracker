@@ -2410,6 +2410,28 @@ class BlockerRegressionTests(unittest.TestCase):
 
 
 class GeminiTransportRetryTests(unittest.TestCase):
+    def test_zero_review_limit_disables_all_gemini_api_calls(self):
+        from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker, call_gemini_generate
+
+        breaker = GeminiQuotaBreaker(max_reviews=0, min_interval_sec=0.0)
+        calls = []
+
+        def should_not_call(*args, **kwargs):
+            calls.append((args, kwargs))
+            raise AssertionError("Gemini API must not be called when max_reviews is zero")
+
+        result, error = call_gemini_generate(
+            parts=[{"text": "source-only scan"}],
+            api_key="test-key",
+            breaker=breaker,
+            http_json_fn=should_not_call,
+        )
+
+        self.assertIsNone(result)
+        self.assertIn("call cap prevented", error)
+        self.assertEqual(calls, [])
+        self.assertFalse(breaker.can_call_api())
+
     def test_transient_read_timeout_is_retried_once(self):
         from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker, call_gemini_generate
 
