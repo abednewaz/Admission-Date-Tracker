@@ -857,9 +857,9 @@
       "admissionPortalUrl": "https://admission.mist.ac.bd/",
       "noticeBoardUrls": [
         "https://mic.mist.ac.bd/notices",
+        "https://www.mist.ac.bd/",
         "https://admission.mist.ac.bd/",
-        "https://mic.mist.ac.bd/study-with-us/undergraduate",
-        "https://www.mist.ac.bd/"
+        "https://mic.mist.ac.bd/study-with-us/undergraduate"
       ],
       "allowedDomains": [
         "mist.ac.bd",
@@ -1026,6 +1026,8 @@
       "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
       "noticeBoardUrls": [
         "https://seu.edu.bd/admissions",
+        "https://seu.edu.bd/admission-and-promotion-office",
+        "https://seu.edu.bd/public/admissions",
         "https://admission.seu.edu.bd/",
         "https://seu.edu.bd/admission-faqs"
       ],
