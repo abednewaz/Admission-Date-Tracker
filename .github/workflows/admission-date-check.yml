@@ -22,7 +22,7 @@ on:
   schedule:
     # Full 43-university scan daily at 07:00 Asia/Dhaka.
     - cron: "0 1 * * *"
-    # Review-only runs every 4 hours; max 3 unique circulars per run, within Gemini Free-tier pacing.
+    # Review-only runs every 4 hours; max 3 circulars per run. Completed decisions persist; transport failures remain retryable.
     - cron: "0 */4 * * *"
 
 concurrency:
