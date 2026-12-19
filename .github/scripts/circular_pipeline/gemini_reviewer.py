@@ -417,7 +417,7 @@ def call_gemini_generate(
                 method="POST",
                 headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
                 payload=payload,
-                timeout=60,
+                timeout=120,
             )
         except Exception as exc:
             # Retry one transient transport failure (e.g. read timeout/reset).
