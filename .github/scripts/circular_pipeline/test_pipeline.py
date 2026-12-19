@@ -263,6 +263,34 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
         self.assertFalse(rejected_chrono.valid)
         self.assertEqual(rejected_chrono.status, "rejected")
 
+    def test_stale_admission_cycle_is_rejected_and_yearless_cycle_is_held(self):
+        uni = {"slug": "duet", "name": "DUET", "shortName": "DUET", "allowedDomains": ["duet.ac.bd"]}
+        base = {
+            "sourceUrl": "https://admission.duet.ac.bd/circular.pdf",
+            "circularPdfUrl": "https://admission.duet.ac.bd/circular.pdf",
+            "cycle": "2025-26",
+            "applicationOpenDate": None,
+            "applicationDeadline": None,
+            "examDate": None,
+            "eligibilityCriteria": "Science applicants require SSC GPA 3.50 and Diploma CGPA 3.00.",
+            "gpaRequirements": {"sscMin": 3.5},
+            "subjectEligibility": "Science group required.",
+            "canonicalUnitKey": None,
+            "units": ["Undergraduate"],
+        }
+        stale = validate_extracted_circular(base, registry_entry=uni)
+        self.assertFalse(stale.valid)
+        self.assertEqual(stale.status, "rejected")
+        self.assertTrue(any("stale admission cycle" in item.lower() for item in stale.errors))
+
+        yearless = validate_extracted_circular(
+            dict(base, cycle="Spring"),
+            registry_entry=uni,
+        )
+        self.assertFalse(yearless.valid)
+        self.assertEqual(yearless.status, "needs_review")
+        self.assertTrue(any("cycle year is missing" in item.lower() for item in yearless.review_reasons))
+
     def test_upsert_prevents_duplicates_and_tracks_revision_history(self):
         rows: list[dict] = []
         uni = {
