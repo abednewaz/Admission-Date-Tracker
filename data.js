@@ -4055,7 +4055,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-18T13:28:51+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
         "documentHash": "4cbdfad72d3b6d006a3e137328ff7d47733cd62bbbd807421f36b95a7a0afb76",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4065,7 +4065,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-19T13:46:58+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
         "documentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4075,7 +4075,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-19T13:46:58+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
         "documentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4085,7 +4085,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-19T13:46:58+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
         "documentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4138,133 +4138,24 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-19T13:46:58+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
         "documentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       }
     },
     "manualOverrides": {},
-    "confidenceScore": 1.0,
+    "confidenceScore": 1,
     "sourceDocumentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
     "revisionNumber": 5,
     "revisionHistory": [],
     "lastVerifiedAt": "2026-12-19T13:46:58+06:00",
     "gpaRequirements": {
-      "sscMin": 2.0,
+      "sscMin": 2,
       "summary": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations."
     },
     "subjectEligibility": "Physics and Mathematics in HSC/Diploma/A-Level or\nequivalent exams. 4. The students, who are sons/daughters of freedom fighters, will be\neligible for getting admission if they have a minimum GPA of 5.00\ntotalling the GPA of SSC and HSC Examinations.",
     "applicationInstructions": "How to apply\nComplete Payment Process\n( if you have a payment ID, Please click here to complete your payment )\nVerify or Complete Payment\nNotices\n|\nRule for Credit Transfer students\n|\nGED is not accepted for admission\n|\nStudents achieving certificate/degree from abroad must contact the Admission Office\n|\nThe students graduated from the Universities mentioned are not eligible to",
     "previousRequirements": "Students completing undergraduate programs from UIU having a minimum CGPA of 2.00 will be eligible to get admission to any graduate programs without appearing at the Admission Test. 6. Different departments may have some additional requirements",
     "requirementsChanged": true
-  },
-  {
-    "id": "auto-duet-undergraduate-2025-26",
-    "universityName": "Dhaka University of Engineering & Technology (DUET)",
-    "universityShortName": "DUET",
-    "unit": "Undergraduate — 2025-26",
-    "canonicalUnitKey": null,
-    "admissionType": "Public",
-    "applicationOpenDate": "Not published yet",
-    "applicationDeadline": "Not published yet",
-    "admitCardDate": null,
-    "examDate": "Not published yet",
-    "examDateStart": null,
-    "examDateEnd": null,
-    "examDateStatus": "confirmed",
-    "examDateType": "exact",
-    "examTime": "Not published yet",
-    "examShift": null,
-    "examLocation": "Not published yet",
-    "officialUrl": "https://admission.duetbd.org/",
-    "status": "Automatically published from verified official circular",
-    "dateChanged": false,
-    "previousExamDate": null,
-    "notes": "Verified official circular detected at https://admission.duetbd.org/notices/1778814578_Prospectus_2025-2026.pdf",
-    "cycle": "2025-26",
-    "requirementsStatus": "verified",
-    "requirements": "Eligibility criteria\n(a) Foreign nationals having completed their education in foreign countries shall be considered\nas 'Foreign Students'.",
-    "requirementsSource": "https://admission.duetbd.org/notices/1778814578_Prospectus_2025-2026.pdf",
-    "requirementsLastChecked": "2026-12-19T13:46:58+06:00",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "business": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "technical": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "others": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      }
-    },
-    "documentTitle": "DUET PDF Circular",
-    "publicationDate": null,
-    "evidencePageNumber": null,
-    "ocrMethod": "digital",
-    "fieldProvenance": {
-      "applicationFee": {
-        "aiValue": "BDT 1,500",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-19T13:46:58+06:00",
-        "sourceUrl": "https://admission.duetbd.org/notices/1778814578_Prospectus_2025-2026.pdf",
-        "documentHash": "22c800f5e567319e80e5632d5f7a0f3f2a9962b74ead90386df4242737df107f",
-        "confidence": 0.75,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "requirements": {
-        "aiValue": "Eligibility criteria\n(a) Foreign nationals having completed their education in foreign countries shall be considered\nas 'Foreign Students'.",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-19T13:46:58+06:00",
-        "sourceUrl": "https://admission.duetbd.org/notices/1778814578_Prospectus_2025-2026.pdf",
-        "documentHash": "22c800f5e567319e80e5632d5f7a0f3f2a9962b74ead90386df4242737df107f",
-        "confidence": 0.75,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      }
-    },
-    "manualOverrides": {},
-    "confidenceScore": 0.75,
-    "sourceDocumentHash": "22c800f5e567319e80e5632d5f7a0f3f2a9962b74ead90386df4242737df107f",
-    "revisionNumber": 1,
-    "revisionHistory": [],
-    "lastVerifiedAt": "2026-12-19T13:46:58+06:00",
-    "applicationFee": "BDT 1,500",
-    "circularPdfUrl": "https://admission.duetbd.org/notices/1778814578_Prospectus_2025-2026.pdf",
-    "gpaRequirements": {
-      "sscMin": 2.75,
-      "summary": "Eligibility criteria\n(a) Foreign nationals having completed their education in foreign countries shall be considered\nas 'Foreign Students'."
-    },
-    "subjectEligibility": "Physics\nSyllabus\nMeasurement & Vector Quantities: Principle of measurement, quantities & units,\ndimensions of units, scalar & vector quantities, vector representation, addition, subtraction &\nresolutions of vectors, laws of triangle, dot & cross products.",
-    "marksDistribution": "MCQ\n1 N›Uv\n2q c‡Îi MCQ †UKwbK¨vj welq/AvwK©‡UKPvi\n40 wU\n60\n‡gvU =\n80 wU\n120\n1 N›Uv\n5.2 AÎ wek¦we`¨vj‡qi AvÛviMÖ¨vRy‡qU fwZ© cix¶v 2026 (†mkb 2025-2026) Gi iPbvg~jK (wjwLZ) cix¶vi 1g I\n2q c‡Îi b¤^i I mgq wb¤œewY©Z QK Abyhvqx nB‡e|\ncÎ\nwelq\nb¤^i\n†gvU mgq\nc`v_© weÁvb\n25\nimvqb\n25\nMwYZ\n25\nBs‡iwR\n15\n1g c‡Îi iPbvg~jK\n1 N›Uv 30 wgwbU\n2q c‡Îi iPbvg~jK\n†UKwbK¨vj welq\n9",
-    "syllabus": "Syllabus for Admission Test 2025-2026\n[For all disciplines]\nFirst Paper\nPhysics\nSyllabus\nMeasurement & Vector Quantities: Principle of measurement, quantities & units,\ndimensions of units, scalar & vector quantities, vector representation, addition, subtraction &\nresolutions of v",
-    "applicationInstructions": "Application Process mdjfv‡e m¤úbœ nIqvi ci Preview, Download Admit m¤^wjZ GKwU page\ncÖ`wk©Z nB‡e|\nwØZxqevi Av‡e`‡bi †ÿ‡Î “Apply for another department” G wK¬K Kwiqv wefvM wbe©vPb Kwievi ci †c‡g›U\nmsµvšÍ Z_¨ cÖ`wk©Z nB‡e Ges D³ Z_¨ †gvevBj b¤^‡iI SMS Gi gva¨‡g cvVv‡bv nB‡e| cieZ©x‡Z avc-3 Abyhvqx\n†c‡g›U m¤úbœ Kwi‡j Av‡e`bwU m¤úbœ nB‡e|\nAvMvgx 19/07/2026 wLªt (iweevi) †hvM¨ cÖv_©",
-    "specialConditions": "Quota Av‡e`bKvix‡`i †¶‡Î Av‡e`bKvix i)\ngyw³‡hv×v (Freedom Fighter) Gi mšÍvb nB‡j Freedom Fighter's Son/Daughter Ackb, ii) DcRvwZ\n(Tribal) nB‡j Tribal Ackb| Av‡e`bKvixi †Kvb Quota bv _vwK‡j None Ackb wbe©vPb Kwi‡Z nB‡e| †Kvb\nAv‡e`bKvix gyw³‡hv×v (Freedom Fighter) ev DcRvwZ (Tribal) †KvUvq Av‡e`b Kwi‡"
   }
 ];
