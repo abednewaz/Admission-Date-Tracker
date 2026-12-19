@@ -193,7 +193,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.mist.ac.bd/",
         "admissionPortalUrl": "https://admission.mist.ac.bd/",
-        "noticeBoardUrls": ["https://mic.mist.ac.bd/notices","https://admission.mist.ac.bd/","https://mic.mist.ac.bd/study-with-us/undergraduate","https://www.mist.ac.bd/"],
+        "noticeBoardUrls": ["https://mic.mist.ac.bd/notices","https://www.mist.ac.bd/","https://admission.mist.ac.bd/","https://mic.mist.ac.bd/study-with-us/undergraduate"],
         "allowedDomains": ["mist.ac.bd","admission.mist.ac.bd","mic.mist.ac.bd"],
         "logoFilename": "MIST.webp",
     },
@@ -540,7 +540,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://seu.edu.bd/",
         "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
-        "noticeBoardUrls": ["https://seu.edu.bd/admissions","https://admission.seu.edu.bd/","https://seu.edu.bd/admission-faqs"],
+        "noticeBoardUrls": ["https://seu.edu.bd/admissions","https://seu.edu.bd/admission-and-promotion-office","https://seu.edu.bd/public/admissions","https://admission.seu.edu.bd/","https://seu.edu.bd/admission-faqs"],
         "allowedDomains": ["seu.edu.bd","www.seu.edu.bd","admission.seu.edu.bd"],
     },
     {
