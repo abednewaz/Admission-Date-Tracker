@@ -27,7 +27,7 @@ DEFAULT_TIMEOUT_SEC = (12, 30)
 # Bounded per-page Tesseract OCR timeouts (seconds) so multi-page scanned circulars never hang CI runs.
 OCR_PAGE_TIMEOUT_SEC = max(1, int(os.environ.get("OCR_PAGE_TIMEOUT_SEC", "20") or "20"))
 OCR_FALLBACK_TIMEOUT_SEC = max(1, int(os.environ.get("OCR_FALLBACK_TIMEOUT_SEC", "12") or "12"))
-DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_OCR_MODEL", "gemini-4-hydrogen")
+DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_OCR_MODEL", "gemini-3.5-flash-lite")
 
 BROWSER_HEADERS = {
     "User-Agent": (
