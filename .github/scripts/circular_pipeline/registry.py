@@ -205,7 +205,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.iutoic-dhaka.edu/",
         "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
-        "noticeBoardUrls": ["https://admission.iutoic-dhaka.edu/","https://admission.iutoic-dhaka.edu/admission-roadmap","https://admission.iutoic-dhaka.edu/information/entry-requirements","https://admission.iutoic-dhaka.edu/information/howtoapply","https://www.iutoic-dhaka.edu/"],
+        "noticeBoardUrls": ["https://admission.iutoic-dhaka.edu/notice","https://admission.iutoic-dhaka.edu/admission-roadmap","https://www.iutoic-dhaka.edu/"],
         "allowedDomains": ["iutoic-dhaka.edu","admission.iutoic-dhaka.edu"],
         "logoFilename": "Islamic_University_of_Technology.webp",
     },
