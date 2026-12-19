@@ -167,8 +167,9 @@ jobs:
           auto = report.get("autonomousReport") or report
           succeeded = int(auto.get("geminiReviewsSucceeded", 0) or 0)
           resolved = int(auto.get("geminiReviewResolvedItems", 0) or 0)
-          print(f"Queue-only result: Gemini successful reviews={succeeded}, resolved queue items={resolved}")
-          if succeeded == 0 and resolved == 0:
+          rejected = len((auto.get("geminiReviewReport") or {}).get("rejectedItems") or [])
+          print(f"Queue-only result: Gemini verified boxes={succeeded}, resolved queue items={resolved}, rejected circulars={rejected}")
+          if succeeded == 0 and resolved == 0 and rejected == 0:
               print("No completed Gemini review; preserve main state and retry on the next scheduled run.")
               sys.exit(42)
           PY
