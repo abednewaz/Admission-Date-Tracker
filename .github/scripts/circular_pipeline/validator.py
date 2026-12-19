@@ -108,6 +108,28 @@ def is_official_domain(url: str, allowed_domains: list[str]) -> bool:
     return any(clean == d.lower() or clean.endswith("." + d.lower()) for d in allowed_domains)
 
 
+
+
+def _cycle_start_year(extracted: dict[str, Any]) -> int | None:
+    """Return the academic-cycle start year, using explicit cycle first, then published dates."""
+    cycle = str(extracted.get("cycle") or "").strip()
+    range_match = re.search(r"\b(20\d{2})\s*[-–—/]\s*(?:20)?\d{2}\b", cycle)
+    if range_match:
+        return int(range_match.group(1))
+    year_match = re.search(r"\b(20\d{2})\b", cycle)
+    if year_match:
+        return int(year_match.group(1))
+    for field_name in ("applicationOpenDate", "applicationDeadline", "examDate"):
+        years = re.findall(r"\b(20\d{2})\b", str(extracted.get(field_name) or ""))
+        if years:
+            return min(int(year) for year in years)
+    return None
+
+
+def _current_academic_cycle_start_year(today: date | None = None) -> int:
+    current = today or date.today()
+    return current.year if current.month >= 7 else current.year - 1
+
 def validate_extracted_circular(
     extracted: dict[str, Any],
     *,
@@ -153,8 +175,19 @@ def validate_extracted_circular(
         if val and NOISE_RE.search(val):
             errors.append(f"Navigation or contaminated text detected in {field_name}.")
 
-    if not str(extracted.get("cycle") or "").strip():
+    cycle_text = str(extracted.get("cycle") or "").strip()
+    if not cycle_text:
         review_reasons.append("Admission session/cycle is unclear or missing; held to prevent cross-year overwrites.")
+    else:
+        cycle_year = _cycle_start_year(extracted)
+        if cycle_year is None:
+            review_reasons.append("Admission cycle year is missing; held to prevent stale or cross-year publication.")
+        else:
+            current_cycle_year = _current_academic_cycle_start_year()
+            if cycle_year < current_cycle_year:
+                errors.append(
+                    f"Stale admission cycle {cycle_text}; current Bangladesh undergraduate cycle starts in {current_cycle_year}."
+                )
 
     if require_unit_key and get_university_unit_specs(slug):
         key = extracted.get("canonicalUnitKey")
