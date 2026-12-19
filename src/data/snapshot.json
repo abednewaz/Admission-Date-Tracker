@@ -4000,7 +4000,7 @@
       "requirementsStatus": "verified",
       "requirements": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
       "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
-      "requirementsLastChecked": "2026-12-19T13:46:58+06:00",
+      "requirementsLastChecked": "2026-12-19T21:01:08+06:00",
       "requirementsByGroup": {
         "science": {
           "eligible": null,
@@ -4063,9 +4063,9 @@
         "examTime": {
           "aiValue": "11:59 PM",
           "activeSource": "ai",
-          "updatedAt": "2026-12-19T13:46:58+06:00",
+          "updatedAt": "2026-12-19T21:01:08+06:00",
           "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-          "documentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
+          "documentHash": "d941c8529fa6f8c85f0d63a38d5b81409c4471691d95ffb49ec4e4e4247eb2e9",
           "confidence": 1,
           "ocrMethod": "digital",
           "overrideActive": false
@@ -4073,9 +4073,9 @@
         "requirements": {
           "aiValue": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
           "activeSource": "ai",
-          "updatedAt": "2026-12-19T13:46:58+06:00",
+          "updatedAt": "2026-12-19T21:01:08+06:00",
           "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-          "documentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
+          "documentHash": "d941c8529fa6f8c85f0d63a38d5b81409c4471691d95ffb49ec4e4e4247eb2e9",
           "confidence": 1,
           "ocrMethod": "digital",
           "overrideActive": false
@@ -4083,9 +4083,9 @@
         "cycle": {
           "aiValue": "Spring",
           "activeSource": "ai",
-          "updatedAt": "2026-12-19T13:46:58+06:00",
+          "updatedAt": "2026-12-19T21:01:08+06:00",
           "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-          "documentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
+          "documentHash": "d941c8529fa6f8c85f0d63a38d5b81409c4471691d95ffb49ec4e4e4247eb2e9",
           "confidence": 1,
           "ocrMethod": "digital",
           "overrideActive": false
@@ -4136,9 +4136,9 @@
             }
           },
           "activeSource": "ai",
-          "updatedAt": "2026-12-19T13:46:58+06:00",
+          "updatedAt": "2026-12-19T21:01:08+06:00",
           "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-          "documentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
+          "documentHash": "d941c8529fa6f8c85f0d63a38d5b81409c4471691d95ffb49ec4e4e4247eb2e9",
           "confidence": 1,
           "ocrMethod": "digital",
           "overrideActive": false
@@ -4146,10 +4146,10 @@
       },
       "manualOverrides": {},
       "confidenceScore": 1,
-      "sourceDocumentHash": "434876f44861f37c795fdb22c8c82367754cb24b2389a8981a17c2030e87886b",
-      "revisionNumber": 5,
+      "sourceDocumentHash": "d941c8529fa6f8c85f0d63a38d5b81409c4471691d95ffb49ec4e4e4247eb2e9",
+      "revisionNumber": 6,
       "revisionHistory": [],
-      "lastVerifiedAt": "2026-12-19T13:46:58+06:00",
+      "lastVerifiedAt": "2026-12-19T21:01:08+06:00",
       "gpaRequirements": {
         "sscMin": 2,
         "summary": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations."
@@ -4444,13 +4444,13 @@
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
       "appealStatus": "Appellate Division stay issued on 23 November 2026",
       "lastVerified": "2026-11-24T08:16:00+06:00",
-      "lastChecked": "2026-12-19T14:08:15+06:00",
+      "lastChecked": "2026-12-19T21:16:57+06:00",
       "lastStatusChange": "2026-11-24T08:16:00+06:00",
       "verificationStatus": "verified"
     }
   },
   "monitoringSummary": {
-    "runKey": "run-20261219-134658",
+    "runKey": "run-20261219-210108",
     "mode": "autonomous-daily",
     "timezone": "Asia/Dhaka",
     "status": "partial",
@@ -4459,73 +4459,26 @@
     "universitiesCheckedThisRun": 43,
     "successfullyScannedUniversities": 38,
     "failedScans": 5,
-    "newlyDetectedCirculars": 33,
-    "autoPublishedBoxes": 1,
+    "newlyDetectedCirculars": 106,
+    "autoPublishedBoxes": 0,
     "updatedCirculars": 1,
-    "heldForReview": 35,
+    "heldForReview": 122,
     "newlyDiscoveredUniversities": 0,
-    "ocrPagesProcessed": 1,
-    "geminiModel": "gemini-4-hydrogen",
-    "geminiModelStatus": "verified",
-    "geminiMaxReviewsPerRun": 3,
-    "geminiReviewsAttempted": 3,
+    "ocrPagesProcessed": 92,
+    "geminiModel": "gemini-3.5-flash-lite",
+    "geminiModelStatus": "not_invoked",
+    "geminiMaxReviewsPerRun": 0,
+    "geminiReviewsAttempted": 0,
     "geminiReviewsCompleted": 0,
     "geminiReviewsSucceeded": 0,
     "geminiReviewResolvedItems": 0,
-    "geminiDuplicatesSuppressed": 1,
+    "geminiDuplicatesSuppressed": 0,
     "geminiQuotaLimited": false,
     "geminiCircuitBreakerReason": null,
     "geminiReviewReport": {
       "verifiedItems": [],
       "rejectedItems": [],
       "pendingItems": [
-        {
-          "slug": "ewu",
-          "university": "East West University (EWU)",
-          "sourceUrl": "https://admission.ewubd.edu/",
-          "unitKey": null,
-          "reasons": [
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "gub",
-          "university": "Green University of Bangladesh (GUB)",
-          "sourceUrl": "https://green.edu.bd/MAIN-SITE-GUB/public/admission-req-local-students",
-          "unitKey": null,
-          "reasons": [
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "hstu",
-          "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
-          "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
-          "unitKey": null,
-          "reasons": [
-            "Gemini transport error: HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)"
-          ]
-        },
-        {
-          "slug": "hstu",
-          "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
-          "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_03_09_26_notice.pdf",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "hstu",
-          "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
-          "sourceUrl": "https://hstu.ac.bd/uploads/notice/2026/aug/evening_MBA_result_23_08_26.pdf",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
         {
           "slug": "hstu",
           "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
@@ -5172,6 +5125,51 @@
           "reasons": [
             "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
           ]
+        },
+        {
+          "slug": "du",
+          "university": "University of Dhaka (DU)",
+          "sourceUrl": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
+          "unitKey": "unit_a",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "du",
+          "university": "University of Dhaka (DU)",
+          "sourceUrl": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
+          "unitKey": "unit_cha",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "du",
+          "university": "University of Dhaka (DU)",
+          "sourceUrl": "https://admission.eis.du.ac.bd/bn/408b7c8ad06e4d9954fa2d948a01f508",
+          "unitKey": "iba_du",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "duet",
+          "university": "Dhaka University of Engineering & Technology (DUET)",
+          "sourceUrl": "https://admission.duetbd.org/notice",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "duet",
+          "university": "Dhaka University of Engineering & Technology (DUET)",
+          "sourceUrl": "https://admission.duetbd.org/notices/1778814717_ApplicationForm-foreignstudents_Edu_Ministry_Upload.pdf",
+          "unitKey": null,
+          "reasons": [
+            "Confidence 0.60 below auto-publish threshold 0.70; held for review."
+          ]
         }
       ]
     },
@@ -5266,41 +5264,41 @@
         ]
       }
     ],
-    "lastSuccessfulScanAt": "2026-12-19T13:54:17+06:00",
-    "durationSec": 438.83,
+    "lastSuccessfulScanAt": "2026-12-19T21:15:10+06:00",
+    "durationSec": 841.84,
     "recentErrors": [
       {
         "university": "BRAC University",
         "shortName": "BRAC",
-        "error": "https://www.bracu.ac.bd/ug-domestic-applicant: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/ug-domestic-applicant; https://admissions.bracu.ac.bd/: HTTPSConnectionPool(host='admissions.bracu.ac.bd', port=",
-        "at": "2026-12-19T13:46:58+06:00"
+        "error": "https://www.bracu.ac.bd/admission-test-results-notice-spring-2027: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/admission-test-results-notice-spring-2027; https://www.bracu.ac.bd/ug-domestic-applicant: 40",
+        "at": "2026-12-19T21:01:08+06:00"
       },
       {
         "university": "Khulna University of Engineering & Technology (KUET)",
         "shortName": "KUET",
-        "error": "https://www.kuet.ac.bd/notices/all: HTTPSConnectionPool(host='www.kuet.ac.bd', port=443): Max retries exceeded with url: /notices/all (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] cert",
-        "at": "2026-12-19T13:46:58+06:00"
+        "error": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
+        "at": "2026-12-19T21:01:08+06:00"
       },
       {
         "university": "Military Institute of Science and Technology (MIST)",
         "shortName": "MIST",
-        "error": "https://www.admission.mist.ac.bd/: HTTPSConnectionPool(host='www.admission.mist.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certif",
-        "at": "2026-12-19T13:46:58+06:00"
+        "error": "https://mic.mist.ac.bd/notices: HTTPSConnectionPool(host='mic.mist.ac.bd', port=443): Max retries exceeded with url: /notices (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ",
+        "at": "2026-12-19T21:01:08+06:00"
       },
       {
         "university": "North South University (NSU)",
         "shortName": "NSU",
-        "error": "https://admissions.northsouth.edu/faq/7: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/faq/7; https://www.northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shift",
-        "at": "2026-12-19T13:46:58+06:00"
+        "error": "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html: 403 Client Error: Forbidden for url: https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-se",
+        "at": "2026-12-19T21:01:08+06:00"
       },
       {
         "university": "Southeast University (SEU)",
         "shortName": "SEU",
-        "error": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://seu.edu.bd/public/admissions: 403 Client Error: Forbidden for url: https://seu.edu.bd/public/admissions",
-        "at": "2026-12-19T13:46:58+06:00"
+        "error": "https://seu.edu.bd/admissions: 403 Client Error: Forbidden for url: https://seu.edu.bd/admissions; https://seu.edu.bd/admission-and-promotion-office: 403 Client Error: Forbidden for url: https://seu.edu.bd/admission-and-",
+        "at": "2026-12-19T21:01:08+06:00"
       }
     ]
   },
   "source": "snapshot",
-  "fetchedAt": "2026-12-19T14:08:15+06:00"
+  "fetchedAt": "2026-12-19T21:16:57+06:00"
 }
