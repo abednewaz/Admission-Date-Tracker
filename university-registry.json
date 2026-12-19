@@ -601,10 +601,8 @@
       "websiteUrl": "https://www.iutoic-dhaka.edu/",
       "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
       "noticeBoardUrls": [
-        "https://admission.iutoic-dhaka.edu/",
+        "https://admission.iutoic-dhaka.edu/notice",
         "https://admission.iutoic-dhaka.edu/admission-roadmap",
-        "https://admission.iutoic-dhaka.edu/information/entry-requirements",
-        "https://admission.iutoic-dhaka.edu/information/howtoapply",
         "https://www.iutoic-dhaka.edu/"
       ],
       "allowedDomains": [
