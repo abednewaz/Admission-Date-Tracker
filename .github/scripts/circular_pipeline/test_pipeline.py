@@ -74,7 +74,7 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertIn("https://www.bracu.ac.bd/ug-domestic-applicant", by_slug["bracu"]["noticeBoardUrls"])
             self.assertEqual(by_slug["bracu"]["admissionPortalUrl"], "https://www.bracu.ac.bd/ug-domestic-applicant")
             self.assertIn("mic.mist.ac.bd", by_slug["mist"]["allowedDomains"])
-            self.assertNotIn("admissions.northsouth.edu", by_slug["nsu"]["allowedDomains"])
+            self.assertIn("admissions.northsouth.edu", by_slug["nsu"]["allowedDomains"])
             self.assertEqual(by_slug["kuet"]["noticeBoardUrls"][:3], ["https://admission.kuet.ac.bd/", "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf", "https://kuet.ac.bd/"])
             self.assertIn("https://mic.mist.ac.bd/notices", by_slug["mist"]["noticeBoardUrls"])
             self.assertEqual(by_slug["mist"]["noticeBoardUrls"][:3], ["https://admissions.mist.ac.bd/study-with-us/undergraduate", "https://mic.mist.ac.bd/study-with-us/undergraduate", "https://special-enrollment.mist.ac.bd/"])
