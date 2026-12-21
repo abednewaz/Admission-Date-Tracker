@@ -2472,6 +2472,9 @@ class ReviewQueueQualityTests(unittest.TestCase):
         bounded = _bound_review_queue(entries, closed_limit=20)
         self.assertEqual(sum(item["status"] == "needs_review" for item in bounded), 95)
         self.assertEqual(sum(item["status"] == "rejected" for item in bounded), 20)
+        no_closed_history = _bound_review_queue(entries, closed_limit=0)
+        self.assertEqual(sum(item["status"] == "needs_review" for item in no_closed_history), 95)
+        self.assertEqual(sum(item["status"] == "rejected" for item in no_closed_history), 0)
 
     def test_review_priority_prefers_admission_sources_over_irrelevant_pdf(self):
         from circular_pipeline.runner import _prioritize_review_url_score
