@@ -2446,6 +2446,45 @@ class BlockerRegressionTests(unittest.TestCase):
                 )
 
 
+class ReviewQueueQualityTests(unittest.TestCase):
+    def test_review_queue_bound_never_discards_pending_items(self):
+        from circular_pipeline.runner import _bound_review_queue
+
+        entries = [
+            {"slug": f"pending-{i}", "sourceUrl": f"https://example.edu/{i}", "status": "needs_review", "reasons": ["held"]}
+            for i in range(95)
+        ] + [
+            {"slug": f"rejected-{i}", "sourceUrl": f"https://example.edu/rejected-{i}", "status": "rejected", "reasons": ["not UG"]}
+            for i in range(100)
+        ]
+        bounded = _bound_review_queue(entries, closed_limit=20)
+        self.assertEqual(sum(item["status"] == "needs_review" for item in bounded), 95)
+        self.assertEqual(sum(item["status"] == "rejected" for item in bounded), 20)
+
+    def test_review_priority_prefers_admission_sources_over_irrelevant_pdf(self):
+        from circular_pipeline.runner import _prioritize_review_url_score
+
+        admission_page = {"sourceUrl": "https://admission.example.edu/undergraduate"}
+        irrelevant_pdf = {"sourceUrl": "https://example.edu/files/leave_policies.pdf"}
+        current_circular = {"sourceUrl": "https://example.edu/admission_2026-27.pdf", "cycle": "2026-27"}
+        self.assertLess(_prioritize_review_url_score(admission_page), _prioritize_review_url_score(irrelevant_pdf))
+        self.assertLess(_prioritize_review_url_score(current_circular), _prioritize_review_url_score(irrelevant_pdf))
+
+    def test_postgraduate_source_is_filtered_before_gemini(self):
+        from circular_pipeline.runner import _is_postgraduate_only_source_text
+
+        postgraduate = (
+            "MBA Admission 2026-27. Applicants must hold a bachelor's degree. "
+            "Minimum CGPA 2.50 is required. " * 5
+        )
+        undergraduate = (
+            "Undergraduate Admission 2026-27. Applicants must have SSC and HSC. "
+            "Minimum GPA 3.50 is required. " * 5
+        )
+        self.assertTrue(_is_postgraduate_only_source_text(postgraduate))
+        self.assertFalse(_is_postgraduate_only_source_text(undergraduate))
+
+
 class GeminiTransportRetryTests(unittest.TestCase):
     def test_zero_review_limit_disables_all_gemini_api_calls(self):
         from circular_pipeline.gemini_reviewer import GeminiQuotaBreaker, call_gemini_generate
