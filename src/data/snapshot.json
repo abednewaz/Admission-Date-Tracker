@@ -22,7 +22,7 @@
       "requirementsChanged": true,
       "requirementsLastChecked": "2026-12-21",
       "requirementsSource": "https://study.aiub.edu/admission",
-      "requirementsStatus": "check_official",
+      "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
@@ -192,7 +192,7 @@
       "requirementsChanged": true,
       "requirementsLastChecked": "2026-12-21",
       "requirementsSource": "https://study.aiub.edu/admission",
-      "requirementsStatus": "check_official",
+      "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
@@ -398,7 +398,7 @@
       "id": "e7",
       "universityName": "United International University (UIU)",
       "universityShortName": "UIU",
-      "unit": "Undergraduate — Spring 2027 Trimester",
+      "unit": "Undergraduate — Spring 2027 Trimester (Round 1)",
       "admissionType": "Private",
       "applicationOpenDate": null,
       "applicationDeadline": "2026-12-01",
@@ -409,46 +409,93 @@
       "status": "Officially published",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "Official page lists undergraduate admission test 4 Dec 2026 at 9:00 AM.",
-      "cycle": "Spring 2027 / HSC Batch 2026",
-      "requirements": "Students completing undergraduate programs from UIU having a minimum CGPA of 2.00 will be eligible to get admission to any graduate programs without appearing at the Admission Test. 6. Different departments may have some additional requirements",
+      "notes": "Earlier Spring 2027 undergraduate round: application deadline 1 December 2026; admission test 4 December 2026 at 09:00 AM. UIU subsequently published a later undergraduate round with deadline 12 January 2027 and test on 15 January 2027; see the separate current-round box.",
+      "cycle": "Spring 2027",
+      "requirements": "General undergraduate admission: minimum GPA 2.50 in SSC and HSC separately; if GPA is 2.00 in either examination, the combined GPA must be at least 6.00. Engineering programs require Physics and Mathematics. O-Level: average GPA 2.50 in at least five subjects; A-Level: average GPA 2.00 in at least two subjects. B.Pharm has separate criteria: combined GPA 8.00, minimum 3.50 separately in SSC/HSC, Chemistry and Biology 3.50, Physics and Mathematics 3.00. BSBGE requires combined GPA 6.00, Science background, minimum 2.50 separately and Biology/Chemistry 3.00. GED is not accepted.",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-03T20:26:56+06:00",
-      "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
+      "requirementsLastChecked": "2026-12-21",
+      "requirementsSource": "https://admission.uiu.ac.bd/Admission/Home.aspx",
       "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
-          "eligible": false,
-          "text": "Specifically, they must achieve a minimum GPA of 3.50 (out of 5) in the Science group in both examinations. 2. In HSC/Equivalent examination : Candidates must achieve a minimum GPA of 3.50 in Chemistry and Biology and 3.00 in Physics and Mathematics",
-          "previousText": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+          "eligible": true,
+          "status": "verified",
+          "text": "General UG: minimum GPA 2.50 separately in SSC and HSC; if either is 2.00, combined GPA must be at least 6.00. Engineering requires Physics and Mathematics. B.Pharm and BSBGE have additional science/subject thresholds.",
+          "sscMin": 2.5,
+          "hscMin": 2.5,
+          "combinedMin": 6,
+          "requiredSubjects": [
+            "Physics",
+            "Mathematics"
+          ]
         },
         "business": {
           "eligible": true,
-          "text": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+          "status": "verified",
+          "text": "Business applicants may apply to BBA, BBA in AIS, Economics and other programs subject to the general minimum GPA rules.",
+          "sscMin": 2.5,
+          "hscMin": 2.5,
+          "combinedMin": 6
         },
         "humanities": {
           "eligible": true,
-          "text": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+          "status": "verified",
+          "text": "Humanities applicants may apply to eligible non-engineering undergraduate programs subject to the general minimum GPA rules.",
+          "sscMin": 2.5,
+          "hscMin": 2.5,
+          "combinedMin": 6
         },
         "madrasa": {
           "eligible": null,
-          "text": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+          "status": "check_official",
+          "text": "The current official page does not provide a separate Madrasah equivalency table."
         },
         "technical": {
-          "eligible": null,
-          "text": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+          "eligible": true,
+          "status": "verified",
+          "text": "Diploma/equivalent applicants may apply; engineering programs require Physics and Mathematics."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "text": "vi) The minimum grade in a transferred/waived course should be “B”. vii) Residency requirement: a minimum of 50% credits have to be completed at UIU. viii) Disciplinary verification of such credit-transferred students has to be made from their respective former Universities. At the time of admission, the students have to bring a testimonial from his/her previous university stating that “No disciplinary action was taken against him/her”. 2 29/11/2020 GED is not accepted for admission GED result will not be accepted for admission to any undergraduate programs at UIU",
-          "previousText": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+          "eligible": true,
+          "status": "verified",
+          "text": "O-Level: average GPA 2.50 in at least five subjects; A-Level: average GPA 2.00 in at least two subjects. Scale A=5, B=4, C=3, D=2, E=1."
         },
         "others": {
-          "eligible": null,
-          "text": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+          "eligible": true,
+          "status": "verified",
+          "text": "Foreign applicants must provide recognized equivalency; GED is not accepted. B.Pharm foreign applicants require a Pharmacy Council equivalence certificate."
         }
       },
-      "previousRequirements": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs."
+      "previousRequirements": "United International University: minimum GPA 2.50 in both SSC and HSC/equivalent, or one GPA 2.00 with combined GPA 6.00. O/A-Level applicants must meet the stated subject/grade equivalents. Program-specific requirements apply, especially for engineering and science programs.",
+      "applicationFee": "BDT 1,000 (non-refundable)",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "gpaRequirements": {
+        "sscMin": 2.5,
+        "hscMin": 2.5,
+        "combinedMin": 6,
+        "summary": "Minimum GPA 2.50 in SSC and HSC separately; if either is 2.00, combined GPA must be at least 6.00."
+      },
+      "subjectEligibility": "BSEEE/CSE/BSDS/Civil require Physics and Mathematics. B.Pharm and BSBGE have separate science and subject-specific GPA conditions.",
+      "specialConditions": "Interview-only admission may apply for HSC GPA 5.00, four A grades at O-Level (with required A-Level GPA), or SAT-I 1000. B.Pharm and BSBGE have additional requirements.",
+      "applicationInstructions": "Apply online through the official UIU admission portal or at the Admission Office. The application form fee is BDT 1,000 and is non-refundable.",
+      "lastVerifiedAt": "2026-12-21",
+      "confidenceScore": 1,
+      "autoDateCheck": true,
+      "fieldProvenance": {
+        "requirements": {
+          "sourceUrl": "https://admission.uiu.ac.bd/Admission/Home.aspx",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://admission.uiu.ac.bd/Admission/Home.aspx",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "e8",
@@ -4418,7 +4465,7 @@
       "requirementsChanged": true,
       "requirementsLastChecked": "2026-12-21",
       "requirementsSource": "https://study.aiub.edu/admission",
-      "requirementsStatus": "check_official",
+      "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
