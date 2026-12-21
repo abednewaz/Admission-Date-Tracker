@@ -28,7 +28,20 @@ from circular_pipeline.registry import ensure_registry, save_registry
 from circular_pipeline.runner import run_autonomous_cycle
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
+from circular_pipeline.unit_registry import check_university_unit_completeness
 
+
+class CurrentMultiUnitDataIntegrityTests(unittest.TestCase):
+    def test_current_cycle_has_all_canonical_multi_unit_boxes(self):
+        repo_root = Path(__file__).resolve().parents[3]
+        exams = load_data_exams(repo_root / "data.js")
+        registry = json.loads((repo_root / "university-registry.json").read_text(encoding="utf-8"))
+        by_slug = {item["slug"]: item for item in registry["universities"]}
+        expected = {"du": 5, "jnu": 5, "ru": 4, "ju": 7}
+        for slug, count in expected.items():
+            report = check_university_unit_completeness(by_slug[slug], exams, cycle_prefix="2026-27")
+            self.assertEqual(report["expectedCount"], count, slug)
+            self.assertTrue(report["complete"], f"{slug}: {report}")
 
 class RegistryAndDiscoveryTests(unittest.TestCase):
     def test_pipeline_version_bump_invalidates_cached_sources_once(self):
