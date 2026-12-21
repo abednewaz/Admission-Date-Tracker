@@ -119,11 +119,16 @@ def _cycle_start_year(extracted: dict[str, Any]) -> int | None:
     year_match = re.search(r"\b(20\d{2})\b", cycle)
     if year_match:
         return int(year_match.group(1))
-    for field_name in ("applicationOpenDate", "applicationDeadline", "examDate"):
-        years = re.findall(r"\b(20\d{2})\b", str(extracted.get(field_name) or ""))
-        if years:
-            return min(int(year) for year in years)
     return None
+
+
+def _cycle_date_floor_year(cycle_text: str, cycle_year: int) -> int:
+    """Earliest valid date year for a cycle; Spring 2027 applications may open in late 2026."""
+    has_explicit_academic_range = bool(re.search(r"\b20\d{2}\s*[-–—/]\s*(?:20)?\d{2}\b", cycle_text))
+    has_season = bool(re.search(r"\b(?:spring|summer|fall|winter)\b", cycle_text, re.I))
+    if has_season and not has_explicit_academic_range:
+        return cycle_year - 1
+    return cycle_year
 
 
 def _current_academic_cycle_start_year(today: date | None = None) -> int:
@@ -207,6 +212,15 @@ def validate_extracted_circular(
         except ValueError as exc:
             errors.append(f"Invalid {dkey}: {exc}")
             parsed_dates[dkey] = None
+
+    if cycle_text and cycle_year is not None:
+        minimum_date_year = _cycle_date_floor_year(cycle_text, cycle_year)
+        for dkey, date_range in parsed_dates.items():
+            if date_range and date_range[0].year < minimum_date_year:
+                errors.append(
+                    f"Stale {dkey} {date_range[0]} predates admission cycle {cycle_text} "
+                    f"(minimum allowed year {minimum_date_year})."
+                )
 
     # Validate explicit examDateStart / examDateEnd consistency
     start_raw = extracted.get("examDateStart")
