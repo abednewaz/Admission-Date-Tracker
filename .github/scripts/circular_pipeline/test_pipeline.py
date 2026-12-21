@@ -296,6 +296,49 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
         self.assertEqual(yearless.status, "needs_review")
         self.assertTrue(any("cycle year is missing" in item.lower() for item in yearless.review_reasons))
 
+    def test_current_cycle_dates_must_not_predate_cycle_year(self):
+        uni = {"slug": "afmc", "name": "AFMC", "shortName": "AFMC", "allowedDomains": ["afmc.edu.bd"]}
+        base = {
+            "sourceUrl": "https://www.afmc.edu.bd/admission",
+            "circularPdfUrl": "https://www.afmc.edu.bd/admission/circular.pdf",
+            "cycle": "2026-27",
+            "applicationOpenDate": "2025-11-11",
+            "applicationDeadline": "2025-12-22",
+            "examDate": "2025-12-22",
+            "eligibilityCriteria": "Science applicants require SSC GPA 4.00 and HSC GPA 4.00.",
+            "gpaRequirements": {"sscMin": 4.0, "hscMin": 4.0},
+            "subjectEligibility": "Science group required.",
+            "units": ["MBBS"],
+        }
+        stale_dates = validate_extracted_circular(base, registry_entry=uni)
+        self.assertFalse(stale_dates.valid)
+        self.assertEqual(stale_dates.status, "rejected")
+        self.assertTrue(any("predates admission cycle" in item.lower() for item in stale_dates.errors))
+
+    def test_spring_2027_may_open_in_2026_but_requires_explicit_year(self):
+        uni = {"slug": "seu", "name": "SEU", "shortName": "SEU", "allowedDomains": ["seu.edu.bd"]}
+        valid_spring = {
+            "sourceUrl": "https://english.seu.edu.bd/admissions",
+            "cycle": "Spring 2027",
+            "applicationOpenDate": "2026-10-19",
+            "applicationDeadline": "2026-12-29",
+            "examDate": "2027-01-02",
+            "eligibilityCriteria": "Applicants require SSC GPA 2.50 and HSC GPA 2.50 separately.",
+            "gpaRequirements": {"sscMin": 2.5, "hscMin": 2.5},
+            "applicationFee": "BDT 1,000",
+            "units": ["Undergraduate Programs"],
+        }
+        accepted = validate_extracted_circular(valid_spring, registry_entry=uni)
+        self.assertTrue(accepted.valid)
+
+        yearless = validate_extracted_circular(
+            dict(valid_spring, cycle="Spring"),
+            registry_entry=uni,
+        )
+        self.assertFalse(yearless.valid)
+        self.assertEqual(yearless.status, "needs_review")
+        self.assertTrue(any("cycle year is missing" in item.lower() for item in yearless.review_reasons))
+
     def test_upsert_prevents_duplicates_and_tracks_revision_history(self):
         rows: list[dict] = []
         uni = {
