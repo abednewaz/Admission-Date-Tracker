@@ -100,6 +100,16 @@ POSTGRAD_RE = re.compile(
     r"স্নাতকোত্তর|মাস্টার্স|এম\.?বি\.?এ|এম\.?ফিল|পিএইচডি)",
     re.I,
 )
+# A generic "bachelor's degree required" line is common in MBA/MSc eligibility
+# and must not make a postgraduate circular look like an undergraduate document.
+UG_SCOPE_RE = re.compile(
+    r"(?:undergraduate|undergrad|1st\s+year\s+honou?rs|1st\s+year\s+b\.?sc|"
+    r"bachelor\s+of\s+(?:science|arts|business|engineering|architecture)|"
+    r"bachelor'?s?\s+(?:degree\s+)?program(?:me)?|"
+    r"\bB\.?Sc\.?\b|\bB\.?A\.?\b|\bBBA\b|\bLLB\b|\bBArch\b|\bMBBS\b|\bBDS\b|"
+    r"স্নাতক|১ম\s*বর্ষ|প্রথম\s*বর্ষ)",
+    re.I,
+)
 
 STATUS_POSTPONED_RE = re.compile(r"\bpostponed\b|স্থগিত", re.I)
 STATUS_RESCHEDULED_RE = re.compile(r"\brescheduled\b|পুনঃ?\s*নির্ধারিত|পুনর্নির্ধারিত|তারিখ\s+পরিবর্তন", re.I)
@@ -518,7 +528,7 @@ def classify_ug_pg_scope(text: str) -> dict[str, Any]:
     if not paragraphs:
         return {"ugPgScope": "unknown", "ugPgAmbiguous": False, "isUndergraduate": False, "isPostgraduateOnly": False, "ugText": norm}
 
-    has_ug_doc = bool(UNDERGRAD_RE.search(norm))
+    has_ug_doc = bool(UG_SCOPE_RE.search(norm))
     has_pg_doc = bool(POSTGRAD_RE.search(norm))
 
     if has_pg_doc and not has_ug_doc:
@@ -556,14 +566,12 @@ def classify_ug_pg_scope(text: str) -> dict[str, Any]:
 
     current_mode: str | None = None
     for block in blocks:
-        u = bool(UNDERGRAD_RE.search(block))
+        u = bool(UG_SCOPE_RE.search(block))
         p = bool(POSTGRAD_RE.search(block))
         # Special case: explicit section title at start of block
         head = block[:80]
-        head_u = bool(UNDERGRAD_RE.search(head))
-        head_explicit_u = bool(
-            re.search(r"\b(?:undergraduate|undergrad|B\.?Sc\.?|B\.?A\.?|BBA|LLB|BArch)\b", head, re.I)
-        )
+        head_u = bool(UG_SCOPE_RE.search(head))
+        head_explicit_u = head_u
         head_p = bool(POSTGRAD_RE.search(head))
         if u and p:
             if head_explicit_u and not head_p:
