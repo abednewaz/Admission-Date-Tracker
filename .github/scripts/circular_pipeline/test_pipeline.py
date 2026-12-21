@@ -2282,29 +2282,13 @@ class BlockerRegressionTests(unittest.TestCase):
                 )
                 if "rejected-mba.pdf" in prompt:
                     gem_out = {
-                        "isUndergraduateCircular": True,
-                        "isPostgraduateOnly": False,
+                        "isUndergraduateCircular": False,
+                        "isPostgraduateOnly": True,
                         "ugPgAmbiguous": False,
-                        "documentStatus": "clear",
+                        "documentStatus": "postgraduate_only",
+                        "ambiguityReasons": ["Executive MBA admission circular only."],
                         "cycle": "2026-27",
-                        "units": [
-                            {
-                                "unitName": "Undergraduate",
-                                "applicationDeadline": "2027-01-05",
-                                "examDate": "2027-01-25",
-                                "examTime": "10:00 AM",
-                                "gpaRequirements": {"sscMin": 4.0, "hscMin": 4.0},
-                                "eligibilityCriteria": "Candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00 in Science group.",
-                                "fieldEvidence": {
-                                    "cycle": {"quote": "DUET Undergraduate Admission 2026-27", "pageNumber": 1},
-                                    "applicationDeadline": {"quote": "Application deadline: 05 January 2027", "pageNumber": 1},
-                                    "examDate": {"quote": "Exam Date: 25 January 2027", "pageNumber": 1},
-                                    "examTime": {"quote": "10:00 AM", "pageNumber": 1},
-                                    "gpaRequirements": {"quote": "SSC GPA 4.00 and HSC GPA 4.00", "pageNumber": 1},
-                                    "eligibilityCriteria": {"quote": "Candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00 in Science group.", "pageNumber": 1},
-                                },
-                            }
-                        ],
+                        "units": [],
                     }
                 elif "pending-unclear.pdf" in prompt:
                     gem_out = {
