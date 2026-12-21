@@ -3050,8 +3050,8 @@ window.ADMISSION_EXAMS = [
       }
     },
     "applicationFee": "Not published yet",
-    "examDateStatus": "not_published",
-    "examDateType": "not_published",
+    "examDateStatus": null,
+    "examDateType": null,
     "lastVerifiedAt": "2026-12-21",
     "confidenceScore": 0.5,
     "autoDateCheck": true
@@ -3150,8 +3150,8 @@ window.ADMISSION_EXAMS = [
       }
     },
     "applicationFee": "Not published yet",
-    "examDateStatus": "not_published",
-    "examDateType": "not_published",
+    "examDateStatus": null,
+    "examDateType": null,
     "lastVerifiedAt": "2026-12-21",
     "confidenceScore": 0.5,
     "autoDateCheck": true
