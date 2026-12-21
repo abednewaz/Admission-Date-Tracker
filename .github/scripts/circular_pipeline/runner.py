@@ -18,7 +18,7 @@ except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
 from .discovery import discover_and_verify_universities
-from .extractor import extract_circular_unit_payloads
+from .extractor import classify_ug_pg_scope, extract_circular_unit_payloads
 from .gemini_reviewer import (
     DEFAULT_GEMINI_REVIEW_MODEL,
     DEFAULT_MAX_GEMINI_REVIEWS_PER_RUN,
@@ -76,7 +76,7 @@ IGNORED_IMAGE_RE = re.compile(r"(?:logo|icon|favicon|avatar|badge|sprite|banner-
 
 # Bump when extraction, validation, or source-selection logic changes so cached pages
 # are re-fetched and re-evaluated instead of silently retaining old review outcomes.
-PIPELINE_VERSION = 5
+PIPELINE_VERSION = 6
 
 
 def _dedupe_review_queue(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -425,11 +425,39 @@ def _default_fetch_image(url: str) -> dict[str, Any]:
         return {"error": str(exc)}
 
 
-def _prioritize_review_url_score(item: dict[str, Any]) -> tuple[int, int]:
+REVIEW_URL_EXCLUDE_RE = re.compile(
+    r"(?:leave[-_/ ]policy|academic[-_/ ]regulations?|sustainability|research[-_/ ]policy|"
+    r"career|job[-_/ ]circular|postgraduate|mba|mphil|phd|doctoral)",
+    re.I,
+)
+REVIEW_CURRENT_CYCLE_RE = re.compile(r"(?:2026[-_/ ]?27|2027|spring[-_/ ]?2027|2026)", re.I)
+
+
+def _prioritize_review_url_score(item: dict[str, Any]) -> tuple[int, int, int, int, int]:
+    """Rank likely current-cycle undergraduate admission sources ahead of unrelated PDFs."""
     url = str(item.get("sourceUrl") or "").lower()
+    is_excluded_topic = 1 if REVIEW_URL_EXCLUDE_RE.search(url) else 0
+    has_admission_hint = 0 if CIRCULAR_LINK_RE.search(url) else 1
+    has_current_cycle_hint = 0 if (REVIEW_CURRENT_CYCLE_RE.search(url) or item.get("cycle")) else 1
+    has_unit_hint = 0 if item.get("unitKey") else 1
     is_pdf = 0 if (url.endswith(".pdf") or ".pdf?" in url) else 1
-    is_admission_hint = 0 if CIRCULAR_LINK_RE.search(url) else 1
-    return (is_pdf, is_admission_hint)
+    return (is_excluded_topic, has_admission_hint, has_current_cycle_hint, has_unit_hint, is_pdf)
+
+
+def _is_postgraduate_only_source_text(text: str) -> bool:
+    """Detect clearly postgraduate-only pages before spending a Gemini review call."""
+    clean = str(text or "").strip()
+    if len(clean) < 120:
+        return False
+    return bool(classify_ug_pg_scope(clean).get("isPostgraduateOnly"))
+
+
+def _bound_review_queue(entries: list[dict[str, Any]], *, closed_limit: int = 80) -> list[dict[str, Any]]:
+    """Keep every pending item; cap only closed/rejected audit history."""
+    deduped = _dedupe_review_queue(entries)
+    pending = [item for item in deduped if item.get("status") == "needs_review"]
+    closed = [item for item in deduped if item.get("status") != "needs_review"][-max(0, closed_limit):]
+    return closed + pending
 
 
 def _fetch_original_circular_for_review(
@@ -682,10 +710,22 @@ def process_review_queue_with_gemini(
             continue
         grouped_indices.setdefault((slug, src_url), []).append(idx)
 
-    ordered_groups = sorted(
+    ranked_groups = sorted(
         grouped_indices.items(),
         key=lambda pair: _prioritize_review_url_score(review_queue[pair[1][0]]),
     )
+    # Round-robin by university so one institution with many PDFs cannot consume
+    # the entire daily Gemini allowance. Preserve the user's priority institutions.
+    review_priority = {"bracu": 0, "kuet": 1, "mist": 2, "nsu": 3, "brur": 4, "nstu": 5, "seu": 6}
+    groups_by_slug: dict[str, list[tuple[tuple[str, str], list[int]]]] = {}
+    for pair in ranked_groups:
+        groups_by_slug.setdefault(pair[0][0], []).append(pair)
+    ordered_groups: list[tuple[tuple[str, str], list[int]]] = []
+    while groups_by_slug:
+        for group_slug in sorted(groups_by_slug, key=lambda value: (review_priority.get(value, 99), value)):
+            ordered_groups.append(groups_by_slug[group_slug].pop(0))
+            if not groups_by_slug[group_slug]:
+                del groups_by_slug[group_slug]
 
     now_iso = started_dhaka.isoformat(timespec="seconds")
     resolved_keys_to_clear: list[tuple[str, dict[str, Any], str]] = []
@@ -725,6 +765,33 @@ def process_review_queue_with_gemini(
         stats["ocrPagesProcessed"] += int(fetched.get("ocrPages") or 0)
         doc_hash = str(fetched["docHash"])
         cache_key = f"{slug}|{src_url}"
+
+        # Reject clearly postgraduate-only source documents before calling Gemini.
+        # This preserves the daily free-tier allowance for real undergraduate notices.
+        source_text = str(fetched.get("text") or "")
+        if _is_postgraduate_only_source_text(source_text):
+            reason = "Official source document is postgraduate-only; excluded from undergraduate review."
+            for idx in item_indices:
+                review_queue[idx]["status"] = "rejected"
+                review_queue[idx]["reasons"] = [reason]
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+            reviewed_cache[cache_key] = {
+                "contentHash": doc_hash,
+                "schemaVersion": GEMINI_REVIEW_SCHEMA_VERSION,
+                "reviewedAt": now_iso,
+                "model": None,
+                "outcome": "rejected_preflight_postgraduate",
+                "attempts": int((reviewed_cache.get(cache_key) or {}).get("attempts") or 0) + 1,
+            }
+            stats["rejectedItems"].append({
+                "slug": slug,
+                "university": uni["name"],
+                "sourceUrl": src_url,
+                "reasons": [reason],
+            })
+            continue
+
         cached_rev = reviewed_cache.get(cache_key)
         if (
             isinstance(cached_rev, dict)
@@ -1438,7 +1505,7 @@ def run_autonomous_cycle(
             )
 
     state["lastRunKey"] = run_key
-    state["reviewQueue"] = _dedupe_review_queue(review_queue)[-80:]
+    state["reviewQueue"] = _bound_review_queue(review_queue, closed_limit=80)
 
     if data_modified:
         save_data_exams(exams, data_path)
