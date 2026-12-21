@@ -295,8 +295,8 @@
       "noticeBoardUrls": [
         "https://www.bracu.ac.bd/sites/default/files/uploads/2026/12/01/Notice%20for%20Selected%20results%20Main%20list%20Spring%202027_0.pdf",
         "https://www.bracu.ac.bd/admission-test-results-notice-spring-2027",
-        "https://www.bracu.ac.bd/ug-domestic-applicant",
-        "https://bracu.ac.bd/"
+        "https://bracu.ac.bd/",
+        "https://www.bracu.ac.bd/ug-domestic-applicant"
       ],
       "allowedDomains": [
         "bracu.ac.bd",
@@ -774,10 +774,10 @@
       "websiteUrl": "https://www.kuet.ac.bd/",
       "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "noticeBoardUrls": [
-        "https://www.kuet.ac.bd/",
         "https://admission.kuet.ac.bd/",
+        "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
         "https://kuet.ac.bd/",
-        "https://admission.kuet.ac.bd"
+        "https://www.kuet.ac.bd/"
       ],
       "allowedDomains": [
         "kuet.ac.bd",
@@ -861,16 +861,19 @@
       "admissionPortalUrl": "https://admission.mist.ac.bd/",
       "noticeBoardUrls": [
         "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+        "https://mic.mist.ac.bd/study-with-us/undergraduate",
+        "https://special-enrollment.mist.ac.bd/",
         "https://admissions.mist.ac.bd/",
-        "https://www.mist.ac.bd/",
         "https://mic.mist.ac.bd/notices",
+        "https://www.mist.ac.bd/",
         "https://admission.mist.ac.bd/"
       ],
       "allowedDomains": [
         "mist.ac.bd",
         "admission.mist.ac.bd",
         "admissions.mist.ac.bd",
-        "mic.mist.ac.bd"
+        "mic.mist.ac.bd",
+        "special-enrollment.mist.ac.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -921,12 +924,11 @@
       "websiteUrl": "https://www.northsouth.edu/",
       "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
       "noticeBoardUrls": [
+        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf",
         "https://www.northsouth.edu/",
         "https://apply.northsouth.edu/",
         "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
-        "https://northsouth.edu/",
-        "https://admissions.northsouth.edu/",
-        "https://admissions.northsouth.edu/requirement"
+        "https://northsouth.edu/"
       ],
       "allowedDomains": [
         "northsouth.edu",
@@ -1035,8 +1037,9 @@
       "websiteUrl": "https://seu.edu.bd/",
       "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
       "noticeBoardUrls": [
-        "https://admission.seu.edu.bd/",
+        "https://english.seu.edu.bd/admissions",
         "https://english.seu.edu.bd/admission-faqs",
+        "https://admission.seu.edu.bd/",
         "https://bangla.seu.edu.bd/admission-faqs",
         "https://seu.edu.bd/admissions",
         "https://seu.edu.bd/admission-and-promotion-office"
