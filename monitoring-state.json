@@ -1145,7 +1145,7 @@
       "unitKey": null,
       "sourceUrl": "https://admission.ru.ac.bd/",
       "status": "needs_review",
-      "confidence": 1.0,
+      "confidence": 1,
       "reasons": [
         "Unit ownership unclear or missing for multi-unit university (RU); held for review."
       ],
@@ -1430,7 +1430,7 @@
       "unitKey": null,
       "sourceUrl": "https://www.cou.ac.bd/storage/app/public/upload/admission/1796104153.pdf",
       "status": "needs_review",
-      "confidence": 1.0,
+      "confidence": 1,
       "reasons": [
         "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
@@ -2393,6 +2393,17 @@
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
       "detectedAt": "2026-12-21T16:24:44+06:00"
+    },
+    {
+      "slug": "afmc",
+      "university": "Armed Forces Medical College (AFMC)",
+      "sourceUrl": "https://www.afmc.edu.bd/",
+      "status": "needs_review",
+      "reasons": [
+        "Stale-cycle mismatch: extracted application/exam dates are in 2025 although the record claims 2026–27. The public box was removed; retain this source in review until an official current-cycle circular and schedule are verified."
+      ],
+      "firstSeenAt": "2026-12-21",
+      "lastSeenAt": "2026-12-21"
     }
   ],
   "lastRunKey": "run-20261221-162444",
