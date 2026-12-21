@@ -75,10 +75,13 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertEqual(by_slug["bracu"]["admissionPortalUrl"], "https://www.bracu.ac.bd/ug-domestic-applicant")
             self.assertIn("mic.mist.ac.bd", by_slug["mist"]["allowedDomains"])
             self.assertNotIn("admissions.northsouth.edu", by_slug["nsu"]["allowedDomains"])
-            self.assertEqual(by_slug["kuet"]["noticeBoardUrls"], ["https://admission.kuet.ac.bd/", "https://kuet.ac.bd/"])
+            self.assertEqual(by_slug["kuet"]["noticeBoardUrls"][:3], ["https://www.kuet.ac.bd/", "https://admission.kuet.ac.bd/", "https://kuet.ac.bd/"])
             self.assertIn("https://mic.mist.ac.bd/notices", by_slug["mist"]["noticeBoardUrls"])
-            self.assertEqual(by_slug["mist"]["noticeBoardUrls"][:3], ["https://mic.mist.ac.bd/notices", "https://www.mist.ac.bd/", "https://admission.mist.ac.bd/"])
-            self.assertEqual(by_slug["seu"]["noticeBoardUrls"][:3], ["https://seu.edu.bd/admissions", "https://seu.edu.bd/admission-and-promotion-office", "https://seu.edu.bd/public/admissions"])
+            self.assertEqual(by_slug["mist"]["noticeBoardUrls"][:3], ["https://admissions.mist.ac.bd/study-with-us/undergraduate", "https://admissions.mist.ac.bd/", "https://www.mist.ac.bd/"])
+            self.assertIn("admissions.mist.ac.bd", by_slug["mist"]["allowedDomains"])
+            self.assertEqual(by_slug["seu"]["noticeBoardUrls"][:3], ["https://admission.seu.edu.bd/", "https://english.seu.edu.bd/admission-faqs", "https://bangla.seu.edu.bd/admission-faqs"])
+            self.assertIn("english.seu.edu.bd", by_slug["seu"]["allowedDomains"])
+            self.assertIn("bangla.seu.edu.bd", by_slug["seu"]["allowedDomains"])
             self.assertIn("https://admission.iutoic-dhaka.edu/notice", by_slug["iut"]["noticeBoardUrls"])
             self.assertIn("https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html", by_slug["nsu"]["noticeBoardUrls"])
             self.assertIn("https://seu.edu.bd/admissions", by_slug["seu"]["noticeBoardUrls"])
@@ -2270,7 +2273,14 @@ class BlockerRegressionTests(unittest.TestCase):
                 if method == "GET":
                     return 200, {}, {"models": [{"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]}]}
                 post_seq["n"] += 1
-                if post_seq["n"] == 1:
+                payload = _kw.get("payload") or {}
+                prompt = " ".join(
+                    str(part.get("text") or "")
+                    for content in payload.get("contents") or []
+                    for part in content.get("parts") or []
+                    if isinstance(part, dict)
+                )
+                if "rejected-mba.pdf" in prompt:
                     gem_out = {
                         "isUndergraduateCircular": True,
                         "isPostgraduateOnly": False,
@@ -2296,17 +2306,7 @@ class BlockerRegressionTests(unittest.TestCase):
                             }
                         ],
                     }
-                elif post_seq["n"] == 2:
-                    gem_out = {
-                        "isUndergraduateCircular": False,
-                        "isPostgraduateOnly": True,
-                        "ugPgAmbiguous": False,
-                        "documentStatus": "postgraduate_only",
-                        "ambiguityReasons": ["Executive MBA admission circular only."],
-                        "cycle": "2026-27",
-                        "units": [],
-                    }
-                else:
+                elif "pending-unclear.pdf" in prompt:
                     gem_out = {
                         "isUndergraduateCircular": True,
                         "isPostgraduateOnly": False,
@@ -2315,6 +2315,32 @@ class BlockerRegressionTests(unittest.TestCase):
                         "ambiguityReasons": ["Notice omits GPA eligibility requirement."],
                         "cycle": "2026-27",
                         "units": [],
+                    }
+                else:
+                    gem_out = {
+                        "isUndergraduateCircular": True,
+                        "isPostgraduateOnly": False,
+                        "ugPgAmbiguous": False,
+                        "documentStatus": "clear",
+                        "cycle": "2026-27",
+                        "units": [
+                            {
+                                "unitName": "Undergraduate",
+                                "applicationDeadline": "2027-01-05",
+                                "examDate": "2027-01-25",
+                                "examTime": "10:00 AM",
+                                "gpaRequirements": {"sscMin": 4.0, "hscMin": 4.0},
+                                "eligibilityCriteria": "Candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00 in Science group.",
+                                "fieldEvidence": {
+                                    "cycle": {"quote": "DUET Undergraduate Admission 2026-27", "pageNumber": 1},
+                                    "applicationDeadline": {"quote": "Application deadline: 05 January 2027", "pageNumber": 1},
+                                    "examDate": {"quote": "Exam Date: 25 January 2027", "pageNumber": 1},
+                                    "examTime": {"quote": "10:00 AM", "pageNumber": 1},
+                                    "gpaRequirements": {"quote": "SSC GPA 4.00 and HSC GPA 4.00", "pageNumber": 1},
+                                    "eligibilityCriteria": {"quote": "Candidates must have minimum SSC GPA 4.00 and HSC GPA 4.00 in Science group.", "pageNumber": 1},
+                                },
+                            }
+                        ],
                     }
                 return 200, {}, {"candidates": [{"content": {"parts": [{"text": json.dumps(gem_out)}]}}]}
 
@@ -2352,6 +2378,7 @@ class BlockerRegressionTests(unittest.TestCase):
             self.assertEqual(rev_rep["rejectedItems"][0]["sourceUrl"], "https://admission.duet.ac.bd/rejected-mba.pdf")
             self.assertEqual(rev_rep["pendingItems"][0]["sourceUrl"], "https://admission.duet.ac.bd/pending-unclear.pdf")
 
+        wf_path = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "admission-date-check.yml"
         wf_path = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "admission-date-check.yml"
         wf_text = wf_path.read_text(encoding="utf-8")
         self.assertIn('ENABLE_VERCEL_DEPLOY_HOOK: "false"', wf_text)
