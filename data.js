@@ -3999,7 +3999,7 @@ window.ADMISSION_EXAMS = [
     "requirementsStatus": "verified",
     "requirements": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
     "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
-    "requirementsLastChecked": "2026-12-21T12:59:40+06:00",
+    "requirementsLastChecked": "2026-12-21T16:24:44+06:00",
     "requirementsByGroup": {
       "science": {
         "eligible": null,
@@ -4062,9 +4062,9 @@ window.ADMISSION_EXAMS = [
       "examTime": {
         "aiValue": "11:59 PM",
         "activeSource": "ai",
-        "updatedAt": "2026-12-21T12:59:40+06:00",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
+        "documentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4072,9 +4072,9 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "aiValue": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-21T12:59:40+06:00",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
+        "documentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4082,9 +4082,9 @@ window.ADMISSION_EXAMS = [
       "cycle": {
         "aiValue": "Spring",
         "activeSource": "ai",
-        "updatedAt": "2026-12-21T12:59:40+06:00",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
+        "documentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4135,9 +4135,9 @@ window.ADMISSION_EXAMS = [
           }
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-21T12:59:40+06:00",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
         "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-        "documentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
+        "documentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4145,10 +4145,10 @@ window.ADMISSION_EXAMS = [
     },
     "manualOverrides": {},
     "confidenceScore": 1.0,
-    "sourceDocumentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
-    "revisionNumber": 8,
+    "sourceDocumentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
+    "revisionNumber": 9,
     "revisionHistory": [],
-    "lastVerifiedAt": "2026-12-21T12:59:40+06:00",
+    "lastVerifiedAt": "2026-12-21T16:24:44+06:00",
     "gpaRequirements": {
       "sscMin": 2,
       "summary": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations."
@@ -4157,5 +4157,140 @@ window.ADMISSION_EXAMS = [
     "applicationInstructions": "How to apply\nComplete Payment Process\n( if you have a payment ID, Please click here to complete your payment )\nVerify or Complete Payment\nNotices\n|\nRule for Credit Transfer students\n|\nGED is not accepted for admission\n|\nStudents achieving certificate/degree from abroad must contact the Admission Office\n|\nThe students graduated from the Universities mentioned are not eligible to",
     "previousRequirements": "Students completing undergraduate programs from UIU having a minimum CGPA of 2.00 will be eligible to get admission to any graduate programs without appearing at the Admission Test. 6. Different departments may have some additional requirements",
     "requirementsChanged": true
+  },
+  {
+    "id": "auto-afmc-undergraduate-2026-27",
+    "universityName": "Armed Forces Medical College (AFMC)",
+    "universityShortName": "AFMC",
+    "unit": "Undergraduate — 2026-27",
+    "canonicalUnitKey": null,
+    "admissionType": "Public",
+    "applicationOpenDate": "2025-11-11",
+    "applicationDeadline": "2025-12-22",
+    "admitCardDate": null,
+    "examDate": "2025-12-22",
+    "examDateStart": "2025-12-22",
+    "examDateEnd": "2025-12-22",
+    "examDateStatus": "confirmed",
+    "examDateType": "exact",
+    "examTime": "Not published yet",
+    "examShift": null,
+    "examLocation": "Not published yet",
+    "officialUrl": "https://www.afmc.edu.bd/",
+    "status": "Automatically published from verified official circular",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "notes": "Verified official circular detected at https://www.afmc.edu.bd/",
+    "cycle": "2026-27",
+    "requirementsStatus": "verified",
+    "requirements": "Eligibility\nThe candidate has to fulfill the following criteria:\nEquivalence of Foreign Degree:\n(i) Must have passed qualifying examination of ‘O’ level or equivalent examination and ‘A’ level or equivalent examination with science background. (ii) O' level or equivalent examination passed not before 2022. (iii) A' level or equivalent examination passed not before 2024 or 2025.",
+    "requirementsSource": "https://www.afmc.edu.bd/",
+    "requirementsLastChecked": "2026-12-21T16:24:44+06:00",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "business": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "humanities": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "technical": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "others": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      }
+    },
+    "documentTitle": "Armed Forces Medical College (AFMC)",
+    "publicationDate": null,
+    "evidencePageNumber": null,
+    "ocrMethod": "digital",
+    "fieldProvenance": {
+      "applicationOpenDate": {
+        "aiValue": "2025-11-11",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
+        "sourceUrl": "https://afmc.edu.bd/",
+        "documentHash": "37c560e99e40b228f2a6df84f53e5674ed5f8ef92d8e7eb6cdb97ded6b1d22d0",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "applicationDeadline": {
+        "aiValue": "2025-12-22",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
+        "sourceUrl": "https://afmc.edu.bd/",
+        "documentHash": "37c560e99e40b228f2a6df84f53e5674ed5f8ef92d8e7eb6cdb97ded6b1d22d0",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDate": {
+        "aiValue": "2025-12-22",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
+        "sourceUrl": "https://www.afmc.edu.bd/",
+        "documentHash": "10ac29f2ec637fa4c62c2c17896fb3cc8f108028da590e864c9720af1c75dfa6",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "requirements": {
+        "aiValue": "Eligibility\nThe candidate has to fulfill the following criteria:\nEquivalence of Foreign Degree:\n(i) Must have passed qualifying examination of ‘O’ level or equivalent examination and ‘A’ level or equivalent examination with science background. (ii) O' level or equivalent examination passed not before 2022. (iii) A' level or equivalent examination passed not before 2024 or 2025.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
+        "sourceUrl": "https://www.afmc.edu.bd/",
+        "documentHash": "10ac29f2ec637fa4c62c2c17896fb3cc8f108028da590e864c9720af1c75dfa6",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "cycle": {
+        "aiValue": "2026-27",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-21T16:24:44+06:00",
+        "sourceUrl": "https://afmc.edu.bd/",
+        "documentHash": "37c560e99e40b228f2a6df84f53e5674ed5f8ef92d8e7eb6cdb97ded6b1d22d0",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      }
+    },
+    "manualOverrides": {},
+    "confidenceScore": 0.85,
+    "sourceDocumentHash": "37c560e99e40b228f2a6df84f53e5674ed5f8ef92d8e7eb6cdb97ded6b1d22d0",
+    "revisionNumber": 1,
+    "revisionHistory": [],
+    "lastVerifiedAt": "2026-12-21T16:24:44+06:00",
+    "gpaRequirements": {
+      "sscMin": 5.0,
+      "summary": "Eligibility\nThe candidate has to fulfill the following criteria:\nEquivalence of Foreign Degree:\n(i) Must have passed qualifying examination of ‘O’ level or equivalent examination and ‘A’ level or equivalent examination with science background. (ii) O' level or equivalent examination passed not before 2022. (iii) A' level or equivalent examination passed not before 2024 or 2025."
+    },
+    "subjectEligibility": "Biology in ‘A’ Level/12 class completion equivalent examination. However, a GPA score of less than 4.00 points in any single exam will not be considered\n(vi) For calculating GPA against the percentage of marks obtained in O' level or other equivalent exam only top 5 subjects are considered.",
+    "applicationInstructions": "How to apply AFMC\nRead More\nAFMC Campus\nAwareness Program\nExperience Our Journey\nReview\nWhat Our Visitors Say About Us\n\"Heartiest Congratulations\"\nEx Commandant of AFMC\n\"Congratulations on 28th Raising day of AFMC\"\nMAJ GEN QUAZI MD RASHID-UN-NABI, DGMS, EX-COMDT\n\"HAPPY TO BE HERE AFTER LONG TIME IMPRESSED TO SEE THE IMPROVMENT OF THE COLLEGE AND STANDARD MAINTENED\"\nMAJ GEN MUHA",
+    "requiredDocuments": "required documents (O/A level certificates, passport, photos)\no Ensure documents are attested by Ministry of Education & Foreign Affairs of home country\no Successful enrollment in MBBS program\nImportant links:\no\no\nAdmission Eligibility\nThe candidate has to fulfill the following criteria:\nEquivalence of Foreign Degree:"
   }
 ];

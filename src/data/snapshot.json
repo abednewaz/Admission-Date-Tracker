@@ -4000,7 +4000,7 @@
       "requirementsStatus": "verified",
       "requirements": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
       "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
-      "requirementsLastChecked": "2026-12-21T12:59:40+06:00",
+      "requirementsLastChecked": "2026-12-21T16:24:44+06:00",
       "requirementsByGroup": {
         "science": {
           "eligible": null,
@@ -4063,9 +4063,9 @@
         "examTime": {
           "aiValue": "11:59 PM",
           "activeSource": "ai",
-          "updatedAt": "2026-12-21T12:59:40+06:00",
+          "updatedAt": "2026-12-21T16:24:44+06:00",
           "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-          "documentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
+          "documentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
           "confidence": 1,
           "ocrMethod": "digital",
           "overrideActive": false
@@ -4073,9 +4073,9 @@
         "requirements": {
           "aiValue": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations.",
           "activeSource": "ai",
-          "updatedAt": "2026-12-21T12:59:40+06:00",
+          "updatedAt": "2026-12-21T16:24:44+06:00",
           "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-          "documentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
+          "documentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
           "confidence": 1,
           "ocrMethod": "digital",
           "overrideActive": false
@@ -4083,9 +4083,9 @@
         "cycle": {
           "aiValue": "Spring",
           "activeSource": "ai",
-          "updatedAt": "2026-12-21T12:59:40+06:00",
+          "updatedAt": "2026-12-21T16:24:44+06:00",
           "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-          "documentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
+          "documentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
           "confidence": 1,
           "ocrMethod": "digital",
           "overrideActive": false
@@ -4136,9 +4136,9 @@
             }
           },
           "activeSource": "ai",
-          "updatedAt": "2026-12-21T12:59:40+06:00",
+          "updatedAt": "2026-12-21T16:24:44+06:00",
           "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
-          "documentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
+          "documentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
           "confidence": 1,
           "ocrMethod": "digital",
           "overrideActive": false
@@ -4146,10 +4146,10 @@
       },
       "manualOverrides": {},
       "confidenceScore": 1,
-      "sourceDocumentHash": "6192689a18a1a143803beb074ee18d79b4b87d84559882c5f4bb429aabfca5dc",
-      "revisionNumber": 8,
+      "sourceDocumentHash": "837e5cb6e40eef715afec3ee7d14e842bc1c1b26df8748d9f8ac5804697f882f",
+      "revisionNumber": 9,
       "revisionHistory": [],
-      "lastVerifiedAt": "2026-12-21T12:59:40+06:00",
+      "lastVerifiedAt": "2026-12-21T16:24:44+06:00",
       "gpaRequirements": {
         "sscMin": 2,
         "summary": "qualifications for Undergraduate and Graduate Admission? The minimum qualification for admission into an undergraduate program is:\nUNDERGRADUATE ADMISSION REQUIREMENTS\nThe minimum qualification for admission into an undergraduate program is:\n1. A minimum GPA of 2.5/2nd division/equivalent grade in SSC and\nHSC or equivalent public examinations."
@@ -4213,6 +4213,19 @@
     }
   ],
   "notices": [
+    {
+      "university": "AFMC",
+      "title": "AFMC Admission Circular 2026-27 Updated",
+      "date": "2026-12-21",
+      "url": "https://www.afmc.edu.bd/",
+      "source": "AFMC Official Circular",
+      "sourceUrl": "https://www.afmc.edu.bd/",
+      "noticeBoardUrl": "https://www.afmc.edu.bd/",
+      "summary": "Verified official circular processed (digital extraction). Exam date: 2025-12-22. Deadline: 2025-12-22.",
+      "important": true,
+      "notify": true,
+      "generatedBy": "autonomous-circular-monitor"
+    },
     {
       "university": "Medical Admission",
       "title": "2026–27 MBBS/BDS central admission test set for 18 December",
@@ -4444,32 +4457,32 @@
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
       "appealStatus": "Appellate Division stay issued on 23 November 2026",
       "lastVerified": "2026-11-24T08:16:00+06:00",
-      "lastChecked": "2026-12-21T13:09:40+06:00",
+      "lastChecked": "2026-12-21T16:39:53+06:00",
       "lastStatusChange": "2026-11-24T08:16:00+06:00",
       "verificationStatus": "verified"
     }
   },
   "monitoringSummary": {
-    "runKey": "run-20261221-125940",
+    "runKey": "run-20261221-162444",
     "mode": "autonomous-daily",
     "timezone": "Asia/Dhaka",
     "status": "partial",
     "totalMonitoredUniversities": 43,
     "excludedNonTestUniversities": 2,
     "universitiesCheckedThisRun": 43,
-    "successfullyScannedUniversities": 38,
-    "failedScans": 5,
-    "newlyDetectedCirculars": 42,
-    "autoPublishedBoxes": 0,
+    "successfullyScannedUniversities": 39,
+    "failedScans": 4,
+    "newlyDetectedCirculars": 108,
+    "autoPublishedBoxes": 1,
     "updatedCirculars": 1,
-    "heldForReview": 41,
+    "heldForReview": 127,
     "newlyDiscoveredUniversities": 0,
-    "ocrPagesProcessed": 8,
+    "ocrPagesProcessed": 83,
     "geminiModel": "gemini-3.5-flash-lite",
     "geminiModelStatus": "verified",
     "geminiMaxReviewsPerRun": 3,
     "geminiReviewsAttempted": 3,
-    "geminiReviewsCompleted": 3,
+    "geminiReviewsCompleted": 1,
     "geminiReviewsSucceeded": 0,
     "geminiReviewResolvedItems": 0,
     "geminiDuplicatesSuppressed": 0,
@@ -4479,88 +4492,23 @@
       "verifiedItems": [],
       "rejectedItems": [
         {
-          "slug": "jnu",
-          "university": "Jagannath University (JnU)",
-          "sourceUrl": "https://jnu.ac.bd/assets/notice/caf6afd89fe463d41b66f06330d89048.pdf",
+          "slug": "nstu",
+          "university": "Noakhali Science and Technology University (NSTU)",
+          "sourceUrl": "https://nstu.edu.bd/public/frontend/files/leave_policies.pdf",
           "reasons": [
-            "Source document confirmed postgraduate-only; held from undergraduate publishing."
+            "Official source document is postgraduate-only; excluded from undergraduate review."
           ]
         },
         {
-          "slug": "jnu",
-          "university": "Jagannath University (JnU)",
-          "sourceUrl": "https://jnu.ac.bd/assets/notice/4033e3c87caf459bb5f5da0424c88eaa.pdf",
+          "slug": "acas-agri-cluster",
+          "university": "Agricultural Universities Cluster (ACAS)",
+          "sourceUrl": "https://www.bau.edu.bd/",
           "reasons": [
-            "Source document confirmed postgraduate-only; held from undergraduate publishing."
-          ]
-        },
-        {
-          "slug": "jnu",
-          "university": "Jagannath University (JnU)",
-          "sourceUrl": "https://jnu.ac.bd/assets/notice/e1e3fa457b33c264baa170e65e1c7a4f.pdf",
-          "reasons": [
-            "Source document confirmed postgraduate-only; held from undergraduate publishing."
+            "Gemini confirmed circular is postgraduate-only or non-undergraduate."
           ]
         }
       ],
       "pendingItems": [
-        {
-          "slug": "dgme-medical",
-          "university": "Medical Admission (DGME Central MBBS / BDS)",
-          "sourceUrl": "https://dghs.gov.bd/pages/notices/",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "dgme-medical",
-          "university": "Medical Admission (DGME Central MBBS / BDS)",
-          "sourceUrl": "https://dghs.gov.bd/",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ewu",
-          "university": "East West University (EWU)",
-          "sourceUrl": "https://www.ewubd.edu/undergraduate-dates-deadline",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "gst-cluster",
-          "university": "GST Cluster — 20 Public Universities",
-          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Unit ownership unclear or missing for multi-unit university (GST); held for review."
-          ]
-        },
-        {
-          "slug": "hstu",
-          "university": "Hajee Mohammad Danesh Science and Technology University (HSTU)",
-          "sourceUrl": "https://hstu.ac.bd/",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "iub",
-          "university": "Independent University, Bangladesh (IUB)",
-          "sourceUrl": "https://iub.ac.bd/",
-          "unitKey": null,
-          "reasons": [
-            "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
         {
           "slug": "pust",
           "university": "Pabna University of Science and Technology (PUST)",
@@ -4592,16 +4540,6 @@
           "slug": "aaub",
           "university": "Aviation and Aerospace University, Bangladesh (AAUB)",
           "sourceUrl": "https://aaub.edu.bd/",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "acas-agri-cluster",
-          "university": "Agricultural Universities Cluster (ACAS)",
-          "sourceUrl": "https://www.bau.edu.bd/",
           "unitKey": null,
           "reasons": [
             "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
@@ -4771,16 +4709,6 @@
           "unitKey": null,
           "reasons": [
             "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "nstu",
-          "university": "Noakhali Science and Technology University (NSTU)",
-          "sourceUrl": "https://nstu.edu.bd/public/frontend/files/leave_policies.pdf",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
           ]
         },
         {
@@ -4966,10 +4894,119 @@
             "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
             "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
           ]
+        },
+        {
+          "slug": "bmu",
+          "university": "Bangladesh Maritime University (BMU)",
+          "sourceUrl": "https://bmu.edu.bd/",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
+        },
+        {
+          "slug": "bup",
+          "university": "Bangladesh University of Professionals (BUP)",
+          "sourceUrl": "https://admission.bup.edu.bd/Admission/NoticeAll",
+          "unitKey": null,
+          "reasons": [
+            "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "dgme-medical",
+          "university": "Medical Admission (DGME Central MBBS / BDS)",
+          "sourceUrl": "https://dghs.gov.bd/",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
+        },
+        {
+          "slug": "jnu",
+          "university": "Jagannath University (JnU)",
+          "sourceUrl": "https://jnu.ac.bd/assets/notice/c546ca71178d075108d2aa3c2fdb66c8.pdf",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
+        },
+        {
+          "slug": "jnu",
+          "university": "Jagannath University (JnU)",
+          "sourceUrl": "https://jnu.ac.bd/assets/notice/c53de1afed2464521c3ddd2c20e2dd04.pdf",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://juadmission.org/",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
+        },
+        {
+          "slug": "just",
+          "university": "Jashore University of Science and Technology (JUST)",
+          "sourceUrl": "https://just.edu.bd/notices",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
+        },
+        {
+          "slug": "ku",
+          "university": "Khulna University (KU)",
+          "sourceUrl": "https://ku.ac.bd/?page_id=1694",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
+        },
+        {
+          "slug": "ku",
+          "university": "Khulna University (KU)",
+          "sourceUrl": "https://ku.ac.bd/",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
+        },
+        {
+          "slug": "pust",
+          "university": "Pabna University of Science and Technology (PUST)",
+          "sourceUrl": "https://pust.ac.bd/includes/images/notices/PDF=02.pdf",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "uiu",
+          "university": "United International University (UIU)",
+          "sourceUrl": "https://www.uiu.ac.bd/admission/",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          ]
         }
       ]
     },
-    "reviewQueueRemaining": 80,
+    "reviewQueueRemaining": 138,
     "incompleteMultiUnitCount": 3,
     "incompleteMultiUnitUniversities": [
       {
@@ -5060,41 +5097,35 @@
         ]
       }
     ],
-    "lastSuccessfulScanAt": "2026-12-21T13:07:58+06:00",
-    "durationSec": 497.06,
+    "lastSuccessfulScanAt": "2026-12-21T16:37:59+06:00",
+    "durationSec": 794.18,
     "recentErrors": [
-      {
-        "university": "BRAC University",
-        "shortName": "BRAC",
-        "error": "https://www.bracu.ac.bd/admission-test-results-notice-spring-2027: 403 Client Error: Forbidden for url: https://www.bracu.ac.bd/admission-test-results-notice-spring-2027; https://www.bracu.ac.bd/ug-domestic-applicant: 40",
-        "at": "2026-12-21T12:59:40+06:00"
-      },
       {
         "university": "Khulna University of Engineering & Technology (KUET)",
         "shortName": "KUET",
-        "error": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
-        "at": "2026-12-21T12:59:40+06:00"
+        "error": "https://www.kuet.ac.bd/: HTTPSConnectionPool(host='www.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed:",
+        "at": "2026-12-21T16:24:44+06:00"
       },
       {
         "university": "Military Institute of Science and Technology (MIST)",
         "shortName": "MIST",
-        "error": "https://mic.mist.ac.bd/notices: HTTPSConnectionPool(host='mic.mist.ac.bd', port=443): Max retries exceeded with url: /notices (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ",
-        "at": "2026-12-21T12:59:40+06:00"
+        "error": "https://admissions.mist.ac.bd/study-with-us/undergraduate: HTTPSConnectionPool(host='admissions.mist.ac.bd', port=443): Max retries exceeded with url: /study-with-us/undergraduate (Caused by SSLError(SSLCertVerificationE",
+        "at": "2026-12-21T16:24:44+06:00"
       },
       {
         "university": "North South University (NSU)",
         "shortName": "NSU",
-        "error": "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html: 403 Client Error: Forbidden for url: https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-se",
-        "at": "2026-12-21T12:59:40+06:00"
+        "error": "https://www.northsouth.edu/: 403 Client Error: Forbidden for url: https://www.northsouth.edu/; https://apply.northsouth.edu/: 403 Client Error: Forbidden for url: https://apply.northsouth.edu/",
+        "at": "2026-12-21T16:24:44+06:00"
       },
       {
         "university": "Southeast University (SEU)",
         "shortName": "SEU",
-        "error": "https://seu.edu.bd/admissions: 403 Client Error: Forbidden for url: https://seu.edu.bd/admissions; https://seu.edu.bd/admission-and-promotion-office: 403 Client Error: Forbidden for url: https://seu.edu.bd/admission-and-",
-        "at": "2026-12-21T12:59:40+06:00"
+        "error": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://english.seu.edu.bd/admission-faqs: 403 Client Error: Forbidden for url: https://english.seu.edu.bd/admission-faqs",
+        "at": "2026-12-21T16:24:44+06:00"
       }
     ]
   },
   "source": "snapshot",
-  "fetchedAt": "2026-12-21T13:09:40+06:00"
+  "fetchedAt": "2026-12-21T16:39:53+06:00"
 }

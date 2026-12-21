@@ -1,5 +1,18 @@
 window.ADMISSION_NOTICES = [
   {
+    "university": "AFMC",
+    "title": "AFMC Admission Circular 2026-27 Updated",
+    "date": "2026-12-21",
+    "url": "https://www.afmc.edu.bd/",
+    "source": "AFMC Official Circular",
+    "sourceUrl": "https://www.afmc.edu.bd/",
+    "noticeBoardUrl": "https://www.afmc.edu.bd/",
+    "summary": "Verified official circular processed (digital extraction). Exam date: 2025-12-22. Deadline: 2025-12-22.",
+    "important": true,
+    "notify": true,
+    "generatedBy": "autonomous-circular-monitor"
+  },
+  {
     "university": "Medical Admission",
     "title": "2026–27 MBBS/BDS central admission test set for 18 December",
     "date": "2026-11-25",
