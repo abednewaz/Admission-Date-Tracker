@@ -40,8 +40,8 @@ class CurrentMultiUnitDataIntegrityTests(unittest.TestCase):
         expected = {"du": 5, "jnu": 5, "ru": 4, "ju": 7}
         for slug, count in expected.items():
             report = check_university_unit_completeness(by_slug[slug], exams, cycle_prefix="2026-27")
-            self.assertEqual(report["expectedCount"], count, slug)
-            self.assertTrue(report["complete"], f"{slug}: {report}")
+            self.assertEqual(report.expected_count, count, slug)
+            self.assertTrue(report.complete, f"{slug}: {report}")
 
 class RegistryAndDiscoveryTests(unittest.TestCase):
     def test_pipeline_version_bump_invalidates_cached_sources_once(self):
