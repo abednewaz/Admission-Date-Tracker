@@ -16,39 +16,27 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": null,
     "notes": "Official AIUB admission schedule: undergraduate written examination for programs except B.Pharm and LL.B was held on 26 November 2026 at 12:00 PM. Application deadline was 23 November 2026.",
     "cycle": "Spring 2026-27 / HSC Batch 2026",
-    "previousRequirements": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program.",
-    "requirements": "General undergraduate programs excluding B.Pharm and LL.B: SSC and HSC combined GPA at least 5.00 with minimum GPA 2.50 in each. Engineering, Architecture, CSE, Data Science and CNCS applicants need a Science background and HSC Mathematics. BBA and Arts/Social Science programs require combined GPA 5.00 with minimum 2.50 in each. O-Level: GPA 2.50 in the best five subjects; A-Level: GPA 2.00 in two subjects, with no grade below D; program-specific subject rules apply. GED is not accepted.",
+    "previousRequirements": "General undergraduate programs excluding B.Pharm and LL.B: SSC and HSC combined GPA at least 5.00 with minimum GPA 2.50 in each. Engineering, Architecture, CSE, Data Science and CNCS applicants need a Science background and HSC Mathematics. BBA and Arts/Social Science programs require combined GPA 5.00 with minimum 2.50 in each. O-Level: GPA 2.50 in the best five subjects; A-Level: GPA 2.00 in two subjects, with no grade below D; program-specific subject rules apply. GED is not accepted.",
+    "requirements": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-21",
+    "requirementsLastChecked": "2026-12-21T17:09:48+06:00",
     "requirementsSource": "https://study.aiub.edu/admission",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "status": "verified",
-        "text": "For EEE/IPE/COE/ME/Architecture/CSE/Data Science/CNCS: Science background, combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC; Mathematics at HSC is required.",
-        "sscMin": 2.5,
-        "hscMin": 2.5,
-        "combinedMin": 5,
-        "requiredSubjects": [
-          "Mathematics"
-        ]
+        "text": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
+        "previousText": "For EEE/IPE/COE/ME/Architecture/CSE/Data Science/CNCS: Science background, combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC; Mathematics at HSC is required."
       },
       "business": {
         "eligible": true,
-        "status": "verified",
-        "text": "BBA: combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC.",
-        "sscMin": 2.5,
-        "hscMin": 2.5,
-        "combinedMin": 5
+        "text": "For Bachelor of Business Administration (BBA): A total GPA of 5.00 with a minimum GPA of 2.50 . Minimum GPA 2.5 in O Levels with no grade lower than ‘D’ among best 5 subjects and Minimum GPA 2.0 in A' level in 2 Subjects . (Scale: A=5, B=4, C=3, D=2 & E=1). Only 1 E grade is acceptable combining the best 5 subjects in ‘O’ and best 2 subjects in A level. High School Diploma/International Baccalaureate with minimum grade B",
+        "previousText": "BBA: combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC."
       },
       "humanities": {
         "eligible": true,
-        "status": "verified",
-        "text": "Arts and Social Science programs (English, JMC, Economics) require combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC.",
-        "sscMin": 2.5,
-        "hscMin": 2.5,
-        "combinedMin": 5
+        "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+        "previousText": "Arts and Social Science programs (English, JMC, Economics) require combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC."
       },
       "madrasa": {
         "eligible": null,
@@ -62,8 +50,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "status": "verified",
-        "text": "O-Level GPA 2.50 in the best five subjects; A-Level GPA 2.00 in two subjects; no grade below D. Engineering programs require Mathematics and Physics at A-Level."
+        "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+        "previousText": "O-Level GPA 2.50 in the best five subjects; A-Level GPA 2.00 in two subjects; no grade below D. Engineering programs require Mathematics and Physics at A-Level."
       },
       "others": {
         "eligible": true,
@@ -186,36 +174,27 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": null,
     "notes": "B.Pharm and LL.B written examination: 1 December 2026 at 12:00 PM. Application deadline 29 November 2026; payment deadline 30 November. Written result 2 December, viva 3 December, final result 7 December, registration 8–14 December, waiting list 15 December. Classes start 24 January 2027 (tentative).",
     "cycle": "Spring 2026-27 / HSC Batch 2026",
-    "previousRequirements": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program.",
-    "requirements": "B.Pharm: Science group, combined GPA 8.00, minimum GPA 3.50 separately in SSC and HSC; HSC Chemistry and Biology GPA 3.50 and Physics and Mathematics GPA 3.00. A-Level: B in Chemistry/Biology and C in Physics/Mathematics. HSC/A-Level must be from the current year or within the previous two years. LL.B: combined GPA 5.00 with minimum GPA 2.50 in each SSC/HSC; O/A-Level and international qualification rules are program-specific.",
+    "previousRequirements": "B.Pharm: Science group, combined GPA 8.00, minimum GPA 3.50 separately in SSC and HSC; HSC Chemistry and Biology GPA 3.50 and Physics and Mathematics GPA 3.00. A-Level: B in Chemistry/Biology and C in Physics/Mathematics. HSC/A-Level must be from the current year or within the previous two years. LL.B: combined GPA 5.00 with minimum GPA 2.50 in each SSC/HSC; O/A-Level and international qualification rules are program-specific.",
+    "requirements": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-21",
+    "requirementsLastChecked": "2026-12-21T17:09:48+06:00",
     "requirementsSource": "https://study.aiub.edu/admission",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "status": "verified",
-        "text": "B.Pharm: Science group; combined GPA 8.00; minimum GPA 3.50 separately in SSC/HSC; Chemistry and Biology 3.50, Physics and Mathematics 3.00.",
-        "sscMin": 3.5,
-        "hscMin": 3.5,
-        "combinedMin": 8,
-        "requiredSubjects": [
-          "Chemistry",
-          "Biology",
-          "Physics",
-          "Mathematics"
-        ]
+        "text": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
+        "previousText": "B.Pharm: Science group; combined GPA 8.00; minimum GPA 3.50 separately in SSC/HSC; Chemistry and Biology 3.50, Physics and Mathematics 3.00."
       },
       "business": {
         "eligible": true,
-        "status": "verified",
-        "text": "LL.B applicants from Business Studies may apply with combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC."
+        "text": "For Bachelor of Business Administration (BBA): A total GPA of 5.00 with a minimum GPA of 2.50 . Minimum GPA 2.5 in O Levels with no grade lower than ‘D’ among best 5 subjects and Minimum GPA 2.0 in A' level in 2 Subjects . (Scale: A=5, B=4, C=3, D=2 & E=1). Only 1 E grade is acceptable combining the best 5 subjects in ‘O’ and best 2 subjects in A level. High School Diploma/International Baccalaureate with minimum grade B",
+        "previousText": "LL.B applicants from Business Studies may apply with combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC."
       },
       "humanities": {
         "eligible": true,
-        "status": "verified",
-        "text": "LL.B applicants from Humanities may apply with combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC."
+        "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+        "previousText": "LL.B applicants from Humanities may apply with combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC."
       },
       "madrasa": {
         "eligible": null,
@@ -229,8 +208,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "status": "verified",
-        "text": "B.Pharm A-Level: B in Chemistry and Biology, C in Physics and Mathematics. LL.B: O-Level GPA 2.50 in five subjects and A-Level GPA 2.00 in two subjects, with no grade below D."
+        "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+        "previousText": "B.Pharm A-Level: B in Chemistry and Biology, C in Physics and Mathematics. LL.B: O-Level GPA 2.50 in five subjects and A-Level GPA 2.00 in two subjects, with no grade below D."
       },
       "others": {
         "eligible": true,
@@ -412,21 +391,14 @@ window.ADMISSION_EXAMS = [
     "cycle": "Spring 2027",
     "requirements": "General undergraduate admission: minimum GPA 2.50 in SSC and HSC separately; if GPA is 2.00 in either examination, the combined GPA must be at least 6.00. Engineering programs require Physics and Mathematics. O-Level: average GPA 2.50 in at least five subjects; A-Level: average GPA 2.00 in at least two subjects. B.Pharm has separate criteria: combined GPA 8.00, minimum 3.50 separately in SSC/HSC, Chemistry and Biology 3.50, Physics and Mathematics 3.00. BSBGE requires combined GPA 6.00, Science background, minimum 2.50 separately and Biology/Chemistry 3.00. GED is not accepted.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-21",
-    "requirementsSource": "https://admission.uiu.ac.bd/Admission/Home.aspx",
+    "requirementsLastChecked": "2026-12-21T17:09:48+06:00",
+    "requirementsSource": "https://admission.uiu.ac.bd/admission/Home.aspx",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "status": "verified",
-        "text": "General UG: minimum GPA 2.50 separately in SSC and HSC; if either is 2.00, combined GPA must be at least 6.00. Engineering requires Physics and Mathematics. B.Pharm and BSBGE have additional science/subject thresholds.",
-        "sscMin": 2.5,
-        "hscMin": 2.5,
-        "combinedMin": 6,
-        "requiredSubjects": [
-          "Physics",
-          "Mathematics"
-        ]
+        "text": "Specifically, they must achieve a minimum GPA of 3.50 (out of 5) in the Science group in both examinations. 2. In HSC/Equivalent examination : Candidates must achieve a minimum GPA of 3.50 in Chemistry and Biology and 3.00 in Physics and Mathematics",
+        "previousText": "General UG: minimum GPA 2.50 separately in SSC and HSC; if either is 2.00, combined GPA must be at least 6.00. Engineering requires Physics and Mathematics. B.Pharm and BSBGE have additional science/subject thresholds."
       },
       "business": {
         "eligible": true,
@@ -456,8 +428,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "status": "verified",
-        "text": "O-Level: average GPA 2.50 in at least five subjects; A-Level: average GPA 2.00 in at least two subjects. Scale A=5, B=4, C=3, D=2, E=1."
+        "text": "vi) The minimum grade in a transferred/waived course should be “B”. vii) Residency requirement: a minimum of 50% credits have to be completed at UIU. viii) Disciplinary verification of such credit-transferred students has to be made from their respective former Universities. At the time of admission, the students have to bring a testimonial from his/her previous university stating that “No disciplinary action was taken against him/her”. 2 29/11/2020 GED is not accepted for admission GED result will not be accepted for admission to any undergraduate programs at UIU",
+        "previousText": "O-Level: average GPA 2.50 in at least five subjects; A-Level: average GPA 2.00 in at least two subjects. Scale A=5, B=4, C=3, D=2, E=1."
       },
       "others": {
         "eligible": true,
@@ -4271,19 +4243,12 @@ window.ADMISSION_EXAMS = [
     "requirementsStatus": "verified",
     "requirements": "General undergraduate admission: minimum GPA 2.50 in SSC and HSC separately; if GPA is 2.00 in either examination, the combined GPA must be at least 6.00. Engineering programs require Physics and Mathematics. O-Level: average GPA 2.50 in at least five subjects; A-Level: average GPA 2.00 in at least two subjects. B.Pharm has separate criteria: combined GPA 8.00, minimum 3.50 separately in SSC/HSC, Chemistry and Biology 3.50, Physics and Mathematics 3.00. BSBGE requires combined GPA 6.00, Science background, minimum 2.50 separately and Biology/Chemistry 3.00. GED is not accepted.",
     "requirementsSource": "https://admission.uiu.ac.bd/Admission/Home.aspx",
-    "requirementsLastChecked": "2026-12-21",
+    "requirementsLastChecked": "2026-12-21T17:09:51+06:00",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "status": "verified",
-        "text": "General UG: minimum GPA 2.50 separately in SSC and HSC; if either is 2.00, combined GPA must be at least 6.00. Engineering requires Physics and Mathematics. B.Pharm and BSBGE have additional science/subject thresholds.",
-        "sscMin": 2.5,
-        "hscMin": 2.5,
-        "combinedMin": 6,
-        "requiredSubjects": [
-          "Physics",
-          "Mathematics"
-        ]
+        "text": "Specifically, they must achieve a minimum GPA of 3.50 (out of 5) in the Science group in both examinations. 2. In HSC/Equivalent examination : Candidates must achieve a minimum GPA of 3.50 in Chemistry and Biology and 3.00 in Physics and Mathematics",
+        "previousText": "General UG: minimum GPA 2.50 separately in SSC and HSC; if either is 2.00, combined GPA must be at least 6.00. Engineering requires Physics and Mathematics. B.Pharm and BSBGE have additional science/subject thresholds."
       },
       "business": {
         "eligible": true,
@@ -4313,8 +4278,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "status": "verified",
-        "text": "O-Level: average GPA 2.50 in at least five subjects; A-Level: average GPA 2.00 in at least two subjects. Scale A=5, B=4, C=3, D=2, E=1."
+        "text": "vi) The minimum grade in a transferred/waived course should be “B”. vii) Residency requirement: a minimum of 50% credits have to be completed at UIU. viii) Disciplinary verification of such credit-transferred students has to be made from their respective former Universities. At the time of admission, the students have to bring a testimonial from his/her previous university stating that “No disciplinary action was taken against him/her”. 2 29/11/2020 GED is not accepted for admission GED result will not be accepted for admission to any undergraduate programs at UIU",
+        "previousText": "O-Level: average GPA 2.50 in at least five subjects; A-Level: average GPA 2.00 in at least two subjects. Scale A=5, B=4, C=3, D=2, E=1."
       },
       "others": {
         "eligible": true,
@@ -4459,39 +4424,27 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": null,
     "notes": "Spring 2026–27 Slot 2. Application opens 14 December 2026; form deadline 3 January 2027 at 2:00 PM; payment deadline 4 January at 2:00 PM; undergraduate written test 5 January at 12:00 PM. Written result 10 January, viva 11 January, final result 14 January, registration 17–20 January, waiting list 21 January. Freshmen classes start 24 January (tentative).",
     "cycle": "Spring 2026-27 / HSC Batch 2026",
-    "previousRequirements": "AIUB undergraduate eligibility varies by program. B.Pharm: Science background; combined SSC+HSC/equivalent GPA 8.00, minimum 3.50 in each; HSC Chemistry and Biology 3.50 each, Physics and Mathematics 3.00 each. EEE/IPE/COE/ME/Architecture/CSE/DS/CNCS: Science background, total GPA 5.00 with minimum 2.50; Mathematics required at HSC. BBA and Arts/Social Science/LLB: total GPA 5.00 with minimum 2.50. O/A-Level and equivalent qualifications have separate grade requirements. Check the official AIUB program requirement for the exact program.",
-    "requirements": "General undergraduate programs excluding B.Pharm and LL.B: SSC and HSC combined GPA at least 5.00 with minimum GPA 2.50 in each. Engineering, Architecture, CSE, Data Science and CNCS applicants need a Science background and HSC Mathematics. BBA and Arts/Social Science programs require combined GPA 5.00 with minimum 2.50 in each. O-Level: GPA 2.50 in the best five subjects; A-Level: GPA 2.00 in two subjects, with no grade below D; program-specific subject rules apply. GED is not accepted.",
+    "previousRequirements": "General undergraduate programs excluding B.Pharm and LL.B: SSC and HSC combined GPA at least 5.00 with minimum GPA 2.50 in each. Engineering, Architecture, CSE, Data Science and CNCS applicants need a Science background and HSC Mathematics. BBA and Arts/Social Science programs require combined GPA 5.00 with minimum 2.50 in each. O-Level: GPA 2.50 in the best five subjects; A-Level: GPA 2.00 in two subjects, with no grade below D; program-specific subject rules apply. GED is not accepted.",
+    "requirements": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-21",
+    "requirementsLastChecked": "2026-12-21T17:09:51+06:00",
     "requirementsSource": "https://study.aiub.edu/admission",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "status": "verified",
-        "text": "For EEE/IPE/COE/ME/Architecture/CSE/Data Science/CNCS: Science background, combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC; Mathematics at HSC is required.",
-        "sscMin": 2.5,
-        "hscMin": 2.5,
-        "combinedMin": 5,
-        "requiredSubjects": [
-          "Mathematics"
-        ]
+        "text": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
+        "previousText": "For EEE/IPE/COE/ME/Architecture/CSE/Data Science/CNCS: Science background, combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC; Mathematics at HSC is required."
       },
       "business": {
         "eligible": true,
-        "status": "verified",
-        "text": "BBA: combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC.",
-        "sscMin": 2.5,
-        "hscMin": 2.5,
-        "combinedMin": 5
+        "text": "For Bachelor of Business Administration (BBA): A total GPA of 5.00 with a minimum GPA of 2.50 . Minimum GPA 2.5 in O Levels with no grade lower than ‘D’ among best 5 subjects and Minimum GPA 2.0 in A' level in 2 Subjects . (Scale: A=5, B=4, C=3, D=2 & E=1). Only 1 E grade is acceptable combining the best 5 subjects in ‘O’ and best 2 subjects in A level. High School Diploma/International Baccalaureate with minimum grade B",
+        "previousText": "BBA: combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC."
       },
       "humanities": {
         "eligible": true,
-        "status": "verified",
-        "text": "Arts and Social Science programs (English, JMC, Economics) require combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC.",
-        "sscMin": 2.5,
-        "hscMin": 2.5,
-        "combinedMin": 5
+        "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+        "previousText": "Arts and Social Science programs (English, JMC, Economics) require combined GPA 5.00 and minimum GPA 2.50 in each SSC/HSC."
       },
       "madrasa": {
         "eligible": null,
@@ -4505,8 +4458,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "status": "verified",
-        "text": "O-Level GPA 2.50 in the best five subjects; A-Level GPA 2.00 in two subjects; no grade below D. Engineering programs require Mathematics and Physics at A-Level."
+        "text": "***Selected applicants in FF quota are requested to bring all these original papers during their admission. Written Exam Waiver Conditions (will be called for viva interview): Minimum score of 1650 in SAT for undergraduate program out of 2400 Minimum score of 1106 in SAT for undergraduate program out of 1600 Graduate Program Requirements 1. Requirements for MA in English: (a) 4-year Bachelor of Arts in English or (b) At least a second class in a 3-year Bachelor of Arts program in English or (c) M. A. or MS in subjects of liberal arts; social sciences and (d) Minimum 2nd division in SSC, HSC; Graduation from any of the disciplines or minimum GPA 2.5 in HSC; SSC (in the scale of 5) and minimum CGPA 2.5 in bachelor&rsquo;s degree (in the scale of 4) or (e) For A Level & O Level Background, Minimum GPA 2.5 in O Levels & GPA 2.0 in A Levels separately with no grade lower than ‘D’ among best 5 subjects in O level and best 2 subjects in A' level",
+        "previousText": "O-Level GPA 2.50 in the best five subjects; A-Level GPA 2.00 in two subjects; no grade below D. Engineering programs require Mathematics and Physics at A-Level."
       },
       "others": {
         "eligible": true,
