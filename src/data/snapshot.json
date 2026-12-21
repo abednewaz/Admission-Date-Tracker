@@ -4900,7 +4900,7 @@
     "successfullyScannedUniversities": 39,
     "failedScans": 4,
     "newlyDetectedCirculars": 108,
-    "autoPublishedBoxes": 1,
+    "autoPublishedBoxes": 0,
     "updatedCirculars": 1,
     "heldForReview": 127,
     "newlyDiscoveredUniversities": 0,
@@ -4979,7 +4979,8 @@
           "sourceUrl": "https://www.afmc.edu.bd/",
           "unitKey": null,
           "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Stale-cycle mismatch: extracted application/exam dates are in 2025 although the record claims 2026–27. The public box was removed; retain this source in review until an official current-cycle circular and schedule are verified."
           ]
         },
         {
@@ -5434,96 +5435,8 @@
       ]
     },
     "reviewQueueRemaining": 138,
-    "incompleteMultiUnitCount": 3,
-    "incompleteMultiUnitUniversities": [
-      {
-        "slug": "du",
-        "shortName": "DU",
-        "name": "University of Dhaka (DU)",
-        "expectedCount": 5,
-        "verifiedCount": 4,
-        "presentKeys": [
-          "unit_a",
-          "unit_c",
-          "unit_cha",
-          "iba_du"
-        ],
-        "missingKeys": [
-          "unit_b"
-        ],
-        "missingLabels": [
-          "Arts, Law & Social Science Unit"
-        ],
-        "missingRegularUnits": [
-          "Arts, Law & Social Science Unit"
-        ],
-        "missingIbaJu": false,
-        "complete": false,
-        "warnings": [
-          "DU missing canonical unit(s): Arts, Law & Social Science Unit"
-        ]
-      },
-      {
-        "slug": "jnu",
-        "shortName": "JnU",
-        "name": "Jagannath University (JnU)",
-        "expectedCount": 5,
-        "verifiedCount": 1,
-        "presentKeys": [
-          "unit_a"
-        ],
-        "missingKeys": [
-          "unit_b",
-          "unit_c",
-          "unit_d",
-          "unit_e"
-        ],
-        "missingLabels": [
-          "B Unit — Social Sciences",
-          "C Unit — Arts & Humanities, Law and ICLC",
-          "D Unit — Biological Sciences",
-          "E Unit — Business Studies"
-        ],
-        "missingRegularUnits": [
-          "B Unit — Social Sciences",
-          "C Unit — Arts & Humanities, Law and ICLC",
-          "D Unit — Biological Sciences",
-          "E Unit — Business Studies"
-        ],
-        "missingIbaJu": false,
-        "complete": false,
-        "warnings": [
-          "JnU missing canonical unit(s): B Unit — Social Sciences, C Unit — Arts & Humanities, Law and ICLC, D Unit — Biological Sciences, E Unit — Business Studies"
-        ]
-      },
-      {
-        "slug": "ru",
-        "shortName": "RU",
-        "name": "University of Rajshahi (RU)",
-        "expectedCount": 4,
-        "verifiedCount": 2,
-        "presentKeys": [
-          "unit_b",
-          "unit_c"
-        ],
-        "missingKeys": [
-          "unit_a",
-          "ru_iba"
-        ],
-        "missingLabels": [
-          "Arts, Law, Social Science, Fine Arts",
-          "B Unit — IBA (BBA)"
-        ],
-        "missingRegularUnits": [
-          "Arts, Law, Social Science, Fine Arts"
-        ],
-        "missingIbaJu": false,
-        "complete": false,
-        "warnings": [
-          "RU missing canonical unit(s): Arts, Law, Social Science, Fine Arts, B Unit — IBA (BBA)"
-        ]
-      }
-    ],
+    "incompleteMultiUnitCount": 0,
+    "incompleteMultiUnitUniversities": [],
     "lastSuccessfulScanAt": "2026-12-21T16:37:59+06:00",
     "durationSec": 794.18,
     "recentErrors": [
@@ -5551,7 +5464,18 @@
         "error": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://english.seu.edu.bd/admission-faqs: 403 Client Error: Forbidden for url: https://english.seu.edu.bd/admission-faqs",
         "at": "2026-12-21T16:24:44+06:00"
       }
-    ]
+    ],
+    "rawAutoPublishedBoxes": 1,
+    "validAutoPublishedBoxes": 0,
+    "manuallyRevertedStaleBoxes": 1,
+    "manualCorrections": [
+      "Removed the AFMC record whose 2025 dates conflicted with its declared 2026–27 cycle; retained its source in the review queue.",
+      "Backfilled canonical unit keys for DU, JnU and RU.",
+      "Corrected KUET's official application opening date and verified its 2026–27 prospectus.",
+      "Cleared unsupported MIST 2027 dates pending the official 2026–27 circular.",
+      "Corrected AIUB's separate Spring 2026–27 schedules, updated UIU Spring 2027, and added SEU Spring 2027."
+    ],
+    "lastManualCorrectionAt": "2026-12-21"
   },
   "source": "snapshot",
   "fetchedAt": "2026-12-21T16:39:53+06:00"
