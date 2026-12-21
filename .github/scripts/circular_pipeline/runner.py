@@ -456,7 +456,8 @@ def _bound_review_queue(entries: list[dict[str, Any]], *, closed_limit: int = 80
     """Keep every pending item; cap only closed/rejected audit history."""
     deduped = _dedupe_review_queue(entries)
     pending = [item for item in deduped if item.get("status") == "needs_review"]
-    closed = [item for item in deduped if item.get("status") != "needs_review"][-max(0, closed_limit):]
+    closed_items = [item for item in deduped if item.get("status") != "needs_review"]
+    closed = closed_items[-closed_limit:] if closed_limit > 0 else []
     return closed + pending
 
 
