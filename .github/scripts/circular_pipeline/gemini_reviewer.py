@@ -745,29 +745,39 @@ def _extract_source_eligibility_quote(
     for window in windows:
         if not window:
             continue
-        has_ssc = bool(re.search(r"\bSSC\b|এসএসসি|সমমান", window, re.I))
-        has_hsc = bool(re.search(r"\bHSC\b|এইচএসসি", window, re.I))
-        has_gpa = bool(re.search(r"\bGPA\b|grade\s+point|জিপিএ|গ্রেড\s*পয়েন্ট|গ্রেড\s*পয়েন্ট", window, re.I))
-        has_subject = bool(re.search(r"physics|chemistry|mathematics|biology|বিষয়|বিষয়", window, re.I))
-        has_number = bool(re.search(r"\d+(?:\.\d+)?", window))
-        if not (has_ssc and has_hsc and (has_gpa or has_subject) and has_number):
-            continue
-
-        normalized_window = re.sub(
-            r"[^a-z0-9\u0980-\u09ff]+",
-            " ",
-            _normalize_digits_and_space(window).casefold(),
-        ).strip()
-        unit_match = any(marker in normalized_window for marker in marker_norms)
-        general_match = bool(
-            re.search(r"all\s+units|all\s+applicants|common\s+eligibility|সকল\s+ইউনিট|সকল\s+আবেদনকারী", window, re.I)
+        raw_window = window.strip()
+        quotes = (
+            [raw_window]
+            if len(raw_window) <= 260
+            else [raw_window[i : i + 260] for i in range(0, len(raw_window) - 259, 80)]
         )
-        if require_unit_key and not (unit_match or general_match):
-            continue
+        if len(raw_window) > 260:
+            quotes.append(raw_window[-260:])
 
-        score = 4 + (3 if has_gpa else 0) + (2 if unit_match else 0) + (1 if general_match else 0)
-        score += min(len(window), 600) // 120
-        candidates.append((score, window.strip()[:260]))
+        for quote in quotes:
+            has_ssc = bool(re.search(r"\bSSC\b|এসএসসি|সমমান", quote, re.I))
+            has_hsc = bool(re.search(r"\bHSC\b|এইচএসসি", quote, re.I))
+            has_gpa = bool(re.search(r"\bGPA\b|grade\s+point|জিপিএ|গ্রেড\s*পয়েন্ট|গ্রেড\s*পয়েন্ট", quote, re.I))
+            has_subject = bool(re.search(r"physics|chemistry|mathematics|biology|বিষয়|বিষয়", quote, re.I))
+            has_number = bool(re.search(r"\d+(?:\.\d+)?", quote))
+            if not (has_ssc and has_hsc and (has_gpa or has_subject) and has_number):
+                continue
+
+            normalized_quote = re.sub(
+                r"[^a-z0-9\u0980-\u09ff]+",
+                " ",
+                _normalize_digits_and_space(quote).casefold(),
+            ).strip()
+            unit_match = any(marker in normalized_quote for marker in marker_norms)
+            general_match = bool(
+                re.search(r"all\s+units|all\s+applicants|common\s+eligibility|সকল\s+ইউনিট|সকল\s+আবেদনকারী", quote, re.I)
+            )
+            if require_unit_key and not (unit_match or general_match):
+                continue
+
+            score = 4 + (3 if has_gpa else 0) + (2 if unit_match else 0) + (1 if general_match else 0)
+            score += min(len(quote), 260) // 120
+            candidates.append((score, quote))
 
     if not candidates:
         return ""
