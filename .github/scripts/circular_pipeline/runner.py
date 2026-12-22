@@ -1081,12 +1081,15 @@ def run_autonomous_cycle(
     recent_errors: list[dict[str, str]] = []
     source_health: dict[str, str] = {}
 
+    validated_ug_candidate_keys: set[tuple[str, str, str, str]] = set()
     stats = {
         "totalMonitoredUniversities": len(active_unis),
         "excludedNonTestUniversities": len(excluded_unis),
         "universitiesCheckedThisRun": len(selected_unis),
         "successfullyScannedUniversities": 0,
         "failedScans": 0,
+        "candidateDocumentsDetected": 0,
+        "validatedUGCirculars": 0,
         "newlyDetectedCirculars": 0,
         "autoPublishedBoxes": 0,
         "updatedCirculars": 0,
@@ -1303,7 +1306,7 @@ def run_autonomous_cycle(
                         }
 
                 for doc_url, doc_type, doc_hash, is_scanned, ocr_method, doc_text, page_count, _, doc_title in candidate_texts:
-                    stats["newlyDetectedCirculars"] += 1
+                    stats["candidateDocumentsDetected"] += 1
                     bundle = extract_circular_unit_payloads(
                         doc_text,
                         uni_slug=slug,
@@ -1364,6 +1367,11 @@ def run_autonomous_cycle(
                         if outcome.valid:
                             unit_key = str(extracted.get("canonicalUnitKey") or "__default__")
                             cycle_key = normalize_cycle(extracted.get("cycle")) or "__unknown__"
+                            validated_key = (slug, unit_key, cycle_key, doc_hash)
+                            if validated_key not in validated_ug_candidate_keys:
+                                validated_ug_candidate_keys.add(validated_key)
+                                stats["validatedUGCirculars"] += 1
+                                stats["newlyDetectedCirculars"] += 1
                             staged_by_unit_cycle.setdefault((unit_key, cycle_key), []).append(
                                 {
                                     "extracted": extracted,
@@ -1576,6 +1584,8 @@ def run_autonomous_cycle(
         "universitiesCheckedThisRun": stats["universitiesCheckedThisRun"],
         "successfullyScannedUniversities": stats["successfullyScannedUniversities"],
         "failedScans": stats["failedScans"],
+        "candidateDocumentsDetected": stats["candidateDocumentsDetected"],
+        "validatedUGCirculars": stats["validatedUGCirculars"],
         "newlyDetectedCirculars": stats["newlyDetectedCirculars"],
         "autoPublishedBoxes": stats["autoPublishedBoxes"],
         "updatedCirculars": stats["updatedCirculars"],
