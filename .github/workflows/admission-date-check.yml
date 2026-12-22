@@ -19,6 +19,11 @@ on:
         description: "Maximum unique pending circulars reviewed by Gemini in this run"
         type: string
         default: "3"
+  push:
+    branches:
+      - main
+    paths:
+      - university-registry.json
   schedule:
     # Full 43-university scan daily at 07:00 Asia/Dhaka (UTC+6).
     - cron: "0 1 * * *"
