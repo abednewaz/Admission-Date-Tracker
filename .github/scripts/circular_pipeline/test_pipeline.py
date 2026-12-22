@@ -96,7 +96,7 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertEqual(by_slug["kuet"]["noticeBoardUrls"][:3], ["https://admission.kuet.ac.bd/", "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf", "https://www.kuet.ac.bd/registrar"])
             self.assertIn("https://mic.mist.ac.bd/notices", by_slug["mist"]["noticeBoardUrls"])
             self.assertEqual(by_slug["mist"]["noticeBoardUrls"][:3], ["https://admission.mist.ac.bd/apply", "https://special-enrollment.mist.ac.bd/", "https://mic.mist.ac.bd/notices"])
-            self.assertIn("admissions.mist.ac.bd", by_slug["mist"]["allowedDomains"])
+            self.assertIn("admission.mist.ac.bd", by_slug["mist"]["allowedDomains"])
             self.assertIn("special-enrollment.mist.ac.bd", by_slug["mist"]["allowedDomains"])
             self.assertEqual(by_slug["seu"]["noticeBoardUrls"][:3], ["https://seu.edu.bd/admissions", "https://seu.edu.bd/public/admission-faqs", "https://seu.edu.bd/admission-requirements-undergraduate"])
             self.assertNotIn("english.seu.edu.bd", by_slug["seu"]["allowedDomains"])
