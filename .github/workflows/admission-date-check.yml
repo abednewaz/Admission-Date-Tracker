@@ -24,6 +24,7 @@ on:
       - main
     paths:
       - university-registry.json
+      - data.js
   schedule:
     # Full 43-university scan daily at 07:00 Asia/Dhaka (UTC+6).
     - cron: "0 1 * * *"
