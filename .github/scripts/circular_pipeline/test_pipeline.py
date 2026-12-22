@@ -218,6 +218,22 @@ class PdfDownloadAndOcrTests(unittest.TestCase):
 
 
 class ExtractionValidationAndPublishingTests(unittest.TestCase):
+    def test_shortlist_publication_date_is_not_misclassified_as_exam_date(self):
+        sample_text = """
+        MIST Undergraduate Admission Session 2026-27.
+        Shortlist of eligible examinees will be published on 18 January 2027.
+        Admission tests will be held:
+        Unit C: 05 February 2027, 10:00 AM–11:00 AM.
+        """
+        extracted = extract_circular_fields(
+            sample_text,
+            university_name="Military Institute of Science and Technology",
+            source_url="https://admission.mist.ac.bd/apply",
+            use_gemini_refinement=False,
+        )
+        self.assertEqual(extracted["examDate"], "2027-02-05")
+        self.assertIsNone(extracted["admitCardDate"])
+
     def test_extracts_bilingual_fields_and_rejects_chronology_or_domain_errors(self):
         sample_text = """
         Shahjalal University of Science & Technology (SUST)

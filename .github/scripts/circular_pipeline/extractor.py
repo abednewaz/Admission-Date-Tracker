@@ -150,7 +150,9 @@ SECTION_LABEL_EXAM_RE = re.compile(
 )
 SECTION_LABEL_EXCL_EXAM_RE = re.compile(
     r"application\s*(?:open|start|deadline|end|close)|admit\s*card|result\s*date|viva|"
-    r"published\s*on|আবেদন\s*(?:শুরু|শেষ)|প্রবেশপত্র|ফলাফল|প্রকাশের\s*তারিখ",
+    r"shortlist|short\s+list|eligible\s+examinees|selected\s+candidates|merit\s+list|"
+    r"published\s*on|আবেদন\s*(?:শুরু|শেষ)|প্রবেশপত্র|ফলাফল|প্রকাশের\s*তারিখ|"
+    r"প্রাথমিক\s*তালিকা|যোগ্য\s+পরীক্ষার্থী|মেধা\s+তালিকা",
     re.I,
 )
 PUBLICATION_DATE_RE = re.compile(
@@ -734,6 +736,8 @@ def _gemini_refine(
         "examTime, examShift, examLocation, applicationFee, units (array), eligibilityCriteria, subjectEligibility, "
         "marksDistribution, syllabus, applicationInstructions, requiredDocuments, specialConditions. "
         "For every text field, quote an exact contiguous excerpt from the source; do not paraphrase. "
+        "For examDate, use only an explicit admission/test/examination date; never use shortlist, merit-list, result, admit-card, or application dates. "
+        "For admitCardDate, use only an explicit admit-card availability or issue date. "
         "Use null for any missing field. Dates MUST be YYYY-MM-DD (or 'YYYY-MM-DD to YYYY-MM-DD' ONLY for explicit ranges). "
         "NEVER guess or invent values.\n\n"
         + text[:18000]

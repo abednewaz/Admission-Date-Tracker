@@ -577,7 +577,8 @@ def _build_review_prompt(
         "3. Reject/flag postgraduate-only (MSc/MBA/EMBA/MPhil/PhD/Masters), non-admission administrative notices (leave policy, tender, holiday), or unclear mixed UG/PG schedules.\n"
         "4. Never copy Science group requirements into Business/Humanities/Madrasa/Technical/O-A Level/Others unless the circular explicitly says 'all groups' or 'সকল বিভাগ'. Unmentioned groups MUST stay status='not_published'.\n"
         "5. Every non-null critical field MUST include a verbatim quote in fieldEvidence.\n"
-        "6. Dates MUST be YYYY-MM-DD, or 'YYYY-MM-DD to YYYY-MM-DD' ONLY for explicit date ranges.\n\n"
+        "6. Dates MUST be YYYY-MM-DD, or 'YYYY-MM-DD to YYYY-MM-DD' ONLY for explicit date ranges.\n"
+        "7. examDate evidence must refer to the actual admission/test/examination date, never a shortlist, merit-list, result, admit-card or application date. admitCardDate requires an explicit admit-card issue/download statement.\n\n"
         "Return strict JSON matching this schema:\n"
         "{\n"
         '  "isUndergraduateCircular": boolean,\n'
@@ -861,6 +862,12 @@ def verify_and_map_gemini_review(
                 return False
             quote = str(ev.get("quote") or "").strip()
             if not _evidence_quote_is_plausible(quote):
+                return False
+            if fname == "examDate" and re.search(
+                r"shortlist|short\s+list|eligible\s+examinees|selected\s+candidates|merit\s+list|result\s+date",
+                quote,
+                re.I,
+            ):
                 return False
             if not _value_matches_quote(fname, val, quote):
                 return False
