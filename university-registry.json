@@ -774,13 +774,12 @@
       "websiteUrl": "https://kuet.ac.bd/",
       "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "noticeBoardUrls": [
-        "https://kuet.ac.bd/",
         "https://admission.kuet.ac.bd/",
         "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
-        "https://www.kuet.ac.bd/",
-        "https://admission.kuet.ac.bd",
         "https://kuet.ac.bd/notices/all",
-        "https://www.kuet.ac.bd/registrar"
+        "https://www.kuet.ac.bd/registrar",
+        "https://kuet.ac.bd/",
+        "https://www.kuet.ac.bd/"
       ],
       "allowedDomains": [
         "kuet.ac.bd",
@@ -898,10 +897,10 @@
       "websiteUrl": "https://nstu.edu.bd/",
       "admissionPortalUrl": "https://admission.nstu.edu.bd/",
       "noticeBoardUrls": [
-        "https://www.nstu.edu.bd/services/viewNotice",
+        "https://www.nstu.edu.bd/",
+        "https://www.nstu.edu.bd/services/ViewNoticeDetails/336",
         "https://admission.nstu.edu.bd/",
-        "https://admission.nstu.edu.bd/prospectus/aunit",
-        "https://nstu.edu.bd/"
+        "https://admission.nstu.edu.bd/prospectus/aunit"
       ],
       "allowedDomains": [
         "nstu.edu.bd",
@@ -925,16 +924,15 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.northsouth.edu/",
-      "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
+      "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration_office.view",
       "noticeBoardUrls": [
-        "https://apply.northsouth.edu/admission_registration.view",
+        "https://apply.northsouth.edu/admission_registration_office.view",
         "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
-        "https://admissions.northsouth.edu/requirement",
-        "https://www.northsouth.edu/",
-        "https://admissions.northsouth.edu/",
-        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf",
         "https://apply.northsouth.edu/",
-        "https://apply.northsouth.edu/admission_registration_office.view"
+        "https://apply.northsouth.edu/login.view",
+        "https://admissions.northsouth.edu/requirement",
+        "https://admissions.northsouth.edu/",
+        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf"
       ],
       "allowedDomains": [
         "northsouth.edu",
@@ -1041,17 +1039,15 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://seu.edu.bd/",
-      "admissionPortalUrl": "https://admission.seu.edu.bd/",
+      "admissionPortalUrl": "https://seu.edu.bd/admissions",
       "noticeBoardUrls": [
-        "https://admission.seu.edu.bd/",
-        "https://bangla.seu.edu.bd/admissions",
+        "https://seu.edu.bd/admissions",
         "https://english.seu.edu.bd/admissions",
         "https://english.seu.edu.bd/admission-faqs",
-        "https://bangla.seu.edu.bd/admission-faqs",
-        "https://seu.edu.bd/admissions",
-        "https://seu.edu.bd/admission-and-promotion-office",
         "https://seu.edu.bd/public/admission-faqs",
         "https://seu.edu.bd/admission-requirements-undergraduate",
+        "https://admission.seu.edu.bd/",
+        "https://seu.edu.bd/admission-and-promotion-office",
         "https://seu.edu.bd/"
       ],
       "allowedDomains": [
