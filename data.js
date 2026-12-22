@@ -274,8 +274,8 @@ window.ADMISSION_EXAMS = [
     "applicationOpenDate": "2026-10-15",
     "applicationDeadline": "2026-11-22",
     "examDate": "2026-11-28",
-    "examTime": "10:00 AM",
-    "examLocation": "NSU campus / admit-card instructions",
+    "examTime": "09:30 AM–12:30 PM (Morning shift) / 02:00 PM–05:00 PM (Afternoon shift)",
+    "examLocation": "North South University campus, Bashundhara, Dhaka (shift/room details on admit card)",
     "officialUrl": "https://admissions.northsouth.edu/",
     "status": "Officially published",
     "dateChanged": false,
@@ -283,19 +283,22 @@ window.ADMISSION_EXAMS = [
     "notes": "Official admissions page confirms 28 Nov 2026; verify exact venue from admit card.",
     "cycle": "Spring 2027 / HSC Batch 2026",
     "requirementsStatus": "verified",
-    "requirements": "North South University: combined SSC+HSC GPA 8.00 with minimum 3.50 in each; O-Level five subjects average 2.50 and A-Level two subjects average 2.00, with only one E acceptable; IB-DP 24 with average 4.0/7.0. Engineering requires Mathematics and Physics with the stated minimum grades. BPharm, Architecture and other programs have additional subject requirements.",
+    "requirements": "General undergraduate eligibility: combined SSC+HSC GPA 8.00 with minimum GPA 3.50 in each; OR GCE O-Level five subjects average 2.50 and A-Level two subjects average 2.00 (only one E across combined O/A-Level); OR IB Diploma Programme six subjects with average 4.0/7.0 (24 points); OR US High School Diploma with minimum 60%. Other qualifications require equivalence review; Foundation/GED are not accepted. Engineering (CSE, EEE, CEE) additionally requires Mathematics and Physics with minimum B grade in HSC, or the specified O/A-Level equivalents. Architecture requires Mathematics or Physics with minimum B in HSC or C in A-Level. BPharm requires Chemistry and Biology minimum A− and Physics and Mathematics minimum B in SSC and HSC separately; GCE applicants require B in Chemistry/Biology and C in Physics/Mathematics. Program-specific criteria apply.",
     "requirementsByGroup": {
       "science": {
-        "eligible": false,
-        "text": "North South University: combined SSC+HSC GPA 8.00 with minimum 3.50 in each; O-Level five subjects average 2.50 and A-Level two subjects average 2.00, with only one E acceptable; IB-DP 24 with average 4.0/7.0. Engineering requires Mathematics and Physics with the stated minimum grades. BPharm, Architecture and other programs have additional subject requirements."
+        "eligible": true,
+        "status": "verified",
+        "text": "Science-group applicants may apply if they meet the general undergraduate minimum: combined SSC+HSC GPA 8.00 with at least 3.50 in each, or an accepted GCE/IB/US High School equivalent. Engineering requires Mathematics and Physics with minimum B in HSC (or the stated GCE equivalents); Architecture requires Mathematics or Physics with minimum B in HSC or C in A-Level; BPharm has stricter subject-grade requirements."
       },
       "business": {
         "eligible": true,
-        "text": "North South University: combined SSC+HSC GPA 8.00 with minimum 3.50 in each; O-Level five subjects average 2.50 and A-Level two subjects average 2.00, with only one E acceptable; IB-DP 24 with average 4.0/7.0. Engineering requires Mathematics and Physics with the stated minimum grades. BPharm, Architecture and other programs have additional subject requirements."
+        "status": "verified",
+        "text": "Business Studies applicants may apply if they meet the general undergraduate minimum: combined SSC+HSC GPA 8.00 with at least 3.50 in each, or an accepted GCE/IB/US High School equivalent. Program-specific criteria apply."
       },
       "humanities": {
         "eligible": true,
-        "text": "North South University: combined SSC+HSC GPA 8.00 with minimum 3.50 in each; O-Level five subjects average 2.50 and A-Level two subjects average 2.00, with only one E acceptable; IB-DP 24 with average 4.0/7.0. Engineering requires Mathematics and Physics with the stated minimum grades. BPharm, Architecture and other programs have additional subject requirements."
+        "status": "verified",
+        "text": "Humanities applicants may apply if they meet the general undergraduate minimum: combined SSC+HSC GPA 8.00 with at least 3.50 in each, or an accepted GCE/IB/US High School equivalent. Program-specific criteria apply."
       },
       "madrasa": {
         "eligible": null,
@@ -314,9 +317,32 @@ window.ADMISSION_EXAMS = [
         "text": "North South University: combined SSC+HSC GPA 8.00 with minimum 3.50 in each; O-Level five subjects average 2.50 and A-Level two subjects average 2.00, with only one E acceptable; IB-DP 24 with average 4.0/7.0. Engineering requires Mathematics and Physics with the stated minimum grades. BPharm, Architecture and other programs have additional subject requirements."
       }
     },
-    "requirementsChanged": false,
-    "requirementsLastChecked": "2026-11-30T01:23:50+06:00",
-    "requirementsSource": "https://admissions.northsouth.edu/requirement"
+    "requirementsChanged": true,
+    "requirementsLastChecked": "2026-12-22",
+    "requirementsSource": "https://apply.northsouth.edu/admission_registration_office.view",
+    "applicationFee": "BDT 1,500",
+    "applicationInstructions": "Apply through the official NSU undergraduate admission portal. Complete the online application, pay the BDT 1,500 admission fee, then print the admit card. Confirm shift and room details on the admit card.",
+    "admissionTestType": "2.5-hour test: English Grammar & Vocabulary, Quantitative Aptitude, Reading Comprehension and Composition; B.Arch applicants also sit a 30-minute drawing test. Spring 2027 exam held in two shifts.",
+    "fieldProvenance": {
+      "examTime": {
+        "sourceUrl": "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
+        "activeSource": "official",
+        "confidence": 1,
+        "overrideActive": false
+      },
+      "applicationFee": {
+        "sourceUrl": "https://apply.northsouth.edu/",
+        "activeSource": "official",
+        "confidence": 1,
+        "overrideActive": false
+      },
+      "requirements": {
+        "sourceUrl": "https://apply.northsouth.edu/admission_registration_office.view",
+        "activeSource": "official",
+        "confidence": 1,
+        "overrideActive": false
+      }
+    }
   },
   {
     "id": "e6",
@@ -4596,28 +4622,22 @@ window.ADMISSION_EXAMS = [
     "examDateStatus": "confirmed",
     "examDateType": "exact",
     "requirementsStatus": "verified",
-    "requirements": "All undergraduate programs require minimum GPA 2.50 separately in SSC and HSC. Architecture also requires combined GPA 6.00 and Mathematics. Pharmacy requires combined GPA 8.00, no grade below 3.5, Chemistry/Biology GPA 3.50 and Physics/Mathematics GPA 3.00. CSE, SWE, EEE, Textile Engineering and ICT require Physics, Chemistry and Mathematics; Architecture requires Mathematics. Science applicants may apply to all programs. Humanities and Business Studies applicants may apply to BBA, Economics, English, Bangla and LL.B. Diploma and O/A-Level applicants have separate equivalency conditions.",
+    "requirements": "General undergraduate eligibility: minimum GPA 2.50 separately in SSC and HSC/equivalent. GCE applicants need five O-Level subjects with GPA 2.50 and two A-Level subjects with GPA 2.00 (A=5 to E=1). Diploma holders need SSC GPA 2.50 and Diploma CGPA 2.50. Program-specific requirements: CSE, Software Engineering and ICT require Physics, Chemistry and Mathematics; EEE and Textile require Physics and Chemistry, while applicants without Mathematics may need a remedial Mathematics course. Architecture requires Mathematics and combined SSC+HSC GPA at least 6.00. Pharmacy requires combined GPA 8.00, no grade below 3.50, HSC Chemistry and Biology GPA 3.50, and Physics and Mathematics GPA 3.00; A-Level applicants need B in Chemistry/Biology and C in Physics/Mathematics. Humanities and Business Studies applicants may apply to BBA, Economics, English, Bangla and LL.B. (Hons.).",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
         "status": "verified",
-        "text": "Science applicants may apply to all undergraduate programs subject to minimum SSC and HSC GPA 2.50 separately and program-specific subject requirements.",
-        "sscMin": 2.5,
-        "hscMin": 2.5
+        "text": "Science applicants may apply to all undergraduate programs subject to the minimum GPA 2.50 separately in SSC and HSC and each program's subject requirements. CSE/SWE/ICT require Physics, Chemistry and Mathematics; EEE/Textile require Physics and Chemistry (remedial Mathematics may apply); Architecture and Pharmacy have additional criteria."
       },
       "business": {
         "eligible": true,
         "status": "verified",
-        "text": "Business Studies applicants may apply to BBA, Economics, English, Bangla and LL.B. (Hons.) with minimum GPA 2.50 separately in SSC and HSC.",
-        "sscMin": 2.5,
-        "hscMin": 2.5
+        "text": "Business Studies applicants may apply to BBA, Economics, English, Bangla and LL.B. (Hons.) with minimum GPA 2.50 separately in SSC and HSC/equivalent."
       },
       "humanities": {
         "eligible": true,
         "status": "verified",
-        "text": "Humanities applicants may apply to BBA, Economics, English, Bangla and LL.B. (Hons.) with minimum GPA 2.50 separately in SSC and HSC.",
-        "sscMin": 2.5,
-        "hscMin": 2.5
+        "text": "Humanities applicants may apply to BBA, Economics, English, Bangla and LL.B. (Hons.) with minimum GPA 2.50 separately in SSC and HSC/equivalent."
       },
       "madrasa": {
         "eligible": null,
@@ -4646,20 +4666,20 @@ window.ADMISSION_EXAMS = [
       "hscMin": 2.5,
       "summary": "Minimum GPA 2.50 separately in SSC and HSC for all undergraduate programs; Architecture and Pharmacy have additional combined/subject thresholds."
     },
-    "subjectEligibility": "CSE, SWE, EEE, Textile Engineering and ICT require Physics, Chemistry and Mathematics. Architecture requires Mathematics. Pharmacy has Chemistry/Biology and Physics/Mathematics grade thresholds.",
-    "specialConditions": "Architecture: combined GPA at least 6.00 and Mathematics. Pharmacy: combined GPA at least 8.00, no grade below 3.5, Chemistry/Biology 3.50 and Physics/Mathematics 3.00. Diploma and O/A-Level equivalencies are program-specific.",
+    "subjectEligibility": "CSE, Software Engineering and ICT require Physics, Chemistry and Mathematics. EEE and Textile require Physics and Chemistry; Mathematics may be completed through a remedial course where permitted. Architecture requires Mathematics and combined GPA 6.00. Pharmacy has separate combined and subject-grade thresholds.",
+    "specialConditions": "Admission test: written test for Bachelor programs except Bangla, Software Engineering and ICT (viva voce). Test exemption with viva only may apply for GPA 5.00 in both SSC and HSC, at least 3 A grades in O-Level with at least 2 A-Level passes, or SAT-I score 1000; exemptions do not apply to Law and Pharmacy. Architecture and Pharmacy have additional academic requirements.",
     "applicationInstructions": "Apply through the official SEU admission portal. After application verification, an Admission Officer sends a payment link; pay BDT 1,000 through bKash or Nagad and collect the admit card.",
     "notes": "Spring 2027: applications opened 19 October 2026; deadline 29 December 2026; admission test 2 January 2027. Written test for all undergraduate programs except Bangla, Software Engineering and ICT, which use viva voce. Classes begin 3 February 2027. Admission-time charges: admission fee BDT 15,000, library BDT 2,000, form BDT 1,000, insurance BDT 100 and refundable security deposit BDT 5,000 (total BDT 23,100); 20% of the first tuition installment is also due.",
     "officialUrl": "https://english.seu.edu.bd/admissions",
-    "requirementsSource": "https://english.seu.edu.bd/admission-faqs",
-    "requirementsLastChecked": "2026-12-21",
-    "lastVerifiedAt": "2026-12-21",
+    "requirementsSource": "https://seu.edu.bd/admission-requirements-undergraduate",
+    "requirementsLastChecked": "2026-12-22",
+    "lastVerifiedAt": "2026-12-22",
     "requirementsChanged": true,
     "dateChanged": false,
     "previousExamDate": null,
     "confidenceScore": 1,
     "autoDateCheck": true,
-    "admissionTestType": "Written test for all undergraduate programs except Bangla, SWE and ICT (viva voce)",
+    "admissionTestType": "Written test for Bachelor programs except Bangla, Software Engineering and ICT (viva voce). Eligible applicants may receive a written-test waiver with viva only under published GPA/O-Level/SAT criteria; Law and Pharmacy are excluded from the waiver.",
     "source": "official",
     "fieldProvenance": {
       "applicationOpenDate": {
@@ -4687,7 +4707,7 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "requirements": {
-        "sourceUrl": "https://english.seu.edu.bd/admission-faqs",
+        "sourceUrl": "https://seu.edu.bd/admission-requirements-undergraduate",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
