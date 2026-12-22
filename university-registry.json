@@ -926,12 +926,13 @@
       "websiteUrl": "https://www.northsouth.edu/",
       "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
       "noticeBoardUrls": [
-        "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
-        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf",
+        "https://apply.northsouth.edu/",
         "https://apply.northsouth.edu/admission_registration.view",
+        "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
+        "https://apply.northsouth.edu/login.view",
         "https://admissions.northsouth.edu/requirement",
-        "https://www.northsouth.edu/",
-        "https://admissions.northsouth.edu/"
+        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf",
+        "https://www.northsouth.edu/"
       ],
       "allowedDomains": [
         "northsouth.edu",
@@ -1040,6 +1041,8 @@
       "websiteUrl": "https://seu.edu.bd/",
       "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
       "noticeBoardUrls": [
+        "https://seu.edu.bd/public/admission-faqs",
+        "https://seu.edu.bd/admission-requirements-undergraduate",
         "https://admission.seu.edu.bd/",
         "https://bangla.seu.edu.bd/admissions",
         "https://seu.edu.bd/admissions",
