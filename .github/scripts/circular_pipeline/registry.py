@@ -405,7 +405,7 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "institutionType": "Private",
         "conductsAdmissionTest": True,
         "websiteUrl": "https://www.northsouth.edu/",
-        "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
+        "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration_office.view",
         "noticeBoardUrls": ["https://apply.northsouth.edu/admission_registration_office.view","https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html","https://apply.northsouth.edu/","https://apply.northsouth.edu/login.view","https://admissions.northsouth.edu/requirement","https://admissions.northsouth.edu/","https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf"],
         "allowedDomains": ["northsouth.edu","www.northsouth.edu","apply.northsouth.edu","admissions.northsouth.edu"],
         "logoFilename": "nsu.webp",
