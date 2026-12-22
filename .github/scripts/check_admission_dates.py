@@ -1673,7 +1673,7 @@ def main(argv=None):
     parser.add_argument(
         "--max-gemini-reviews",
         type=int,
-        default=int(os.environ.get("GEMINI_MAX_REVIEW_ITEMS", "3") or "3"),
+        default=int(os.environ.get("GEMINI_MAX_REVIEW_ITEMS", "8") or "8"),
         help="Maximum unique pending circulars sent to Gemini per run (default 3).",
     )
     parser.add_argument(
