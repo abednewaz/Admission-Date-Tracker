@@ -218,6 +218,20 @@ class PdfDownloadAndOcrTests(unittest.TestCase):
 
 
 class ExtractionValidationAndPublishingTests(unittest.TestCase):
+    def test_mist_data_contains_only_the_two_verified_canonical_boxes(self):
+        from circular_pipeline.runner import DATA_FILE, load_data_exams
+
+        exams = load_data_exams(DATA_FILE)
+        mist_rows = [
+            row for row in exams
+            if "Military Institute of Science and Technology" in str(row.get("universityName") or "")
+        ]
+        self.assertEqual(len(mist_rows), 2)
+        self.assertEqual({row.get("canonicalUnitKey") for row in mist_rows}, {"unit_c", "unit_abd"})
+        self.assertTrue(all(row.get("requirementsStatus") == "verified" for row in mist_rows))
+        self.assertTrue(all(row.get("cycle") == "2026-27" for row in mist_rows))
+        self.assertTrue(all(row.get("admitCardDate") is None for row in mist_rows))
+
     def test_shortlist_publication_date_is_not_misclassified_as_exam_date(self):
         sample_text = """
         MIST Undergraduate Admission Session 2026-27.
