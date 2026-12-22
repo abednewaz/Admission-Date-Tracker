@@ -1240,6 +1240,66 @@ class AddedCanonicalUnitCoverageTests(unittest.TestCase):
 
 
 class GeminiReviewerLifecycleTests(unittest.TestCase):
+    def test_source_text_can_supply_missing_eligibility_evidence_without_model_invention(self):
+        from circular_pipeline.gemini_reviewer import verify_and_map_gemini_review
+
+        source = (
+            "Admission session 2026-27. Unit A applicants must have SSC GPA 3.00 "
+            "and HSC GPA 3.00 with combined GPA 6.50. Unit A exam date 10 January 2027."
+        )
+        payloads, errors = verify_and_map_gemini_review(
+            {
+                "documentStatus": "clear",
+                "cycle": "2026-27",
+                "units": [{
+                    "unitName": "Unit A",
+                    "examDate": "2027-01-10",
+                    "eligibilityCriteria": "",
+                    "fieldEvidence": {
+                        "cycle": {"quote": "Admission session 2026-27", "pageNumber": 1},
+                        "examDate": {"quote": "Unit A exam date 10 January 2027", "pageNumber": 1},
+                    },
+                }],
+            },
+            uni={"slug": "test-university", "name": "Test University"},
+            source_url="https://example.edu/admission-circular.pdf",
+            circular_pdf_url="https://example.edu/admission-circular.pdf",
+            document_title="Undergraduate Admission Circular",
+            source_text=source,
+            is_scanned_doc=False,
+            ocr_method="digital",
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(len(payloads), 1)
+        self.assertIn("SSC GPA 3.00", payloads[0]["eligibilityCriteria"])
+        self.assertIn("HSC GPA 3.00", payloads[0]["eligibilityCriteria"])
+
+    def test_source_eligibility_fallback_does_not_accept_missing_thresholds(self):
+        from circular_pipeline.gemini_reviewer import verify_and_map_gemini_review
+
+        source = "Admission session 2026-27. Unit A applicants should have passed SSC and HSC."
+        payloads, errors = verify_and_map_gemini_review(
+            {
+                "documentStatus": "clear",
+                "cycle": "2026-27",
+                "units": [{
+                    "unitName": "Unit A",
+                    "eligibilityCriteria": "",
+                    "fieldEvidence": {"cycle": {"quote": "Admission session 2026-27", "pageNumber": 1}},
+                }],
+            },
+            uni={"slug": "test-university", "name": "Test University"},
+            source_url="https://example.edu/admission-circular.pdf",
+            circular_pdf_url="https://example.edu/admission-circular.pdf",
+            document_title="Undergraduate Admission Circular",
+            source_text=source,
+            is_scanned_doc=False,
+            ocr_method="digital",
+        )
+        self.assertEqual(payloads, [])
+        self.assertTrue(any("Missing verified source evidence" in reason for reason in errors))
+
+    def _setup_temp_workspace(self, tmpdir: str, universities: list[dict], review_queue: list[dict], exams: list[dict] | None = None):
     def _setup_temp_workspace(self, tmpdir: str, universities: list[dict], review_queue: list[dict], exams: list[dict] | None = None):
         tpath = Path(tmpdir)
         reg_path = tpath / "reg.json"

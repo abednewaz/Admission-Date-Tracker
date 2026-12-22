@@ -707,6 +707,73 @@ def _value_matches_quote(field_name: str, field_val: Any, quote: str) -> bool:
     return True
 
 
+
+def _extract_source_eligibility_quote(
+    norm_source: str,
+    *,
+    unit_name: str,
+    canonical_spec: Any,
+    require_unit_key: bool,
+) -> str:
+    """Return a verbatim, unit-matched eligibility excerpt only when source text proves it."""
+    source = _normalize_digits_and_space(norm_source)
+    segments = [
+        part.strip()
+        for part in re.split(r"[\r\n]+|(?<=[;।!?])\s+", source)
+        if part.strip()
+    ]
+    windows = [" ".join(segments[i : i + 4])[:700] for i in range(len(segments))]
+    if len(source) > 700:
+        windows.extend(source[i : i + 600] for i in range(0, min(len(source), 18000), 300))
+
+    markers = [unit_name]
+    if canonical_spec:
+        markers.extend(
+            [
+                str(getattr(canonical_spec, "canonical_key", "") or ""),
+                str(getattr(canonical_spec, "unit_label", "") or ""),
+                *(list(getattr(canonical_spec, "aliases", ()) or ())),
+            ]
+        )
+    marker_norms = [
+        re.sub(r"[^a-z0-9\u0980-\u09ff]+", " ", _normalize_digits_and_space(m).casefold()).strip()
+        for m in markers
+        if str(m or "").strip()
+    ]
+
+    candidates: list[tuple[int, str]] = []
+    for window in windows:
+        if not window:
+            continue
+        has_ssc = bool(re.search(r"\bSSC\b|এসএসসি|সমমান", window, re.I))
+        has_hsc = bool(re.search(r"\bHSC\b|এইচএসসি", window, re.I))
+        has_gpa = bool(re.search(r"\bGPA\b|grade\s+point|জিপিএ|গ্রেড\s*পয়েন্ট|গ্রেড\s*পয়েন্ট", window, re.I))
+        has_subject = bool(re.search(r"physics|chemistry|mathematics|biology|বিষয়|বিষয়", window, re.I))
+        has_number = bool(re.search(r"\d+(?:\.\d+)?", window))
+        if not (has_ssc and has_hsc and (has_gpa or has_subject) and has_number):
+            continue
+
+        normalized_window = re.sub(
+            r"[^a-z0-9\u0980-\u09ff]+",
+            " ",
+            _normalize_digits_and_space(window).casefold(),
+        ).strip()
+        unit_match = any(marker in normalized_window for marker in marker_norms)
+        general_match = bool(
+            re.search(r"all\s+units|all\s+applicants|common\s+eligibility|সকল\s+ইউনিট|সকল\s+আবেদনকারী", window, re.I)
+        )
+        if require_unit_key and not (unit_match or general_match):
+            continue
+
+        score = 4 + (3 if has_gpa else 0) + (2 if unit_match else 0) + (1 if general_match else 0)
+        score += min(len(window), 600) // 120
+        candidates.append((score, window.strip()[:260]))
+
+    if not candidates:
+        return ""
+    return max(candidates, key=lambda item: (item[0], len(item[1])))[1]
+
+
 def verify_and_map_gemini_review(
     gemini_json: dict[str, Any],
     *,
@@ -805,8 +872,25 @@ def verify_and_map_gemini_review(
 
         # Verify eligibility criteria and/or GPA requirements have source evidence.
         elig = str(uitem.get("eligibilityCriteria") or "").strip() or None
-        if elig and not _check_field_evidence("eligibilityCriteria", elig):
-            elig = None
+        if not elig or not _check_field_evidence("eligibilityCriteria", elig):
+            source_quote = _extract_source_eligibility_quote(
+                norm_source,
+                unit_name=unit_name_raw,
+                canonical_spec=canonical_spec,
+                require_unit_key=require_unit_key,
+            )
+            if (
+                source_quote
+                and _evidence_quote_is_plausible(source_quote)
+                and _quote_matches_source_text(source_quote, norm_source, "eligibilityCriteria", source_quote)
+            ):
+                elig = source_quote
+                verified_evidence["eligibilityCriteria"] = {
+                    "quote": source_quote[:260],
+                    "pageNumber": first_page_num,
+                }
+            else:
+                elig = None
 
         gpa_raw = uitem.get("gpaRequirements") if isinstance(uitem.get("gpaRequirements"), dict) else {}
         gpa_clean: dict[str, Any] = {}
