@@ -774,9 +774,9 @@
       "websiteUrl": "https://www.kuet.ac.bd/",
       "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "noticeBoardUrls": [
+        "https://kuet.ac.bd/",
         "https://admission.kuet.ac.bd/",
         "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
-        "https://kuet.ac.bd/",
         "https://www.kuet.ac.bd/",
         "https://admission.kuet.ac.bd"
       ],
@@ -861,13 +861,13 @@
       "websiteUrl": "https://www.mist.ac.bd/",
       "admissionPortalUrl": "https://admission.mist.ac.bd/",
       "noticeBoardUrls": [
+        "https://admission.mist.ac.bd/",
+        "https://admission.mist.ac.bd/apply",
+        "https://special-enrollment.mist.ac.bd/",
+        "https://mic.mist.ac.bd/notices",
         "https://admissions.mist.ac.bd/study-with-us/undergraduate",
         "https://mic.mist.ac.bd/study-with-us/undergraduate",
-        "https://special-enrollment.mist.ac.bd/",
-        "https://admissions.mist.ac.bd/",
-        "https://mic.mist.ac.bd/notices",
-        "https://www.mist.ac.bd/",
-        "https://admission.mist.ac.bd/"
+        "https://www.mist.ac.bd/"
       ],
       "allowedDomains": [
         "mist.ac.bd",
@@ -925,13 +925,12 @@
       "websiteUrl": "https://www.northsouth.edu/",
       "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
       "noticeBoardUrls": [
-        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf",
-        "https://www.northsouth.edu/",
-        "https://apply.northsouth.edu/",
+        "https://apply.northsouth.edu/admission_registration.view",
         "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
-        "https://northsouth.edu/",
+        "https://admissions.northsouth.edu/requirement",
+        "https://www.northsouth.edu/",
         "https://admissions.northsouth.edu/",
-        "https://admissions.northsouth.edu/requirement"
+        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf"
       ],
       "allowedDomains": [
         "northsouth.edu",
@@ -1040,9 +1039,10 @@
       "websiteUrl": "https://seu.edu.bd/",
       "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
       "noticeBoardUrls": [
+        "https://admission.seu.edu.bd/",
+        "https://bangla.seu.edu.bd/admissions",
         "https://english.seu.edu.bd/admissions",
         "https://english.seu.edu.bd/admission-faqs",
-        "https://admission.seu.edu.bd/",
         "https://bangla.seu.edu.bd/admission-faqs",
         "https://seu.edu.bd/admissions",
         "https://seu.edu.bd/admission-and-promotion-office"

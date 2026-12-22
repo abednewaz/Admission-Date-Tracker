@@ -1,6 +1,12 @@
 name: Autonomous Daily Admission Circular Monitor
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - university-registry.json
+      - .github/scripts/circular_pipeline/**
+      - .github/scripts/check_admission_dates.py
   workflow_dispatch:
     inputs:
       dry_run:
