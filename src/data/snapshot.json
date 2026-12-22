@@ -2121,105 +2121,127 @@
     },
     {
       "id": "e26",
-      "universityName": "CU - Unit C",
+      "universityName": "CU - Unit A",
       "universityShortName": "CU",
       "unit": "A Unit — Science, Engineering & Biological Sciences",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-11-15",
-      "applicationDeadline": "2026-12-10",
+      "applicationOpenDate": "2026-12-10",
+      "applicationDeadline": "2027-01-10",
       "examDate": "2027-01-30",
       "examTime": "10:30 AM",
       "examLocation": "Chittagong, Dhaka and Rajshahi (assigned centre)",
-      "officialUrl": "https://admission.cu.ac.bd",
-      "status": "Officially published",
+      "officialUrl": "https://admission.cu.ac.bd/",
+      "status": "Official unit-wise schedule published; detailed eligibility to be confirmed",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "Unit-wise schedule confirmed in the University of Chittagong's official 2026–27 admission schedule dated 23 Aug 2026.",
+      "notes": "Official CU schedule: application 10 Dec 2026–10 Jan 2027; last payment/correction 12 Jan 2027; test at 10:30 AM on 2027-01-30. Application fee BDT 1,000 per unit. Centres: Chattogram, Dhaka and Rajshahi; B1/B2/D1 tests are held only on the CU campus.",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "check_official",
-      "requirements": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information.",
-      "requirementsByGroup": {
-        "science": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+      "requirements": "The official 2026-27 admission portal confirms the unit-wise application period, test date and BDT 1,000 fee per unit. Detailed unit-wise eligibility and the full prospectus are not yet available in the accessible official pages; verify group-specific GPA and subject requirements before applying.",
+      "requirementsByGroup": {},
+      "canonicalUnitKey": "unit_a",
+      "applicationFee": "BDT 1,000 per unit",
+      "requirementsSource": "https://admission.cu.ac.bd/",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationInstructions": "Apply through the official CU portal. Registration runs from 10 December 2026 to 10 January 2027; payment and profile correction close on 12 January 2027.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "business": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "humanities": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "madrasa": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examTime": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "technical": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "oLevelALevel": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "others": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationFee": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         }
-      },
-      "canonicalUnitKey": "unit_a"
+      }
     },
     {
       "id": "e27",
-      "universityName": "CU - Unit A",
+      "universityName": "CU - Unit C",
       "universityShortName": "CU",
       "unit": "C Unit — Business Administration",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-11-15",
-      "applicationDeadline": "2026-12-10",
+      "applicationOpenDate": "2026-12-10",
+      "applicationDeadline": "2027-01-10",
       "examDate": "2027-01-29",
       "examTime": "10:30 AM",
       "examLocation": "Chittagong, Dhaka and Rajshahi (assigned centre)",
-      "officialUrl": "https://admission.cu.ac.bd",
-      "status": "Officially published",
+      "officialUrl": "https://admission.cu.ac.bd/",
+      "status": "Official unit-wise schedule published; detailed eligibility to be confirmed",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "Unit-wise schedule confirmed in the University of Chittagong's official 2026–27 admission schedule dated 23 Aug 2026.",
+      "notes": "Official CU schedule: application 10 Dec 2026–10 Jan 2027; last payment/correction 12 Jan 2027; test at 10:30 AM on 2027-01-29. Application fee BDT 1,000 per unit. Centres: Chattogram, Dhaka and Rajshahi; B1/B2/D1 tests are held only on the CU campus.",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "check_official",
-      "requirements": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information.",
-      "requirementsByGroup": {
-        "science": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+      "requirements": "The official 2026-27 admission portal confirms the unit-wise application period, test date and BDT 1,000 fee per unit. Detailed unit-wise eligibility and the full prospectus are not yet available in the accessible official pages; verify group-specific GPA and subject requirements before applying.",
+      "requirementsByGroup": {},
+      "canonicalUnitKey": "unit_c",
+      "applicationFee": "BDT 1,000 per unit",
+      "requirementsSource": "https://admission.cu.ac.bd/",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationInstructions": "Apply through the official CU portal. Registration runs from 10 December 2026 to 10 January 2027; payment and profile correction close on 12 January 2027.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "business": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "humanities": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "madrasa": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examTime": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "technical": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "oLevelALevel": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "others": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationFee": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         }
-      },
-      "canonicalUnitKey": "unit_c"
+      }
     },
     {
       "id": "e28",
@@ -2227,50 +2249,61 @@
       "universityShortName": "CU",
       "unit": "B1 Sub-Unit — Fine Arts / Drama-related programmes",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-11-15",
-      "applicationDeadline": "2026-12-10",
+      "applicationOpenDate": "2026-12-10",
+      "applicationDeadline": "2027-01-10",
       "examDate": "2027-02-03",
       "examTime": "10:30 AM",
       "examLocation": "Chittagong University Campus",
-      "officialUrl": "https://admission.cu.ac.bd",
-      "status": "Officially published",
+      "officialUrl": "https://admission.cu.ac.bd/",
+      "status": "Official unit-wise schedule published; detailed eligibility to be confirmed",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "Unit-wise schedule confirmed in the University of Chittagong's official 2026–27 admission schedule dated 23 Aug 2026.",
+      "notes": "Official CU schedule: application 10 Dec 2026–10 Jan 2027; last payment/correction 12 Jan 2027; test at 10:30 AM on 2027-02-03. Application fee BDT 1,000 per unit. Centres: Chattogram, Dhaka and Rajshahi; B1/B2/D1 tests are held only on the CU campus.",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "check_official",
-      "requirements": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information.",
-      "requirementsByGroup": {
-        "science": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+      "requirements": "The official 2026-27 admission portal confirms the unit-wise application period, test date and BDT 1,000 fee per unit. Detailed unit-wise eligibility and the full prospectus are not yet available in the accessible official pages; verify group-specific GPA and subject requirements before applying.",
+      "requirementsByGroup": {},
+      "canonicalUnitKey": "unit_b1",
+      "applicationFee": "BDT 1,000 per unit",
+      "requirementsSource": "https://admission.cu.ac.bd/",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationInstructions": "Apply through the official CU portal. Registration runs from 10 December 2026 to 10 January 2027; payment and profile correction close on 12 January 2027.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "business": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "humanities": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "madrasa": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examTime": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "technical": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "oLevelALevel": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "others": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationFee": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         }
-      },
-      "canonicalUnitKey": "unit_b1"
+      }
     },
     {
       "id": "e29",
@@ -2278,50 +2311,61 @@
       "universityShortName": "CU",
       "unit": "B2 Sub-Unit — Fine Arts / Drama-related programmes",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-11-15",
-      "applicationDeadline": "2026-12-10",
+      "applicationOpenDate": "2026-12-10",
+      "applicationDeadline": "2027-01-10",
       "examDate": "2027-02-04",
       "examTime": "10:30 AM",
       "examLocation": "Chittagong University Campus",
-      "officialUrl": "https://admission.cu.ac.bd",
-      "status": "Officially published",
+      "officialUrl": "https://admission.cu.ac.bd/",
+      "status": "Official unit-wise schedule published; detailed eligibility to be confirmed",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "Unit-wise schedule confirmed in the University of Chittagong's official 2026–27 admission schedule dated 23 Aug 2026.",
+      "notes": "Official CU schedule: application 10 Dec 2026–10 Jan 2027; last payment/correction 12 Jan 2027; test at 10:30 AM on 2027-02-04. Application fee BDT 1,000 per unit. Centres: Chattogram, Dhaka and Rajshahi; B1/B2/D1 tests are held only on the CU campus.",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "check_official",
-      "requirements": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information.",
-      "requirementsByGroup": {
-        "science": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+      "requirements": "The official 2026-27 admission portal confirms the unit-wise application period, test date and BDT 1,000 fee per unit. Detailed unit-wise eligibility and the full prospectus are not yet available in the accessible official pages; verify group-specific GPA and subject requirements before applying.",
+      "requirementsByGroup": {},
+      "canonicalUnitKey": "unit_b2",
+      "applicationFee": "BDT 1,000 per unit",
+      "requirementsSource": "https://admission.cu.ac.bd/",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationInstructions": "Apply through the official CU portal. Registration runs from 10 December 2026 to 10 January 2027; payment and profile correction close on 12 January 2027.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "business": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "humanities": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "madrasa": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examTime": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "technical": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "oLevelALevel": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "others": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationFee": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         }
-      },
-      "canonicalUnitKey": "unit_b2"
+      }
     },
     {
       "id": "e30",
@@ -2329,50 +2373,61 @@
       "universityShortName": "CU",
       "unit": "B Unit — Arts & Humanities",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-11-15",
-      "applicationDeadline": "2026-12-10",
+      "applicationOpenDate": "2026-12-10",
+      "applicationDeadline": "2027-01-10",
       "examDate": "2027-02-05",
       "examTime": "10:30 AM",
       "examLocation": "Chittagong, Dhaka and Rajshahi (assigned centre)",
-      "officialUrl": "https://admission.cu.ac.bd",
-      "status": "Officially published",
+      "officialUrl": "https://admission.cu.ac.bd/",
+      "status": "Official unit-wise schedule published; detailed eligibility to be confirmed",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "Unit-wise schedule confirmed in the University of Chittagong's official 2026–27 admission schedule dated 23 Aug 2026.",
+      "notes": "Official CU schedule: application 10 Dec 2026–10 Jan 2027; last payment/correction 12 Jan 2027; test at 10:30 AM on 2027-02-05. Application fee BDT 1,000 per unit. Centres: Chattogram, Dhaka and Rajshahi; B1/B2/D1 tests are held only on the CU campus.",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "check_official",
-      "requirements": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information.",
-      "requirementsByGroup": {
-        "science": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+      "requirements": "The official 2026-27 admission portal confirms the unit-wise application period, test date and BDT 1,000 fee per unit. Detailed unit-wise eligibility and the full prospectus are not yet available in the accessible official pages; verify group-specific GPA and subject requirements before applying.",
+      "requirementsByGroup": {},
+      "canonicalUnitKey": "unit_b",
+      "applicationFee": "BDT 1,000 per unit",
+      "requirementsSource": "https://admission.cu.ac.bd/",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationInstructions": "Apply through the official CU portal. Registration runs from 10 December 2026 to 10 January 2027; payment and profile correction close on 12 January 2027.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "business": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "humanities": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "madrasa": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examTime": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "technical": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "oLevelALevel": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "others": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationFee": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         }
-      },
-      "canonicalUnitKey": "unit_b"
+      }
     },
     {
       "id": "e31",
@@ -2380,50 +2435,61 @@
       "universityShortName": "CU",
       "unit": "D Unit — Social Sciences",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-11-15",
-      "applicationDeadline": "2026-12-10",
+      "applicationOpenDate": "2026-12-10",
+      "applicationDeadline": "2027-01-10",
       "examDate": "2027-02-06",
       "examTime": "10:30 AM",
       "examLocation": "Chittagong, Dhaka and Rajshahi (assigned centre)",
-      "officialUrl": "https://admission.cu.ac.bd",
-      "status": "Officially published",
+      "officialUrl": "https://admission.cu.ac.bd/",
+      "status": "Official unit-wise schedule published; detailed eligibility to be confirmed",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "Unit-wise schedule confirmed in the University of Chittagong's official 2026–27 admission schedule dated 23 Aug 2026.",
+      "notes": "Official CU schedule: application 10 Dec 2026–10 Jan 2027; last payment/correction 12 Jan 2027; test at 10:30 AM on 2027-02-06. Application fee BDT 1,000 per unit. Centres: Chattogram, Dhaka and Rajshahi; B1/B2/D1 tests are held only on the CU campus.",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "check_official",
-      "requirements": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information.",
-      "requirementsByGroup": {
-        "science": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+      "requirements": "The official 2026-27 admission portal confirms the unit-wise application period, test date and BDT 1,000 fee per unit. Detailed unit-wise eligibility and the full prospectus are not yet available in the accessible official pages; verify group-specific GPA and subject requirements before applying.",
+      "requirementsByGroup": {},
+      "canonicalUnitKey": "unit_d",
+      "applicationFee": "BDT 1,000 per unit",
+      "requirementsSource": "https://admission.cu.ac.bd/",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationInstructions": "Apply through the official CU portal. Registration runs from 10 December 2026 to 10 January 2027; payment and profile correction close on 12 January 2027.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "business": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "humanities": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "madrasa": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examTime": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "technical": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "oLevelALevel": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "others": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationFee": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         }
-      },
-      "canonicalUnitKey": "unit_d"
+      }
     },
     {
       "id": "e32",
@@ -2431,50 +2497,61 @@
       "universityShortName": "CU",
       "unit": "D1 Sub-Unit — Social Sciences / Law-related programmes",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "2026-11-15",
-      "applicationDeadline": "2026-12-10",
+      "applicationOpenDate": "2026-12-10",
+      "applicationDeadline": "2027-01-10",
       "examDate": "2027-02-08",
       "examTime": "10:30 AM",
       "examLocation": "Chittagong University Campus",
-      "officialUrl": "https://admission.cu.ac.bd",
-      "status": "Officially published",
+      "officialUrl": "https://admission.cu.ac.bd/",
+      "status": "Official unit-wise schedule published; detailed eligibility to be confirmed",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "Unit-wise schedule confirmed in the University of Chittagong's official 2026–27 admission schedule dated 23 Aug 2026.",
+      "notes": "Official CU schedule: application 10 Dec 2026–10 Jan 2027; last payment/correction 12 Jan 2027; test at 10:30 AM on 2027-02-08. Application fee BDT 1,000 per unit. Centres: Chattogram, Dhaka and Rajshahi; B1/B2/D1 tests are held only on the CU campus.",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "check_official",
-      "requirements": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information.",
-      "requirementsByGroup": {
-        "science": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+      "requirements": "The official 2026-27 admission portal confirms the unit-wise application period, test date and BDT 1,000 fee per unit. Detailed unit-wise eligibility and the full prospectus are not yet available in the accessible official pages; verify group-specific GPA and subject requirements before applying.",
+      "requirementsByGroup": {},
+      "canonicalUnitKey": "unit_d1",
+      "applicationFee": "BDT 1,000 per unit",
+      "requirementsSource": "https://admission.cu.ac.bd/",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationInstructions": "Apply through the official CU portal. Registration runs from 10 December 2026 to 10 January 2027; payment and profile correction close on 12 January 2027.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "business": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "humanities": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examDate": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "madrasa": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "examTime": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
-        "technical": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "oLevelALevel": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
-        },
-        "others": {
-          "eligible": null,
-          "text": "Chittagong University has announced the 2026-27 exam schedule, but reliable current unit-wise GPA/eligibility criteria were not yet available in the sources checked. Please check the official CU prospectus/admission portal before relying on eligibility information."
+        "applicationFee": {
+          "sourceUrl": "https://admission.cu.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         }
-      },
-      "canonicalUnitKey": "unit_d1"
+      }
     },
     {
       "id": "e36",
@@ -2831,19 +2908,33 @@
       "applicationDeadline": null,
       "examDate": "2027-01-23",
       "examTime": "Not published yet",
-      "examLocation": "Not published yet",
+      "examLocation": "Chattogram only; final venue details to be announced",
       "officialUrl": "https://cuet.ac.bd/admission",
       "status": "Date announced (probable)",
       "dateChanged": false,
       "previousExamDate": null,
-      "notes": "CUET officially announced 23 Jan 2027 as the probable 2026-27 Level-1 undergraduate admission-test date. Recheck the official admission notice for the final schedule.",
+      "notes": "CUET Academic Council decided on 21 December 2026 to hold the undergraduate admission test on 23 January 2027. The official admission portal still shows generic no-test wording; treat 23 January as provisional until the detailed circular confirms it. Application dates, fee and exam time remain pending.",
       "cycle": "2026-27 / HSC Batch 2026",
       "previousRequirements": "At present, no admission test is scheduled for these programs. All official announcements regarding admission notices, eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions. The examination center will be decided according to the grade points and marks obtained by the candidate in the four subjects, namely Mathematics, Science, Chemistry and English in Higher Secondary or equivalent examination and the candidates preference. The university and the department for admission will be determined according to the merit rank obtained in the admission test by the candidate and his/her preference",
-      "requirements": "Admission for foreign students is conducted directly through the International Affairs Office of CUET. All required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs. Admission is based on previous academic performance in Mathematics, Physics, Chemistry, and English, along with overall academic merit. Selected applicants will receive an official offer letter along with instructions regarding visa processing, enrollment, and accommodation",
+      "requirements": "The current domestic 2026-27 undergraduate admission circular has not yet published the detailed GPA/subject eligibility or application dates. The foreign-student admission criteria previously attached to this record do not apply to this domestic admission test. The Academic Council announced 23 January 2027 as the test date; the detailed official notice is still awaited.",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-03T20:27:53+06:00",
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
       "requirementsSource": "https://cuet.ac.bd/admission",
-      "requirementsStatus": "check_official"
+      "requirementsStatus": "check_official",
+      "requirementsByGroup": {},
+      "applicationFee": null,
+      "examDateStatus": "tentative",
+      "examDateType": "preliminary",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationInstructions": "Wait for the official CUET 2026-27 admission notice for eligibility, application dates, fee and exam time.",
+      "fieldProvenance": {
+        "examDate": {
+          "sourceUrl": "https://www.bssnews.net/news/458904",
+          "activeSource": "press-release-report",
+          "confidence": 0.9,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "auto-ku-a",
@@ -3296,178 +3387,307 @@
     },
     {
       "admissionType": "Public / Centralized GST Cluster",
-      "applicationOpenDate": "Not published yet",
-      "applicationDeadline": "Not published yet",
+      "applicationOpenDate": "2026-12-15",
+      "applicationDeadline": "2027-01-15",
       "examLocation": "Not published yet",
       "officialUrl": "https://gstadmission.ac.bd/",
-      "status": "Officially announced",
+      "status": "Official 2026-27 GST schedule and eligibility verified",
       "cycle": "2026-27 / HSC Batch 2026",
-      "notes": "GST (General, Science & Technology) is a centralized admission test. The 2026-27 cluster currently has 20 confirmed universities. A single GST unit test is used for admission consideration across the participating universities; university/subject choice is handled through the centralized GST process after the test. Participating universities: Islamic University, Bangladesh, Mawlana Bhashani Science and Technology University, Patuakhali Science and Technology University, Noakhali Science and Technology University, Jatiya Kabi Kazi Nazrul Islam University, Jashore University of Science and Technology, Pabna University of Science and Technology, Begum Rokeya University, Rangpur, Gopalganj Science and Technology University, University of Barishal, Rangamati Science and Technology University, Rabindra University Bangladesh, University of Frontier Technology Bangladesh, Netrokona University, Jamalpur Science and Technology University, Chandpur Science and Technology University, Kishoreganj University, Sunamganj Science and Technology University, Pirojpur University of Science and Technology, Naogaon University. B Unit (Humanities) test is scheduled for 19 March 2027.",
+      "notes": "GST integrated test: C Unit 19 March, B Unit 20 March, A Unit 27 March 2027; 11:00 AM–12:00 PM. Current official JUST page lists application 15 Dec 2026–15 Jan 2027.",
       "id": "gst-b-2026-27",
       "universityName": "GST Cluster — 20 Public Universities",
       "universityShortName": "GST",
       "unit": "B Unit — Humanities",
-      "examDate": "2027-03-19",
+      "examDate": "2027-03-20",
       "examTime": "11:00 AM–12:00 PM",
       "previousRequirements": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information.",
-      "requirements": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+      "requirements": "Humanities applicants: SSC/equivalent 2022, 2023 or 2024 and HSC/equivalent 2025 or 2026; minimum GPA 2.75 in each examination and combined GPA at least 6.00. Music, Home Economics and specified Madrasah streams are treated as Humanities. GCE: O-Level at least five passes including three B grades; A-Level at least three passes including two B grades, subject to equivalence approval. The admission test is 100 marks, pass mark 30, with 0.25 negative marking per wrong answer.",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-18T12:16:09+06:00",
-      "requirementsSource": "https://gstadmission.ac.bd/",
-      "requirementsStatus": "check_official",
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+      "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": false,
+          "text": "Not eligible for this GST unit under the stated HSC group rules."
         },
         "business": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": false,
+          "text": "Not eligible for this GST unit under the stated HSC group rules."
         },
         "humanities": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": true,
+          "text": "Humanities applicants need 2.75 in both SSC and HSC and 6.00 combined."
         },
         "madrasa": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": true,
+          "text": "Specified Madrasah streams are treated as Science or Humanities according to the official circular."
         },
         "technical": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": false,
+          "text": "HSC Vocational Science is included in Unit A; specified Diploma/Business streams are included in Unit C."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": true,
+          "text": "O-Level: five passes including at least three B grades; A-Level: three passes including at least two B grades; equivalence approval required."
         },
         "others": {
           "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "text": "Other equivalent qualifications require approval by the GST equivalence committee."
+        }
+      },
+      "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationFee": null,
+      "gpaRequirements": {
+        "sscMin": 2.75,
+        "hscMin": 2.75,
+        "combinedMin": 6,
+        "summary": "Unit B/C: at least 2.75 in each examination and 6.00 combined."
+      },
+      "applicationInstructions": "Apply through the central GST admission portal. The current official JUST admission page lists the application window as 15 December 2026–15 January 2027; confirm any revision on gstadmission.ac.bd.",
+      "subjectEligibility": "Unit B Humanities.",
+      "specialConditions": "A GST pass mark of 30 is required; 0.25 marks are deducted for each wrong answer. University/subject choice is subject to each participating university's own admission conditions.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "examDate": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+          "activeSource": "official-member-university",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+          "activeSource": "official-member-university",
+          "confidence": 1,
+          "overrideActive": false
         }
       }
     },
     {
       "admissionType": "Public / Centralized GST Cluster",
-      "applicationOpenDate": "Not published yet",
-      "applicationDeadline": "Not published yet",
+      "applicationOpenDate": "2026-12-15",
+      "applicationDeadline": "2027-01-15",
       "examLocation": "Not published yet",
       "officialUrl": "https://gstadmission.ac.bd/",
-      "status": "Officially announced",
+      "status": "Official 2026-27 GST schedule and eligibility verified",
       "cycle": "2026-27 / HSC Batch 2026",
-      "notes": "GST (General, Science & Technology) is a centralized admission test. The 2026-27 cluster currently has 20 confirmed universities. A single GST unit test is used for admission consideration across the participating universities; university/subject choice is handled through the centralized GST process after the test. Participating universities: Islamic University, Bangladesh, Mawlana Bhashani Science and Technology University, Patuakhali Science and Technology University, Noakhali Science and Technology University, Jatiya Kabi Kazi Nazrul Islam University, Jashore University of Science and Technology, Pabna University of Science and Technology, Begum Rokeya University, Rangpur, Gopalganj Science and Technology University, University of Barishal, Rangamati Science and Technology University, Rabindra University Bangladesh, University of Frontier Technology Bangladesh, Netrokona University, Jamalpur Science and Technology University, Chandpur Science and Technology University, Kishoreganj University, Sunamganj Science and Technology University, Pirojpur University of Science and Technology, Naogaon University. C Unit (Business Studies) test is scheduled for 20 March 2027.",
+      "notes": "GST integrated test: C Unit 19 March, B Unit 20 March, A Unit 27 March 2027; 11:00 AM–12:00 PM. Current official JUST page lists application 15 Dec 2026–15 Jan 2027.",
       "id": "gst-c-2026-27",
       "universityName": "GST Cluster — 20 Public Universities",
       "universityShortName": "GST",
       "unit": "C Unit — Business Studies",
-      "examDate": "2027-03-20",
+      "examDate": "2027-03-19",
       "examTime": "11:00 AM–12:00 PM",
       "previousRequirements": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information.",
-      "requirements": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+      "requirements": "Business Studies applicants: SSC/equivalent 2022, 2023 or 2024 and HSC/equivalent 2025 or 2026; minimum GPA 2.75 in each examination and combined GPA at least 6.00. Diploma in Business Studies, HSC Business Management and Diploma in Commerce are included. GCE: O-Level at least five passes including three B grades; A-Level at least three passes including two B grades, subject to equivalence approval. The admission test is 100 marks, pass mark 30, with 0.25 negative marking per wrong answer.",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-18T12:16:09+06:00",
-      "requirementsSource": "https://gstadmission.ac.bd/",
-      "requirementsStatus": "check_official",
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+      "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": false,
+          "text": "Not eligible for this GST unit under the stated HSC group rules."
         },
         "business": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": true,
+          "text": "Business Studies applicants need 2.75 in both SSC and HSC and 6.00 combined."
         },
         "humanities": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": false,
+          "text": "Not eligible for this GST unit under the stated HSC group rules."
         },
         "madrasa": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": false,
+          "text": "Specified Madrasah streams are treated as Science or Humanities according to the official circular."
         },
         "technical": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": true,
+          "text": "HSC Vocational Science is included in Unit A; specified Diploma/Business streams are included in Unit C."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": true,
+          "text": "O-Level: five passes including at least three B grades; A-Level: three passes including at least two B grades; equivalence approval required."
         },
         "others": {
           "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "text": "Other equivalent qualifications require approval by the GST equivalence committee."
+        }
+      },
+      "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationFee": null,
+      "gpaRequirements": {
+        "sscMin": 2.75,
+        "hscMin": 2.75,
+        "combinedMin": 6,
+        "summary": "Unit B/C: at least 2.75 in each examination and 6.00 combined."
+      },
+      "applicationInstructions": "Apply through the central GST admission portal. The current official JUST admission page lists the application window as 15 December 2026–15 January 2027; confirm any revision on gstadmission.ac.bd.",
+      "subjectEligibility": "Unit C Business Studies.",
+      "specialConditions": "A GST pass mark of 30 is required; 0.25 marks are deducted for each wrong answer. University/subject choice is subject to each participating university's own admission conditions.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "examDate": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+          "activeSource": "official-member-university",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+          "activeSource": "official-member-university",
+          "confidence": 1,
+          "overrideActive": false
         }
       }
     },
     {
       "admissionType": "Public / Centralized GST Cluster",
-      "applicationOpenDate": "Not published yet",
-      "applicationDeadline": "Not published yet",
+      "applicationOpenDate": "2026-12-15",
+      "applicationDeadline": "2027-01-15",
       "examLocation": "Not published yet",
       "officialUrl": "https://gstadmission.ac.bd/",
-      "status": "Officially announced",
+      "status": "Official 2026-27 GST schedule and eligibility verified",
       "cycle": "2026-27 / HSC Batch 2026",
-      "notes": "GST (General, Science & Technology) is a centralized admission test. The 2026-27 cluster currently has 20 confirmed universities. A single GST unit test is used for admission consideration across the participating universities; university/subject choice is handled through the centralized GST process after the test. Participating universities: Islamic University, Bangladesh, Mawlana Bhashani Science and Technology University, Patuakhali Science and Technology University, Noakhali Science and Technology University, Jatiya Kabi Kazi Nazrul Islam University, Jashore University of Science and Technology, Pabna University of Science and Technology, Begum Rokeya University, Rangpur, Gopalganj Science and Technology University, University of Barishal, Rangamati Science and Technology University, Rabindra University Bangladesh, University of Frontier Technology Bangladesh, Netrokona University, Jamalpur Science and Technology University, Chandpur Science and Technology University, Kishoreganj University, Sunamganj Science and Technology University, Pirojpur University of Science and Technology, Naogaon University. D Unit (Architecture) test is scheduled for 20 March 2027. This is a newly separate GST unit for 2026-27.",
+      "notes": "Architecture is an additional drawing practical after the Unit A examination, not a separate D Unit.",
       "id": "gst-d-2026-27",
       "universityName": "GST Cluster — 20 Public Universities",
       "universityShortName": "GST",
-      "unit": "D Unit — Architecture",
-      "examDate": "2027-03-20",
-      "examTime": "3:00 PM–4:00 PM",
+      "unit": "Architecture Drawing Test — eligible A Unit candidates",
+      "examDate": "2027-03-27",
+      "examTime": "03:00 PM–04:00 PM",
       "previousRequirements": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information.",
-      "requirements": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+      "requirements": "Architecture applicants must satisfy the Unit A Science eligibility and sit the additional practical drawing test on 27 March 2027 from 3:00 PM to 4:00 PM. GCE: O-Level at least five passes including three B grades; A-Level at least three passes including two B grades, subject to equivalence approval. The admission test is 100 marks, pass mark 30, with 0.25 negative marking per wrong answer.",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-18T12:16:09+06:00",
-      "requirementsSource": "https://gstadmission.ac.bd/",
-      "requirementsStatus": "check_official",
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+      "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": true,
+          "text": "Architecture candidates must satisfy Unit A eligibility and take the additional drawing test."
         },
         "business": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": false,
+          "text": "Not eligible for this GST unit under the stated HSC group rules."
         },
         "humanities": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": false,
+          "text": "Not eligible for this GST unit under the stated HSC group rules."
         },
         "madrasa": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": false,
+          "text": "Specified Madrasah streams are treated as Science or Humanities according to the official circular."
         },
         "technical": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": false,
+          "text": "HSC Vocational Science is included in Unit A; specified Diploma/Business streams are included in Unit C."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": true,
+          "text": "O-Level: five passes including at least three B grades; A-Level: three passes including at least two B grades; equivalence approval required."
         },
         "others": {
           "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "text": "Other equivalent qualifications require approval by the GST equivalence committee."
+        }
+      },
+      "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationFee": null,
+      "gpaRequirements": {
+        "sscMin": 3,
+        "hscMin": 3,
+        "combinedMin": 6.5,
+        "summary": "Unit A/Architecture: at least 3.00 in each examination and 6.50 combined."
+      },
+      "applicationInstructions": "Apply through the central GST admission portal. The current official JUST admission page lists the application window as 15 December 2026–15 January 2027; confirm any revision on gstadmission.ac.bd.",
+      "subjectEligibility": "Unit A Science; Architecture additionally requires a drawing practical.",
+      "specialConditions": "A GST pass mark of 30 is required; 0.25 marks are deducted for each wrong answer. University/subject choice is subject to each participating university's own admission conditions.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "examDate": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+          "activeSource": "official-member-university",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+          "activeSource": "official-member-university",
+          "confidence": 1,
+          "overrideActive": false
         }
       }
     },
     {
       "admissionType": "Public / Centralized GST Cluster",
-      "applicationOpenDate": "Not published yet",
-      "applicationDeadline": "Not published yet",
+      "applicationOpenDate": "2026-12-15",
+      "applicationDeadline": "2027-01-15",
       "examLocation": "Not published yet",
       "officialUrl": "https://gstadmission.ac.bd/",
-      "status": "Officially announced",
+      "status": "Official 2026-27 GST schedule and eligibility verified",
       "cycle": "2026-27 / HSC Batch 2026",
-      "notes": "GST (General, Science & Technology) is a centralized admission test. The 2026-27 cluster currently has 20 confirmed universities. A single GST unit test is used for admission consideration across the participating universities; university/subject choice is handled through the centralized GST process after the test. Participating universities: Islamic University, Bangladesh, Mawlana Bhashani Science and Technology University, Patuakhali Science and Technology University, Noakhali Science and Technology University, Jatiya Kabi Kazi Nazrul Islam University, Jashore University of Science and Technology, Pabna University of Science and Technology, Begum Rokeya University, Rangpur, Gopalganj Science and Technology University, University of Barishal, Rangamati Science and Technology University, Rabindra University Bangladesh, University of Frontier Technology Bangladesh, Netrokona University, Jamalpur Science and Technology University, Chandpur Science and Technology University, Kishoreganj University, Sunamganj Science and Technology University, Pirojpur University of Science and Technology, Naogaon University. A Unit (Science) test is scheduled for 27 March 2027.",
+      "notes": "GST integrated test: C Unit 19 March, B Unit 20 March, A Unit 27 March 2027; 11:00 AM–12:00 PM. Current official JUST page lists application 15 Dec 2026–15 Jan 2027.",
       "id": "gst-a-2026-27",
       "universityName": "GST Cluster — 20 Public Universities",
       "universityShortName": "GST",
@@ -3475,42 +3695,85 @@
       "examDate": "2027-03-27",
       "examTime": "11:00 AM–12:00 PM",
       "previousRequirements": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information.",
-      "requirements": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+      "requirements": "Science applicants: SSC/equivalent 2022, 2023 or 2024 and HSC/equivalent 2025 or 2026; minimum GPA 3.00 in each examination and combined GPA at least 6.50. Science stream of Madrasah and HSC Vocational are treated as Science. GCE: O-Level at least five passes including three B grades; A-Level at least three passes including two B grades, subject to equivalence approval. The admission test is 100 marks, pass mark 30, with 0.25 negative marking per wrong answer.",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-18T12:16:09+06:00",
-      "requirementsSource": "https://gstadmission.ac.bd/",
-      "requirementsStatus": "check_official",
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+      "requirementsStatus": "verified",
       "requirementsByGroup": {
         "science": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": true,
+          "text": "Science applicants need 3.00 in both SSC and HSC and 6.50 combined."
         },
         "business": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": false,
+          "text": "Not eligible for this GST unit under the stated HSC group rules."
         },
         "humanities": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": false,
+          "text": "Not eligible for this GST unit under the stated HSC group rules."
         },
         "madrasa": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": true,
+          "text": "Specified Madrasah streams are treated as Science or Humanities according to the official circular."
         },
         "technical": {
-          "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "eligible": true,
+          "text": "HSC Vocational Science is included in Unit A; specified Diploma/Business streams are included in Unit C."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-          "previousText": "Official Web Site - JUST ADMISSION 2025-2026 JUST ADMISSION 2025-2026 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2025-2026 সকল নোটিশ অপেক্ষমান তালিকা থেকে চূড়ান্ত ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের মূল মার্কসীট বিতরণ সংক্রান্ত বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের চূড়ান্ত ভর্তির বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ সংরক্ষিত আসনে ভর্তির জন্য আবেদনকারী শিক্ষার্থীদের স্বাক্ষাৎকারের সংশোধিত বিজ্ঞপ্তি GST 2025- 2026 শিক্ষাবের্ষ 1ম ধাপের প্রাথমিক ভর্তির বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষে পিইএসএস বিভাগে চূড়ান্ত ভর্তির বিজ্ঞপ্তি শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগের 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষের ভর্তি\u0012পরীক্ষার ফলাফল প্রকাশ শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান (PESS) বিভাগে 2025-2026 শিক্ষাবর্ষে স্নাতক (সম্মান) 1ম বর্ষে ভর্তির লক্ষে 16/04/2026 ইং তারিখে গৃহীত লিখিত (MCQ) পরীক্ষার ফলাফল এবং ব্যবহারিক পরীক্ষার সময় ও নির্দেশনা প্রকাশ 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তির আবেদনের সময়সীমা আগামী 28/02/2026 খ্রিঃ তারিখ পর্যন্ত বৃদ্ধি করা হয়েছে 2025-2026 শিক্ষাবর্ষে শারীরিক শিক্ষা ও ক্রীড়া বিজ্ঞান বিভাগে ভর্তি বিজ্ঞপ্তি 2025-2026 শিক্ষাবর্ষের স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ PESS বিভাগে আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 12/01/2026 তারিখ দুপুর 12.00টা আবেদন শেষ - 28/02/2026 তারিখ রাত 11:59টা প্রবেশ পত্র ডাউনলোড - 09/04/2026 লিখিত পরীক্ষা (MCQ) - 16/04/2026 তারিখ বেলা 11:00 - 12:00 টা পর্যন্ত লিখিত পরীক্ষার ফলাফল প্রকাশ - 19/04/2026 তারিখের মধ্যে ব্যবহারিক পরীক্ষা - 23/04/2026 তারিখ সকাল 9:00 টা চূড়ান্ত মেধাতালিকা - 27/04/2026 GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 10-12-2025 তারিখ (বুধবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 24-12-2025 তারিখ (বুধবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 27/03/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 03/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 10/04/2026 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology"
+          "eligible": true,
+          "text": "O-Level: five passes including at least three B grades; A-Level: three passes including at least two B grades; equivalence approval required."
         },
         "others": {
           "eligible": null,
-          "text": "GST 2026-27 exam dates have been announced, but application, minimum GPA and unit-wise eligibility requirements had not yet been published in the sources checked. Please check the official GST admission circular before relying on eligibility information."
+          "text": "Other equivalent qualifications require approval by the GST equivalence committee."
+        }
+      },
+      "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+      "lastVerifiedAt": "2026-12-22",
+      "applicationFee": null,
+      "gpaRequirements": {
+        "sscMin": 3,
+        "hscMin": 3,
+        "combinedMin": 6.5,
+        "summary": "Unit A/Architecture: at least 3.00 in each examination and 6.50 combined."
+      },
+      "applicationInstructions": "Apply through the central GST admission portal. The current official JUST admission page lists the application window as 15 December 2026–15 January 2027; confirm any revision on gstadmission.ac.bd.",
+      "subjectEligibility": "Unit A Science; Architecture additionally requires a drawing practical.",
+      "specialConditions": "A GST pass mark of 30 is required; 0.25 marks are deducted for each wrong answer. University/subject choice is subject to each participating university's own admission conditions.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "examDate": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+          "activeSource": "official-member-university",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.just.edu.bd/Home/Index",
+          "activeSource": "official-member-university",
+          "confidence": 1,
+          "overrideActive": false
         }
       }
     },
@@ -3564,24 +3827,105 @@
       "universityShortName": "RUET",
       "unit": "KHA Unit — Engineering, Urban & Regional Planning and Architecture",
       "admissionType": "Public",
-      "applicationOpenDate": "2026-11-15",
-      "applicationDeadline": "2026-12-15",
+      "applicationOpenDate": "2026-12-12",
+      "applicationDeadline": "2027-01-07",
       "examDate": "2027-01-28",
-      "examTime": "10:00 AM",
+      "examTime": "MCQ: 09:30 AM–12:00 PM; Drawing & Visual-Spatial Intelligence: 12:15 PM–01:15 PM",
       "examLocation": "RUET campus",
-      "officialUrl": "https://admission.ruet.ac.bd/",
-      "status": "Officially updated",
+      "officialUrl": "https://www.admission.ruet.ac.bd/",
+      "status": "Official 2026-27 admission guidelines published",
       "dateChanged": true,
       "previousExamDate": "2027-01-14",
       "cycle": "2026-27",
-      "requirementsStatus": "check_official",
-      "requirementsSource": "https://admission.ruet.ac.bd/notice.html",
-      "requirements": "17-February-2026 Notice for Bandarban & Tribal Students 17-February-2026 Notice of obtained departments for KA & KHA group. 17-February-2026 Notice for Admission Test Result 24-January-2026 Selected Candidates for KA Group 24-January-2026 Selected Candidates for KHA Group 24-January-2026 Selected Candidates for Tribal 24-January-2026 Selected Candidates for Bandarban 24-January-2026 Notice of Eligible Candidates List for RUET Admission Test 03-January-2026 Eligible Candidates List (Group-KA) for RUET Admission Test 03-January-2026 Eligible Candidates List (Group-KHA) for RUET Admission Test 03-January-2026 Application notice for RUET Admission Test (Session: 2025-2026) 25-November-2025",
-      "requirementsByGroup": {},
-      "notes": "RUET revised the 2026-27 undergraduate admission test date from 14 Jan 2027 to 28 Jan 2027. The test will be held at RUET and BUET centres. Verify the official admission portal for the latest application and admit-card instructions.",
+      "requirementsStatus": "verified",
+      "requirementsSource": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+      "requirements": "Bangladeshi applicants: SSC/equivalent passed in 2023 or 2024 with GPA at least 4.00; HSC/equivalent passed in 2026 with a combined grade point of at least 13.00 in Higher Mathematics, Physics and Chemistry, and at least GPA 4.00 in each of those three subjects. GCE O-Level: at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level: at least B in Mathematics, Physics and Chemistry, with A-Level certificate from November 2025 or later. KHA includes Engineering, URP and Architecture; Architecture candidates also sit Freehand Drawing and Visual-Spatial Intelligence.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "SSC 2023/2024 GPA ≥4.00; HSC 2026 with total grade points ≥13.00 in Higher Mathematics, Physics and Chemistry, each ≥4.00."
+        },
+        "business": {
+          "eligible": false,
+          "text": "The current RUET engineering admission circular requires the specified Science subjects."
+        },
+        "humanities": {
+          "eligible": false,
+          "text": "The current RUET engineering admission circular requires the specified Science subjects."
+        },
+        "madrasa": {
+          "eligible": true,
+          "text": "Equivalent applicants from recognised boards may apply if they satisfy the same subject and GPA conditions."
+        },
+        "technical": {
+          "eligible": true,
+          "text": "Technical-board applicants may apply if they satisfy the same subject and GPA conditions."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "O-Level: B in five subjects including Mathematics, Physics, Chemistry and English; A-Level: B in Mathematics, Physics and Chemistry."
+        },
+        "others": {
+          "eligible": false,
+          "text": "Other backgrounds must be assessed under the official equivalency rules."
+        }
+      },
+      "notes": "KHA group test on 28 January 2027. MCQ runs 9:30 AM–12:00 PM; drawing and visual-spatial test runs 12:15–1:15 PM. Application closes 7 January; fee payment closes 10 January at noon.",
       "previousRequirements": "Check the official RUET admission circular for 2026-27 eligibility and group-specific requirements.",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-03T20:28:15+06:00"
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "applicationFee": "BDT 1,700 (excluding service charge)",
+      "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+      "lastVerifiedAt": "2026-12-22",
+      "gpaRequirements": {
+        "sscMin": 4,
+        "hscMin": 4,
+        "combinedMin": 13,
+        "summary": "SSC GPA at least 4.00; HSC total grade points at least 13.00 across Higher Mathematics, Physics and Chemistry, with at least 4.00 in each subject."
+      },
+      "subjectEligibility": "Higher Mathematics, Physics, Chemistry and English; KHA candidates additionally sit Freehand Drawing and Visual-Spatial Intelligence.",
+      "applicationInstructions": "Apply online 12 December 2026–7 January 2027. Last date for application-fee payment is 10 January 2027 at 12:00 PM. Eligible-candidate list is expected 14 January; seat plan 17 January; admit-card download from 20 January.",
+      "specialConditions": "KHA examination centre: RUET. Test date may be changed by official notice.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examDate": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "sust-2026-27-a1",
@@ -3589,24 +3933,103 @@
       "universityShortName": "SUST",
       "unit": "A1 Unit — Science, Engineering & Technology",
       "admissionType": "Public",
-      "applicationOpenDate": null,
-      "applicationDeadline": null,
+      "applicationOpenDate": "2026-12-20",
+      "applicationDeadline": "2027-01-02",
       "examDate": "2027-01-17",
-      "examTime": "10:00 AM–12:00 PM",
-      "examLocation": "SUST campus, Sylhet & Dhaka University center",
+      "examTime": "02:30 PM–04:00 PM",
+      "examLocation": "SUST, Sylhet and selected centres in Dhaka",
       "officialUrl": "https://admission.sust.edu.bd/",
-      "status": "Date officially announced; detailed circular pending",
+      "status": "Official 2026-27 admission schedule and eligibility verified",
       "dateChanged": true,
       "previousExamDate": "2027-01-26",
       "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "not_published",
-      "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-      "requirementsByGroup": {},
-      "notes": "SUST rescheduled the 2026-27 undergraduate admission test to 17 January 2027. Unit-wise details and the full application circular should be verified on the official admission portal.",
+      "requirementsStatus": "verified",
+      "requirements": "Applicants must have passed SSC/equivalent in 2023 or 2024 and HSC/equivalent in 2025 or 2026, with GPA at least 3.00 in each examination and combined GPA at least 6.00 (including the fourth subject). For Unit A, HSC Mathematics GPA must also be at least 3.00. O-Level applicants need at least five passes with at least two B grades; A-Level/IAL applicants need at least three passes with at least one B. Unit- and programme-specific subject requirements apply. Unit A Group 1 (Science): eligible departments include Engineering, Science and related programmes. Science background and programme-specific HSC subject conditions apply.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Science applicants may apply to Unit A and Unit B; Unit A requires HSC Mathematics GPA ≥3.00."
+        },
+        "business": {
+          "eligible": false,
+          "text": "Unit A is for Science applicants."
+        },
+        "humanities": {
+          "eligible": false,
+          "text": "Unit A is for Science applicants."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "Madrasah-equivalent applicants must satisfy the official subject/group equivalency rules."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "Technical-board applicants must satisfy the official subject/group equivalency rules."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "O-Level: at least five passes with two B grades; A-Level/IAL: at least three passes with one B."
+        },
+        "others": {
+          "eligible": null,
+          "text": "Equivalent qualifications require official equivalency review."
+        }
+      },
+      "notes": "Official SUST prospectus: application 20 December 2026–2 January 2027. Unit A test 17 January 2027 and Unit B test 18 January 2027, both 2:30–4:00 PM; candidates must be seated by 2:00 PM. Architecture applicants take an additional one-hour drawing test.",
       "previousRequirements": "Admission for 2026-27 at Shahjalal University of Science and Technology admission@sust.edu 01555555002-4, 01347566678-9 10AM-06PM Admission Information Foreign Students Welcome to the Official SUST Admission Portal Online Application Starts on December 20, 2026 @ 8:00AM 00 Days 00 Hours 00 Minutes 00 Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYS, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-20T11:58:43+06:00",
-      "requirementsSource": "https://admission.sust.edu.bd/"
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "requirementsSource": "https://admission.sust.edu.bd/",
+      "applicationFee": "BDT 1,250",
+      "lastVerifiedAt": "2026-12-22",
+      "gpaRequirements": {
+        "sscMin": 3,
+        "hscMin": 3,
+        "combinedMin": 6,
+        "summary": "Minimum GPA 3.00 in each SSC/HSC examination and combined GPA 6.00; Unit A also requires HSC Mathematics GPA 3.00."
+      },
+      "applicationInstructions": "Apply through admission.sust.edu.bd by 2 January 2027. GCE applicants pay an additional BDT 500 per unit; applicants selecting Dhaka as the exam centre pay an additional BDT 300 per unit.",
+      "subjectEligibility": "Unit A Group 1: Science group; HSC Mathematics GPA ≥3.00 and department-specific HSC subject GPA ≥3.00.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examDate": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "sust-2026-27-a2",
@@ -3614,24 +4037,103 @@
       "universityShortName": "SUST",
       "unit": "A2 Unit — Architecture",
       "admissionType": "Public",
-      "applicationOpenDate": null,
-      "applicationDeadline": null,
+      "applicationOpenDate": "2026-12-20",
+      "applicationDeadline": "2027-01-02",
       "examDate": "2027-01-17",
       "examTime": "02:30 PM–04:00 PM",
-      "examLocation": "SUST campus, Sylhet & Dhaka University center",
+      "examLocation": "SUST, Sylhet and selected centres in Dhaka",
       "officialUrl": "https://admission.sust.edu.bd/",
-      "status": "Date officially announced; detailed circular pending",
+      "status": "Official 2026-27 admission schedule and eligibility verified",
       "dateChanged": true,
       "previousExamDate": "2027-01-26",
       "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "not_published",
-      "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-      "requirementsByGroup": {},
-      "notes": "SUST rescheduled the 2026-27 undergraduate admission test to 17 January 2027. Unit-wise details and the full application circular should be verified on the official admission portal.",
+      "requirementsStatus": "verified",
+      "requirements": "Applicants must have passed SSC/equivalent in 2023 or 2024 and HSC/equivalent in 2025 or 2026, with GPA at least 3.00 in each examination and combined GPA at least 6.00 (including the fourth subject). For Unit A, HSC Mathematics GPA must also be at least 3.00. O-Level applicants need at least five passes with at least two B grades; A-Level/IAL applicants need at least three passes with at least one B. Unit- and programme-specific subject requirements apply. Unit A Group 2 (Architecture): includes Group 1 subjects and requires an additional one-hour drawing examination after the main test.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Science applicants may apply to Unit A and Unit B; Unit A requires HSC Mathematics GPA ≥3.00."
+        },
+        "business": {
+          "eligible": false,
+          "text": "Unit A is for Science applicants."
+        },
+        "humanities": {
+          "eligible": false,
+          "text": "Unit A is for Science applicants."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "Madrasah-equivalent applicants must satisfy the official subject/group equivalency rules."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "Technical-board applicants must satisfy the official subject/group equivalency rules."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "O-Level: at least five passes with two B grades; A-Level/IAL: at least three passes with one B."
+        },
+        "others": {
+          "eligible": null,
+          "text": "Equivalent qualifications require official equivalency review."
+        }
+      },
+      "notes": "Official SUST prospectus: application 20 December 2026–2 January 2027. Unit A test 17 January 2027 and Unit B test 18 January 2027, both 2:30–4:00 PM; candidates must be seated by 2:00 PM. Architecture applicants take an additional one-hour drawing test.",
       "previousRequirements": "Admission for 2026-27 at Shahjalal University of Science and Technology admission@sust.edu 01555555002-4, 01347566678-9 10AM-06PM Admission Information Foreign Students Welcome to the Official SUST Admission Portal Online Application Starts on December 20, 2026 @ 8:00AM 00 Days 00 Hours 00 Minutes 00 Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYS, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-20T11:58:43+06:00",
-      "requirementsSource": "https://admission.sust.edu.bd/"
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "requirementsSource": "https://admission.sust.edu.bd/",
+      "applicationFee": "BDT 1,400",
+      "lastVerifiedAt": "2026-12-22",
+      "gpaRequirements": {
+        "sscMin": 3,
+        "hscMin": 3,
+        "combinedMin": 6,
+        "summary": "Minimum GPA 3.00 in each SSC/HSC examination and combined GPA 6.00; Unit A also requires HSC Mathematics GPA 3.00."
+      },
+      "applicationInstructions": "Apply through admission.sust.edu.bd by 2 January 2027. GCE applicants pay an additional BDT 500 per unit; applicants selecting Dhaka as the exam centre pay an additional BDT 300 per unit.",
+      "subjectEligibility": "Unit A Group 2: Science group; HSC Mathematics GPA ≥3.00; additional one-hour Architecture drawing test.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examDate": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "sust-2026-27-b",
@@ -3639,24 +4141,103 @@
       "universityShortName": "SUST",
       "unit": "B Unit — Social Sciences, Humanities & Business",
       "admissionType": "Public",
-      "applicationOpenDate": null,
-      "applicationDeadline": null,
-      "examDate": "2027-01-17",
-      "examTime": "10:00 AM–12:00 PM",
-      "examLocation": "SUST campus, Sylhet & Dhaka University center",
+      "applicationOpenDate": "2026-12-20",
+      "applicationDeadline": "2027-01-02",
+      "examDate": "2027-01-18",
+      "examTime": "02:30 PM–04:00 PM",
+      "examLocation": "SUST, Sylhet and selected centres in Dhaka",
       "officialUrl": "https://admission.sust.edu.bd/",
-      "status": "Automatically updated from official source",
+      "status": "Official 2026-27 admission schedule and eligibility verified",
       "dateChanged": true,
       "previousExamDate": "2027-01-18",
       "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "not_published",
-      "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-      "requirementsByGroup": {},
-      "notes": "Auto-detected admission-test date from official source: https://admission.sust.edu.bd/",
+      "requirementsStatus": "verified",
+      "requirements": "Applicants must have passed SSC/equivalent in 2023 or 2024 and HSC/equivalent in 2025 or 2026, with GPA at least 3.00 in each examination and combined GPA at least 6.00 (including the fourth subject). For Unit A, HSC Mathematics GPA must also be at least 3.00. O-Level applicants need at least five passes with at least two B grades; A-Level/IAL applicants need at least three passes with at least one B. Unit- and programme-specific subject requirements apply. Unit B covers Social Sciences, Humanities and Business programmes; group- and department-specific subject conditions apply.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Science applicants may apply to Unit A and Unit B; Unit A requires HSC Mathematics GPA ≥3.00."
+        },
+        "business": {
+          "eligible": true,
+          "text": "Unit B includes Business Studies programmes; department-specific subject rules apply."
+        },
+        "humanities": {
+          "eligible": true,
+          "text": "Unit B includes Humanities and Social Sciences programmes."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "Madrasah-equivalent applicants must satisfy the official subject/group equivalency rules."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "Technical-board applicants must satisfy the official subject/group equivalency rules."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "O-Level: at least five passes with two B grades; A-Level/IAL: at least three passes with one B."
+        },
+        "others": {
+          "eligible": null,
+          "text": "Equivalent qualifications require official equivalency review."
+        }
+      },
+      "notes": "Official SUST prospectus: application 20 December 2026–2 January 2027. Unit A test 17 January 2027 and Unit B test 18 January 2027, both 2:30–4:00 PM; candidates must be seated by 2:00 PM. Architecture applicants take an additional one-hour drawing test.",
       "previousRequirements": "Admission for 2026-27 at Shahjalal University of Science and Technology admission@sust.edu 01555555002-4, 01347566678-9 10AM-06PM Admission Information Foreign Students Welcome to the Official SUST Admission Portal Online Application Starts on December 20, 2026 @ 8:00AM 00 Days 00 Hours 00 Minutes 00 Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYS, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-20T11:58:43+06:00",
-      "requirementsSource": "https://admission.sust.edu.bd/"
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "requirementsSource": "https://admission.sust.edu.bd/",
+      "applicationFee": "BDT 1,250",
+      "lastVerifiedAt": "2026-12-22",
+      "gpaRequirements": {
+        "sscMin": 3,
+        "hscMin": 3,
+        "combinedMin": 6,
+        "summary": "Minimum GPA 3.00 in each SSC/HSC examination and combined GPA 6.00; Unit A also requires HSC Mathematics GPA 3.00."
+      },
+      "applicationInstructions": "Apply through admission.sust.edu.bd by 2 January 2027. GCE applicants pay an additional BDT 500 per unit; applicants selecting Dhaka as the exam centre pay an additional BDT 300 per unit.",
+      "subjectEligibility": "Unit B: Science, Humanities and Business Studies; department-specific subject eligibility applies.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examDate": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://admission.sust.edu.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "cou-2026-27",
@@ -3770,22 +4351,94 @@
       "id": "hstu-2026-27",
       "universityName": "Hajee Mohammad Danesh Science and Technology University",
       "universityShortName": "HSTU",
-      "unit": "Undergraduate Admission — A, B, C & D Units",
+      "unit": "Undergraduate Admission — A, B, C, D & E Units",
       "admissionType": "Public",
-      "applicationOpenDate": null,
-      "applicationDeadline": null,
-      "examDate": "2027-01-24 to 2027-01-28",
-      "examTime": "Unit-wise schedule not published yet",
-      "examLocation": "HSTU campus / designated centres",
-      "officialUrl": "https://hstu.ac.bd/",
-      "status": "Exam window officially announced; detailed circular pending",
+      "applicationOpenDate": "2026-12-23",
+      "applicationDeadline": "2027-01-15",
+      "examDate": "2027-02-02 to 2027-02-05",
+      "examTime": "Unit-wise timetable to be announced",
+      "examLocation": "HSTU campus, Dinajpur",
+      "officialUrl": "https://hstu.ac.bd/admission/index",
+      "status": "Official 2026-27 undergraduate circular published",
       "dateChanged": false,
       "previousExamDate": null,
       "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "not_published",
-      "requirements": "The university has officially announced the 24–28 January 2027 undergraduate admission-test window, but the detailed 2026-27 application circular and unit-wise eligibility are not yet reliably published in the official admission portal. Check the official admission page before applying.",
-      "requirementsByGroup": {},
-      "notes": "HSTU is conducting its own admission test outside the GST cluster. The university announced the 24–28 January 2027 exam window; unit-wise dates, application dates and current eligibility are to be published."
+      "requirementsStatus": "verified",
+      "requirements": "HSC/equivalent pass year: 2025 or 2026; SSC/equivalent must not be earlier than 2023. Units A, B and E: SSC and HSC each GPA at least 3.25, combined GPA at least 7.00. Units C and D: each GPA at least 3.00, combined GPA at least 6.00. O-Level: at least five subjects with B in each; A-Level: at least three subjects with B in Physics, Chemistry, Mathematics, Biology or Agricultural Science. Unit-wise subject eligibility applies; Architecture has an additional drawing test.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "Unit A/B/E require GPA 3.25 in each examination and 7.00 combined; C/D may be available under unit-specific subject conditions with GPA 3.00 each and 6.00 combined."
+        },
+        "business": {
+          "eligible": true,
+          "text": "Unit C/D accept Business Studies applicants subject to the listed subject combinations; minimum GPA 3.00 in each examination and 6.00 combined."
+        },
+        "humanities": {
+          "eligible": true,
+          "text": "Unit D accepts all groups; Unit C eligibility depends on the listed subject combination. Minimum GPA 3.00 in each examination and 6.00 combined."
+        },
+        "madrasa": {
+          "eligible": true,
+          "text": "Recognised Madrasah-board applicants may apply subject to the relevant unit's subject conditions."
+        },
+        "technical": {
+          "eligible": true,
+          "text": "Recognised Technical-board applicants may apply subject to the relevant unit's subject conditions."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "O-Level: five subjects, each at least B; A-Level: three subjects, each at least B in Physics, Chemistry, Mathematics, Biology or Agricultural Science."
+        },
+        "others": {
+          "eligible": null,
+          "text": "Foreign/equivalent qualifications require grade equivalence under the official circular."
+        }
+      },
+      "notes": "Official circular dated 13 December 2026 sets the application window at 23 December 2026–15 January 2027 and the test window at 2–5 February 2027. Unit-wise timetable will be published separately.",
+      "applicationFee": "BDT 1,000 per unit; Architecture additional BDT 200",
+      "requirementsSource": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+      "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "gpaRequirements": null,
+      "applicationInstructions": "Apply online through hstu.ac.bd/admission/index from 23 December 2026 to 15 January 2027. Download the admit card from five days before the relevant unit test.",
+      "subjectEligibility": "Unit A: Agriculture/Fisheries/Veterinary subject combinations; Unit B: Engineering subjects including Physics, Mathematics and Chemistry; Unit C: Business Studies; Unit D: Social Science and Humanities; Unit E: Science subjects.",
+      "examDateStatus": "confirmed",
+      "examDateType": "range",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examDate": {
+          "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "aaub-2026-27",
@@ -3814,20 +4467,97 @@
       "universityShortName": "BMU",
       "unit": "Undergraduate — Oceanography, NAOE, Port Management & Logistics, Maritime Law & Fisheries",
       "admissionType": "Public",
-      "applicationOpenDate": null,
-      "applicationDeadline": null,
-      "examDate": "2026-12-29 to 2026-12-30",
-      "examTime": "Faculty-wise schedule",
-      "examLocation": "Designated examination centres",
-      "officialUrl": "https://bmu.edu.bd/admission/admission-notice",
-      "status": "Exam dates officially announced; application schedule pending",
+      "applicationOpenDate": "2026-12-05",
+      "applicationDeadline": "2026-12-31",
+      "examDate": "2027-01-29 to 2027-01-30",
+      "examTime": "FEOS: 10:00–11:30 AM (29 Jan); FET: 3:00–4:30 PM (29 Jan); FMGP: 10:00–11:30 AM (30 Jan); FSA: 3:00–4:30 PM (30 Jan)",
+      "examLocation": "Dhaka, Chattogram, Rangpur, Khulna and Rajshahi",
+      "officialUrl": "https://applyonline.bmu.edu.bd/Admission/Home",
+      "status": "Official 2026-27 faculty admission instructions published",
       "dateChanged": false,
       "previousExamDate": null,
       "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "check_official",
-      "requirements": "The university has officially announced the 29–30 December 2026 undergraduate admission tests. Current programme requirements are published by BMU, but the 2026-27 application notice with the final session-specific criteria and application schedule should be checked before applying.",
-      "requirementsByGroup": {},
-      "notes": "Programmes covered: BSc (Hons) in Oceanography, BSc in Naval Architecture and Offshore Engineering, BBA in Port Management & Logistics, LLB (Hons) in Maritime Law, and BSc (Hons) in Fisheries."
+      "requirementsStatus": "verified",
+      "requirements": "Faculty of Earth & Ocean Science (FEOS) and Faculty of Engineering & Technology (FET): Science group; SSC and HSC GPA at least 3.50 each and combined GPA at least 7.50. FEOS requires at least A in any two of Mathematics, English, Physics, Chemistry and Biology; FET requires at least A in any two of English, Physics, Chemistry and Mathematics; other subjects at least B. Faculty of Maritime Governance & Policy (FMGP) and Faculty of Shipping Administration (FSA): any group; SSC and HSC GPA at least 3.00 each and combined GPA at least 7.00; at least B in all subjects. Check faculty-specific O/A-Level equivalency conditions in the official PDFs.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "FEOS/FET: Science group; GPA ≥3.50 in SSC and HSC separately; combined ≥7.50; required HSC subjects and A/B grades vary by faculty."
+        },
+        "business": {
+          "eligible": true,
+          "text": "FMGP/FSA accept any group; GPA ≥3.00 in each SSC/HSC and combined ≥7.00; minimum B in all subjects."
+        },
+        "humanities": {
+          "eligible": true,
+          "text": "FMGP/FSA accept any group; GPA ≥3.00 in each SSC/HSC and combined ≥7.00; minimum B in all subjects."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "Equivalency and faculty-specific subject rules apply; confirm in the official faculty circular."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "Equivalency and faculty-specific subject rules apply; confirm in the official faculty circular."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "O/A-Level conditions differ by faculty; consult the relevant 2026-27 faculty instruction PDF."
+        },
+        "others": {
+          "eligible": null,
+          "text": "Equivalent qualifications require faculty-level review."
+        }
+      },
+      "notes": "Official faculty instructions show FEOS and FET tests on 29 January 2027; FMGP and FSA on 30 January 2027. Faculty-specific times are listed in the schedule. Application window: 5–31 December 2026.",
+      "applicationFee": "BDT 900 per faculty (including processing fee)",
+      "requirementsSource": "https://applyonline.bmu.edu.bd/Admission/Home",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "lastVerifiedAt": "2026-12-22",
+      "gpaRequirements": null,
+      "applicationInstructions": "Apply online through applyonline.bmu.edu.bd from 5 December to 31 December 2026. Separate faculty instructions and eligibility criteria apply; BDT 900 application fee per faculty.",
+      "subjectEligibility": "FEOS: Oceanography and Fisheries; FET: Naval Architecture and Offshore Engineering; FMGP: Maritime Law; FSA: Port Management and Logistics.",
+      "examDateStatus": "confirmed",
+      "examDateType": "range",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://applyonline.bmu.edu.bd/Admission/Home",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://applyonline.bmu.edu.bd/Admission/Home",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://applyonline.bmu.edu.bd/Admission/Home",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://applyonline.bmu.edu.bd/Admission/Home",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examDate": {
+          "sourceUrl": "https://applyonline.bmu.edu.bd/Upload/Admission%20Instructions/Admission_Instruction_FEOS_2027.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://applyonline.bmu.edu.bd/Upload/Admission%20Instructions/Admission_Instruction_FSA_2027.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "ju-2026-27-a",
@@ -4956,6 +5686,112 @@
         "summary": "eligibility requirements for Units A, B and D? Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject."
       },
       "subjectEligibility": "Mathematics, Physics, and Chemistry and at least 3.50 in each subject. Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes."
+    },
+    {
+      "id": "ruet-2026-27-ka",
+      "universityName": "Rajshahi University of Engineering & Technology",
+      "universityShortName": "RUET",
+      "unit": "KA Unit — Engineering & Urban and Regional Planning",
+      "admissionType": "Public",
+      "applicationOpenDate": "2026-12-12",
+      "applicationDeadline": "2027-01-07",
+      "examDate": "2027-01-28",
+      "examTime": "09:30 AM–12:00 PM (MCQ)",
+      "examLocation": "RUET or BUET",
+      "officialUrl": "https://www.admission.ruet.ac.bd/",
+      "status": "Official 2026-27 admission guidelines published",
+      "dateChanged": true,
+      "previousExamDate": "2027-01-14",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirementsSource": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+      "requirements": "Bangladeshi applicants: SSC/equivalent passed in 2023 or 2024 with GPA at least 4.00; HSC/equivalent passed in 2026 with a combined grade point of at least 13.00 in Higher Mathematics, Physics and Chemistry, and at least GPA 4.00 in each of those three subjects. GCE O-Level: at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level: at least B in Mathematics, Physics and Chemistry, with A-Level certificate from November 2025 or later. KHA includes Engineering, URP and Architecture; Architecture candidates also sit Freehand Drawing and Visual-Spatial Intelligence.",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "SSC 2023/2024 GPA ≥4.00; HSC 2026 with total grade points ≥13.00 in Higher Mathematics, Physics and Chemistry, each ≥4.00."
+        },
+        "business": {
+          "eligible": false,
+          "text": "The current RUET engineering admission circular requires the specified Science subjects."
+        },
+        "humanities": {
+          "eligible": false,
+          "text": "The current RUET engineering admission circular requires the specified Science subjects."
+        },
+        "madrasa": {
+          "eligible": true,
+          "text": "Equivalent applicants from recognised boards may apply if they satisfy the same subject and GPA conditions."
+        },
+        "technical": {
+          "eligible": true,
+          "text": "Technical-board applicants may apply if they satisfy the same subject and GPA conditions."
+        },
+        "oLevelALevel": {
+          "eligible": true,
+          "text": "O-Level: B in five subjects including Mathematics, Physics, Chemistry and English; A-Level: B in Mathematics, Physics and Chemistry."
+        },
+        "others": {
+          "eligible": false,
+          "text": "Other backgrounds must be assessed under the official equivalency rules."
+        }
+      },
+      "notes": "KA group test on 28 January 2027 from 9:30 AM to 12:00 PM at RUET or BUET. Application closes 7 January; fee payment closes 10 January at noon.",
+      "previousRequirements": "Check the official RUET admission circular for 2026-27 eligibility and group-specific requirements.",
+      "requirementsChanged": true,
+      "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+      "applicationFee": "BDT 1,500 (excluding service charge)",
+      "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+      "lastVerifiedAt": "2026-12-22",
+      "gpaRequirements": {
+        "sscMin": 4,
+        "hscMin": 4,
+        "combinedMin": 13,
+        "summary": "SSC GPA at least 4.00; HSC total grade points at least 13.00 across Higher Mathematics, Physics and Chemistry, with at least 4.00 in each subject."
+      },
+      "subjectEligibility": "Engineering and Urban & Regional Planning; MCQ in Higher Mathematics, Physics, Chemistry and English.",
+      "applicationInstructions": "Apply online 12 December 2026–7 January 2027. Last date for application-fee payment is 10 January 2027 at 12:00 PM. Eligible-candidate list is expected 14 January; seat plan 17 January; admit-card download from 20 January.",
+      "specialConditions": "KA examination centres: RUET or BUET. No additional drawing test for KA candidates.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "fieldProvenance": {
+        "applicationOpenDate": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationDeadline": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examDate": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        }
+      }
     },
     {
       "id": "medical-2026-27-central",
