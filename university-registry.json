@@ -859,16 +859,14 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.mist.ac.bd/",
-      "admissionPortalUrl": "https://admission.mist.ac.bd/",
+      "admissionPortalUrl": "https://www.admission.mist.ac.bd/",
       "noticeBoardUrls": [
-        "https://admissions.mist.ac.bd/study-with-us/undergraduate",
-        "https://mic.mist.ac.bd/study-with-us/undergraduate",
+        "https://www.admission.mist.ac.bd/",
         "https://special-enrollment.mist.ac.bd/",
-        "https://admissions.mist.ac.bd/",
+        "https://admission.mist.ac.bd/apply",
+        "https://special-enrollment.mist.ac.bd/apply",
         "https://mic.mist.ac.bd/notices",
-        "https://www.mist.ac.bd/",
-        "https://admission.mist.ac.bd/",
-        "https://admission.mist.ac.bd/apply"
+        "https://www.mist.ac.bd/"
       ],
       "allowedDomains": [
         "mist.ac.bd",
@@ -883,9 +881,9 @@
       "logoFilename": "MIST.webp",
       "lastScannedAt": "2026-12-22T10:27:41+06:00",
       "lastSuccessAt": null,
-      "lastStatus": "failed",
-      "lastError": "https://admissions.mist.ac.bd/study-with-us/undergraduate: HTTPSConnectionPool(host='admissions.mist.ac.bd', port=443): Max retries exceeded with url: /study-with-us/undergraduate (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED",
-      "consecutiveFailures": 18
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
     },
     {
       "slug": "nstu",
@@ -926,13 +924,11 @@
       "websiteUrl": "https://www.northsouth.edu/",
       "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration.view",
       "noticeBoardUrls": [
-        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf",
-        "https://www.northsouth.edu/",
-        "https://apply.northsouth.edu/",
         "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
-        "https://northsouth.edu/",
+        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf",
         "https://apply.northsouth.edu/admission_registration.view",
         "https://admissions.northsouth.edu/requirement",
+        "https://www.northsouth.edu/",
         "https://admissions.northsouth.edu/"
       ],
       "allowedDomains": [
@@ -947,9 +943,9 @@
       "logoFilename": "nsu.webp",
       "lastScannedAt": "2026-12-22T10:27:41+06:00",
       "lastSuccessAt": null,
-      "lastStatus": "failed",
-      "lastError": "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf; https://www.northsouth.edu/: 403 Clie",
-      "consecutiveFailures": 18
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
     },
     {
       "slug": "pust",
@@ -1042,13 +1038,12 @@
       "websiteUrl": "https://seu.edu.bd/",
       "admissionPortalUrl": "https://admission.seu.edu.bd/apply/",
       "noticeBoardUrls": [
-        "https://english.seu.edu.bd/admissions",
-        "https://english.seu.edu.bd/admission-faqs",
         "https://admission.seu.edu.bd/",
-        "https://bangla.seu.edu.bd/admission-faqs",
+        "https://bangla.seu.edu.bd/admissions",
         "https://seu.edu.bd/admissions",
-        "https://seu.edu.bd/admission-and-promotion-office",
-        "https://bangla.seu.edu.bd/admissions"
+        "https://bangla.seu.edu.bd/admission-requirements-undergraduate",
+        "https://bangla.seu.edu.bd/admission-faqs",
+        "https://bangla.seu.edu.bd/admission-and-promotion-office"
       ],
       "allowedDomains": [
         "seu.edu.bd",
@@ -1063,9 +1058,9 @@
       "logoFilename": null,
       "lastScannedAt": "2026-12-22T10:27:41+06:00",
       "lastSuccessAt": null,
-      "lastStatus": "failed",
-      "lastError": "https://english.seu.edu.bd/admissions: 403 Client Error: Forbidden for url: https://english.seu.edu.bd/admissions; https://english.seu.edu.bd/admission-faqs: 403 Client Error: Forbidden for url: https://english.seu.edu.bd/admission-faqs",
-      "consecutiveFailures": 18
+      "lastStatus": "pending",
+      "lastError": null,
+      "consecutiveFailures": 0
     },
     {
       "slug": "uiu",

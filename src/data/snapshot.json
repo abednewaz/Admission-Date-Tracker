@@ -2980,201 +2980,258 @@
       "id": "auto-mist-c",
       "universityName": "Military Institute of Science and Technology",
       "universityShortName": "MIST",
-      "unit": "C Unit (Science)",
+      "unit": "Unit C (Science)",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "Not published yet",
-      "applicationDeadline": "Not published yet",
-      "examDate": "Not published yet",
-      "examTime": "Not published yet",
-      "examLocation": "Not published yet",
-      "officialUrl": "https://admission.mist.ac.bd/",
-      "status": "Awaiting official 2026–27 circular",
-      "dateChanged": false,
+      "applicationOpenDate": "2026-12-21",
+      "applicationDeadline": "2027-01-14",
+      "examDate": "2027-02-05",
+      "examTime": "10:00 AM–11:00 AM",
+      "examLocation": "Dhaka (exact venue to be announced by MIST)",
+      "officialUrl": "https://www.admission.mist.ac.bd/",
+      "status": "Admission Open",
+      "dateChanged": true,
       "previousExamDate": null,
-      "notes": "As of 21 December 2026, the official MIST admission portal still references the 2026 intake; no official 2026–27 undergraduate schedule was located. Previously stored January/February 2027 dates were unsupported by a current-cycle official source and have been cleared.",
+      "notes": "MIST Undergraduate Admission 2026–27: applications opened 21 December 2026 at 10:00 AM and close 14 January 2027 at 11:59 PM. Eligible-examinee shortlist: 18 January 2027. Unit C Science admission test: 5 February 2027, 10:00–11:00 AM, in Dhaka.",
       "cycle": "2026-27 / HSC Batch 2026",
-      "source": "https://www.mist.ac.bd/",
-      "requirementsStatus": "check_official",
-      "requirements": "The official undergraduate program page is available, but a current 2026–27 admission circular with cycle-specific eligibility and schedule has not been verified. Do not rely on previously extracted January/February 2027 dates until the official circular is published.",
+      "source": "https://www.admission.mist.ac.bd/",
+      "requirementsStatus": "verified",
+      "requirements": "Unit C (Science): Applicants must have passed SSC/equivalent in the Science group in 2023 or 2024 and HSC/equivalent in 2025 or 2026, with a minimum GPA of 3.50 in both examinations. GCE applicants must have at least five B grades at O-Level including Mathematics, Physics, Chemistry and English, and three B grades at A-Level in Mathematics, Physics and Chemistry.",
       "requirementsByGroup": {
         "science": {
-          "eligible": null,
-          "status": "check_official",
-          "text": "Current 2026–27 unit-specific eligibility is awaiting the official circular."
+          "eligible": true,
+          "status": "verified",
+          "text": "SSC/equivalent Science group passed in 2023 or 2024 and HSC/equivalent passed in 2025 or 2026; minimum GPA 3.50 in both SSC and HSC.",
+          "sscMin": 3.5,
+          "hscMin": 3.5
         },
         "business": {
-          "eligible": null,
-          "status": "check_official",
-          "text": "Current 2026–27 unit-specific eligibility is awaiting the official circular."
+          "eligible": false,
+          "status": "verified",
+          "text": "Not eligible: the official MIST eligibility criteria require an SSC/equivalent Science background."
         },
         "humanities": {
-          "eligible": null,
-          "status": "check_official",
-          "text": "Current 2026–27 unit-specific eligibility is awaiting the official circular."
+          "eligible": false,
+          "status": "verified",
+          "text": "Not eligible: the official MIST eligibility criteria require an SSC/equivalent Science background."
         },
         "madrasa": {
           "eligible": null,
           "status": "check_official",
-          "text": "Current 2026–27 equivalency is awaiting the official circular."
+          "text": "Madrasa-equivalent eligibility is not specified on the current official portal."
         },
         "technical": {
           "eligible": null,
           "status": "check_official",
-          "text": "Current 2026–27 equivalency is awaiting the official circular."
+          "text": "Technical-board equivalency is not specified on the current official portal."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "status": "check_official",
-          "text": "Current 2026–27 equivalency is awaiting the official circular."
+          "eligible": true,
+          "status": "verified",
+          "text": "GCE applicants: at least five B grades at O-Level including Mathematics, Physics, Chemistry and English, and three B grades at A-Level in Mathematics, Physics and Chemistry. Upload scanned original transcripts and certificates."
         },
         "others": {
           "eligible": null,
           "status": "check_official",
-          "text": "Current 2026–27 foreign-board equivalency is awaiting the official circular."
+          "text": "Other foreign-equivalent qualifications must be confirmed with MIST."
         }
       },
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-21",
-      "requirementsSource": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+      "requirementsLastChecked": "2026-12-22",
+      "requirementsSource": "https://www.admission.mist.ac.bd/",
       "previousRequirements": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units.",
       "fieldProvenance": {
-        "requirements": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
-          "activeSource": "official",
-          "confidence": 1,
-          "overrideActive": false
-        },
         "applicationOpenDate": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
         },
         "applicationDeadline": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "admitCardDate": {
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
         },
         "examDate": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
         },
         "applicationFee": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
         }
       },
-      "applicationFee": "Not published yet",
-      "examDateStatus": null,
-      "examDateType": null,
-      "lastVerifiedAt": "2026-12-21",
-      "confidenceScore": 0.5,
-      "autoDateCheck": true
+      "applicationFee": "BDT 1,100 (Unit C)",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "lastVerifiedAt": "2026-12-22",
+      "confidenceScore": 1,
+      "autoDateCheck": true,
+      "admitCardDate": "2027-01-18",
+      "gpaRequirements": {
+        "sscMin": 3.5,
+        "hscMin": 3.5,
+        "summary": "Science group; SSC and HSC/equivalent GPA at least 3.50 in each, with specified passing years."
+      },
+      "subjectEligibility": "Science group only; SSC 2023/2024 and HSC 2025/2026; GPA at least 3.50 in each.",
+      "marksDistribution": "Unit C: 80 MCQ questions in Mathematics, Physics, Chemistry and English; 1 hour; 0.25 mark deducted per wrong answer. Merit weighting: written test 80%, HSC subject marks 10%, SSC subject marks 10%.",
+      "syllabus": "HSC 2026/equivalent syllabus.",
+      "specialConditions": "Minimum qualifying mark: 40% in the Unit C test. Applicants who passed HSC/equivalent in 2025 have a 5% deduction from written-test marks.",
+      "applicationInstructions": "Apply through the official MIST admission portal. Select GE for general or GCE for English-medium, check eligibility, create an account, complete the form, upload the required documents, and pay the fee within the stated deadline.",
+      "requiredDocuments": "Photo, signature and quota-supporting documents (if applicable). GCE/equivalent applicants must upload scanned original transcripts and certificates."
     },
     {
       "id": "auto-mist-ab",
       "universityName": "Military Institute of Science and Technology",
       "universityShortName": "MIST",
-      "unit": "A & B Units (Engineering & Architecture)",
+      "unit": "Units A, B & D (Engineering, Architecture & MIST–Deakin Dual Degree)",
       "admissionType": "Public / Centralized",
-      "applicationOpenDate": "Not published yet",
-      "applicationDeadline": "Not published yet",
-      "examDate": "Not published yet",
-      "examTime": "Not published yet",
-      "examLocation": "Not published yet",
-      "officialUrl": "https://admission.mist.ac.bd/",
-      "status": "Awaiting official 2026–27 circular",
-      "dateChanged": false,
+      "applicationOpenDate": "2026-12-21",
+      "applicationDeadline": "2027-01-14",
+      "examDate": "2027-02-06",
+      "examTime": "09:00 AM–12:00 PM; Unit B additional 02:00 PM–04:00 PM",
+      "examLocation": "Dhaka (exact venue to be announced by MIST)",
+      "officialUrl": "https://www.admission.mist.ac.bd/",
+      "status": "Admission Open",
+      "dateChanged": true,
       "previousExamDate": null,
-      "notes": "As of 21 December 2026, the official MIST admission portal still references the 2026 intake; no official 2026–27 undergraduate schedule was located. Previously stored January/February 2027 dates were unsupported by a current-cycle official source and have been cleared.",
+      "notes": "MIST Undergraduate Admission 2026–27: applications opened 21 December 2026 at 10:00 AM and close 14 January 2027 at 11:59 PM. Eligible-examinee shortlist: 18 January 2027. Units A and D test on 6 February 2027, 9:00 AM–12:00 PM; Unit B candidates also sit the separate drawing/visual-spatial test from 2:00–4:00 PM.",
       "cycle": "2026-27 / HSC Batch 2026",
-      "source": "https://www.mist.ac.bd/",
-      "requirementsStatus": "check_official",
-      "requirements": "The official undergraduate program page is available, but a current 2026–27 admission circular with cycle-specific eligibility and schedule has not been verified. Do not rely on previously extracted January/February 2027 dates until the official circular is published.",
+      "source": "https://www.admission.mist.ac.bd/",
+      "requirementsStatus": "verified",
+      "requirements": "Units A, B and D: Applicants must have passed SSC/equivalent in the Science group in 2023 or 2024 with minimum GPA 4.00 (excluding the fourth subject), and HSC/equivalent in 2025 or 2026 with at least 12.00 combined Grade Points in Higher Mathematics, Physics and Chemistry and at least 3.50 in each subject. GCE applicants need at least five B grades at O-Level including Mathematics, Physics, Chemistry and English, and three B grades at A-Level in Mathematics, Physics and Chemistry. Architecture applicants must sit both Unit A and Unit B examinations; Biomedical Engineering applicants need Biology at least A− at HSC/equivalent or C at GCE A-Level.",
       "requirementsByGroup": {
         "science": {
-          "eligible": null,
-          "status": "check_official",
-          "text": "Current 2026–27 unit-specific eligibility is awaiting the official circular."
+          "eligible": true,
+          "status": "verified",
+          "text": "SSC/equivalent Science group passed in 2023 or 2024; minimum GPA 4.00 excluding the fourth subject. HSC/equivalent passed in 2025 or 2026; at least 12.00 combined Grade Points in Higher Mathematics, Physics and Chemistry, with at least 3.50 in each.",
+          "sscMin": 4,
+          "hscMin": 3.5,
+          "requiredSubjects": [
+            "Higher Mathematics",
+            "Physics",
+            "Chemistry"
+          ]
         },
         "business": {
-          "eligible": null,
-          "status": "check_official",
-          "text": "Current 2026–27 unit-specific eligibility is awaiting the official circular."
+          "eligible": false,
+          "status": "verified",
+          "text": "Not eligible: the official MIST eligibility criteria require an SSC/equivalent Science background."
         },
         "humanities": {
-          "eligible": null,
-          "status": "check_official",
-          "text": "Current 2026–27 unit-specific eligibility is awaiting the official circular."
+          "eligible": false,
+          "status": "verified",
+          "text": "Not eligible: the official MIST eligibility criteria require an SSC/equivalent Science background."
         },
         "madrasa": {
           "eligible": null,
           "status": "check_official",
-          "text": "Current 2026–27 equivalency is awaiting the official circular."
+          "text": "Madrasa-equivalent eligibility is not specified on the current official portal."
         },
         "technical": {
           "eligible": null,
           "status": "check_official",
-          "text": "Current 2026–27 equivalency is awaiting the official circular."
+          "text": "Technical-board equivalency is not specified on the current official portal."
         },
         "oLevelALevel": {
-          "eligible": null,
-          "status": "check_official",
-          "text": "Current 2026–27 equivalency is awaiting the official circular."
+          "eligible": true,
+          "status": "verified",
+          "text": "GCE applicants: at least five B grades at O-Level including Mathematics, Physics, Chemistry and English, and three B grades at A-Level in Mathematics, Physics and Chemistry. Upload scanned original transcripts and certificates."
         },
         "others": {
           "eligible": null,
           "status": "check_official",
-          "text": "Current 2026–27 foreign-board equivalency is awaiting the official circular."
+          "text": "Other foreign-equivalent qualifications must be confirmed with MIST."
         }
       },
       "requirementsChanged": true,
-      "requirementsLastChecked": "2026-12-21",
-      "requirementsSource": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+      "requirementsLastChecked": "2026-12-22",
+      "requirementsSource": "https://www.admission.mist.ac.bd/",
       "previousRequirements": "MIST current undergraduate criteria: Science-group SSC/equivalent minimum GPA 4.00 without fourth subject. HSC/equivalent requires total Grade Point 18 in Mathematics, Physics, Chemistry and English, with minimum Grade Point 4.0 in Mathematics, Physics and Chemistry. O-Level requires at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level requires at least three B grades in Mathematics, Physics and Chemistry. Architecture applicants take both applicable units.",
       "fieldProvenance": {
-        "requirements": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
-          "activeSource": "official",
-          "confidence": 1,
-          "overrideActive": false
-        },
         "applicationOpenDate": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
         },
         "applicationDeadline": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "admitCardDate": {
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
         },
         "examDate": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "examTime": {
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
         },
         "applicationFee": {
-          "sourceUrl": "https://admissions.mist.ac.bd/study-with-us/undergraduate",
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "requirements": {
+          "sourceUrl": "https://www.admission.mist.ac.bd/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
         }
       },
-      "applicationFee": "Not published yet",
-      "examDateStatus": null,
-      "examDateType": null,
-      "lastVerifiedAt": "2026-12-21",
-      "confidenceScore": 0.5,
-      "autoDateCheck": true
+      "applicationFee": "BDT 1,300–1,700 depending on unit combination: A only Tk 1,300; A+B Tk 1,500; D only Tk 1,300; A+D Tk 1,500; A+B+D Tk 1,700.",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "lastVerifiedAt": "2026-12-22",
+      "confidenceScore": 1,
+      "autoDateCheck": true,
+      "admitCardDate": "2027-01-18",
+      "gpaRequirements": {
+        "sscMin": 4,
+        "hscMin": 3.5,
+        "summary": "Science group; SSC GPA at least 4.00 excluding fourth subject; HSC total Grade Points at least 12 across Higher Mathematics, Physics and Chemistry, with at least 3.50 in each."
+      },
+      "subjectEligibility": "Science group; Higher Mathematics, Physics and Chemistry required. Biomedical Engineering additionally requires Biology A− at HSC/equivalent or C at GCE A-Level.",
+      "marksDistribution": "Units A/B/D: 40 written questions in Mathematics, Physics, Chemistry and English over 3 hours. Unit B also has a 2-hour Freehand Drawing and Visual-Spatial Intelligence test. Merit weighting: written test 60%, HSC subject marks 20%, SSC subject marks 20%.",
+      "syllabus": "HSC 2026/equivalent syllabus.",
+      "specialConditions": "Minimum qualifying mark: 40%. Architecture applicants must sit both Unit A common subjects and Unit B Freehand Drawing/Visual-Spatial Intelligence. Biomedical Engineering applicants need Biology A− at HSC/equivalent or C at GCE A-Level. Applicants who passed HSC/equivalent in 2025 have a 5% deduction from written-test marks.",
+      "applicationInstructions": "Apply through the official MIST admission portal. Select GE for general or GCE for English-medium, check eligibility, create an account, complete the form, upload the required documents, and pay the fee within the stated deadline.",
+      "requiredDocuments": "Photo, signature and quota-supporting documents (if applicable). GCE/equivalent applicants must upload scanned original transcripts and certificates."
     },
     {
       "id": "auto-iut",
