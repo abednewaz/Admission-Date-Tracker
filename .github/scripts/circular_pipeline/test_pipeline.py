@@ -1302,7 +1302,6 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
         self.assertTrue(any("Missing verified source evidence" in reason for reason in errors))
 
     def _setup_temp_workspace(self, tmpdir: str, universities: list[dict], review_queue: list[dict], exams: list[dict] | None = None):
-    def _setup_temp_workspace(self, tmpdir: str, universities: list[dict], review_queue: list[dict], exams: list[dict] | None = None):
         tpath = Path(tmpdir)
         reg_path = tpath / "reg.json"
         data_path = tpath / "data.js"
