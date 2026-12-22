@@ -1269,7 +1269,7 @@ def run_autonomous_cycle(
                                 if abs_u not in pdf_links:
                                     pdf_links.append(abs_u)
 
-                    for pdf_url in pdf_links[:2]
+                    for pdf_url in pdf_links[:2]:
                         pdf_cached = source_cache_map.get(pdf_url) or {}
                         pdf_res = download_pdf_fn(
                             pdf_url,
