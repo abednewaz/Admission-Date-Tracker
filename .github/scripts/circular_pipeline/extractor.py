@@ -144,7 +144,7 @@ SECTION_LABEL_ADMIT_RE = re.compile(
     re.I,
 )
 SECTION_LABEL_EXAM_RE = re.compile(
-    r"(?:admission|written|entry|unit|tentative|final|preliminary)?\s*(?:test|exam|examination)\s*(?:date|schedule|dates|will\s*be\s*held|held\s+on)?|"
+    r"(?:admission|written|entry|unit|tentative|final|preliminary)?\s*(?:tests?|exams?|examinations?)\s*(?:date|schedule|dates|will\s*be\s*held|held\s+on)?|"
     r"ভর্তি\s*পরীক্ষার\s*(?:তারিখ|সময়সূচি)|ভর্তি\s*পরীক্ষা\s*অনুষ্ঠিত|সম্ভাব্য\s*ভর্তি\s*পরীক্ষা",
     re.I,
 )
