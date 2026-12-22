@@ -3853,12 +3853,12 @@ window.ADMISSION_EXAMS = [
         "text": "The current RUET engineering admission circular requires the specified Science subjects."
       },
       "madrasa": {
-        "eligible": true,
-        "text": "Equivalent applicants from recognised boards may apply if they satisfy the same subject and GPA conditions."
+        "eligible": null,
+        "text": "Applicants from this board must satisfy RUET's officially recognised subject-equivalency rules and the same subject-specific grade requirements; confirm equivalence with RUET before applying."
       },
       "technical": {
-        "eligible": true,
-        "text": "Technical-board applicants may apply if they satisfy the same subject and GPA conditions."
+        "eligible": null,
+        "text": "Applicants from this board must satisfy RUET's officially recognised subject-equivalency rules and the same subject-specific grade requirements; confirm equivalence with RUET before applying."
       },
       "oLevelALevel": {
         "eligible": true,
@@ -5704,7 +5704,7 @@ window.ADMISSION_EXAMS = [
     "cycle": "2026-27",
     "requirementsStatus": "verified",
     "requirementsSource": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-    "requirements": "Bangladeshi applicants: SSC/equivalent passed in 2023 or 2024 with GPA at least 4.00; HSC/equivalent passed in 2026 with a combined grade point of at least 13.00 in Higher Mathematics, Physics and Chemistry, and at least GPA 4.00 in each of those three subjects. GCE O-Level: at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level: at least B in Mathematics, Physics and Chemistry, with A-Level certificate from November 2025 or later. KHA includes Engineering, URP and Architecture; Architecture candidates also sit Freehand Drawing and Visual-Spatial Intelligence.",
+    "requirements": "Bangladeshi applicants: SSC/equivalent passed in 2023 or 2024 with GPA at least 4.00; HSC/equivalent passed in 2026 with a combined grade point of at least 13.00 in Higher Mathematics, Physics and Chemistry, and at least GPA 4.00 in each of those three subjects. GCE O-Level: at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level: at least B in Mathematics, Physics and Chemistry, with A-Level certificate from November 2025 or later. KA covers Engineering and Urban & Regional Planning; KA candidates do not sit the additional Architecture drawing and visual-spatial test.",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -5719,12 +5719,12 @@ window.ADMISSION_EXAMS = [
         "text": "The current RUET engineering admission circular requires the specified Science subjects."
       },
       "madrasa": {
-        "eligible": true,
-        "text": "Equivalent applicants from recognised boards may apply if they satisfy the same subject and GPA conditions."
+        "eligible": null,
+        "text": "Applicants from this board must satisfy RUET's officially recognised subject-equivalency rules and the same subject-specific grade requirements; confirm equivalence with RUET before applying."
       },
       "technical": {
-        "eligible": true,
-        "text": "Technical-board applicants may apply if they satisfy the same subject and GPA conditions."
+        "eligible": null,
+        "text": "Applicants from this board must satisfy RUET's officially recognised subject-equivalency rules and the same subject-specific grade requirements; confirm equivalence with RUET before applying."
       },
       "oLevelALevel": {
         "eligible": true,
