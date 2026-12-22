@@ -284,12 +284,12 @@
       "notes": "Official admissions page confirms 28 Nov 2026; verify exact venue from admit card.",
       "cycle": "Spring 2027 / HSC Batch 2026",
       "requirementsStatus": "verified",
-      "requirements": "General undergraduate eligibility: combined SSC+HSC GPA 8.00 with minimum GPA 3.50 in each; OR GCE O-Level five subjects average 2.50 and A-Level two subjects average 2.00 (only one E across combined O/A-Level); OR IB Diploma Programme six subjects with average 4.0/7.0 (24 points); OR US High School Diploma with minimum 60%. Other qualifications require equivalence review; Foundation/GED are not accepted. Engineering (CSE, EEE, CEE) additionally requires Mathematics and Physics with minimum B grade in HSC, or the specified O/A-Level equivalents. Architecture requires Mathematics or Physics with minimum B in HSC or C in A-Level. Biochemistry and Microbiology applicants must have Biology and Chemistry. BPharm requires Chemistry and Biology minimum A− and Physics and Mathematics minimum B in SSC and HSC separately; GCE applicants require B in Chemistry/Biology and C in Physics/Mathematics. Program-specific criteria apply.",
+      "requirements": "General undergraduate eligibility: combined GPA 8.00 in SSC and HSC with minimum GPA 3.50 in each; OR GCE O-Level five subjects average grade point 2.50 and A-Level two subjects average grade point 2.00 (one E allowed across O/A Levels); OR US High School Diploma/equivalent; OR IB Diploma Programme with six subjects, average 4.0/7.0 (24 points). Other education systems require equivalence; Foundation/GED are not eligible. Engineering (CSE, EEE, CEE): Mathematics and Physics with minimum B in HSC, or the published A-Level/O-Level equivalents. B.Arch: Mathematics or Physics minimum B in HSC or C in A-Level. Biochemistry/Microbiology require Biology and Chemistry. BPharm has stricter Chemistry, Biology, Physics and Mathematics grades and a 3-year HSC/A-Level passing window; check the current official portal before applying.",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
           "status": "verified",
-          "text": "Science-group applicants may apply if they meet the general undergraduate minimum: combined SSC+HSC GPA 8.00 with at least 3.50 in each, or an accepted GCE/IB/US High School equivalent. Engineering requires Mathematics and Physics with minimum B in HSC (or the stated GCE equivalents); Architecture requires Mathematics or Physics with minimum B in HSC or C in A-Level; BPharm has stricter subject-grade requirements."
+          "text": "Science applicants may apply if they meet the general minimum: combined SSC+HSC GPA 8.00 with at least 3.50 in each, or an accepted GCE/IB/US High School equivalent. Engineering requires Mathematics and Physics with minimum B in HSC (or the published GCE equivalents); B.Arch requires Mathematics or Physics; Biochemistry/Microbiology and BPharm have additional subject requirements."
         },
         "business": {
           "eligible": true,
@@ -321,8 +321,8 @@
       "requirementsChanged": true,
       "requirementsLastChecked": "2026-12-22",
       "requirementsSource": "https://apply.northsouth.edu/admission_registration_office.view",
-      "applicationFee": "Not published yet (not listed on the public official portal)",
-      "applicationInstructions": "Apply through the official NSU undergraduate admission portal. Complete the online application and upload the required academic information and documents. The public official pages checked do not state the undergraduate application fee; confirm the current amount inside the application portal before payment. Download the admit card after completing the application and payment.",
+      "applicationFee": "BDT 1,500 (non-refundable)",
+      "applicationInstructions": "Apply online through the official NSU admission portal. Complete the application, pay the BDT 1,500 admission fee through the portal's payment system, then print the admit card. The admit card contains the test pass number and room number; check it before exam day.",
       "admissionTestType": "2.5-hour test: English Grammar & Vocabulary, Quantitative Aptitude, Reading Comprehension and Composition; B.Arch applicants also sit a 30-minute drawing test. Spring 2027 exam held in two shifts.",
       "fieldProvenance": {
         "examTime": {
@@ -333,6 +333,12 @@
         },
         "requirements": {
           "sourceUrl": "https://apply.northsouth.edu/admission_registration_office.view",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
+        },
+        "applicationFee": {
+          "sourceUrl": "https://apply.northsouth.edu/",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
