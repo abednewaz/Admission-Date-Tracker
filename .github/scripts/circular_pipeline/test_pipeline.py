@@ -100,6 +100,7 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertIn("https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html", by_slug["nsu"]["noticeBoardUrls"])
             self.assertEqual(by_slug["nsu"]["admissionPortalUrl"], "https://apply.northsouth.edu/admission_registration_office.view")
             self.assertIn("https://seu.edu.bd/admissions", by_slug["seu"]["noticeBoardUrls"])
+            self.assertEqual(by_slug["seu"]["admissionPortalUrl"], "https://admission.seu.edu.bd/")
             self.assertIn("admission.seu.edu.bd", by_slug["seu"]["allowedDomains"])
             self.assertIn("https://www.brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
             self.assertIn("https://www.nstu.edu.bd/", by_slug["nstu"]["noticeBoardUrls"])
