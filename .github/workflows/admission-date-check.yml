@@ -226,8 +226,11 @@ jobs:
                 GIT_EDITOR=true git rebase --continue
               else
                 git rebase --abort
-                echo "Non-snapshot merge conflict; refusing to overwrite source data."
-                exit 1
+                git fetch origin main
+                git reset --hard origin/main
+                echo "Concurrent main data update detected; this scan's generated changes were discarded safely. The next scheduled run will retry."
+                echo "pushed=false" >> "$GITHUB_OUTPUT"
+                exit 0
               fi
             fi
             if git push; then
@@ -241,7 +244,7 @@ jobs:
           exit 1
 
       - name: Broadcast automatically generated verified notices after push
-        if: ${{ success() && github.ref == 'refs/heads/main' }}
+        if: ${{ success() && steps.commit_updates.outputs.pushed == 'true' && github.ref == 'refs/heads/main' }}
         env:
           DRY_RUN: ${{ inputs.dry_run || false }}
         run: |

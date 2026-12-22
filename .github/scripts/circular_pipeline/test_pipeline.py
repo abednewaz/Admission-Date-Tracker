@@ -2465,6 +2465,9 @@ class BlockerRegressionTests(unittest.TestCase):
         self.assertIn("geminiReviewsSucceeded", wf_text)
         self.assertIn("rejectedItems", wf_text)
         self.assertIn("preserve main state and retry on the next scheduled run", wf_text)
+        self.assertIn("Concurrent main data update detected; this scan's generated changes were discarded safely.", wf_text)
+        self.assertIn("git reset --hard origin/main", wf_text)
+        self.assertIn("steps.commit_updates.outputs.pushed == 'true'", wf_text)
         import re as _re
         step_blocks = _re.split(r"\n\s{6}- name:\s+", wf_text)[1:]
         side_effect_steps = []
