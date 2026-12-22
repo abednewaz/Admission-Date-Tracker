@@ -1,5 +1,15 @@
 window.ADMISSION_NOTICES = [
   {
+    "university": "Shahjalal University of Science & Technology (SUST)",
+    "title": "SUST Admission Guidelines | Academic Session 2026–2027",
+    "date": "2026-12-22",
+    "url": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+    "source": "Shahjalal University of Science & Technology (SUST) official source",
+    "summary": "SUST Admission Guidelines | Academic Session 2026–2027 SHAHJALAL UNIVERSITY OF SCIENCE AND TECHNOLOGY, SYLHET Admission Test for First-Year, First-Semester Undergraduate (Honours/Engineering) Programmes Academic Session: 2026–2027 Website: https://admission.sust.edu.bd ADMISSION GUIDELINES 1. Admission Test The admission test of the first year first semester for the academic year 2026-2027 (Honours/Engineering) of Shahjalal University of Science and Technology (SUST), Sylhet will be held in the afternoon on Monday and Tuesday, 17-18 January 2027. The admission test will be in 2 (two) units: A and B. Upon meeting the prescribed criteria, the candidates who have passed HSC/A-Level or equivalent examinations from Science Group are eligible to apply for both A and B units. Subject to fulfilling prescribed criteria, the candidates passing HSC or equivalent examinations from Humanities or Commerce Groups can apply only for B unit. For GCE students, those who have Physics and Chemistry at the A (GCE/IAL) level will be considered under the Science unit. Those with Accounting and Business Studies will be considered under the Business Studies unit, and otherwise under the Humanities unit. Th",
+    "notify": true,
+    "generatedBy": "official-notice-monitor"
+  },
+  {
     "university": "Military Institute of Science and Technology (MIST)",
     "title": "MIST Undergraduate Admission, 2026-27 Session",
     "date": "2026-12-22",
@@ -8,6 +18,19 @@ window.ADMISSION_NOTICES = [
     "summary": "Engineering and Architecture 3 units : Unit A, Unit B, Unit D Programs offered in each unit A Unit A : Engineering and URP 12 programs B.Sc. in Aeronautical Engineering (AE) B.Sc. in Biomedical Engineering (BME) B.Sc. in Civil Engineering (CE) B.Sc. in Computer Science and Engineering (CSE) B.Sc. in Electrical and Electronic Engineering (EEE) B.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE) B.Sc. in Industrial and Production Engineering (IPE) B.Sc. in Mechanical Engineering (ME) B.Sc. in Naval Architecture and Marine Engineering (NAME) B.Sc. in Nuclear Engineering (NE) B.Sc. in Petroleum and Mining Engineering (PME) Bachelor of Urban and Regional Planning (URP) B Unit B : Architecture 1 program Bachelor of Architecture (ARCH) D Unit D : MIST-Deakin University Dual-Degree Program 4 programs B.Sc. in Civil Engineering (CE) B.Sc. in Electrical and Renewable Energy Engineering (ERE) B.Sc. in Mechanical Engineering (ME) B.Sc. in Software Engineering (SWE) Application fee The fee depends on the unit or units you apply for. Only the options listed below are available. If you apply for You pay A Unit A only Engineering and URP Tk 1,300 A Unit A + B and Unit B Engineer",
     "notify": true,
     "generatedBy": "official-notice-monitor"
+  },
+  {
+    "university": "MIST",
+    "title": "MIST (Unit C — Science) Admission Circular 2026-27 Updated",
+    "date": "2026-12-22",
+    "url": "https://special-enrollment.mist.ac.bd/apply",
+    "source": "MIST Official Circular",
+    "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
+    "noticeBoardUrl": "https://admission.mist.ac.bd/apply",
+    "summary": "Verified official circular processed (digital extraction) (Unit C — Science).",
+    "important": true,
+    "notify": true,
+    "generatedBy": "autonomous-circular-monitor"
   },
   {
     "university": "AFMC",
