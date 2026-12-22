@@ -361,7 +361,8 @@ def resolve_canonical_unit(
         matched: list[CanonicalUnitSpec] = []
         # Check longest aliases first and also prioritize special institutes (like IBA-JU) if explicitly named
         for spec in specs:
-            for alias in sorted(spec.aliases, key=len, reverse=True):
+            aliases = list(dict.fromkeys([*spec.aliases, spec.canonical_key, spec.unit_label]))
+            for alias in sorted(aliases, key=len, reverse=True):
                 if any(_alias_matches(c, alias) for c in candidates):
                     matched.append(spec)
                     break

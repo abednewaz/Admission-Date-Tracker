@@ -1218,6 +1218,9 @@ class AddedCanonicalUnitCoverageTests(unittest.TestCase):
                 ("FBS — BBA-General (Undergraduate) Written Test 2", "fbs_bba_general"),
             ],
         }
+        self.assertEqual(resolve_canonical_unit("bup", "fbs_bba_general").canonical_key, "fbs_bba_general")
+        self.assertEqual(resolve_canonical_unit("ru", "unit_c").canonical_key, "unit_c")
+        self.assertEqual(resolve_canonical_unit("sust", "unit_a2").canonical_key, "unit_a2")
         for slug, unit_cases in cases.items():
             rows = []
             for label, key in unit_cases:
