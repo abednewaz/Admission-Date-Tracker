@@ -2,6 +2,27 @@ name: Repository Integrity Check
 
 on:
   push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "api/**"
+      - "supabase/**"
+      - "scripts/**"
+      - ".github/scripts/**"
+      - ".github/workflows/**"
+      - "data.js"
+      - "notices.js"
+      - "system-status.js"
+      - "notice-state.json"
+      - "university-registry.json"
+      - "src/data/snapshot.json"
+      - "public/data/snapshot.json"
+      - "package.json"
+      - "bun.lock"
+      - "tsconfig*.json"
+      - "vite.config.*"
+      - "index.html"
   pull_request:
     branches: [main]
   workflow_dispatch:
