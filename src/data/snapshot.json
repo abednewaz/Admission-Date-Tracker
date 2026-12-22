@@ -4623,12 +4623,12 @@
       "examDateStatus": "confirmed",
       "examDateType": "exact",
       "requirementsStatus": "verified",
-      "requirements": "General undergraduate eligibility: minimum GPA 2.50 separately in SSC and HSC/equivalent. GCE applicants need five O-Level subjects with GPA 2.50 and two A-Level subjects with GPA 2.00 (A=5 to E=1). Diploma holders need SSC GPA 2.50 and Diploma CGPA 2.50. Program-specific requirements: CSE, Software Engineering and ICT require Physics, Chemistry and Mathematics; EEE and Textile require Physics and Chemistry, while applicants without Mathematics may need a remedial Mathematics course. Architecture requires Mathematics and combined SSC+HSC GPA at least 6.00. Pharmacy requires combined GPA 8.00, no grade below 3.50, HSC Chemistry and Biology GPA 3.50, and Physics and Mathematics GPA 3.00; A-Level applicants need B in Chemistry/Biology and C in Physics/Mathematics. Humanities and Business Studies applicants may apply to BBA, Economics, English, Bangla and LL.B. (Hons.).",
+      "requirements": "General undergraduate eligibility: minimum GPA 2.50 separately in SSC and HSC/equivalent. GCE applicants need five O-Level subjects with GPA 2.50 and two A-Level subjects with GPA 2.00 (A=5 to E=1); Architecture requires GPA 3.00 separately in O-Level and A-Level. Diploma applicants need SSC GPA 2.50 and Diploma CGPA 2.50, plus the chosen program's subject requirements. Program-specific conditions: CSE, Software Engineering, EEE and ICT require Physics, Chemistry and Mathematics; Architecture requires Mathematics and combined SSC+HSC GPA at least 6.00. Pharmacy requires combined GPA 8.00, no grade below 3.50, Chemistry and Biology GPA 3.50, and Physics and Mathematics GPA 3.00; A-Level applicants need B in Chemistry/Biology and C in Physics/Mathematics. Applicants without Higher Mathematics are ineligible for CSE, EEE, ICT, Software Engineering and Architecture. Pharmacy and Textile applicants may qualify through a 3-credit remedial Mathematics course, subject to departmental requirements. Humanities and Business Studies applicants may apply to BBA, Economics, English, Bangla and LL.B. (Hons.).",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
           "status": "verified",
-          "text": "Science applicants may apply to all undergraduate programs subject to the minimum GPA 2.50 separately in SSC and HSC and each program's subject requirements. CSE/SWE/ICT require Physics, Chemistry and Mathematics; EEE/Textile require Physics and Chemistry (remedial Mathematics may apply); Architecture and Pharmacy have additional criteria."
+          "text": "Science applicants may apply to all undergraduate programs subject to minimum GPA 2.50 separately in SSC and HSC and program-specific criteria. CSE, Software Engineering, EEE and ICT require Physics, Chemistry and Mathematics; Architecture requires Mathematics and combined GPA 6.00; Pharmacy has stricter combined and subject-grade thresholds. Applicants without Higher Mathematics cannot apply to CSE, EEE, ICT, Software Engineering or Architecture. Pharmacy and Textile may permit a 3-credit remedial Mathematics course, subject to departmental approval."
         },
         "business": {
           "eligible": true,
@@ -4667,12 +4667,12 @@
         "hscMin": 2.5,
         "summary": "Minimum GPA 2.50 separately in SSC and HSC for all undergraduate programs; Architecture and Pharmacy have additional combined/subject thresholds."
       },
-      "subjectEligibility": "CSE, Software Engineering and ICT require Physics, Chemistry and Mathematics. EEE and Textile require Physics and Chemistry; Mathematics may be completed through a remedial course where permitted. Architecture requires Mathematics and combined GPA 6.00. Pharmacy has separate combined and subject-grade thresholds.",
-      "specialConditions": "Admission test: written test for Bachelor programs except Bangla, Software Engineering and ICT (viva voce). Test exemption with viva only may apply for GPA 5.00 in both SSC and HSC, at least 3 A grades in O-Level with at least 2 A-Level passes, or SAT-I score 1000; exemptions do not apply to Law and Pharmacy. Architecture and Pharmacy have additional academic requirements.",
+      "subjectEligibility": "CSE, Software Engineering, EEE and ICT require Physics, Chemistry and Mathematics. Architecture requires Mathematics and combined SSC+HSC GPA at least 6.00. Pharmacy requires Chemistry/Biology GPA 3.50 and Physics/Mathematics GPA 3.00, with combined GPA 8.00. Without Higher Mathematics, applicants cannot apply to CSE, EEE, ICT, Software Engineering or Architecture; Pharmacy and Textile may allow a 3-credit remedial Mathematics course subject to department requirements.",
+      "specialConditions": "Written admission test applies to all Bachelor programs except Bangla, Software Engineering and ICT, which use viva voce. Applicants with GPA 5.00 in both SSC and HSC, at least 3 O-Level A grades plus at least 2 A-Level passes, or SAT-I 1000 may receive a written-test waiver and sit viva only; this waiver does not apply to Law or Pharmacy. Applicants without Higher Mathematics cannot apply to CSE, EEE, ICT, Software Engineering or Architecture; Pharmacy and Textile may permit a 3-credit remedial Mathematics course subject to department requirements.",
       "applicationInstructions": "Apply through the official SEU admission portal. After application verification, an Admission Officer sends a payment link; pay BDT 1,000 through bKash or Nagad and collect the admit card.",
       "notes": "Spring 2027: applications opened 19 October 2026; deadline 29 December 2026; admission test 2 January 2027. Written test for all undergraduate programs except Bangla, Software Engineering and ICT, which use viva voce. Classes begin 3 February 2027. Admission-time charges: admission fee BDT 15,000, library BDT 2,000, form BDT 1,000, insurance BDT 100 and refundable security deposit BDT 5,000 (total BDT 23,100); 20% of the first tuition installment is also due.",
       "officialUrl": "https://english.seu.edu.bd/admissions",
-      "requirementsSource": "https://seu.edu.bd/admission-requirements-undergraduate",
+      "requirementsSource": "https://seu.edu.bd/public/admission-faqs",
       "requirementsLastChecked": "2026-12-22",
       "lastVerifiedAt": "2026-12-22",
       "requirementsChanged": true,
@@ -4680,7 +4680,7 @@
       "previousExamDate": null,
       "confidenceScore": 1,
       "autoDateCheck": true,
-      "admissionTestType": "Written test for Bachelor programs except Bangla, Software Engineering and ICT (viva voce). Eligible applicants may receive a written-test waiver with viva only under published GPA/O-Level/SAT criteria; Law and Pharmacy are excluded from the waiver.",
+      "admissionTestType": "Written test for Bachelor programs except Bangla, Software Engineering and ICT (viva voce). Written-test waiver with viva only may apply for GPA 5.00 in both SSC and HSC, at least 3 O-Level A grades plus at least 2 A-Level passes, or SAT-I 1000; not applicable to Law or Pharmacy.",
       "source": "official",
       "fieldProvenance": {
         "applicationOpenDate": {
@@ -4708,7 +4708,7 @@
           "overrideActive": false
         },
         "requirements": {
-          "sourceUrl": "https://seu.edu.bd/admission-requirements-undergraduate",
+          "sourceUrl": "https://seu.edu.bd/public/admission-faqs",
           "activeSource": "official",
           "confidence": 1,
           "overrideActive": false
