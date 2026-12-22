@@ -18,13 +18,16 @@ on:
       max_gemini_reviews:
         description: "Maximum unique pending circulars reviewed by Gemini in this run"
         type: string
-        default: "3"
+        default: "8"
   push:
     branches:
       - main
     paths:
       - university-registry.json
       - data.js
+      - .github/scripts/circular_pipeline/**
+      - .github/scripts/check_admission_dates.py
+      - .github/workflows/admission-date-check.yml
   schedule:
     # Full 43-university scan daily at 07:00 Asia/Dhaka (UTC+6).
     - cron: "0 1 * * *"
@@ -82,7 +85,7 @@ jobs:
           ENABLE_SUPABASE_SYNC: "false"
           SKIP_DISCOVERY: ${{ inputs.skip_discovery || false }}
           REVIEW_QUEUE_ONLY: ${{ inputs.review_queue_only || false }}
-          GEMINI_MAX_REVIEW_ITEMS: ${{ github.event.schedule == '0 9 19 12 *' && '0' || inputs.max_gemini_reviews || '3' }}
+          GEMINI_MAX_REVIEW_ITEMS: ${{ github.event.schedule == '0 9 19 12 *' && '0' || inputs.max_gemini_reviews || '8' }}
         run: |
           extra_args=""
           if [[ "${SKIP_DISCOVERY}" == "true" ]]; then
@@ -319,7 +322,7 @@ jobs:
                   f"- **Scraper status**: `{r.get('status')}` (budgetExceeded=`{r.get('budgetExceeded', False)}`)",
                   f"- **Monitored universities**: {auto.get('totalMonitoredUniversities', 0)} (excluded non-test: {auto.get('excludedNonTestUniversities', 0)})",
                   f"- **Scanned**: {auto.get('successfullyScannedUniversities', 0)} ok / {auto.get('failedScans', 0)} failed",
-                  f"- **Circulars detected**: {auto.get('newlyDetectedCirculars', 0)} | **Auto-published boxes**: {auto.get('autoPublishedBoxes', 0)} | **Updated circulars**: {auto.get('updatedCirculars', 0)}",
+                  f"- **Candidate documents detected**: {auto.get('candidateDocumentsDetected', 0)} | **Validated UG circulars**: {auto.get('validatedUGCirculars', auto.get('newlyDetectedCirculars', 0))} | **Auto-published boxes**: {auto.get('autoPublishedBoxes', 0)} | **Updated circulars**: {auto.get('updatedCirculars', 0)}",
                   f"- **Gemini review**: model=`{auto.get('geminiModel')}` (`{auto.get('geminiModelStatus')}`), attempted={auto.get('geminiReviewsAttempted', 0)}/{auto.get('geminiMaxReviewsPerRun', 3)}, resolved={auto.get('geminiReviewResolvedItems', 0)}, dupesSkipped={auto.get('geminiDuplicatesSuppressed', 0)}, quotaLimited=`{auto.get('geminiQuotaLimited', False)}`, queueRemaining={auto.get('reviewQueueRemaining', 0)}",
                   f"- **OCR pages processed**: {auto.get('ocrPagesProcessed', 0)} | **Newly discovered universities**: {auto.get('newlyDiscoveredUniversities', 0)}",
                   f"- **Duration**: {r.get('durationSec')}s",
