@@ -826,8 +826,20 @@ def verify_and_map_gemini_review(
         unit_name_raw = str(uitem.get("unitName") or "").strip()
         canonical_spec = resolve_canonical_unit(slug, unit_name_raw) if unit_name_raw else None
         if require_unit_key and not canonical_spec:
-            errors.append(f"Unit '{unit_name_raw or 'unknown'}' could not be mapped to an official {uni.get('shortName')} canonical unit.")
-            continue
+            source_matches = []
+            for spec in specs:
+                markers = [spec.canonical_key, spec.unit_label, *spec.aliases]
+                if any(
+                    len(str(marker or "").strip()) >= 3 and _alias_matches(norm_source, str(marker))
+                    for marker in markers
+                ):
+                    source_matches.append(spec)
+            if len(source_matches) == 1:
+                canonical_spec = source_matches[0]
+                unit_name_raw = canonical_spec.unit_label
+            else:
+                errors.append(f"Unit '{unit_name_raw or 'unknown'}' could not be mapped unambiguously to an official {uni.get('shortName')} canonical unit.")
+                continue
 
         verified_evidence: dict[str, dict[str, Any]] = {}
         first_page_num: int | None = None

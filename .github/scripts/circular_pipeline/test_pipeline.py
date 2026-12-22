@@ -1276,6 +1276,35 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
         self.assertIn("SSC GPA 3.00", payloads[0]["eligibilityCriteria"])
         self.assertIn("HSC GPA 3.00", payloads[0]["eligibilityCriteria"])
 
+    def test_unique_source_unit_label_can_fill_missing_model_unit_name(self):
+        from circular_pipeline.gemini_reviewer import verify_and_map_gemini_review
+
+        source = (
+            "RUET Admission session 2026-27. KA Unit applicants must have SSC GPA 4.00 "
+            "and HSC total grade points 13.00 in Higher Mathematics, Physics and Chemistry."
+        )
+        payloads, errors = verify_and_map_gemini_review(
+            {
+                "documentStatus": "clear",
+                "cycle": "2026-27",
+                "units": [{
+                    "unitName": "",
+                    "eligibilityCriteria": "",
+                    "fieldEvidence": {"cycle": {"quote": "RUET Admission session 2026-27", "pageNumber": 1}},
+                }],
+            },
+            uni={"slug": "ruet", "name": "Rajshahi University of Engineering & Technology", "shortName": "RUET"},
+            source_url="https://admission.ruet.ac.bd/prospectus.pdf",
+            circular_pdf_url="https://admission.ruet.ac.bd/prospectus.pdf",
+            document_title="RUET Undergraduate Admission Circular",
+            source_text=source,
+            is_scanned_doc=False,
+            ocr_method="digital",
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(len(payloads), 1)
+        self.assertEqual(payloads[0]["canonicalUnitKey"], "ka")
+
     def test_source_eligibility_fallback_does_not_accept_missing_thresholds(self):
         from circular_pipeline.gemini_reviewer import verify_and_map_gemini_review
 
