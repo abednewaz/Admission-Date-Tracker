@@ -105,6 +105,12 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertIn("https://www.brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
             self.assertIn("https://www.nstu.edu.bd/", by_slug["nstu"]["noticeBoardUrls"])
             self.assertIn("https://www.nstu.edu.bd/services/ViewNoticeDetails/336", by_slug["nstu"]["noticeBoardUrls"])
+            self.assertIn("https://applyonline.bmu.edu.bd/Admission/Home", by_slug["bmu"]["noticeBoardUrls"])
+            self.assertIn("https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf", by_slug["hstu"]["noticeBoardUrls"])
+            self.assertIn("https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf", by_slug["ruet"]["noticeBoardUrls"])
+            self.assertIn("https://admission.sust.edu.bd/prospectus_eng_2026.pdf", by_slug["sust"]["noticeBoardUrls"])
+            self.assertIn("https://admission.cu.ac.bd/fee-payment-rules", by_slug["cu"]["noticeBoardUrls"])
+            self.assertIn("https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf", by_slug["gst-cluster"]["noticeBoardUrls"])
 
     def test_discovery_verifies_admission_test_university_and_excludes_gpa_only(self):
         def fake_fetch(url: str) -> tuple[str, str]:
@@ -1180,7 +1186,7 @@ Application deadline 20 December 2026""",
 
 
 class AddedCanonicalUnitCoverageTests(unittest.TestCase):
-    def test_cu_and_bup_canonical_unit_catalogues_are_complete(self):
+    def test_cu_bup_and_ruet_canonical_unit_catalogues_are_complete(self):
         from circular_pipeline.unit_registry import check_university_unit_completeness, resolve_canonical_unit
 
         cases = {
@@ -1192,6 +1198,10 @@ class AddedCanonicalUnitCoverageTests(unittest.TestCase):
                 ("C Unit — Business Administration", "unit_c"),
                 ("D Unit — Social Sciences", "unit_d"),
                 ("D1 Sub-Unit — Social Sciences / Law-related programmes", "unit_d1"),
+            ],
+            "ruet": [
+                ("KA Unit — Engineering & Urban and Regional Planning", "ka"),
+                ("KHA Unit — Engineering, Urban & Regional Planning and Architecture", "kha"),
             ],
             "bup": [
                 ("FASS — Faculty of Arts and Social Sciences", "fass"),

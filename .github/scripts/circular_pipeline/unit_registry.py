@@ -195,6 +195,18 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
             is_regular_unit=False,
         ),
     ),
+    "ruet": (
+        CanonicalUnitSpec(
+            canonical_key="ka",
+            unit_label="KA Unit — Engineering & Urban and Regional Planning",
+            aliases=("ka", "ka unit", "unit ka", "group ka", "ka group", "engineering and urban regional planning", "engineering & urban regional planning"),
+        ),
+        CanonicalUnitSpec(
+            canonical_key="kha",
+            unit_label="KHA Unit — Engineering, Urban & Regional Planning and Architecture",
+            aliases=("kha", "kha unit", "unit kha", "group kha", "kha group", "architecture", "engineering urban regional planning and architecture"),
+        ),
+    ),
     "ru": (
         CanonicalUnitSpec(
             canonical_key="unit_a",

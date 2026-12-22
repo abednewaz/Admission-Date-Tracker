@@ -154,14 +154,20 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://bmu.edu.bd/",
-      "admissionPortalUrl": "https://bmu.edu.bd/admission/admission-notice",
+      "admissionPortalUrl": "https://applyonline.bmu.edu.bd/Admission/Home",
       "noticeBoardUrls": [
-        "https://bmu.edu.bd/admission/admission-notice",
-        "https://bmu.edu.bd/"
+        "https://applyonline.bmu.edu.bd/Admission/Home",
+        "https://applyonline.bmu.edu.bd/Admission/Candidate/SelectProgramV3",
+        "https://applyonline.bmu.edu.bd/Upload/Admission%20Instructions/Admission_Instruction_FEOS_2027.pdf",
+        "https://applyonline.bmu.edu.bd/Upload/Admission%20Instructions/Admission_Instruction_FET_2027.pdf",
+        "https://applyonline.bmu.edu.bd/Upload/Admission%20Instructions/Admission_Instruction_FMGP_2027.pdf",
+        "https://applyonline.bmu.edu.bd/Upload/Admission%20Instructions/Admission_Instruction_FSA_2027.pdf",
+        "https://bmu.edu.bd/admission/admission-notice"
       ],
       "allowedDomains": [
         "bmu.edu.bd",
-        "bsmrmu.edu.bd"
+        "bsmrmu.edu.bd",
+        "applyonline.bmu.edu.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -324,6 +330,7 @@
       "admissionPortalUrl": "https://cuet.ac.bd/admission",
       "noticeBoardUrls": [
         "https://cuet.ac.bd/admission",
+        "https://cuet.ac.bd/",
         "https://www.cuet.ac.bd/notices"
       ],
       "allowedDomains": [
@@ -490,14 +497,13 @@
       "admissionPortalUrl": "https://gstadmission.ac.bd/",
       "noticeBoardUrls": [
         "https://gstadmission.ac.bd/",
-        "https://admission.just.edu.bd/Home/Index",
-        "https://www.nstu.edu.bd/services/viewNotice"
+        "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "https://admission.just.edu.bd/Home/Index"
       ],
       "allowedDomains": [
         "gstadmission.ac.bd",
-        "just.edu.bd",
-        "nstu.edu.bd",
-        "admission.just.edu.bd"
+        "neu.ac.bd",
+        "just.edu.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
@@ -517,10 +523,12 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://hstu.ac.bd/",
-      "admissionPortalUrl": "https://hstu.ac.bd/admission",
+      "admissionPortalUrl": "https://hstu.ac.bd/admission/index",
       "noticeBoardUrls": [
-        "https://hstu.ac.bd/",
-        "https://hstu.ac.bd/admission"
+        "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+        "https://hstu.ac.bd/admission/index",
+        "https://hstu.ac.bd/admission",
+        "https://hstu.ac.bd/"
       ],
       "allowedDomains": [
         "hstu.ac.bd"
@@ -984,10 +992,11 @@
       "conductsAdmissionTest": true,
       "exclusionReason": null,
       "websiteUrl": "https://www.ruet.ac.bd/",
-      "admissionPortalUrl": "https://admission.ruet.ac.bd/",
+      "admissionPortalUrl": "https://www.admission.ruet.ac.bd/",
       "noticeBoardUrls": [
-        "https://admission.ruet.ac.bd/notice.html",
-        "https://admission.ruet.ac.bd/"
+        "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "https://www.admission.ruet.ac.bd/",
+        "https://admission.ruet.ac.bd/notice.html"
       ],
       "allowedDomains": [
         "ruet.ac.bd",
@@ -1014,6 +1023,7 @@
       "admissionPortalUrl": "https://admission.sust.edu.bd/",
       "noticeBoardUrls": [
         "https://admission.sust.edu.bd/",
+        "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
         "https://www.sust.edu/admission"
       ],
       "allowedDomains": [
@@ -1133,8 +1143,10 @@
       "admissionPortalUrl": "https://admission.cu.ac.bd/",
       "noticeBoardUrls": [
         "https://admission.cu.ac.bd/",
-        "https://cu.ac.bd/",
-        "https://admission.cu.ac.bd"
+        "https://admission.cu.ac.bd/application-process",
+        "https://admission.cu.ac.bd/fee-payment-rules",
+        "https://cu.ac.bd/notice-board/",
+        "https://cu.ac.bd/"
       ],
       "allowedDomains": [
         "cu.ac.bd",
