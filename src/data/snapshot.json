@@ -4716,6 +4716,248 @@
       }
     },
     {
+      "id": "auto-mist-unit-c",
+      "universityName": "Military Institute of Science and Technology (MIST)",
+      "universityShortName": "MIST",
+      "unit": "Unit C",
+      "canonicalUnitKey": "unit_c",
+      "admissionType": "Public / Centralized",
+      "applicationOpenDate": "Not published yet",
+      "applicationDeadline": "Not published yet",
+      "admitCardDate": null,
+      "examDate": "2027-01-18",
+      "examDateStart": "2027-01-18",
+      "examDateEnd": "2027-01-18",
+      "examDateStatus": "cancelled",
+      "examDateType": "written",
+      "examTime": "11:59 PM",
+      "examShift": null,
+      "examLocation": "Not published yet",
+      "officialUrl": "https://admission.mist.ac.bd/apply",
+      "status": "Automatically published from verified official circular",
+      "dateChanged": false,
+      "previousExamDate": null,
+      "notes": "Verified official circular detected at https://special-enrollment.mist.ac.bd/",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nEngineering and Architecture\n1 unit: Unit C\nPrograms offered in each unit\nC\nUnit C: Science2 programs\nB.Sc. (Hons.) in Chemistry and Nanoscience (CHN)\nB.Sc.",
+      "requirementsSource": "https://admission.mist.ac.bd/apply",
+      "requirementsLastChecked": "2026-12-22T11:40:14+06:00",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "business": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "humanities": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "technical": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "oLevelALevel": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "others": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        }
+      },
+      "documentTitle": "MIST - Admission Portal",
+      "publicationDate": "2027-01-18",
+      "evidencePageNumber": null,
+      "ocrMethod": "digital",
+      "fieldProvenance": {
+        "examDate": {
+          "aiValue": "2027-01-18",
+          "activeSource": "ai",
+          "updatedAt": "2026-12-22T11:40:14+06:00",
+          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+          "documentHash": "63a50c94c763526e92182e1971b392e0423d89e40cd79cd3725d6f12ebdab1e0",
+          "confidence": 1,
+          "ocrMethod": "digital",
+          "overrideActive": false
+        },
+        "examTime": {
+          "aiValue": "11:59 PM",
+          "activeSource": "ai",
+          "updatedAt": "2026-12-22T11:40:14+06:00",
+          "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
+          "documentHash": "d61b0649bafc911e769e13ac82af591d6f980c1bd9def6fa8ba00ae95877ce89",
+          "confidence": 0.75,
+          "ocrMethod": "digital",
+          "overrideActive": false
+        },
+        "requirements": {
+          "aiValue": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nEngineering and Architecture\n1 unit: Unit C\nPrograms offered in each unit\nC\nUnit C: Science2 programs\nB.Sc. (Hons.) in Chemistry and Nanoscience (CHN)\nB.Sc.",
+          "activeSource": "ai",
+          "updatedAt": "2026-12-22T11:40:14+06:00",
+          "sourceUrl": "https://admission.mist.ac.bd/apply",
+          "documentHash": "0b841dc6956ea070eb16143cbc8106b8a5db17bc7db78957975d6737ab281038",
+          "confidence": 0.75,
+          "ocrMethod": "digital",
+          "overrideActive": false
+        },
+        "cycle": {
+          "aiValue": "2026-27",
+          "activeSource": "ai",
+          "updatedAt": "2026-12-22T11:40:14+06:00",
+          "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
+          "documentHash": "d61b0649bafc911e769e13ac82af591d6f980c1bd9def6fa8ba00ae95877ce89",
+          "confidence": 0.75,
+          "ocrMethod": "digital",
+          "overrideActive": false
+        },
+        "gpaRequirements": {
+          "aiValue": {
+            "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nEngineering and Architecture\n1 unit: Unit C\nPrograms offered in each unit\nC\nUnit C: Science2 programs\nB.Sc. (Hons.) in Chemistry and Nanoscience (CHN)\nB.Sc."
+          },
+          "activeSource": "ai",
+          "updatedAt": "2026-12-22T11:40:14+06:00",
+          "sourceUrl": "https://admission.mist.ac.bd/apply",
+          "documentHash": "0b841dc6956ea070eb16143cbc8106b8a5db17bc7db78957975d6737ab281038",
+          "confidence": 0.75,
+          "ocrMethod": "digital",
+          "overrideActive": false
+        },
+        "subjectEligibility": {
+          "aiValue": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
+          "activeSource": "ai",
+          "updatedAt": "2026-12-22T11:40:14+06:00",
+          "sourceUrl": "https://admission.mist.ac.bd/apply",
+          "documentHash": "0b841dc6956ea070eb16143cbc8106b8a5db17bc7db78957975d6737ab281038",
+          "confidence": 0.75,
+          "ocrMethod": "digital",
+          "overrideActive": false
+        }
+      },
+      "manualOverrides": {},
+      "confidenceScore": 0.75,
+      "sourceDocumentHash": "d61b0649bafc911e769e13ac82af591d6f980c1bd9def6fa8ba00ae95877ce89",
+      "revisionNumber": 2,
+      "revisionHistory": [],
+      "lastVerifiedAt": "2026-12-22T11:40:14+06:00",
+      "gpaRequirements": {
+        "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nEngineering and Architecture\n1 unit: Unit C\nPrograms offered in each unit\nC\nUnit C: Science2 programs\nB.Sc. (Hons.) in Chemistry and Nanoscience (CHN)\nB.Sc."
+      },
+      "subjectEligibility": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
+      "syllabus": "syllabus? • Unit C: 1-hour MCQ examination in Mathematics, Physics, Chemistry, and English. 0.25 Marks will be deducted for each wrong answer. All examinations cover the HSC 2026/equivalent syllabus. What is the minimum qualifying mark?",
+      "applicationInstructions": "application instructions, examination rules, and updates. Read all questions\nLife at MIST\nNotices\nNo notices have been published yet. Please check back later. Helpline\nAdmission Help Desk\n01769-02405401769-024056\nContact Hours: (9:00 am – 4:00 pm, except holidays)\nLocation: MIST Tower 2, Ground Floor\nVisit MIST Website\nwww.mist.ac.bd",
+      "requiredDocuments": "required documents, pay the prescribed fee, and submit the application according to the official instructions. Applicants under the GCE/equivalent or BTEB/other categories must upload scanned copies of their original academic transcripts, certificates and other relevant supporting documents.",
+      "specialConditions": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
+      "previousRequirements": "Eligibility\nEnter result information and check your eligibility. 4\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5\nStep 5: Fill up Application Form\nEnter required information and submit form.",
+      "requirementsChanged": true
+    },
+    {
+      "id": "auto-mist-unit-d",
+      "universityName": "Military Institute of Science and Technology (MIST)",
+      "universityShortName": "MIST",
+      "unit": "• Unit D: MIST-Deakin University Dual-Degree Program",
+      "canonicalUnitKey": "unit_d",
+      "admissionType": "Public / Centralized",
+      "applicationOpenDate": "Not published yet",
+      "applicationDeadline": "Not published yet",
+      "admitCardDate": null,
+      "examDate": "Not published yet",
+      "examDateStart": null,
+      "examDateEnd": null,
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "examTime": "Not published yet",
+      "examShift": null,
+      "examLocation": "Not published yet",
+      "officialUrl": "https://admission.mist.ac.bd/apply",
+      "status": "Automatically published from verified official circular",
+      "dateChanged": false,
+      "previousExamDate": null,
+      "notes": "Verified official circular detected at https://special-enrollment.mist.ac.bd/",
+      "cycle": "2026-27",
+      "requirementsStatus": "verified",
+      "requirements": "eligibility requirements for Units A, B and D? Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
+      "requirementsSource": "https://special-enrollment.mist.ac.bd/",
+      "requirementsLastChecked": "2026-12-22T11:40:14+06:00",
+      "requirementsByGroup": {
+        "science": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "business": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "humanities": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "technical": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "oLevelALevel": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        },
+        "others": {
+          "eligible": null,
+          "text": "",
+          "status": "not_published"
+        }
+      },
+      "documentTitle": "MIST - Admission Portal",
+      "publicationDate": "2027-01-18",
+      "evidencePageNumber": null,
+      "ocrMethod": "digital",
+      "fieldProvenance": {
+        "requirements": {
+          "aiValue": "eligibility requirements for Units A, B and D? Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
+          "activeSource": "ai",
+          "updatedAt": "2026-12-22T11:40:14+06:00",
+          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+          "documentHash": "63a50c94c763526e92182e1971b392e0423d89e40cd79cd3725d6f12ebdab1e0",
+          "confidence": 0.75,
+          "ocrMethod": "digital",
+          "overrideActive": false
+        }
+      },
+      "manualOverrides": {},
+      "confidenceScore": 0.75,
+      "sourceDocumentHash": "63a50c94c763526e92182e1971b392e0423d89e40cd79cd3725d6f12ebdab1e0",
+      "revisionNumber": 1,
+      "revisionHistory": [],
+      "lastVerifiedAt": "2026-12-22T11:40:14+06:00",
+      "gpaRequirements": {
+        "summary": "eligibility requirements for Units A, B and D? Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject."
+      },
+      "subjectEligibility": "Mathematics, Physics, and Chemistry and at least 3.50 in each subject. Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes."
+    },
+    {
       "id": "medical-2026-27-central",
       "universityName": "Medical Admission — Central Exam",
       "universityShortName": "DGME",
@@ -4769,6 +5011,16 @@
     }
   ],
   "notices": [
+    {
+      "university": "Military Institute of Science and Technology (MIST)",
+      "title": "MIST Undergraduate Admission, 2026-27 Session",
+      "date": "2026-12-22",
+      "url": "https://admission.mist.ac.bd/apply",
+      "source": "Military Institute of Science and Technology (MIST) official source",
+      "summary": "Engineering and Architecture 3 units : Unit A, Unit B, Unit D Programs offered in each unit A Unit A : Engineering and URP 12 programs B.Sc. in Aeronautical Engineering (AE) B.Sc. in Biomedical Engineering (BME) B.Sc. in Civil Engineering (CE) B.Sc. in Computer Science and Engineering (CSE) B.Sc. in Electrical and Electronic Engineering (EEE) B.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE) B.Sc. in Industrial and Production Engineering (IPE) B.Sc. in Mechanical Engineering (ME) B.Sc. in Naval Architecture and Marine Engineering (NAME) B.Sc. in Nuclear Engineering (NE) B.Sc. in Petroleum and Mining Engineering (PME) Bachelor of Urban and Regional Planning (URP) B Unit B : Architecture 1 program Bachelor of Architecture (ARCH) D Unit D : MIST-Deakin University Dual-Degree Program 4 programs B.Sc. in Civil Engineering (CE) B.Sc. in Electrical and Renewable Energy Engineering (ERE) B.Sc. in Mechanical Engineering (ME) B.Sc. in Software Engineering (SWE) Application fee The fee depends on the unit or units you apply for. Only the options listed below are available. If you apply for You pay A Unit A only Engineering and URP Tk 1,300 A Unit A + B and Unit B Engineer",
+      "notify": true,
+      "generatedBy": "official-notice-monitor"
+    },
     {
       "university": "AFMC",
       "title": "AFMC Admission Circular 2026-27 Updated",
@@ -5023,13 +5275,13 @@
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
       "appealStatus": "Appellate Division stay issued on 23 November 2026",
       "lastVerified": "2026-11-24T08:16:00+06:00",
-      "lastChecked": "2026-12-22T10:38:27+06:00",
+      "lastChecked": "2026-12-22T11:56:45+06:00",
       "lastStatusChange": "2026-11-24T08:16:00+06:00",
       "verificationStatus": "verified"
     }
   },
   "monitoringSummary": {
-    "runKey": "run-20261222-102741",
+    "runKey": "run-20261222-114014",
     "mode": "autonomous-daily",
     "timezone": "Asia/Dhaka",
     "status": "partial",
@@ -5038,12 +5290,12 @@
     "universitiesCheckedThisRun": 43,
     "successfullyScannedUniversities": 39,
     "failedScans": 4,
-    "newlyDetectedCirculars": 43,
-    "autoPublishedBoxes": 0,
-    "updatedCirculars": 0,
-    "heldForReview": 54,
+    "newlyDetectedCirculars": 26,
+    "autoPublishedBoxes": 1,
+    "updatedCirculars": 1,
+    "heldForReview": 36,
     "newlyDiscoveredUniversities": 0,
-    "ocrPagesProcessed": 6,
+    "ocrPagesProcessed": 7,
     "geminiModel": "gemini-3.5-flash-lite",
     "geminiModelStatus": "verified",
     "geminiMaxReviewsPerRun": 3,
@@ -5057,6 +5309,14 @@
     "geminiReviewReport": {
       "verifiedItems": [],
       "rejectedItems": [
+        {
+          "slug": "brur",
+          "university": "Begum Rokeya University, Rangpur (BRUR)",
+          "sourceUrl": "https://www.brur.ac.bd/admission/undergraduate",
+          "reasons": [
+            "Gemini confirmed circular is postgraduate-only or non-undergraduate."
+          ]
+        },
         {
           "slug": "acas-agri-cluster",
           "university": "Agricultural Universities Cluster (ACAS)",
@@ -5155,15 +5415,6 @@
           "slug": "cou",
           "university": "Comilla University (CoU)",
           "sourceUrl": "https://www.cou.ac.bd/",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "brur",
-          "university": "Begum Rokeya University, Rangpur (BRUR)",
-          "sourceUrl": "https://www.brur.ac.bd/admission/undergraduate",
           "unitKey": null,
           "reasons": [
             "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
@@ -6000,16 +6251,7 @@
           "sourceUrl": "https://www.afmc.edu.bd/",
           "unitKey": null,
           "reasons": [
-            "Stale-cycle mismatch: extracted application/exam dates are in 2025 although the record claims 2026–27. The public box was removed; retain this source in review until an official current-cycle circular and schedule are verified."
-          ]
-        },
-        {
-          "slug": "bracu",
-          "university": "BRAC University",
-          "sourceUrl": "https://www.bracu.ac.bd/sites/default/files/uploads/2026/12/01/Notice%20for%20Selected%20results%20Main%20list%20Spring%202027_0.pdf",
-          "unitKey": null,
-          "reasons": [
-            "Missing verbatim source evidence for admission session/cycle."
+            "Stale-cycle mismatch: extracted application/exam dates are in 2025 although the record claims 2026-27."
           ]
         },
         {
@@ -6057,41 +6299,123 @@
           "reasons": [
             "Admission cycle year is missing; held to prevent stale or cross-year publication."
           ]
+        },
+        {
+          "slug": "cu",
+          "university": "University of Chittagong (CU)",
+          "sourceUrl": "https://cu.ac.bd/wp-content/uploads/2026/12/Class-Office-Vacation_21.12.26.pdf",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Unit ownership unclear or missing for multi-unit university (CU); held for review."
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
+          "unitKey": null,
+          "reasons": [
+            "Ambiguous multi-unit segment(s) skipped from auto-publishing: 19-01-2027, | C1 Unit কলা ও মানবিকী অনুষদ্"
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
+          "unitKey": "unit_d",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
+          "unitKey": "unit_e",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
+          "unitKey": "iba_ju",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
+          "unitKey": "unit_a",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
+          "unitKey": "unit_c1",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
+          "unitKey": "unit_c",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "ju",
+          "university": "Jahangirnagar University (JU)",
+          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
+          "unitKey": "unit_b",
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
         }
       ]
     },
-    "reviewQueueRemaining": 157,
+    "reviewQueueRemaining": 166,
     "incompleteMultiUnitCount": 0,
     "incompleteMultiUnitUniversities": [],
-    "lastSuccessfulScanAt": "2026-12-22T10:36:34+06:00",
-    "durationSec": 532.81,
+    "lastSuccessfulScanAt": "2026-12-22T11:54:00+06:00",
+    "durationSec": 825.43,
     "recentErrors": [
       {
         "university": "Khulna University of Engineering & Technology (KUET)",
         "shortName": "KUET",
-        "error": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
-        "at": "2026-12-22T10:27:41+06:00"
-      },
-      {
-        "university": "Military Institute of Science and Technology (MIST)",
-        "shortName": "MIST",
-        "error": "https://admissions.mist.ac.bd/study-with-us/undergraduate: HTTPSConnectionPool(host='admissions.mist.ac.bd', port=443): Max retries exceeded with url: /study-with-us/undergraduate (Caused by SSLError(SSLCertVerificationE",
-        "at": "2026-12-22T10:27:41+06:00"
+        "error": "https://kuet.ac.bd/: HTTPSConnectionPool(host='kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable ",
+        "at": "2026-12-22T11:40:14+06:00"
       },
       {
         "university": "North South University (NSU)",
         "shortName": "NSU",
-        "error": "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pd",
-        "at": "2026-12-22T10:27:41+06:00"
+        "error": "https://apply.northsouth.edu/admission_registration.view: 403 Client Error: Forbidden for url: https://apply.northsouth.edu/admission_registration.view; https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spr",
+        "at": "2026-12-22T11:40:14+06:00"
+      },
+      {
+        "university": "Noakhali Science and Technology University (NSTU)",
+        "shortName": "NSTU",
+        "error": "https://www.nstu.edu.bd/services/viewNotice: HTTPSConnectionPool(host='www.nstu.edu.bd', port=443): Max retries exceeded with url: /services/viewNotice (Caused by NewConnectionError(\"HTTPSConnection(host='www.nstu.edu.bd",
+        "at": "2026-12-22T11:40:14+06:00"
       },
       {
         "university": "Southeast University (SEU)",
         "shortName": "SEU",
-        "error": "https://english.seu.edu.bd/admissions: 403 Client Error: Forbidden for url: https://english.seu.edu.bd/admissions; https://english.seu.edu.bd/admission-faqs: 403 Client Error: Forbidden for url: https://english.seu.edu.b",
-        "at": "2026-12-22T10:27:41+06:00"
+        "error": "https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/; https://bangla.seu.edu.bd/admissions: 403 Client Error: Forbidden for url: https://bangla.seu.edu.bd/admissions",
+        "at": "2026-12-22T11:40:14+06:00"
       }
     ]
   },
   "source": "snapshot",
-  "fetchedAt": "2026-12-22T10:38:27+06:00"
+  "fetchedAt": "2026-12-22T11:56:45+06:00"
 }

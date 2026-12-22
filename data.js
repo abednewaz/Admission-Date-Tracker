@@ -4713,5 +4713,247 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       }
     }
+  },
+  {
+    "id": "auto-mist-unit-c",
+    "universityName": "Military Institute of Science and Technology (MIST)",
+    "universityShortName": "MIST",
+    "unit": "Unit C",
+    "canonicalUnitKey": "unit_c",
+    "admissionType": "Public / Centralized",
+    "applicationOpenDate": "Not published yet",
+    "applicationDeadline": "Not published yet",
+    "admitCardDate": null,
+    "examDate": "2027-01-18",
+    "examDateStart": "2027-01-18",
+    "examDateEnd": "2027-01-18",
+    "examDateStatus": "cancelled",
+    "examDateType": "written",
+    "examTime": "11:59 PM",
+    "examShift": null,
+    "examLocation": "Not published yet",
+    "officialUrl": "https://admission.mist.ac.bd/apply",
+    "status": "Automatically published from verified official circular",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "notes": "Verified official circular detected at https://special-enrollment.mist.ac.bd/",
+    "cycle": "2026-27",
+    "requirementsStatus": "verified",
+    "requirements": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nEngineering and Architecture\n1 unit: Unit C\nPrograms offered in each unit\nC\nUnit C: Science2 programs\nB.Sc. (Hons.) in Chemistry and Nanoscience (CHN)\nB.Sc.",
+    "requirementsSource": "https://admission.mist.ac.bd/apply",
+    "requirementsLastChecked": "2026-12-22T11:40:14+06:00",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "business": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "humanities": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "technical": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "others": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      }
+    },
+    "documentTitle": "MIST - Admission Portal",
+    "publicationDate": "2027-01-18",
+    "evidencePageNumber": null,
+    "ocrMethod": "digital",
+    "fieldProvenance": {
+      "examDate": {
+        "aiValue": "2027-01-18",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-22T11:40:14+06:00",
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "documentHash": "63a50c94c763526e92182e1971b392e0423d89e40cd79cd3725d6f12ebdab1e0",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examTime": {
+        "aiValue": "11:59 PM",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-22T11:40:14+06:00",
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
+        "documentHash": "d61b0649bafc911e769e13ac82af591d6f980c1bd9def6fa8ba00ae95877ce89",
+        "confidence": 0.75,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "requirements": {
+        "aiValue": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nEngineering and Architecture\n1 unit: Unit C\nPrograms offered in each unit\nC\nUnit C: Science2 programs\nB.Sc. (Hons.) in Chemistry and Nanoscience (CHN)\nB.Sc.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-22T11:40:14+06:00",
+        "sourceUrl": "https://admission.mist.ac.bd/apply",
+        "documentHash": "0b841dc6956ea070eb16143cbc8106b8a5db17bc7db78957975d6737ab281038",
+        "confidence": 0.75,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "cycle": {
+        "aiValue": "2026-27",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-22T11:40:14+06:00",
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
+        "documentHash": "d61b0649bafc911e769e13ac82af591d6f980c1bd9def6fa8ba00ae95877ce89",
+        "confidence": 0.75,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "gpaRequirements": {
+        "aiValue": {
+          "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nEngineering and Architecture\n1 unit: Unit C\nPrograms offered in each unit\nC\nUnit C: Science2 programs\nB.Sc. (Hons.) in Chemistry and Nanoscience (CHN)\nB.Sc."
+        },
+        "activeSource": "ai",
+        "updatedAt": "2026-12-22T11:40:14+06:00",
+        "sourceUrl": "https://admission.mist.ac.bd/apply",
+        "documentHash": "0b841dc6956ea070eb16143cbc8106b8a5db17bc7db78957975d6737ab281038",
+        "confidence": 0.75,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "subjectEligibility": {
+        "aiValue": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-22T11:40:14+06:00",
+        "sourceUrl": "https://admission.mist.ac.bd/apply",
+        "documentHash": "0b841dc6956ea070eb16143cbc8106b8a5db17bc7db78957975d6737ab281038",
+        "confidence": 0.75,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      }
+    },
+    "manualOverrides": {},
+    "confidenceScore": 0.75,
+    "sourceDocumentHash": "d61b0649bafc911e769e13ac82af591d6f980c1bd9def6fa8ba00ae95877ce89",
+    "revisionNumber": 2,
+    "revisionHistory": [],
+    "lastVerifiedAt": "2026-12-22T11:40:14+06:00",
+    "gpaRequirements": {
+      "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nEngineering and Architecture\n1 unit: Unit C\nPrograms offered in each unit\nC\nUnit C: Science2 programs\nB.Sc. (Hons.) in Chemistry and Nanoscience (CHN)\nB.Sc."
+    },
+    "subjectEligibility": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
+    "syllabus": "syllabus? • Unit C: 1-hour MCQ examination in Mathematics, Physics, Chemistry, and English. 0.25 Marks will be deducted for each wrong answer. All examinations cover the HSC 2026/equivalent syllabus. What is the minimum qualifying mark?",
+    "applicationInstructions": "application instructions, examination rules, and updates. Read all questions\nLife at MIST\nNotices\nNo notices have been published yet. Please check back later. Helpline\nAdmission Help Desk\n01769-02405401769-024056\nContact Hours: (9:00 am – 4:00 pm, except holidays)\nLocation: MIST Tower 2, Ground Floor\nVisit MIST Website\nwww.mist.ac.bd",
+    "requiredDocuments": "required documents, pay the prescribed fee, and submit the application according to the official instructions. Applicants under the GCE/equivalent or BTEB/other categories must upload scanned copies of their original academic transcripts, certificates and other relevant supporting documents.",
+    "specialConditions": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
+    "previousRequirements": "Eligibility\nEnter result information and check your eligibility. 4\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5\nStep 5: Fill up Application Form\nEnter required information and submit form.",
+    "requirementsChanged": true
+  },
+  {
+    "id": "auto-mist-unit-d",
+    "universityName": "Military Institute of Science and Technology (MIST)",
+    "universityShortName": "MIST",
+    "unit": "• Unit D: MIST-Deakin University Dual-Degree Program",
+    "canonicalUnitKey": "unit_d",
+    "admissionType": "Public / Centralized",
+    "applicationOpenDate": "Not published yet",
+    "applicationDeadline": "Not published yet",
+    "admitCardDate": null,
+    "examDate": "Not published yet",
+    "examDateStart": null,
+    "examDateEnd": null,
+    "examDateStatus": "confirmed",
+    "examDateType": "exact",
+    "examTime": "Not published yet",
+    "examShift": null,
+    "examLocation": "Not published yet",
+    "officialUrl": "https://admission.mist.ac.bd/apply",
+    "status": "Automatically published from verified official circular",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "notes": "Verified official circular detected at https://special-enrollment.mist.ac.bd/",
+    "cycle": "2026-27",
+    "requirementsStatus": "verified",
+    "requirements": "eligibility requirements for Units A, B and D? Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
+    "requirementsSource": "https://special-enrollment.mist.ac.bd/",
+    "requirementsLastChecked": "2026-12-22T11:40:14+06:00",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "business": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "humanities": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "technical": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "others": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      }
+    },
+    "documentTitle": "MIST - Admission Portal",
+    "publicationDate": "2027-01-18",
+    "evidencePageNumber": null,
+    "ocrMethod": "digital",
+    "fieldProvenance": {
+      "requirements": {
+        "aiValue": "eligibility requirements for Units A, B and D? Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-22T11:40:14+06:00",
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "documentHash": "63a50c94c763526e92182e1971b392e0423d89e40cd79cd3725d6f12ebdab1e0",
+        "confidence": 0.75,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      }
+    },
+    "manualOverrides": {},
+    "confidenceScore": 0.75,
+    "sourceDocumentHash": "63a50c94c763526e92182e1971b392e0423d89e40cd79cd3725d6f12ebdab1e0",
+    "revisionNumber": 1,
+    "revisionHistory": [],
+    "lastVerifiedAt": "2026-12-22T11:40:14+06:00",
+    "gpaRequirements": {
+      "summary": "eligibility requirements for Units A, B and D? Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject."
+    },
+    "subjectEligibility": "Mathematics, Physics, and Chemistry and at least 3.50 in each subject. Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes."
   }
 ];
