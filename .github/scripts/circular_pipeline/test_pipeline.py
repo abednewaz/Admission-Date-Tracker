@@ -2430,7 +2430,12 @@ class BlockerRegressionTests(unittest.TestCase):
         header_section = wf_text.split("concurrency:", 1)[0]
         self.assertIn("workflow_dispatch:", header_section)
         self.assertIn('cron: "0 1 * * *"', header_section)
-        self.assertNotIn("\n  push:", header_section)
+        push_section = header_section.split("\n  push:\n", 1)[1].split("\n  schedule:", 1)[0]
+        self.assertIn("branches:", push_section)
+        self.assertIn("      - main", push_section)
+        self.assertIn("paths:", push_section)
+        self.assertIn("      - university-registry.json", push_section)
+        self.assertIn("      - data.js", push_section)
         # Daily scans keep the free-tier review allowance; the one-time recovery scan disables Gemini.
         self.assertIn('cron: "0 1 * * *"', header_section)
         self.assertIn('cron: "0 9 19 12 *"', header_section)
