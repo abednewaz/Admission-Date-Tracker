@@ -1211,6 +1211,11 @@ class AddedCanonicalUnitCoverageTests(unittest.TestCase):
                 ("D Unit — Social Sciences", "unit_d"),
                 ("D1 Sub-Unit — Social Sciences / Law-related programmes", "unit_d1"),
             ],
+            "mist": [
+                ("Unit C (Science)", "unit_c"),
+                ("Unit D: MIST-Deakin University Dual-Degree Program", "unit_abd"),
+                ("Units A, B & D (Engineering, Architecture & MIST-Deakin Dual Degree)", "unit_abd"),
+            ],
             "ruet": [
                 ("KA Unit — Engineering & Urban and Regional Planning", "ka"),
                 ("KHA Unit — Engineering, Urban & Regional Planning and Architecture", "kha"),
@@ -1225,6 +1230,8 @@ class AddedCanonicalUnitCoverageTests(unittest.TestCase):
                 ("FBS — BBA-General (Undergraduate) Written Test 2", "fbs_bba_general"),
             ],
         }
+        from circular_pipeline.unit_registry import get_university_unit_specs
+        self.assertEqual(len(get_university_unit_specs("mist")), 2)
         self.assertEqual(resolve_canonical_unit("bup", "fbs_bba_general").canonical_key, "fbs_bba_general")
         self.assertEqual(resolve_canonical_unit("ru", "unit_c").canonical_key, "unit_c")
         self.assertEqual(resolve_canonical_unit("sust", "unit_a2").canonical_key, "unit_a2")
