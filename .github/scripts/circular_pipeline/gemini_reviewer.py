@@ -899,7 +899,7 @@ def verify_and_map_gemini_review(
                 elig = source_quote
                 verified_evidence["eligibilityCriteria"] = {
                     "quote": source_quote[:260],
-                    "pageNumber": first_page_num,
+                    "pageNumber": None,
                 }
             else:
                 elig = None
