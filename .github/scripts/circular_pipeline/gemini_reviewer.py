@@ -22,7 +22,7 @@ from .extractor import (
 )
 from .pdf_ocr import repair_unicode_text
 from .publisher import DHAKA_TZ, normalize_cycle
-from .unit_registry import get_university_unit_specs, resolve_canonical_unit
+from .unit_registry import _alias_matches, get_university_unit_specs, resolve_canonical_unit
 from .validator import (
     REQUIREMENT_PLACEHOLDER_RE,
     is_official_domain,
