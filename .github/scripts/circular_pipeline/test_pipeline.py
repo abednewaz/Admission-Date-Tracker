@@ -44,6 +44,34 @@ class CurrentMultiUnitDataIntegrityTests(unittest.TestCase):
             self.assertTrue(report.complete, f"{slug}: {report}")
 
 class RegistryAndDiscoveryTests(unittest.TestCase):
+    def test_generic_notice_pages_do_not_download_unrelated_pdfs(self):
+        from circular_pipeline.runner import _should_include_pdf_link
+
+        self.assertFalse(_should_include_pdf_link(
+            "https://example.edu/files/leave_policies.pdf",
+            "Download",
+            admission_page_candidate=False,
+            already_selected=False,
+        ))
+        self.assertTrue(_should_include_pdf_link(
+            "https://example.edu/files/admission-circular.pdf",
+            "Download",
+            admission_page_candidate=False,
+            already_selected=False,
+        ))
+        self.assertTrue(_should_include_pdf_link(
+            "https://example.edu/files/download.pdf",
+            "Download",
+            admission_page_candidate=True,
+            already_selected=False,
+        ))
+        self.assertFalse(_should_include_pdf_link(
+            "https://example.edu/files/another.pdf",
+            "Download",
+            admission_page_candidate=True,
+            already_selected=True,
+        ))
+
     def test_html_candidate_filter_ignores_generic_pages(self):
         self.assertFalse(_is_admission_candidate_page("Welcome to our campus. Departments, research and contact information.", "University Home", "https://example.edu/"))
         self.assertTrue(_is_admission_candidate_page("Undergraduate Admission Circular 2026-27; application and unit-wise test schedule.", "Admission Notice", "https://example.edu/admission"))

@@ -398,6 +398,20 @@ def _is_admission_candidate_page(text: str, title: str = "", url: str = "") -> b
     )
     return admission_hint and (cycle_hint or eligibility_hint)
 
+
+def _should_include_pdf_link(
+    url: str,
+    label: str,
+    *,
+    admission_page_candidate: bool,
+    already_selected: bool,
+) -> bool:
+    """Avoid downloading arbitrary PDFs from generic notice pages."""
+    if CIRCULAR_LINK_RE.search(f"{url} {label}"):
+        return True
+    return bool(admission_page_candidate and not already_selected)
+
+
 def _default_fetch_image(url: str) -> dict[str, Any]:
     parsed = urlparse(url)
     if parsed.scheme != "https":
@@ -1266,10 +1280,11 @@ def run_autonomous_cycle(
                     clean_html_text = parser.text
                     doc_title = parser.title or f"{uni['shortName']} Official Circular"
 
+                    admission_page_candidate = _is_admission_candidate_page(clean_html_text, doc_title, src_url)
                     if (
                         html_hash != cached.get("hash")
                         and len(clean_html_text) >= 120
-                        and _is_admission_candidate_page(clean_html_text, doc_title, src_url)
+                        and admission_page_candidate
                     ):
                         candidate_texts.append(
                             (page.get("url") or src_url, "html", html_hash, False, "digital", clean_html_text, 1, 0, doc_title)
@@ -1288,7 +1303,12 @@ def run_autonomous_cycle(
                         if parsed_u.scheme != "https":
                             continue
                         if abs_u.lower().endswith(".pdf") or ".pdf?" in abs_u.lower():
-                            if CIRCULAR_LINK_RE.search(f"{abs_u} {label}") or len(pdf_links) < 1:
+                            if _should_include_pdf_link(
+                                abs_u,
+                                label,
+                                admission_page_candidate=admission_page_candidate,
+                                already_selected=bool(pdf_links),
+                            ):
                                 if abs_u not in pdf_links:
                                     pdf_links.append(abs_u)
 
