@@ -282,6 +282,7 @@ def find_dates_with_context(text: str) -> list[dict[str, str]]:
             if (iso, pos) in seen:
                 continue
             seen.add((iso, pos))
+            pre_context = norm[max(0, pos - 180) : pos]
             pre = norm[max(0, pos - 75) : pos]
             pre_parts = re.split(r"[.!?\n।;]+", pre)
             clause_pre = pre_parts[-1] if pre_parts else pre
@@ -293,6 +294,7 @@ def find_dates_with_context(text: str) -> list[dict[str, str]]:
                     "raw": match.group(0),
                     "context": snippet,
                     "pre": clause_pre.strip(),
+                    "pre_context": pre_context.strip(),
                     "pos": str(pos),
                 }
             )
@@ -313,7 +315,7 @@ def _pick_labeled_items(
         val = str(item.get(value_key) or "")
         if not val:
             continue
-        pre = str(item.get("pre") or item.get("context") or "")
+        pre = str(item.get("pre_context") or item.get("pre") or item.get("context") or "")
         ctx = str(item.get("context") or "")
         pre_matches = list(label_re.finditer(pre))
         excl_matches = list(exclude_re.finditer(pre)) if exclude_re else []
