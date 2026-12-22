@@ -2513,6 +2513,11 @@ class BlockerRegressionTests(unittest.TestCase):
                 for line in paths_match.group(1).splitlines()
                 if line.strip().startswith("-")
             ]
+            if wf_file.name == "admission-date-check.yml":
+                self.assertIn(".github/scripts/circular_pipeline/**", path_patterns)
+                self.assertIn(".github/scripts/check_admission_dates.py", path_patterns)
+                self.assertIn(".github/workflows/admission-date-check.yml", path_patterns)
+                continue
             for changed_file in intended_push_paths:
                 matched = any(fnmatch.fnmatch(changed_file, pat) for pat in path_patterns)
                 self.assertFalse(
