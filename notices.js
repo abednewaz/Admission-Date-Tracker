@@ -59,6 +59,16 @@ window.ADMISSION_NOTICES = [
     "manualReview": true
   },
   {
+    "university": "Military Institute of Science and Technology (MIST)",
+    "title": "MIST Undergraduate Admission, 2026-27 Session",
+    "date": "",
+    "url": "https://special-enrollment.mist.ac.bd/",
+    "source": "Military Institute of Science and Technology (MIST) official source",
+    "summary": "Engineering and Architecture 3 units : Unit A, Unit B, Unit D Programs offered in each unit A Unit A : Engineering and URP 12 programs B.Sc. in Aeronautical Engineering (AE) B.Sc. in Biomedical Engineering (BME) B.Sc. in Civil Engineering (CE) B.Sc. in Computer Science and Engineering (CSE) B.Sc. in Electrical and Electronic Engineering (EEE) B.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE) B.Sc. in Industrial and Production Engineering (IPE) B.Sc. in Mechanical Engineering (ME) B.Sc. in Naval Architecture and Marine Engineering (NAME) B.Sc. in Nuclear Engineering (NE) B.Sc. in Petroleum and Mining Engineering (PME) Bachelor of Urban and Regional Planning (URP) B Unit B : Architecture 1 program Bachelor of Architecture (ARCH) D Unit D : MIST-Deakin University Dual-Degree Program 4 programs B.Sc. in Civil Engineering (CE) B.Sc. in Electrical and Renewable Energy Engineering (ERE) B.Sc. in Mechanical Engineering (ME) B.Sc. in Software Engineering (SWE) Application fee The fee depends on the unit or units you apply for. Only the options listed below are available. If you apply for You pay A Unit A only Engineering and URP Tk 1,300 A Unit A + B and Unit B Engineer",
+    "notify": true,
+    "generatedBy": "official-notice-monitor"
+  },
+  {
     "university": "Khulna University of Engineering & Technology (KUET)",
     "title": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology",
     "date": "",

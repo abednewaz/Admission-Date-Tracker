@@ -4752,6 +4752,16 @@
       "manualReview": true
     },
     {
+      "university": "Military Institute of Science and Technology (MIST)",
+      "title": "MIST Undergraduate Admission, 2026-27 Session",
+      "date": "",
+      "url": "https://special-enrollment.mist.ac.bd/",
+      "source": "Military Institute of Science and Technology (MIST) official source",
+      "summary": "Engineering and Architecture 3 units : Unit A, Unit B, Unit D Programs offered in each unit A Unit A : Engineering and URP 12 programs B.Sc. in Aeronautical Engineering (AE) B.Sc. in Biomedical Engineering (BME) B.Sc. in Civil Engineering (CE) B.Sc. in Computer Science and Engineering (CSE) B.Sc. in Electrical and Electronic Engineering (EEE) B.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE) B.Sc. in Industrial and Production Engineering (IPE) B.Sc. in Mechanical Engineering (ME) B.Sc. in Naval Architecture and Marine Engineering (NAME) B.Sc. in Nuclear Engineering (NE) B.Sc. in Petroleum and Mining Engineering (PME) Bachelor of Urban and Regional Planning (URP) B Unit B : Architecture 1 program Bachelor of Architecture (ARCH) D Unit D : MIST-Deakin University Dual-Degree Program 4 programs B.Sc. in Civil Engineering (CE) B.Sc. in Electrical and Renewable Energy Engineering (ERE) B.Sc. in Mechanical Engineering (ME) B.Sc. in Software Engineering (SWE) Application fee The fee depends on the unit or units you apply for. Only the options listed below are available. If you apply for You pay A Unit A only Engineering and URP Tk 1,300 A Unit A + B and Unit B Engineer",
+      "notify": true,
+      "generatedBy": "official-notice-monitor"
+    },
+    {
       "university": "Khulna University of Engineering & Technology (KUET)",
       "title": "Undergraduate Admission 2026-27 Khulna University of Engineering & Technology",
       "date": "",
@@ -4936,13 +4946,13 @@
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
       "appealStatus": "Appellate Division stay issued on 23 November 2026",
       "lastVerified": "2026-11-24T08:16:00+06:00",
-      "lastChecked": "2026-12-21T17:25:35+06:00",
+      "lastChecked": "2026-12-22T10:38:27+06:00",
       "lastStatusChange": "2026-11-24T08:16:00+06:00",
       "verificationStatus": "verified"
     }
   },
   "monitoringSummary": {
-    "runKey": "run-20261221-170951",
+    "runKey": "run-20261222-102741",
     "mode": "autonomous-daily",
     "timezone": "Asia/Dhaka",
     "status": "partial",
@@ -4951,29 +4961,29 @@
     "universitiesCheckedThisRun": 43,
     "successfullyScannedUniversities": 39,
     "failedScans": 4,
-    "newlyDetectedCirculars": 109,
+    "newlyDetectedCirculars": 43,
     "autoPublishedBoxes": 0,
     "updatedCirculars": 0,
-    "heldForReview": 133,
+    "heldForReview": 54,
     "newlyDiscoveredUniversities": 0,
-    "ocrPagesProcessed": 75,
+    "ocrPagesProcessed": 6,
     "geminiModel": "gemini-3.5-flash-lite",
     "geminiModelStatus": "verified",
     "geminiMaxReviewsPerRun": 3,
     "geminiReviewsAttempted": 3,
-    "geminiReviewsCompleted": 2,
+    "geminiReviewsCompleted": 3,
     "geminiReviewsSucceeded": 0,
     "geminiReviewResolvedItems": 0,
-    "geminiDuplicatesSuppressed": 0,
+    "geminiDuplicatesSuppressed": 2,
     "geminiQuotaLimited": false,
     "geminiCircuitBreakerReason": null,
     "geminiReviewReport": {
       "verifiedItems": [],
       "rejectedItems": [
         {
-          "slug": "nstu",
-          "university": "Noakhali Science and Technology University (NSTU)",
-          "sourceUrl": "https://nstu.edu.bd/",
+          "slug": "acas-agri-cluster",
+          "university": "Agricultural Universities Cluster (ACAS)",
+          "sourceUrl": "https://www.bau.edu.bd/",
           "reasons": [
             "Gemini confirmed circular is postgraduate-only or non-undergraduate."
           ]
@@ -5463,7 +5473,7 @@
           "sourceUrl": "https://www.bracu.ac.bd/sites/default/files/uploads/2026/12/01/Notice%20for%20Selected%20results%20Main%20list%20Spring%202027_0.pdf",
           "unitKey": null,
           "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+            "Missing verbatim source evidence for admission session/cycle."
           ]
         },
         {
@@ -5472,18 +5482,7 @@
           "sourceUrl": "https://admission.aaub.edu.bd/",
           "unitKey": null,
           "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "acas-agri-cluster",
-          "university": "Agricultural Universities Cluster (ACAS)",
-          "sourceUrl": "https://www.bau.edu.bd/",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+            "BSc undergraduate admission dates and eligibility criteria are not yet declared and marked as 'Not Declared' in the circular text."
           ]
         },
         {
@@ -5926,41 +5925,96 @@
           "reasons": [
             "Stale-cycle mismatch: extracted application/exam dates are in 2025 although the record claims 2026–27. The public box was removed; retain this source in review until an official current-cycle circular and schedule are verified."
           ]
+        },
+        {
+          "slug": "bracu",
+          "university": "BRAC University",
+          "sourceUrl": "https://www.bracu.ac.bd/sites/default/files/uploads/2026/12/01/Notice%20for%20Selected%20results%20Main%20list%20Spring%202027_0.pdf",
+          "unitKey": null,
+          "reasons": [
+            "Missing verbatim source evidence for admission session/cycle."
+          ]
+        },
+        {
+          "slug": "nstu",
+          "university": "Noakhali Science and Technology University (NSTU)",
+          "sourceUrl": "https://nstu.edu.bd/",
+          "unitKey": null,
+          "reasons": [
+            "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "aiub",
+          "university": "American International University-Bangladesh (AIUB)",
+          "sourceUrl": "https://study.aiub.edu/admission",
+          "unitKey": null,
+          "reasons": [
+            "Admission cycle year is missing; held to prevent stale or cross-year publication."
+          ]
+        },
+        {
+          "slug": "aiub",
+          "university": "American International University-Bangladesh (AIUB)",
+          "sourceUrl": "https://www.aiub.edu/admission",
+          "unitKey": null,
+          "reasons": [
+            "Admission cycle year is missing; held to prevent stale or cross-year publication."
+          ]
+        },
+        {
+          "slug": "uiu",
+          "university": "United International University (UIU)",
+          "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
+          "unitKey": null,
+          "reasons": [
+            "Admission cycle year is missing; held to prevent stale or cross-year publication."
+          ]
+        },
+        {
+          "slug": "uiu",
+          "university": "United International University (UIU)",
+          "sourceUrl": "https://admission.uiu.ac.bd/Admission/Home.aspx",
+          "unitKey": null,
+          "reasons": [
+            "Admission cycle year is missing; held to prevent stale or cross-year publication."
+          ]
         }
       ]
     },
-    "reviewQueueRemaining": 149,
+    "reviewQueueRemaining": 157,
     "incompleteMultiUnitCount": 0,
     "incompleteMultiUnitUniversities": [],
-    "lastSuccessfulScanAt": "2026-12-21T17:23:46+06:00",
-    "durationSec": 835.03,
+    "lastSuccessfulScanAt": "2026-12-22T10:36:34+06:00",
+    "durationSec": 532.81,
     "recentErrors": [
       {
         "university": "Khulna University of Engineering & Technology (KUET)",
         "shortName": "KUET",
         "error": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
-        "at": "2026-12-21T17:09:51+06:00"
+        "at": "2026-12-22T10:27:41+06:00"
       },
       {
         "university": "Military Institute of Science and Technology (MIST)",
         "shortName": "MIST",
         "error": "https://admissions.mist.ac.bd/study-with-us/undergraduate: HTTPSConnectionPool(host='admissions.mist.ac.bd', port=443): Max retries exceeded with url: /study-with-us/undergraduate (Caused by SSLError(SSLCertVerificationE",
-        "at": "2026-12-21T17:09:51+06:00"
+        "at": "2026-12-22T10:27:41+06:00"
       },
       {
         "university": "North South University (NSU)",
         "shortName": "NSU",
         "error": "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pd",
-        "at": "2026-12-21T17:09:51+06:00"
+        "at": "2026-12-22T10:27:41+06:00"
       },
       {
         "university": "Southeast University (SEU)",
         "shortName": "SEU",
         "error": "https://english.seu.edu.bd/admissions: 403 Client Error: Forbidden for url: https://english.seu.edu.bd/admissions; https://english.seu.edu.bd/admission-faqs: 403 Client Error: Forbidden for url: https://english.seu.edu.b",
-        "at": "2026-12-21T17:09:51+06:00"
+        "at": "2026-12-22T10:27:41+06:00"
       }
     ]
   },
   "source": "snapshot",
-  "fetchedAt": "2026-12-21T17:25:35+06:00"
+  "fetchedAt": "2026-12-22T10:38:27+06:00"
 }
