@@ -391,10 +391,10 @@ def _is_admission_candidate_page(text: str, title: str = "", url: str = "") -> b
         )
     )
     cycle_hint = bool(
-        re.search(r"2026\\s*[-/–]\\s*(?:27|2027)|2026\\s*[-/]\\s*2027|session\\s*2026", blob, re.I)
+        re.search(r"2026\s*[-/–]\s*(?:27|2027)|2026\s*[-/]\s*2027|session\s*2026", blob, re.I)
     )
     eligibility_hint = bool(
-        re.search(r"\\b(?:SSC|HSC|GPA)\\b|grade point|জিপিএ|এসএসসি|এইচএসসি|সমমান", blob, re.I)
+        re.search(r"\b(?:SSC|HSC|GPA)\b|grade point|জিপিএ|এসএসসি|এইচএসসি|সমমান", blob, re.I)
     )
     return admission_hint and (cycle_hint or eligibility_hint)
 
