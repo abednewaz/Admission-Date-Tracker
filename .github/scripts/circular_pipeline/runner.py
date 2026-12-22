@@ -304,15 +304,15 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
 
     if requests is not None:
         last_error: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(2):
             try:
-                resp = requests.get(url, headers=headers, timeout=(12, 25), allow_redirects=True, verify=True)
+                resp = requests.get(url, headers=headers, timeout=(6, 12), allow_redirects=True, verify=True)
                 if resp.status_code == 304:
                     return {"status": 304, "unchanged": True, "url": url, "etag": etag, "lastModified": last_modified}
-                if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < 2:
+                if resp.status_code in (403, 429, 500, 502, 503, 504) and attempt < 1:
                     retry_after = resp.headers.get("Retry-After")
                     try:
-                        delay = min(12.0, max(1.0, float(retry_after))) if retry_after else 1.5 * (2 ** attempt)
+                        delay = min(3.0, max(1.0, float(retry_after))) if retry_after else 1.0
                     except (TypeError, ValueError):
                         delay = 1.5 * (2 ** attempt)
                     time.sleep(delay)
@@ -336,7 +336,7 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
                     # Certificate validation errors are configuration/security failures, not transient.
                     # Retry handshake resets only; never disable TLS verification.
                     message = str(exc).lower()
-                    if "certificate verify failed" in message or "certificateverifyfailed" in message or attempt >= 2:
+                    if "certificate verify failed" in message or "certificateverifyfailed" in message or attempt >= 1:
                         raise
                 elif attempt >= 2 or isinstance(exc, requests.exceptions.HTTPError):
                     raise
@@ -345,7 +345,7 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
             raise last_error
 
     req = Request(url, headers=headers)
-    with urlopen(req, timeout=20) as resp:
+    with urlopen(req, timeout=12) as resp:
         raw = resp.read(5 * 1024 * 1024)
         ctype = str(resp.headers.get("Content-Type") or "").lower()
         return {
@@ -1085,7 +1085,9 @@ def run_autonomous_cycle(
     stats = {
         "totalMonitoredUniversities": len(active_unis),
         "excludedNonTestUniversities": len(excluded_unis),
-        "universitiesCheckedThisRun": len(selected_unis),
+        "universitiesScheduledThisRun": len(selected_unis),
+        "universitiesCheckedThisRun": 0,
+        "universitiesRemainingThisRun": len(selected_unis),
         "successfullyScannedUniversities": 0,
         "failedScans": 0,
         "candidateDocumentsDetected": 0,
@@ -1172,9 +1174,12 @@ def run_autonomous_cycle(
         if time.monotonic() >= deadline:
             break
 
+        stats["universitiesCheckedThisRun"] += 1
         slug = uni["slug"]
-        urls = list(dict.fromkeys([*(uni.get("noticeBoardUrls") or []), uni.get("admissionPortalUrl") or ""]))
-        urls = [u for u in urls if isinstance(u, str) and u.startswith("https://")][:6]
+        notice_urls = list(uni.get("noticeBoardUrls") or [])
+        portal_url = uni.get("admissionPortalUrl") or ""
+        urls = list(dict.fromkeys([*notice_urls[:3], portal_url, *notice_urls[3:]]))
+        urls = [u for u in urls if isinstance(u, str) and u.startswith("https://")][:4]
         uni_scan_ok = False
         uni_errors: list[str] = []
 
@@ -1264,7 +1269,7 @@ def run_autonomous_cycle(
                                 if abs_u not in pdf_links:
                                     pdf_links.append(abs_u)
 
-                    for pdf_url in pdf_links[:3]:
+                    for pdf_url in pdf_links[:2]
                         pdf_cached = source_cache_map.get(pdf_url) or {}
                         pdf_res = download_pdf_fn(
                             pdf_url,
@@ -1513,6 +1518,7 @@ def run_autonomous_cycle(
                 }
             )
 
+    stats["universitiesRemainingThisRun"] = max(0, len(selected_unis) - stats["universitiesCheckedThisRun"])
     state["lastRunKey"] = run_key
     state["reviewQueue"] = _bound_review_queue(review_queue, closed_limit=80)
 
@@ -1562,7 +1568,12 @@ def run_autonomous_cycle(
     run_status = "ok"
     if stats["successfullyScannedUniversities"] == 0 and selected_unis:
         run_status = "failed"
-    elif stats["failedScans"] > 0 or discovery_report.get("errors") or incomplete_multi_unit:
+    elif (
+        stats["failedScans"] > 0
+        or discovery_report.get("errors")
+        or incomplete_multi_unit
+        or stats["universitiesCheckedThisRun"] < len(selected_unis)
+    ):
         run_status = "partial"
 
     last_success_iso = completed_dhaka.isoformat(timespec="seconds") if stats["successfullyScannedUniversities"] > 0 else None
@@ -1581,7 +1592,9 @@ def run_autonomous_cycle(
         "status": run_status,
         "totalMonitoredUniversities": stats["totalMonitoredUniversities"],
         "excludedNonTestUniversities": stats["excludedNonTestUniversities"],
+        "universitiesScheduledThisRun": stats["universitiesScheduledThisRun"],
         "universitiesCheckedThisRun": stats["universitiesCheckedThisRun"],
+        "universitiesRemainingThisRun": stats["universitiesRemainingThisRun"],
         "successfullyScannedUniversities": stats["successfullyScannedUniversities"],
         "failedScans": stats["failedScans"],
         "candidateDocumentsDetected": stats["candidateDocumentsDetected"],

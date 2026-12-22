@@ -499,6 +499,9 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
 
             self.assertEqual(report["status"], "partial")
             self.assertEqual(report["totalMonitoredUniversities"], 2)
+            self.assertEqual(report["universitiesScheduledThisRun"], 2)
+            self.assertEqual(report["universitiesCheckedThisRun"], 2)
+            self.assertEqual(report["universitiesRemainingThisRun"], 0)
             self.assertEqual(report["successfullyScannedUniversities"], 1)
             self.assertEqual(report["failedScans"], 1)
             self.assertEqual(report["autoPublishedBoxes"], 1)
@@ -529,7 +532,9 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
                 status_path=status_path,
                 fetch_html_fn=fake_html,
             )
+            self.assertEqual(state1["universitiesScheduledThisRun"], 1)
             self.assertEqual(state1["universitiesCheckedThisRun"], 1)
+            self.assertEqual(state1["universitiesRemainingThisRun"], 0)
             saved_state = load_monitoring_state(state_path)
             self.assertEqual(saved_state["cursor"], 1)
 

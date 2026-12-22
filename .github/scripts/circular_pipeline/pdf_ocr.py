@@ -23,7 +23,7 @@ except ImportError:  # pragma: no cover - stdlib fallback for minimal test sandb
 
 MAX_PDF_BYTES = 25 * 1024 * 1024
 MAX_OCR_PAGES = 20
-DEFAULT_TIMEOUT_SEC = (12, 30)
+DEFAULT_TIMEOUT_SEC = (6, 15)
 # Bounded per-page Tesseract OCR timeouts (seconds) so multi-page scanned circulars never hang CI runs.
 OCR_PAGE_TIMEOUT_SEC = max(1, int(os.environ.get("OCR_PAGE_TIMEOUT_SEC", "20") or "20"))
 OCR_FALLBACK_TIMEOUT_SEC = max(1, int(os.environ.get("OCR_FALLBACK_TIMEOUT_SEC", "12") or "12"))
@@ -119,7 +119,7 @@ def download_pdf(
     last_modified: str | None = None,
     known_hash: str | None = None,
     temp_dir: Path | None = None,
-    max_attempts: int = 3,
+    max_attempts: int = 2,
     max_bytes: int = MAX_PDF_BYTES,
     http_session: Any = None,
 ) -> PdfDownloadResult:
