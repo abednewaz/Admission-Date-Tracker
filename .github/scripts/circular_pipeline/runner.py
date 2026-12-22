@@ -379,6 +379,25 @@ def _has_schedule_conflict(candidates: list[dict[str, Any]]) -> tuple[bool, list
     return bool(reasons), reasons
 
 
+
+def _is_admission_candidate_page(text: str, title: str = "", url: str = "") -> bool:
+    """Ignore generic university home pages; review only current-cycle or evidence-bearing admission pages."""
+    blob = " ".join((str(title or ""), str(url or ""), str(text or "")))
+    admission_hint = bool(
+        re.search(
+            r"undergraduate|under-graduate|honou?rs?|bachelor|admission|ভর্তি|unit|application|admit card|eligibility|circular|notice",
+            blob,
+            re.I,
+        )
+    )
+    cycle_hint = bool(
+        re.search(r"2026\\s*[-/–]\\s*(?:27|2027)|2026\\s*[-/]\\s*2027|session\\s*2026", blob, re.I)
+    )
+    eligibility_hint = bool(
+        re.search(r"\\b(?:SSC|HSC|GPA)\\b|grade point|জিপিএ|এসএসসি|এইচএসসি|সমমান", blob, re.I)
+    )
+    return admission_hint and (cycle_hint or eligibility_hint)
+
 def _default_fetch_image(url: str) -> dict[str, Any]:
     parsed = urlparse(url)
     if parsed.scheme != "https":
@@ -1247,7 +1266,11 @@ def run_autonomous_cycle(
                     clean_html_text = parser.text
                     doc_title = parser.title or f"{uni['shortName']} Official Circular"
 
-                    if html_hash != cached.get("hash") and len(clean_html_text) >= 120:
+                    if (
+                        html_hash != cached.get("hash")
+                        and len(clean_html_text) >= 120
+                        and _is_admission_candidate_page(clean_html_text, doc_title, src_url)
+                    ):
                         candidate_texts.append(
                             (page.get("url") or src_url, "html", html_hash, False, "digital", clean_html_text, 1, 0, doc_title)
                         )

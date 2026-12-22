@@ -25,7 +25,7 @@ from circular_pipeline.publisher import (
     upsert_admission_box,
 )
 from circular_pipeline.registry import ensure_registry, save_registry
-from circular_pipeline.runner import run_autonomous_cycle
+from circular_pipeline.runner import run_autonomous_cycle, _is_admission_candidate_page
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
 from circular_pipeline.unit_registry import check_university_unit_completeness
@@ -44,6 +44,11 @@ class CurrentMultiUnitDataIntegrityTests(unittest.TestCase):
             self.assertTrue(report.complete, f"{slug}: {report}")
 
 class RegistryAndDiscoveryTests(unittest.TestCase):
+    def test_html_candidate_filter_ignores_generic_pages(self):
+        self.assertFalse(_is_admission_candidate_page("Welcome to our campus. Departments, research and contact information.", "University Home", "https://example.edu/"))
+        self.assertTrue(_is_admission_candidate_page("Undergraduate Admission Circular 2026-27; application and unit-wise test schedule.", "Admission Notice", "https://example.edu/admission"))
+        self.assertTrue(_is_admission_candidate_page("Admission eligibility: SSC GPA 3.00 and HSC GPA 3.00.", "Admission Requirements", "https://example.edu/admission"))
+
     def test_pipeline_version_bump_invalidates_cached_sources_once(self):
         from circular_pipeline.runner import PIPELINE_VERSION, _prepare_source_cache
 
