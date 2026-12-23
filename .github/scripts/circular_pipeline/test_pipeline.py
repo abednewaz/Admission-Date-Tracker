@@ -43,6 +43,36 @@ class CurrentMultiUnitDataIntegrityTests(unittest.TestCase):
             self.assertEqual(report.expected_count, count, slug)
             self.assertTrue(report.complete, f"{slug}: {report}")
 
+class ReviewCandidateFilteringTests(unittest.TestCase):
+    def test_accepts_current_cycle_undergraduate_circular(self):
+        self.assertTrue(_is_current_ug_admission_candidate(
+            "Undergraduate Admission Circular Session 2026-27. Application starts 10 November 2026. Eligibility requires SSC and HSC GPA.",
+            "Admission Circular",
+            "https://uni.edu.bd/admission/circular.pdf",
+        ))
+
+    def test_accepts_bangla_current_cycle_admission_notice(self):
+        self.assertTrue(_is_current_ug_admission_candidate(
+            "স্নাতক ভর্তি বিজ্ঞপ্তি শিক্ষাবর্ষ ২০২৬-২৭। অনলাইনে আবেদন শুরু।",
+            "ভর্তি বিজ্ঞপ্তি",
+            "https://uni.ac.bd/notice.pdf",
+        ))
+
+    def test_rejects_old_cycle_undergraduate_notice(self):
+        self.assertFalse(_is_current_ug_admission_candidate(
+            "Undergraduate Admission Circular Session 2025-26. Application deadline 10 January 2026.",
+            "Admission Circular",
+            "https://uni.edu.bd/admission/circular.pdf",
+        ))
+
+    def test_rejects_generic_academic_regulations_page(self):
+        self.assertFalse(_is_current_ug_admission_candidate(
+            "Academic regulations for enrolled undergraduate students. The university has an admission office.",
+            "Academic Regulations",
+            "https://uni.edu.bd/regulations.pdf",
+        ))
+
+
 class RegistryAndDiscoveryTests(unittest.TestCase):
     def test_generic_notice_pages_do_not_download_unrelated_pdfs(self):
         from circular_pipeline.runner import _should_include_pdf_link
