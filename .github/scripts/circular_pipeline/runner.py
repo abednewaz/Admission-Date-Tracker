@@ -465,6 +465,64 @@ REVIEW_URL_EXCLUDE_RE = re.compile(
 )
 REVIEW_CURRENT_CYCLE_RE = re.compile(r"(?:2026[-_/ ]?27|2027|spring[-_/ ]?2027|2026)", re.I)
 
+REVIEW_UG_ADMISSION_RE = re.compile(
+    r"(?:undergraduate|under-graduate|ug\\s+admission|1st\\s*year|first\\s*year|"
+    r"bachelor|honou?rs|b\\.?sc|bba|mbbs|bds|স্নাতক|১ম\\s*বর্ষ|প্রথম\\s*বর্ষ)",
+    re.I,
+)
+REVIEW_ADMISSION_ACTION_RE = re.compile(
+    r"(?:admission|application|apply\\s+now|admission\\s+test|ভর্তি|আবেদন|ভর্তি\\s*পরীক্ষা)",
+    re.I,
+)
+REVIEW_CIRCULAR_TITLE_RE = re.compile(
+    r"(?:circular|admission\\s+notice|admission\\s+advertisement|prospectus|ভর্তি\\s*বিজ্ঞপ্তি|ভর্তি\\s*নোটিশ)",
+    re.I,
+)
+REVIEW_RESULT_ONLY_RE = re.compile(
+    r"(?:admission\\s+(?:test\\s+)?result|merit\\s+list|waiting\\s+list|seat\\s+plan|"
+    r"selected\\s+candidates|eligible\\s+candidates|ফলাফল|মেধা\\s*তালিকা|অপেক্ষমাণ\\s*তালিকা|আসন\\s*বিন্যাস)",
+    re.I,
+)
+
+
+def _is_current_ug_admission_candidate(text: str, title: str = "", url: str = "") -> bool:
+    """Keep real UG admission circulars; reject stale-cycle and unrelated source pages before Gemini."""
+    raw = repair_unicode_text(" ".join((str(title or ""), str(url or ""), str(text or ""))))
+    if len(raw.strip()) < 80:
+        return True  # Insufficient text: preserve the item for visual/PDF review.
+    if _is_postgraduate_only_source_text(raw):
+        return False
+
+    normalized = raw.translate(str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789"))
+    title_url = repair_unicode_text(" ".join((str(title or ""), str(url or ""))))
+    has_ug = bool(REVIEW_UG_ADMISSION_RE.search(normalized))
+    has_admission = bool(REVIEW_ADMISSION_ACTION_RE.search(normalized))
+    if not (has_ug and has_admission):
+        return False
+
+    current = datetime.now(DHAKA_TZ)
+    cycle_start = current.year if current.month >= 5 else current.year - 1
+    current_cycle_re = re.compile(
+        rf"\\b{cycle_start}\\s*[-/–—]\\s*(?:20)?{str(cycle_start + 1)[-2:]}\\b|"
+        rf"\\b{cycle_start}\\s*[-/]\\s*{cycle_start + 1}\\b",
+        re.I,
+    )
+    cycle_mentions = [
+        int(year)
+        for year in re.findall(r"\\b(20\\d{2})\\s*[-/–—/]\\s*(?:20)?\\d{2}\\b", normalized)
+    ]
+    if cycle_mentions and max(cycle_mentions) < cycle_start:
+        return False
+
+    has_current_cycle = bool(current_cycle_re.search(normalized))
+    has_circular_identity = bool(REVIEW_CIRCULAR_TITLE_RE.search(title_url) or REVIEW_CIRCULAR_TITLE_RE.search(normalized))
+    if not has_current_cycle and not has_circular_identity:
+        return False
+
+    if REVIEW_RESULT_ONLY_RE.search(title_url) and not has_circular_identity:
+        return False
+    return True
+
 
 def _prioritize_review_url_score(item: dict[str, Any]) -> tuple[int, int, int, int, int]:
     """Rank likely current-cycle undergraduate admission sources ahead of unrelated PDFs."""
@@ -803,6 +861,33 @@ def process_review_queue_with_gemini(
         # Reject clearly postgraduate-only source documents before calling Gemini.
         # This preserves the daily free-tier allowance for real undergraduate notices.
         source_text = str(fetched.get("text") or "")
+        # Reject stale-cycle and unrelated legacy queue entries before they consume
+        # scarce Gemini review slots. Keep short/scanned documents for visual review.
+        if not _is_current_ug_admission_candidate(
+            source_text, str(fetched.get("docTitle") or ""), str(fetched.get("docUrl") or src_url)
+        ):
+            reason = "Official source is not a current-cycle undergraduate admission circular."
+            cached_before = reviewed_cache.get(cache_key) or {}
+            reviewed_cache[cache_key] = {
+                "contentHash": doc_hash,
+                "schemaVersion": GEMINI_REVIEW_SCHEMA_VERSION,
+                "reviewedAt": now_iso,
+                "model": None,
+                "outcome": "rejected_preflight_irrelevant",
+                "attempts": int(cached_before.get("attempts") or 0) + 1,
+            }
+            for idx in item_indices:
+                review_queue[idx]["status"] = "rejected"
+                review_queue[idx]["reasons"] = [reason]
+                review_queue[idx]["lastReviewedAt"] = now_iso
+                review_queue[idx]["reviewAttempts"] = int(review_queue[idx].get("reviewAttempts") or 0) + 1
+            stats["rejectedItems"].append({
+                "slug": slug,
+                "university": uni["name"],
+                "sourceUrl": src_url,
+                "reasons": [reason],
+            })
+            continue
         if _is_postgraduate_only_source_text(source_text):
             reason = "Official source document is postgraduate-only; excluded from undergraduate review."
             for idx in item_indices:
@@ -1253,19 +1338,20 @@ def run_autonomous_cycle(
                             ),
                         )
                         stats["ocrPagesProcessed"] += ext.ocr_pages_processed
-                        candidate_texts.append(
-                            (
-                                pdf_res.final_url,
-                                "pdf",
-                                pdf_res.content_hash,
-                                ext.is_scanned_pdf,
-                                ext.ocr_method,
-                                ext.text,
-                                ext.page_count,
-                                ext.ocr_pages_processed,
-                                f"{uni['shortName']} PDF Circular",
+                        if _is_current_ug_admission_candidate(ext.text, f"{uni['shortName']} PDF Circular", pdf_res.final_url):
+                            candidate_texts.append(
+                                (
+                                    pdf_res.final_url,
+                                    "pdf",
+                                    pdf_res.content_hash,
+                                    ext.is_scanned_pdf,
+                                    ext.ocr_method,
+                                    ext.text,
+                                    ext.page_count,
+                                    ext.ocr_pages_processed,
+                                    f"{uni['shortName']} PDF Circular",
+                                )
                             )
-                        )
                         source_cache_map[src_url] = {
                             "hash": pdf_res.content_hash,
                             "etag": pdf_res.etag,
@@ -1280,7 +1366,10 @@ def run_autonomous_cycle(
                     clean_html_text = parser.text
                     doc_title = parser.title or f"{uni['shortName']} Official Circular"
 
-                    admission_page_candidate = _is_admission_candidate_page(clean_html_text, doc_title, src_url)
+                    admission_page_candidate = (
+                        _is_admission_candidate_page(clean_html_text, doc_title, src_url)
+                        and _is_current_ug_admission_candidate(clean_html_text, doc_title, src_url)
+                    )
                     if (
                         html_hash != cached.get("hash")
                         and len(clean_html_text) >= 120
