@@ -3151,7 +3151,7 @@ window.ADMISSION_EXAMS = [
     "applicationOpenDate": "2026-12-21",
     "applicationDeadline": "2027-01-14",
     "examDate": "2027-02-05",
-    "examTime": "11:59 PM",
+    "examTime": "10:00 AM–11:00 AM",
     "examLocation": "Dhaka",
     "officialUrl": "https://admission.mist.ac.bd/apply",
     "status": "Admission Open",
@@ -3215,7 +3215,7 @@ window.ADMISSION_EXAMS = [
       "applicationOpenDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2026-12-21",
         "updatedAt": "2026-12-23T17:16:08+06:00",
@@ -3225,7 +3225,7 @@ window.ADMISSION_EXAMS = [
       "applicationDeadline": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-01-14",
         "updatedAt": "2026-12-23T17:16:08+06:00",
@@ -3235,7 +3235,7 @@ window.ADMISSION_EXAMS = [
       "examDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-02-05",
         "updatedAt": "2026-12-23T17:16:08+06:00",
@@ -3243,14 +3243,10 @@ window.ADMISSION_EXAMS = [
         "ocrMethod": "digital"
       },
       "examTime": {
-        "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "activeSource": "ai",
-        "confidence": 0.75,
-        "overrideActive": false,
-        "aiValue": "11:59 PM",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "documentHash": "31b7988a116c20daeab53fee7c1676b6781f4c59fec58a4b2474633a5598c892",
-        "ocrMethod": "digital"
+        "sourceUrl": "https://admission.mist.ac.bd/apply",
+        "activeSource": "official",
+        "confidence": 1,
+        "overrideActive": false
       },
       "applicationFee": {
         "sourceUrl": "https://admission.mist.ac.bd/apply",
@@ -3336,7 +3332,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3346,18 +3342,14 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examDateStatus": {
-        "aiValue": "cancelled",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
+        "sourceUrl": "https://admission.mist.ac.bd/apply",
+        "activeSource": "official",
+        "confidence": 1,
         "overrideActive": false
       },
       "examDateType": {
@@ -3366,7 +3358,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3376,7 +3368,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3386,7 +3378,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3396,7 +3388,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3406,18 +3398,8 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "admitCardDate": {
-        "aiValue": "2027-01-18",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
       "examLocation": {
@@ -3426,7 +3408,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3480,7 +3462,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3490,18 +3472,17 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
     },
     "applicationFee": "BDT 1,100 (Unit C)",
-    "examDateStatus": "cancelled",
+    "examDateStatus": "confirmed",
     "examDateType": "written",
     "lastVerifiedAt": "2026-12-23T17:16:08+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
-    "admitCardDate": "2027-01-18",
     "gpaRequirements": {
       "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
     },
@@ -3609,7 +3590,7 @@ window.ADMISSION_EXAMS = [
     "applicationOpenDate": "2026-12-21",
     "applicationDeadline": "2027-01-14",
     "examDate": "2027-02-06",
-    "examTime": "11:59 PM",
+    "examTime": "09:00 AM–12:00 PM",
     "examLocation": "Dhaka",
     "officialUrl": "https://admission.mist.ac.bd/apply",
     "status": "Admission Open",
@@ -3625,7 +3606,7 @@ window.ADMISSION_EXAMS = [
         "eligible": true,
         "text": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
         "status": "verified",
-        "sscMin": 4.0,
+        "sscMin": 4,
         "hscMin": null,
         "combinedMin": null,
         "previousText": "(Hons.) in Chemistry and Nanoscience (CHN) B.Sc. (Hons.) in Mathematics and Data Science (MDS) Application fee If you apply for You pay C Unit C only Science Tk 1,100 Step 4 : Create Account Create account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5 Step 5 : Fill up Application Form Enter required information and submit form. The following must be uploaded to submit the application: Photo Signature Quota-supporting documents (if applicable) 6 Step 6 : Pay Application Fee Pay application fee within the timeline"
@@ -3673,7 +3654,7 @@ window.ADMISSION_EXAMS = [
       "applicationOpenDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2026-12-21",
         "updatedAt": "2026-12-23T17:16:08+06:00",
@@ -3683,7 +3664,7 @@ window.ADMISSION_EXAMS = [
       "applicationDeadline": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-01-14",
         "updatedAt": "2026-12-23T17:16:08+06:00",
@@ -3697,14 +3678,10 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "examTime": {
-        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "activeSource": "ai",
-        "confidence": 0.75,
-        "overrideActive": false,
-        "aiValue": "11:59 PM",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "ocrMethod": "digital"
+        "sourceUrl": "https://admission.mist.ac.bd/apply",
+        "activeSource": "official",
+        "confidence": 1,
+        "overrideActive": false
       },
       "applicationFee": {
         "sourceUrl": "https://admission.mist.ac.bd/apply",
@@ -3794,23 +3771,13 @@ window.ADMISSION_EXAMS = [
         "ocrMethod": "digital",
         "overrideActive": false
       },
-      "admitCardDate": {
-        "aiValue": "2027-01-18",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "overrideActive": false
-      },
       "examLocation": {
         "aiValue": "Dhaka",
         "activeSource": "ai",
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3820,7 +3787,7 @@ window.ADMISSION_EXAMS = [
             "eligible": true,
             "text": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
             "status": "verified",
-            "sscMin": 4.0,
+            "sscMin": 4,
             "hscMin": null,
             "combinedMin": null,
             "previousText": "(Hons.) in Chemistry and Nanoscience (CHN) B.Sc. (Hons.) in Mathematics and Data Science (MDS) Application fee If you apply for You pay C Unit C only Science Tk 1,100 Step 4 : Create Account Create account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5 Step 5 : Fill up Application Form Enter required information and submit form. The following must be uploaded to submit the application: Photo Signature Quota-supporting documents (if applicable) 6 Step 6 : Pay Application Fee Pay application fee within the timeline"
@@ -3864,7 +3831,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3874,7 +3841,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3884,7 +3851,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3894,7 +3861,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3904,7 +3871,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3914,8 +3881,14 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateStatus": {
+        "sourceUrl": "https://admission.mist.ac.bd/apply",
+        "activeSource": "official",
+        "confidence": 1,
         "overrideActive": false
       }
     },
@@ -3993,7 +3966,6 @@ window.ADMISSION_EXAMS = [
         "hash": "984110784ced"
       }
     ],
-    "admitCardDate": "2027-01-18",
     "examDateStart": "2027-02-06",
     "examDateEnd": "2027-02-06"
   },
@@ -4244,7 +4216,7 @@ window.ADMISSION_EXAMS = [
     "canonicalUnitKey": "unit_c",
     "canonicalUnitLabel": "C Unit — Business Studies"
   },
-    {
+  {
     "admissionType": "Public / Centralized GST Cluster",
     "applicationOpenDate": "2026-12-15",
     "applicationDeadline": "2027-01-15",
@@ -6722,8 +6694,8 @@ window.ADMISSION_EXAMS = [
         "eligible": true,
         "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
         "status": "verified",
-        "sscMin": 3.0,
-        "hscMin": 3.0,
+        "sscMin": 3,
+        "hscMin": 3,
         "combinedMin": null
       },
       "business": {
@@ -6740,16 +6712,16 @@ window.ADMISSION_EXAMS = [
         "eligible": true,
         "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
         "status": "verified",
-        "sscMin": 3.0,
-        "hscMin": 3.0,
+        "sscMin": 3,
+        "hscMin": 3,
         "combinedMin": null
       },
       "technical": {
         "eligible": true,
         "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
         "status": "verified",
-        "sscMin": 3.0,
-        "hscMin": 3.0,
+        "sscMin": 3,
+        "hscMin": 3,
         "combinedMin": null
       },
       "oLevelALevel": {
@@ -6777,7 +6749,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -6787,7 +6759,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -6797,7 +6769,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -6807,7 +6779,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -6817,21 +6789,21 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
     },
     "manualOverrides": {},
-    "confidenceScore": 1.0,
+    "confidenceScore": 1,
     "sourceDocumentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
     "revisionNumber": 1,
     "revisionHistory": [],
     "lastVerifiedAt": "2026-12-23T17:16:08+06:00",
     "applicationFee": "BDT 1,250/-",
     "gpaRequirements": {
-      "sscMin": 3.0,
-      "hscMin": 3.0,
+      "sscMin": 3,
+      "hscMin": 3,
       "summary": "HSC GPA 3.00 and SSC GPA 3.00"
     },
     "applicationInstructions": "Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd"
