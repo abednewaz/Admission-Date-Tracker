@@ -1518,261 +1518,311 @@ window.ADMISSION_EXAMS = [
     "id": "jnu-2026-27-a",
     "universityName": "JnU - Unit A",
     "universityShortName": "JnU",
-    "unit": "A Unit — Mathematical & Physical Sciences",
+    "unit": "A Unit — Science & Life and Earth Sciences",
     "admissionType": "Public / Centralized",
     "applicationOpenDate": "2026-11-25",
     "applicationDeadline": "2026-12-10",
     "examDate": "2027-01-01",
     "examTime": "10:00 AM–11:00 AM",
-    "examLocation": "Dhaka (see JnU admission instructions)",
+    "examLocation": "Dhaka",
     "officialUrl": "https://admission.jnu.ac.bd",
     "status": "Officially published",
     "dateChanged": false,
     "previousExamDate": null,
-    "notes": "Jagannath University published the 2026-27 undergraduate admission schedule. This unit's admission test date and time are now confirmed.",
+    "notes": "Official Jagannath University 2026-27 A Unit — Science & Life and Earth Sciences schedule. Application 25 Nov–10 Dec 2026; admission test in Dhaka on 2027-01-01 at 10:00 AM.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination.",
+    "requirements": "SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined SSC+HSC GPA at least 7.00, with a minimum GPA of 3.00 in each examination. Science, Madrasah (Science), and Vocational/Technical candidates with relevant subjects only.",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
-        "eligible": false,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible: Science group. Combined SSC+HSC GPA at least 7.00; minimum 3.00 in each examination."
       },
       "business": {
-        "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": false,
+        "text": "Not eligible for Unit A under the published group criteria."
       },
       "humanities": {
-        "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": false,
+        "text": "Not eligible for Unit A under the published group criteria."
       },
       "madrasa": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible only for Madrasah Science group. Combined SSC+HSC GPA at least 7.00; minimum 3.00 in each examination."
       },
       "technical": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible for Vocational/Technical candidates with relevant subjects. Combined SSC+HSC GPA at least 7.00; minimum 3.00 in each examination."
       },
       "oLevelALevel": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Not eligible for Unit A under the published group criteria."
       },
       "others": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": false,
+        "text": "Not eligible for Unit A under the published group criteria."
       }
     },
     "canonicalUnitKey": "unit_a",
-    "canonicalUnitLabel": "A Unit — Mathematical & Physical Sciences"
+    "canonicalUnitLabel": "A Unit — Science & Life and Earth Sciences",
+    "applicationFee": "BDT 1,200",
+    "gpaRequirements": {
+      "sscMin": 3,
+      "hscMin": 3,
+      "combinedMin": 7,
+      "summary": "Combined SSC+HSC GPA 7.00; minimum 3.00 in each examination."
+    },
+    "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+    "requirementsSource": "https://jnu.ac.bd/newsite/newsdetails/138779",
+    "requirementsLastChecked": "2026-12-23T17:00:00+06:00"
   },
   {
     "id": "jnu-2026-27-b",
-    "universityName": "JnU - Unit A",
+    "universityName": "JnU - Unit B",
     "universityShortName": "JnU",
-    "unit": "B Unit — Social Sciences",
+    "unit": "B Unit — Arts & Law",
     "admissionType": "Public / Centralized",
     "applicationOpenDate": "2026-11-25",
     "applicationDeadline": "2026-12-10",
     "examDate": "2027-01-15",
     "examTime": "10:00 AM–11:00 AM",
-    "examLocation": "Dhaka (see JnU admission instructions)",
+    "examLocation": "Dhaka",
     "officialUrl": "https://admission.jnu.ac.bd",
     "status": "Officially published",
     "dateChanged": false,
     "previousExamDate": null,
-    "notes": "Jagannath University published the 2026-27 undergraduate admission schedule. This unit's admission test date and time are now confirmed.",
+    "notes": "Official Jagannath University 2026-27 B Unit — Arts & Law schedule. Application 25 Nov–10 Dec 2026; admission test in Dhaka on 2027-01-15 at 10:00 AM.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination.",
+    "requirements": "SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined SSC+HSC GPA at least 6.00, with a minimum GPA of 2.75 in each examination. Applicants from all HSC groups.",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
-        "eligible": false,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "business": {
         "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "humanities": {
         "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "madrasa": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "technical": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "oLevelALevel": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: O/A-Level equivalency requires separate confirmation. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "others": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: Other equivalent qualifications require separate confirmation. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       }
     },
     "canonicalUnitKey": "unit_b",
-    "canonicalUnitLabel": "B Unit — Social Sciences"
+    "canonicalUnitLabel": "B Unit — Arts & Law",
+    "applicationFee": "BDT 1,200",
+    "gpaRequirements": {
+      "sscMin": 2.75,
+      "hscMin": 2.75,
+      "combinedMin": 6,
+      "summary": "Combined SSC+HSC GPA 6.00; minimum 2.75 in each examination."
+    },
+    "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+    "requirementsSource": "https://jnu.ac.bd/newsite/newsdetails/138779",
+    "requirementsLastChecked": "2026-12-23T17:00:00+06:00"
   },
   {
     "id": "jnu-2026-27-c",
-    "universityName": "JnU - Unit A",
+    "universityName": "JnU - Unit C",
     "universityShortName": "JnU",
-    "unit": "C Unit — Arts & Humanities, Law and ICLC",
+    "unit": "C Unit — Business Studies",
     "admissionType": "Public / Centralized",
     "applicationOpenDate": "2026-11-25",
     "applicationDeadline": "2026-12-10",
     "examDate": "2027-01-22",
     "examTime": "10:00 AM–11:00 AM",
-    "examLocation": "Dhaka (see JnU admission instructions)",
+    "examLocation": "Dhaka",
     "officialUrl": "https://admission.jnu.ac.bd",
     "status": "Officially published",
     "dateChanged": false,
     "previousExamDate": null,
-    "notes": "Jagannath University published the 2026-27 undergraduate admission schedule. This unit's admission test date and time are now confirmed.",
+    "notes": "Official Jagannath University 2026-27 C Unit — Business Studies schedule. Application 25 Nov–10 Dec 2026; admission test in Dhaka on 2027-01-22 at 10:00 AM.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination.",
+    "requirements": "SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined SSC+HSC GPA at least 6.50, with a minimum GPA of 3.00 in each examination. Applicants from all HSC groups.",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
-        "eligible": false,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.50; minimum 3.00 in each examination."
       },
       "business": {
         "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.50; minimum 3.00 in each examination."
       },
       "humanities": {
         "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.50; minimum 3.00 in each examination."
       },
       "madrasa": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.50; minimum 3.00 in each examination."
       },
       "technical": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.50; minimum 3.00 in each examination."
       },
       "oLevelALevel": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: O/A-Level equivalency requires separate confirmation. Combined SSC+HSC GPA at least 6.50; minimum 3.00 in each examination."
       },
       "others": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: Other equivalent qualifications require separate confirmation. Combined SSC+HSC GPA at least 6.50; minimum 3.00 in each examination."
       }
     },
     "canonicalUnitKey": "unit_c",
-    "canonicalUnitLabel": "C Unit — Arts & Humanities, Law and ICLC"
+    "canonicalUnitLabel": "C Unit — Business Studies",
+    "applicationFee": "BDT 1,200",
+    "gpaRequirements": {
+      "sscMin": 3,
+      "hscMin": 3,
+      "combinedMin": 6.5,
+      "summary": "Combined SSC+HSC GPA 6.50; minimum 3.00 in each examination."
+    },
+    "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+    "requirementsSource": "https://jnu.ac.bd/newsite/newsdetails/138779",
+    "requirementsLastChecked": "2026-12-23T17:00:00+06:00"
   },
   {
     "id": "jnu-2026-27-d",
-    "universityName": "JnU - Unit A",
+    "universityName": "JnU - Unit D",
     "universityShortName": "JnU",
-    "unit": "D Unit — Biological Sciences",
+    "unit": "D Unit — Social Sciences",
     "admissionType": "Public / Centralized",
     "applicationOpenDate": "2026-11-25",
     "applicationDeadline": "2026-12-10",
     "examDate": "2027-01-23",
     "examTime": "10:00 AM–11:00 AM",
-    "examLocation": "Dhaka (see JnU admission instructions)",
+    "examLocation": "Dhaka",
     "officialUrl": "https://admission.jnu.ac.bd",
     "status": "Officially published",
     "dateChanged": false,
     "previousExamDate": null,
-    "notes": "Jagannath University published the 2026-27 undergraduate admission schedule. This unit's admission test date and time are now confirmed.",
+    "notes": "Official Jagannath University 2026-27 D Unit — Social Sciences schedule. Application 25 Nov–10 Dec 2026; admission test in Dhaka on 2027-01-23 at 10:00 AM.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination.",
+    "requirements": "SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined SSC+HSC GPA at least 6.00, with a minimum GPA of 2.75 in each examination. Applicants from all HSC groups.",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
-        "eligible": false,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "business": {
         "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "humanities": {
         "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "madrasa": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "technical": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "oLevelALevel": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: O/A-Level equivalency requires separate confirmation. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       },
       "others": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: Other equivalent qualifications require separate confirmation. Combined SSC+HSC GPA at least 6.00; minimum 2.75 in each examination."
       }
     },
     "canonicalUnitKey": "unit_d",
-    "canonicalUnitLabel": "D Unit — Biological Sciences"
+    "canonicalUnitLabel": "D Unit — Social Sciences",
+    "applicationFee": "BDT 1,200",
+    "gpaRequirements": {
+      "sscMin": 2.75,
+      "hscMin": 2.75,
+      "combinedMin": 6,
+      "summary": "Combined SSC+HSC GPA 6.00; minimum 2.75 in each examination."
+    },
+    "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+    "requirementsSource": "https://jnu.ac.bd/newsite/newsdetails/138779",
+    "requirementsLastChecked": "2026-12-23T17:00:00+06:00"
   },
   {
     "id": "jnu-2026-27-e",
-    "universityName": "JnU - Unit A",
+    "universityName": "JnU - Unit E",
     "universityShortName": "JnU",
-    "unit": "E Unit — Business Studies",
+    "unit": "E Unit — Fine Arts",
     "admissionType": "Public / Centralized",
     "applicationOpenDate": "2026-11-25",
     "applicationDeadline": "2026-12-10",
     "examDate": "2027-01-08",
-    "examTime": "10:00 AM–11:30 AM",
-    "examLocation": "Dhaka (see JnU admission instructions)",
+    "examTime": "10:00 AM–11:00 AM",
+    "examLocation": "Dhaka",
     "officialUrl": "https://admission.jnu.ac.bd",
     "status": "Officially published",
     "dateChanged": false,
     "previousExamDate": null,
-    "notes": "Jagannath University published the 2026-27 undergraduate admission schedule. This unit's admission test date and time are now confirmed.",
+    "notes": "Official Jagannath University 2026-27 E Unit — Fine Arts schedule. Application 25 Nov–10 Dec 2026; admission test in Dhaka on 2027-01-08 at 10:00 AM.",
     "cycle": "2026-27 / HSC Batch 2026",
-    "requirements": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination.",
+    "requirements": "SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined SSC+HSC GPA at least 5.50, with a minimum GPA of 2.50 in each examination. Applicants from all HSC groups, including eligible Pre-BFA certificate holders.",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
-        "eligible": false,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 5.50; minimum 2.50 in each examination."
       },
       "business": {
         "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 5.50; minimum 2.50 in each examination."
       },
       "humanities": {
         "eligible": true,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 5.50; minimum 2.50 in each examination."
       },
       "madrasa": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 5.50; minimum 2.50 in each examination."
       },
       "technical": {
-        "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "eligible": true,
+        "text": "Eligible HSC group: all groups. Combined SSC+HSC GPA at least 5.50; minimum 2.50 in each examination."
       },
       "oLevelALevel": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: O/A-Level equivalency requires separate confirmation. Combined SSC+HSC GPA at least 5.50; minimum 2.50 in each examination."
       },
       "others": {
         "eligible": null,
-        "text": "Jagannath University Unit A: SSC/equivalent passed in 2023 or 2024 and HSC/equivalent in 2026; combined GPA at least 7.00 with at least 3.00 in each examination."
+        "text": "Eligible HSC group: Other equivalent qualifications require separate confirmation. Combined SSC+HSC GPA at least 5.50; minimum 2.50 in each examination."
       }
     },
     "canonicalUnitKey": "unit_e",
-    "canonicalUnitLabel": "E Unit — Business Studies"
+    "canonicalUnitLabel": "E Unit — Fine Arts",
+    "applicationFee": "BDT 1,500",
+    "gpaRequirements": {
+      "sscMin": 2.5,
+      "hscMin": 2.5,
+      "combinedMin": 5.5,
+      "summary": "Combined SSC+HSC GPA 5.50; minimum 2.50 in each examination."
+    },
+    "circularPdfUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+    "requirementsSource": "https://jnu.ac.bd/newsite/newsdetails/138779",
+    "requirementsLastChecked": "2026-12-23T17:00:00+06:00"
   },
   {
     "id": "e17",
