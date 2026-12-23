@@ -96,7 +96,9 @@ def normalize_cycle(cycle: str | None) -> str:
     raw = re.sub(r"\s+", " ", str(cycle or "")).strip()
     if not raw:
         return ""
-    m = re.match(r"^(202[4-9])\s*[-–/]\s*(?:20)?(2[5-9])$", raw)
+    if re.search(r"\b(?:spring|summer|fall|winter)\b", raw, re.I):
+        return raw.lower()
+    m = re.search(r"\b(202[4-9])\s*[-–/]\s*(?:20)?(2[5-9])\b", raw)
     if m:
         return f"{m.group(1)}-{m.group(2)}"
     return raw.lower()

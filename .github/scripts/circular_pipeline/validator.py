@@ -6,12 +6,24 @@ from datetime import date
 from typing import Any
 from urllib.parse import urlparse
 
+from .pdf_ocr import is_bijoy_ansi_mojibake
 from .unit_registry import get_university_unit_specs, resolve_canonical_unit
 
 MIN_AUTO_PUBLISH_CONFIDENCE = 0.70
 
 NOISE_RE = re.compile(
-    r"skip to (?:main )?content|edusoft consultants|home\s+faq|how\s+to\s+apply\s+mphil/phd",
+    r"skip to (?:main )?content|edusoft consultants|home\s+faq|how\s+to\s+apply\s+mphil/phd|"
+    r"select\s+pass\s+year|enter\s+your\s+hsc\s+and\s+ssc\s+information\s+correctly\.\s*check\s+info\s+cancel",
+    re.I,
+)
+FOREIGN_ONLY_RE = re.compile(
+    r"admission\s+for\s+foreign\s+students\s+is\s+conducted\s+directly|"
+    r"international\s+affairs\s+office.*(?:visa\s+processing|passport\s+copy)",
+    re.I,
+)
+NON_CIRCULAR_URL_RE = re.compile(
+    r"(?:academic[-_/ ]regulations?|ordinance|user[-_/ ]manual|flow[-_/ ]chart|"
+    r"leave[-_/ ]policy|research[-_/ ]policy|sustainability|/uploads/202[0-4]/)",
     re.I,
 )
 
@@ -62,7 +74,7 @@ def _has_group_requirement_bleed(extracted: dict[str, Any]) -> bool:
     return not bool(
         re.search(
             r"\b(?:all|every|each)\s+(?:student\s+)?groups?\b|"
-            r"\bfor all applicants\\b|সকল\s*শিক্ষার্থী",
+            r"\bfor all applicants\b|সকল\s*শিক্ষার্থী",
             texts[0],
             re.I,
         )
@@ -179,7 +191,16 @@ def validate_extracted_circular(
         val = str(extracted.get(field_name) or "")
         if val and NOISE_RE.search(val):
             errors.append(f"Navigation or contaminated text detected in {field_name}.")
+        if val and is_bijoy_ansi_mojibake(val):
+            errors.append(f"Garbled Bijoy-ANSI font encoding detected in {field_name}; OCR/Gemini transcription required.")
+        if field_name == "eligibilityCriteria" and val and FOREIGN_ONLY_RE.search(val):
+            errors.append("Foreign-student-only admission notice detected; excluded from domestic undergraduate eligibility.")
 
+    for doc_url_candidate in (source_url, str(pdf_url or "")):
+        if doc_url_candidate and NON_CIRCULAR_URL_RE.search(doc_url_candidate):
+            errors.append(f"Non-circular or archived document URL excluded from auto-publishing: {doc_url_candidate}")
+
+    cycle_year: int | None = None
     cycle_text = str(extracted.get("cycle") or "").strip()
     if not cycle_text:
         review_reasons.append("Admission session/cycle is unclear or missing; held to prevent cross-year overwrites.")

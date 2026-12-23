@@ -1591,6 +1591,7 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
         self.assertFalse(_is_gemini_api_call_error(["Gemini confirmed circular is postgraduate-only or non-undergraduate."]))
 
     def test_default_fetch_html_retries_403_responses(self):
+        import types
         from circular_pipeline import runner
 
         resp_403 = mock.Mock(status_code=403, url="https://example.edu/", headers={}, content=b"", text="Forbidden")
@@ -1601,13 +1602,17 @@ class GeminiReviewerLifecycleTests(unittest.TestCase):
             content=b"<html><title>OK</title></html>",
             text="<html><title>OK</title></html>",
         )
-        with mock.patch.object(runner.requests, "get", side_effect=[resp_403, resp_200]) as mocked_get, mock.patch.object(
+        fake_requests = types.SimpleNamespace(
+            get=mock.Mock(side_effect=[resp_403, resp_200]),
+            exceptions=types.SimpleNamespace(SSLError=type("SSLError", (Exception,), {}), HTTPError=type("HTTPError", (Exception,), {})),
+        )
+        with mock.patch.object(runner, "requests", fake_requests), mock.patch.object(
             runner.time, "sleep"
         ):
             out = runner._default_fetch_html("https://example.edu/")
 
         self.assertEqual(out["status"], 200)
-        self.assertEqual(mocked_get.call_count, 2)
+        self.assertEqual(fake_requests.get.call_count, 2)
 
     def test_transport_failure_is_not_cached_and_is_retried_next_run(self):
         from circular_pipeline.pdf_ocr import PdfDownloadResult
@@ -2641,7 +2646,7 @@ class BlockerRegressionTests(unittest.TestCase):
                         {
                             "university": "DUET",
                             "slug": "duet",
-                            "sourceUrl": "https://admission.duet.ac.bd/rejected-mba.pdf",
+                            "sourceUrl": "https://admission.duet.ac.bd/rejected-exec-notice.pdf",
                             "status": "needs_review",
                             "reasons": ["Unclear degree level"],
                         },
@@ -2660,7 +2665,7 @@ class BlockerRegressionTests(unittest.TestCase):
             from circular_pipeline.pdf_ocr import PdfDownloadResult
 
             def mock_pdf(url, **_kw):
-                if "rejected-mba" in url:
+                if "rejected-exec-notice" in url:
                     raw = b"%PDF-1.4 mba"
                 elif "pending-unclear" in url:
                     raw = b"%PDF-1.4 pending"
@@ -2681,7 +2686,7 @@ class BlockerRegressionTests(unittest.TestCase):
                     for part in content.get("parts") or []
                     if isinstance(part, dict)
                 )
-                if "rejected-mba.pdf" in prompt:
+                if "rejected-exec-notice.pdf" in prompt:
                     gem_out = {
                         "isUndergraduateCircular": False,
                         "isPostgraduateOnly": True,
@@ -2760,7 +2765,7 @@ class BlockerRegressionTests(unittest.TestCase):
             self.assertEqual(len(rev_rep["verifiedItems"]), 1)
             self.assertEqual(len(rev_rep["rejectedItems"]), 1)
             self.assertEqual(len(rev_rep["pendingItems"]), 1)
-            self.assertEqual(rev_rep["rejectedItems"][0]["sourceUrl"], "https://admission.duet.ac.bd/rejected-mba.pdf")
+            self.assertEqual(rev_rep["rejectedItems"][0]["sourceUrl"], "https://admission.duet.ac.bd/rejected-exec-notice.pdf")
             self.assertEqual(rev_rep["pendingItems"][0]["sourceUrl"], "https://admission.duet.ac.bd/pending-unclear.pdf")
 
         wf_path = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "admission-date-check.yml"
@@ -2780,11 +2785,11 @@ class BlockerRegressionTests(unittest.TestCase):
         self.assertIn("paths:", push_section)
         self.assertIn("      - university-registry.json", push_section)
         self.assertIn("      - data.js", push_section)
-        # Daily scans keep the free-tier review allowance; the one-time recovery scan disables Gemini.
+        # Daily scans keep the free-tier review allowance; expired one-time recovery cron is removed.
         self.assertIn('cron: "0 1 * * *"', header_section)
-        self.assertIn('cron: "0 9 19 12 *"', header_section)
+        self.assertNotIn('cron: "0 9 19 12 *"', header_section)
         self.assertNotIn('cron: "0 */4 * * *"', header_section)
-        self.assertIn("GEMINI_MAX_REVIEW_ITEMS: ${{ github.event.schedule == '0 9 19 12 *' && '0' || inputs.max_gemini_reviews || '30' }}", wf_text)
+        self.assertIn("GEMINI_MAX_REVIEW_ITEMS: ${{ inputs.max_gemini_reviews || '30' }}", wf_text)
         self.assertEqual(wf_text.count("REVIEW_QUEUE_ONLY: ${{ inputs.review_queue_only || false }}"), 2)
         self.assertNotIn("github.event.schedule", "\n".join(line for line in wf_text.splitlines() if "REVIEW_QUEUE_ONLY:" in line))
         self.assertIn("geminiReviewsCompleted", wf_text)
@@ -2981,6 +2986,133 @@ class GeminiTransportRetryTests(unittest.TestCase):
         self.assertEqual(breaker.transient_retries, 1)
         self.assertEqual(sleeps, [3.0])
         self.assertEqual(post_timeouts, [120, 120])
+
+
+class ProductionHardeningRegressionTests(unittest.TestCase):
+    def test_normalize_cycle_matches_embedded_batch_label_and_keeps_seasons(self):
+        from circular_pipeline.publisher import normalize_cycle
+
+        self.assertEqual(normalize_cycle("2026-27 / HSC Batch 2026"), "2026-27")
+        self.assertEqual(normalize_cycle("2026–2027"), "2026-27")
+        self.assertEqual(normalize_cycle("2026-27"), "2026-27")
+        self.assertEqual(normalize_cycle("Spring 2027"), "spring 2027")
+        self.assertNotEqual(normalize_cycle("Spring 2027"), normalize_cycle("Fall 2027"))
+
+    def test_admission_offer_cancellation_does_not_mark_exam_cancelled(self):
+        status, _ = _detect_exam_status_and_type(
+            "If false information is provided, his/her admission will be cancelled. Exam date: 18 January 2027.",
+            False,
+        )
+        self.assertEqual(status, "confirmed")
+        status_real, _ = _detect_exam_status_and_type(
+            "The Unit B admission test has been cancelled due to unavoidable circumstances.",
+            False,
+        )
+        self.assertEqual(status_real, "cancelled")
+
+    def test_bijoy_ansi_mojibake_triggers_ocr_and_fails_validation(self):
+        from circular_pipeline.pdf_ocr import _is_sparse_or_garbled, is_bijoy_ansi_mojibake
+        from circular_pipeline.validator import validate_extracted_circular
+
+        garbled = "1. MwYZ I c`v_©weÁvb wel‡q b~b¨Zg wRwcG 3.50 _vK‡Z n‡e।"
+        self.assertTrue(is_bijoy_ansi_mojibake(garbled))
+        self.assertTrue(_is_sparse_or_garbled(garbled * 5, 1))
+        self.assertFalse(is_bijoy_ansi_mojibake("Minimum GPA 3.50 in SSC and HSC Science group."))
+
+        outcome = validate_extracted_circular(
+            {
+                "sourceUrl": "https://pust.ac.bd/includes/images/notices/circular.pdf",
+                "cycle": "2026-27",
+                "isUndergraduate": True,
+                "eligibilityCriteria": garbled,
+                "examDate": "2027-01-20",
+            },
+            registry_entry={"slug": "pust", "allowedDomains": ["pust.ac.bd"]},
+        )
+        self.assertEqual(outcome.status, "rejected")
+        self.assertTrue(any("Bijoy-ANSI" in err for err in outcome.errors))
+
+    def test_validator_rejects_foreign_only_and_non_circular_urls(self):
+        from circular_pipeline.validator import validate_extracted_circular
+
+        foreign_outcome = validate_extracted_circular(
+            {
+                "sourceUrl": "https://cuet.ac.bd/admission",
+                "cycle": "2026-27",
+                "isUndergraduate": True,
+                "eligibilityCriteria": "Admission for foreign students is conducted directly through the International Affairs Office of CUET.",
+                "examDate": "2027-01-23",
+            },
+            registry_entry={"slug": "cuet", "allowedDomains": ["cuet.ac.bd"]},
+        )
+        self.assertEqual(foreign_outcome.status, "rejected")
+
+        reg_doc_outcome = validate_extracted_circular(
+            {
+                "sourceUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+                "cycle": "2026-27",
+                "isUndergraduate": True,
+                "eligibilityCriteria": "Minimum GPA 4.00 in SSC and HSC Science group with Physics, Chemistry and Mathematics.",
+                "examDate": "2027-01-29",
+            },
+            registry_entry={"slug": "butex", "allowedDomains": ["butex.edu.bd"]},
+        )
+        self.assertEqual(reg_doc_outcome.status, "rejected")
+
+    def test_validator_for_all_applicants_word_boundary_fixed(self):
+        from circular_pipeline.validator import _has_group_requirement_bleed
+
+        shared_ok = {
+            "requirementsByGroup": {
+                "science": {"status": "verified", "text": "Minimum GPA 3.00 for all applicants."},
+                "humanities": {"status": "verified", "text": "Minimum GPA 3.00 for all applicants."},
+            }
+        }
+        self.assertFalse(_has_group_requirement_bleed(shared_ok))
+
+    def test_review_queue_dedup_and_url_exclusion_before_short_text_bypass(self):
+        from circular_pipeline.runner import _dedupe_review_queue, _is_current_ug_admission_candidate
+
+        self.assertFalse(
+            _is_current_ug_admission_candidate(
+                "short",
+                title="Academic Regulations",
+                url="https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+            )
+        )
+        self.assertFalse(
+            _is_current_ug_admission_candidate(
+                "short",
+                title="User Manual",
+                url="https://uap-bd.edu/UAP_Admission_User_Manual.pdf",
+            )
+        )
+        deduped = _dedupe_review_queue([
+            {"slug": "ju", "sourceUrl": "https://ju.edu/n.pdf", "unitKey": "unit_a", "cycle": "2026-27", "status": "needs_review", "reasons": ["r1"]},
+            {"slug": "ju", "sourceUrl": "https://ju.edu/n.pdf", "unitKey": "unit_a", "cycle": "2026-27 / HSC Batch 2026", "status": "needs_review", "reasons": ["r2"]},
+        ])
+        self.assertEqual(len(deduped), 1)
+        self.assertEqual(deduped[0]["reasons"], ["r1", "r2"])
+
+    def test_data_js_has_no_duplicate_corrupt_sust_butex_cuet_or_pust_mojibake(self):
+        from circular_pipeline.pdf_ocr import is_bijoy_ansi_mojibake
+        from circular_pipeline.runner import DATA_FILE, load_data_exams
+
+        rows = load_data_exams(DATA_FILE)
+        ids = {row.get("id") for row in rows}
+        for bad_id in (
+            "auto-butex-bsc-in-textile-engineeri",
+            "auto-cuet-undergraduate-2026-27",
+            "auto-sust-unit-a1",
+            "auto-sust-unit-b",
+        ):
+            self.assertNotIn(bad_id, ids)
+        sust_b = next(row for row in rows if row.get("id") == "sust-2026-27-b")
+        self.assertEqual(sust_b.get("examDate"), "2027-01-18")
+        self.assertEqual(sust_b.get("canonicalUnitKey"), "unit_b")
+        pust = next(row for row in rows if row.get("id") == "auto-pust-unit-a")
+        self.assertEqual(pust.get("requirementsStatus"), "check_official")
+        self.assertFalse(is_bijoy_ansi_mojibake(str(pust.get("requirements") or "")))
 
 
 if __name__ == "__main__":

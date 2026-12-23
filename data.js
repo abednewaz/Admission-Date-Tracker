@@ -3630,7 +3630,7 @@ window.ADMISSION_EXAMS = [
     "examDateStart": "2027-02-05",
     "examDateEnd": "2027-02-05",
     "publicationDate": "2027-01-18",
-    "admitCardDate": "2027-01-18"
+    "admitCardDate": null
   },
   {
     "id": "auto-mist-ab",
@@ -3651,7 +3651,7 @@ window.ADMISSION_EXAMS = [
     "cycle": "2026-27",
     "source": "https://www.admission.mist.ac.bd/",
     "requirementsStatus": "verified",
-    "requirements": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
+    "requirements": "Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -4043,7 +4043,7 @@ window.ADMISSION_EXAMS = [
     ],
     "examDateStart": "2027-02-06",
     "examDateEnd": "2027-02-06",
-    "admitCardDate": "2027-01-18"
+    "admitCardDate": null
   },
   {
     "id": "auto-iut",
@@ -4809,7 +4809,7 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": "2027-01-26",
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "verified",
-    "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+    "requirements": "Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -4896,7 +4896,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 1,
         "overrideActive": false
       }
-    }
+    },
+    "canonicalUnitKey": "unit_a1"
   },
   {
     "id": "sust-2026-27-a2",
@@ -4915,7 +4916,7 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": "2027-01-26",
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "verified",
-    "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+    "requirements": "Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -5002,7 +5003,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 1,
         "overrideActive": false
       }
-    }
+    },
+    "canonicalUnitKey": "unit_a2"
   },
   {
     "id": "sust-2026-27-b",
@@ -5012,16 +5014,16 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-12-20",
     "applicationDeadline": "2027-01-02",
-    "examDate": "2027-01-17",
+    "examDate": "2027-01-18",
     "examTime": "02:30 PM–04:00 PM",
     "examLocation": "SUST, Sylhet and selected centres in Dhaka",
     "officialUrl": "https://admission.sust.edu.bd/",
     "status": "Automatically updated from official source",
     "dateChanged": true,
-    "previousExamDate": "2027-01-18",
+    "previousExamDate": "2027-01-17",
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "verified",
-    "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+    "requirements": "Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -5054,7 +5056,7 @@ window.ADMISSION_EXAMS = [
         "text": "Equivalent qualifications require official equivalency review."
       }
     },
-    "notes": "Auto-detected admission-test date from official source: https://admission.sust.edu.bd/",
+    "notes": "Official SUST portal table lists B Unit exam on 18 January 2027 (Monday), 2:30 PM – 4:00 PM, fee BDT 1,250/- (plus BDT 500/- for GCE or BDT 300/- for Dhaka center).",
     "previousRequirements": "Applicants must have passed SSC/equivalent in 2023 or 2024 and HSC/equivalent in 2025 or 2026, with GPA at least 3.00 in each examination and combined GPA at least 6.00 (including the fourth subject). For Unit A, HSC Mathematics GPA must also be at least 3.00. O-Level applicants need at least five passes with at least two B grades; A-Level/IAL applicants need at least three passes with at least one B. Unit- and programme-specific subject requirements apply. Unit B covers Social Sciences, Humanities and Business programmes; group- and department-specific subject conditions apply.",
     "requirementsChanged": true,
     "requirementsLastChecked": "2026-12-22T13:59:44+06:00",
@@ -5108,7 +5110,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 1,
         "overrideActive": false
       }
-    }
+    },
+    "canonicalUnitKey": "unit_b"
   },
   {
     "id": "cou-2026-27",
@@ -6113,7 +6116,7 @@ window.ADMISSION_EXAMS = [
     "notes": "Spring 2026–27 Slot 2. Application opens 14 December 2026; form deadline 3 January 2027 at 2:00 PM; payment deadline 4 January at 2:00 PM; undergraduate written test 5 January at 12:00 PM. Written result 10 January, viva 11 January, final result 14 January, registration 17–20 January, waiting list 21 January. Freshmen classes start 24 January (tentative).",
     "cycle": "Spring 2026-27 / HSC Batch 2026",
     "previousRequirements": "General undergraduate programs excluding B.Pharm and LL.B: SSC and HSC combined GPA at least 5.00 with minimum GPA 2.50 in each. Engineering, Architecture, CSE, Data Science and CNCS applicants need a Science background and HSC Mathematics. BBA and Arts/Social Science programs require combined GPA 5.00 with minimum 2.50 in each. O-Level: GPA 2.50 in the best five subjects; A-Level: GPA 2.00 in two subjects, with no grade below D; program-specific subject rules apply. GED is not accepted.",
-    "requirements": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
+    "requirements": "Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
     "requirementsChanged": true,
     "requirementsLastChecked": "2026-12-21T17:09:51+06:00",
     "requirementsSource": "https://study.aiub.edu/admission",
@@ -6449,8 +6452,8 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": null,
     "notes": "Verified official circular detected at https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
     "cycle": "2026-27",
-    "requirementsStatus": "verified",
-    "requirements": "1. MwYZ I c`v_©weÁvb wel‡q b~b¨Zg wRwcG 3.50 _vK‡Z n‡e। 2. SSC I HSC cixÿvq †gvU GPA 8.00 (Dfq cixÿvq b~b¨Zg 3.5)। 3. SSC I HSC cixÿvq imvqb I RxeweÁv‡b b~b¨Zg 4.00। 4. 'O' & 'A' Level G Chemistry I Biology G b~b¨Zg B †MÖW Ges Physics I Mathematics G b~b¨Zg C †MÖW।",
+    "requirementsStatus": "check_official",
+    "requirements": "Detailed Unit A eligibility criteria are published in a legacy Bijoy-encoded Bengali PDF and require OCR/visual verification before publishing verbatim. Check the official PUST PDF.",
     "requirementsSource": "https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
     "requirementsLastChecked": "2026-12-22T13:59:44+06:00",
     "requirementsByGroup": {
@@ -6480,9 +6483,9 @@ window.ADMISSION_EXAMS = [
         "status": "not_published"
       },
       "oLevelALevel": {
-        "eligible": true,
-        "text": "‘O’ & ‘A’ Level G Chemistry I Biology G b~b¨Zg B †MÖW Ges Physics I Mathematics G b~b¨Zg C †MÖW",
-        "status": "verified",
+        "eligible": null,
+        "text": "",
+        "status": "not_published",
         "sscMin": null,
         "hscMin": null,
         "combinedMin": null
@@ -6524,615 +6527,5 @@ window.ADMISSION_EXAMS = [
       "summary": "SSC I HSC cixÿvq †gvU GPA 8.00 (Dfq cixÿvq b~b¨Zg 3.5)"
     },
     "applicationInstructions": "ভর্তি সংক্রান্ত সকল তথ্য gstadmission.ac.bd-এ পাওয়া যাবে।"
-  },
-  {
-    "id": "auto-sust-unit-b",
-    "universityName": "Shahjalal University of Science & Technology (SUST)",
-    "universityShortName": "SUST",
-    "unit": "B Unit — Social Sciences, Humanities & Business",
-    "canonicalUnitKey": "unit_b",
-    "admissionType": "Public",
-    "applicationOpenDate": "Not published yet",
-    "applicationDeadline": "Not published yet",
-    "admitCardDate": null,
-    "examDate": "2026-12-20",
-    "examDateStart": "2026-12-20",
-    "examDateEnd": "2026-12-20",
-    "examDateStatus": "cancelled",
-    "examDateType": "exact",
-    "examTime": "Not published yet",
-    "examShift": null,
-    "examLocation": "Not published yet",
-    "officialUrl": "https://admission.sust.edu.bd/",
-    "status": "Automatically updated from verified official circular",
-    "dateChanged": true,
-    "previousExamDate": "2027-01-17",
-    "notes": "Auto-detected admission-test date from official source: https://admission.sust.edu.bd/",
-    "cycle": "2026-27",
-    "requirementsStatus": "verified",
-    "requirements": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test.",
-    "requirementsSource": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-    "requirementsLastChecked": "2026-12-23T18:10:23+06:00",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "business": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "technical": {
-        "eligible": null,
-        "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-        "previousText": ""
-      },
-      "oLevelALevel": {
-        "eligible": false,
-        "text": "For GCE students, those who have Physics and Chemistry at the A (GCE/IAL) level will be considered under the GCE candidates must have passed at least five subjects at IGCSE/O Level, including at least two subjects with Grade B, and at least three subjects at English (not applicable to A Level candidates) Bangla (not applicable to A Level candidates) For GCE candidates, the admission test will be held in English with",
-        "status": "verified",
-        "requiredSubjects": [
-          "Physics",
-          "Chemistry",
-          "English",
-          "Bangla"
-        ],
-        "minimumGrades": "Grade B",
-        "previousText": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test"
-      },
-      "others": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      }
-    },
-    "documentTitle": "SUST PDF Circular",
-    "publicationDate": null,
-    "evidencePageNumber": null,
-    "ocrMethod": "digital",
-    "fieldProvenance": {
-      "examDate": {
-        "aiValue": "2026-12-20",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "applicationFee": {
-        "aiValue": "BDT 500",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "requirements": {
-        "aiValue": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test.",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "examDateStart": {
-        "aiValue": "2026-12-20",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "examDateEnd": {
-        "aiValue": "2026-12-20",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "examDateStatus": {
-        "aiValue": "cancelled",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "examDateType": {
-        "aiValue": "exact",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "cycle": {
-        "aiValue": "2026-27",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "requirementsByGroup": {
-        "aiValue": {
-          "science": {
-            "eligible": null,
-            "text": "",
-            "status": "not_published"
-          },
-          "business": {
-            "eligible": null,
-            "text": "",
-            "status": "not_published"
-          },
-          "humanities": {
-            "eligible": null,
-            "text": "",
-            "status": "not_published"
-          },
-          "madrasa": {
-            "eligible": null,
-            "text": "",
-            "status": "not_published"
-          },
-          "technical": {
-            "eligible": null,
-            "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-            "previousText": ""
-          },
-          "oLevelALevel": {
-            "eligible": false,
-            "text": "For GCE students, those who have Physics and Chemistry at the A (GCE/IAL) level will be considered under the GCE candidates must have passed at least five subjects at IGCSE/O Level, including at least two subjects with Grade B, and at least three subjects at English (not applicable to A Level candidates) Bangla (not applicable to A Level candidates) For GCE candidates, the admission test will be held in English with",
-            "status": "verified",
-            "requiredSubjects": [
-              "Physics",
-              "Chemistry",
-              "English",
-              "Bangla"
-            ],
-            "minimumGrades": "Grade B",
-            "previousText": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test"
-          },
-          "others": {
-            "eligible": null,
-            "text": "",
-            "status": "not_published"
-          }
-        },
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      }
-    },
-    "manualOverrides": {},
-    "confidenceScore": 1.0,
-    "sourceDocumentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-    "revisionNumber": 2,
-    "revisionHistory": [
-      {
-        "field": "examDate",
-        "old": "2027-01-17",
-        "new": "2026-12-20",
-        "at": "2026-12-23T18:10:23+06:00",
-        "hash": "2eafc66c819b"
-      },
-      {
-        "field": "examDateEnd",
-        "old": "2027-01-02",
-        "new": "2026-12-20",
-        "at": "2026-12-23T18:10:23+06:00",
-        "hash": "2eafc66c819b"
-      },
-      {
-        "field": "examDateType",
-        "old": "range",
-        "new": "exact",
-        "at": "2026-12-23T18:10:23+06:00",
-        "hash": "2eafc66c819b"
-      }
-    ],
-    "lastVerifiedAt": "2026-12-23T18:10:23+06:00",
-    "applicationFee": "BDT 500",
-    "circularPdfUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-    "gpaRequirements": {
-      "sscMin": 2.1,
-      "hscMin": 3,
-      "summary": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test."
-    },
-    "subjectEligibility": "Physics and Chemistry at the A (GCE/IAL) level will be considered under the\nScience unit. Those with Accounting and Business Studies will be considered under the Business Studies unit, and otherwise under the\nHumanities unit.",
-    "syllabus": "syllabus. 2.",
-    "applicationInstructions": "Application Procedure\n8.1 Online application\nStudents wishing to apply for the SUST first-year, first-semester undergraduate (Honours/Engineering) admission test for 2026–2027 must apply online\nonly through https://admission.sust.edu.bd.",
-    "requiredDocuments": "required documents for evaluation to abroad-application@sust.edu by 25 December 2026. The\ndocuments include a passport-size colour photograph; passport/citizenship certificate; and certificates and mark sheets for Grade 10/O\nLevel/SSC/equivalent and Grade 12/A Level/HSC/equivalent.",
-    "specialConditions": "calculator, candidates are strictly prohibited from bringing mobile\nphones, wristwatches, or any other electronic devices into the examination hall.",
-    "previousRequirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-    "requirementsChanged": true
-  },
-  {
-    "id": "auto-cuet-undergraduate-2026-27",
-    "universityName": "Chittagong University of Engineering & Technology (CUET)",
-    "universityShortName": "CUET",
-    "unit": "Undergraduate — 2026-27",
-    "canonicalUnitKey": null,
-    "admissionType": "Public / Centralized",
-    "applicationOpenDate": "Not published yet",
-    "applicationDeadline": "Not published yet",
-    "admitCardDate": null,
-    "examDate": "2027-01-23",
-    "examDateStart": "2027-01-23",
-    "examDateEnd": "2027-01-23",
-    "examDateStatus": "confirmed",
-    "examDateType": "exact",
-    "examTime": "Not published yet",
-    "examShift": null,
-    "examLocation": "Not published yet",
-    "officialUrl": "https://cuet.ac.bd/admission",
-    "status": "Automatically published from verified official circular",
-    "dateChanged": false,
-    "previousExamDate": null,
-    "notes": "Verified official circular detected at https://cuet.ac.bd/admission",
-    "cycle": "2026-27",
-    "requirementsStatus": "verified",
-    "requirements": "Admission for foreign students is conducted directly through the International Affairs Office of CUET. All required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs. Admission is based on previous academic performance in Mathematics, Physics, Chemistry, and English, along with overall academic merit. Selected applicants will receive an official offer letter along with instructions regarding visa processing, enrollment, and accommodation",
-    "requirementsSource": "https://cuet.ac.bd/admission",
-    "requirementsLastChecked": "2026-12-23T17:16:08+06:00",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "business": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "technical": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "Admission for foreign students is conducted directly through the International Affairs Office of CUET. All required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs. Admission is based on previous academic performance in Mathematics, Physics, Chemistry, and English, along with overall academic merit. Selected applicants will receive an official offer letter along with instructions regarding visa processing, enrollment, and accommodation",
-        "previousText": ""
-      },
-      "others": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      }
-    },
-    "documentTitle": "Admission - CUET",
-    "publicationDate": null,
-    "evidencePageNumber": null,
-    "ocrMethod": "digital",
-    "fieldProvenance": {
-      "examDate": {
-        "aiValue": "2027-01-23",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
-        "sourceUrl": "https://cuet.ac.bd/admission",
-        "documentHash": "07fb66be27a19ba3622357e183a3ca4b4dc989ba22f52c3761381d0e7ff10605",
-        "confidence": 0.85,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
-      "requirements": {
-        "aiValue": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
-        "sourceUrl": "https://cuet.ac.bd/admission",
-        "documentHash": "07fb66be27a19ba3622357e183a3ca4b4dc989ba22f52c3761381d0e7ff10605",
-        "confidence": 0.85,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      }
-    },
-    "manualOverrides": {},
-    "confidenceScore": 0.85,
-    "sourceDocumentHash": "07fb66be27a19ba3622357e183a3ca4b4dc989ba22f52c3761381d0e7ff10605",
-    "revisionNumber": 1,
-    "revisionHistory": [],
-    "lastVerifiedAt": "2026-12-23T13:02:20+06:00",
-    "gpaRequirements": {
-      "summary": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions."
-    },
-    "subjectEligibility": "Mathematics, Science, Chemistry and English in Higher Secondary or equivalent examination and the candidates preference. The university and the department for admission will be determined according to the merit rank obtained in the admission test by the candidate and his/her preference.",
-    "applicationInstructions": "application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
-    "requiredDocuments": "required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs.",
-    "previousRequirements": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
-    "requirementsChanged": true
-  },
-  {
-    "id": "auto-sust-unit-a1",
-    "universityName": "Shahjalal University of Science & Technology (SUST)",
-    "universityShortName": "SUST",
-    "unit": "A1 Unit — Science, Engineering & Technology",
-    "canonicalUnitKey": "unit_a1",
-    "admissionType": "Public",
-    "applicationOpenDate": "2026-12-20",
-    "applicationDeadline": "2027-01-02",
-    "admitCardDate": null,
-    "examDate": "2027-01-17",
-    "examDateStart": "2027-01-17",
-    "examDateEnd": "2027-01-17",
-    "examDateStatus": "confirmed",
-    "examDateType": "exact",
-    "examTime": "Not published yet",
-    "examShift": null,
-    "examLocation": "Not published yet",
-    "officialUrl": "https://admission.sust.edu.bd/",
-    "status": "Automatically published from verified official circular",
-    "dateChanged": false,
-    "previousExamDate": null,
-    "notes": "Verified official circular detected at https://admission.sust.edu.bd/",
-    "cycle": "2026-27",
-    "requirementsStatus": "verified",
-    "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-    "requirementsSource": "https://admission.sust.edu.bd/",
-    "requirementsLastChecked": "2026-12-23T18:10:23+06:00",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": true,
-        "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
-        "status": "verified",
-        "sscMin": 3.0,
-        "hscMin": 3.0,
-        "combinedMin": null
-      },
-      "business": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "madrasa": {
-        "eligible": true,
-        "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
-        "status": "verified",
-        "sscMin": 3.0,
-        "hscMin": 3.0,
-        "combinedMin": null
-      },
-      "technical": {
-        "eligible": true,
-        "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-        "previousText": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00"
-      },
-      "oLevelALevel": {
-        "eligible": true,
-        "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-        "previousText": "GCE IAL or A-Level | 2026 or 2025 | At least 3 passes, with at least one B. GCE IGCSE or O-Level | 2023 or 2024 | At least 5 passes, with at least two B"
-      },
-      "others": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      }
-    },
-    "documentTitle": "Admission for 2026-27 at Shahjalal University of Science and Technology",
-    "publicationDate": null,
-    "evidencePageNumber": null,
-    "ocrMethod": "gemini-vision",
-    "fieldProvenance": {
-      "applicationOpenDate": {
-        "aiValue": "2026-12-20",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/",
-        "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "overrideActive": false
-      },
-      "applicationDeadline": {
-        "aiValue": "2027-01-02",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/",
-        "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "overrideActive": false
-      },
-      "examDate": {
-        "aiValue": "2027-01-17",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/",
-        "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "overrideActive": false
-      },
-      "applicationFee": {
-        "aiValue": "BDT 1,250/-",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/",
-        "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "overrideActive": false
-      },
-      "requirements": {
-        "aiValue": "HSC (General/Madrasah/Technical) or Equivalent (Passing Year 2025 or 2026) GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent (Passing Year 2023 or 2024) GPA 3.00",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "sourceUrl": "https://admission.sust.edu.bd/",
-        "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "overrideActive": false
-      }
-    },
-    "manualOverrides": {},
-    "confidenceScore": 1.0,
-    "sourceDocumentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-    "revisionNumber": 1,
-    "revisionHistory": [],
-    "lastVerifiedAt": "2026-12-23T17:16:08+06:00",
-    "applicationFee": "BDT 1,250/-",
-    "gpaRequirements": {
-      "sscMin": 3.0,
-      "hscMin": 3.0,
-      "summary": "HSC GPA 3.00 and SSC GPA 3.00"
-    },
-    "applicationInstructions": "Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd",
-    "previousRequirements": "HSC (General/Madrasah/Technical) or Equivalent (Passing Year 2025 or 2026) GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent (Passing Year 2023 or 2024) GPA 3.00",
-    "requirementsChanged": true
-  },
-  {
-    "id": "auto-butex-bsc-in-textile-engineeri",
-    "universityName": "Bangladesh University of Textiles (BUTEX)",
-    "universityShortName": "BUTEX",
-    "unit": "BSc in Textile Engineering",
-    "canonicalUnitKey": "bsc_in_textile_engineering",
-    "admissionType": "Public",
-    "applicationOpenDate": "2026-12-10",
-    "applicationDeadline": "Not published yet",
-    "admitCardDate": null,
-    "examDate": "Not published yet",
-    "examDateStart": null,
-    "examDateEnd": null,
-    "examDateStatus": "tentative",
-    "examDateType": "exact",
-    "examTime": "Not published yet",
-    "examShift": null,
-    "examLocation": "Not published yet",
-    "officialUrl": "https://www.butex.edu.bd/",
-    "status": "Automatically published from verified official circular",
-    "dateChanged": false,
-    "previousExamDate": null,
-    "notes": "Verified official circular detected at https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
-    "cycle": "2026-27",
-    "requirementsStatus": "verified",
-    "requirements": "Candidates for admission in B. Sc. in Textile Engineering program must passed the HSC or equivalent examination from a Higher Secondary Education Board in Bangladesh (after 12 years of schooling) with Physics, Chemistry and Mathematics or any examination in Higher Secondary level recognized as equivalent by the Equivalence Committee of this University and must also fulfill all other requirements prescribed by the Adm",
-    "requirementsSource": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
-    "requirementsLastChecked": "2026-12-23T18:10:23+06:00",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": true,
-        "text": "Candidates for admission in B. Sc. in Textile Engineering program must passed the HSC or equivalent examination from a Higher Secondary Education Board in Bangladesh (after 12 years of schooling) with Physics, Chemistry and Mathematics",
-        "status": "verified",
-        "sscMin": null,
-        "hscMin": null,
-        "combinedMin": null
-      },
-      "business": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "technical": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "oLevelALevel": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "others": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      }
-    },
-    "documentTitle": "BSc in Textile Engineering Undergraduate Admission Session: 2026-27",
-    "publicationDate": null,
-    "evidencePageNumber": 1,
-    "ocrMethod": "gemini-vision",
-    "fieldProvenance": {
-      "applicationOpenDate": {
-        "aiValue": "2026-12-10",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
-        "documentHash": "caa58e68e3fa56a25acf0c93945fc67db507ced85bbe2cb810ab83860c8f3030",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "pageNumber": 1,
-        "overrideActive": false
-      },
-      "requirements": {
-        "aiValue": "Candidates for admission in B. Sc. in Textile Engineering program must passed the HSC or equivalent examination from a Higher Secondary Education Board in Bangladesh (after 12 years of schooling) with Physics, Chemistry and Mathematics or any examination in Higher Secondary level recognized as equivalent by the Equivalence Committee of this University and must also fulfill all other requirements prescribed by the Adm",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T18:10:23+06:00",
-        "sourceUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
-        "documentHash": "caa58e68e3fa56a25acf0c93945fc67db507ced85bbe2cb810ab83860c8f3030",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "pageNumber": 1,
-        "overrideActive": false
-      }
-    },
-    "manualOverrides": {},
-    "confidenceScore": 1.0,
-    "sourceDocumentHash": "caa58e68e3fa56a25acf0c93945fc67db507ced85bbe2cb810ab83860c8f3030",
-    "revisionNumber": 1,
-    "revisionHistory": [],
-    "lastVerifiedAt": "2026-12-23T18:10:23+06:00",
-    "circularPdfUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
-    "subjectEligibility": "Physics, Chemistry and Mathematics"
   }
 ];

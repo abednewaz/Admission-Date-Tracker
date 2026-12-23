@@ -80,23 +80,32 @@ PIPELINE_VERSION = 8
 
 
 def _dedupe_review_queue(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Keep one latest review item for each university/source/unit/cycle/reason identity."""
+    """Keep one latest review item for each university/source/unit/cycle/status identity."""
     unique: dict[tuple[Any, ...], dict[str, Any]] = {}
     for item in entries:
         if not isinstance(item, dict):
             continue
-        reasons = tuple(str(x) for x in (item.get("reasons") or []))
-        conflicts = tuple(sorted(str(x) for x in (item.get("conflictingSources") or [])))
+        source_url = str(item.get("sourceUrl") or "").strip()
         key = (
-            str(item.get("slug") or ""),
-            str(item.get("sourceUrl") or ""),
-            str(item.get("unitKey") or ""),
+            str(item.get("slug") or "").strip().lower(),
+            source_url,
+            str(item.get("unitKey") or "").strip().lower(),
             normalize_cycle(item.get("cycle")),
-            str(item.get("status") or ""),
-            reasons,
-            conflicts,
+            str(item.get("status") or "").strip().lower(),
         )
-        unique[key] = item
+        prev = unique.get(key)
+        if prev is None:
+            unique[key] = item
+        else:
+            # Merge unique reasons and conflicts instead of multiplying queue rows for the same document.
+            merged_reasons = list(dict.fromkeys([*(prev.get("reasons") or []), *(item.get("reasons") or [])]))
+            merged_conflicts = sorted(set([*(prev.get("conflictingSources") or []), *(item.get("conflictingSources") or [])]))
+            merged = dict(item)
+            if merged_reasons:
+                merged["reasons"] = merged_reasons[:5]
+            if merged_conflicts:
+                merged["conflictingSources"] = merged_conflicts
+            unique[key] = merged
     return list(unique.values())
 
 
@@ -295,6 +304,11 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
         "Accept": "text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8",
         "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
         "Cache-Control": "no-cache",
+        "Upgrade-Insecure-Requests": "1",
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "none",
+        "Sec-Fetch-User": "?1",
         "Referer": f"{parsed.scheme}://{parsed.netloc}/",
     }
     if etag:
@@ -338,7 +352,7 @@ def _default_fetch_html(url: str, *, etag: str | None = None, last_modified: str
                     message = str(exc).lower()
                     if "certificate verify failed" in message or "certificateverifyfailed" in message or attempt >= 1:
                         raise
-                elif attempt >= 2 or isinstance(exc, requests.exceptions.HTTPError):
+                elif attempt >= 1 or isinstance(exc, requests.exceptions.HTTPError):
                     raise
                 time.sleep(1.5 * (2 ** attempt))
         if last_error:
@@ -459,8 +473,9 @@ def _default_fetch_image(url: str) -> dict[str, Any]:
 
 
 REVIEW_URL_EXCLUDE_RE = re.compile(
-    r"(?:leave[-_/ ]policy|academic[-_/ ]regulations?|sustainability|research[-_/ ]policy|"
-    r"career|job[-_/ ]circular|postgraduate|mba|mphil|phd|doctoral)",
+    r"(?:leave[-_/ ]policy|academic[-_/ ]regulations?|\bordinance\b|user[-_/ ]manual|flow[-_/ ]chart|"
+    r"selected[-_/ ]list|final[-_/ ]selected|selected[-_/ ]results?|\bsustainability\b|research[-_/ ]policy|"
+    r"\bcareer\b|job[-_/ ]circular|\bpostgraduate\b|masters?[-_/ ]instruction|\bmba\b|\bmphil\b|\bphd\b|\bdoctoral\b|/uploads/202[0-4]/)",
     re.I,
 )
 REVIEW_CURRENT_CYCLE_RE = re.compile(r"(?:2026[-_/ ]?27|2027|spring[-_/ ]?2027|2026)", re.I)
@@ -479,17 +494,27 @@ REVIEW_CIRCULAR_TITLE_RE = re.compile(
     re.I,
 )
 REVIEW_RESULT_ONLY_RE = re.compile(
-    r"(?:admission\s+(?:test\s+)?result|merit\s+list|waiting\s+list|seat\s+plan|"
-    r"selected\s+candidates|eligible\s+candidates|ফলাফল|মেধা\s*তালিকা|অপেক্ষমাণ\s*তালিকা|আসন\s*বিন্যাস)",
+    r"(?:admission\s+(?:test\s+)?result|selected\s+results?|final\s+selected\s+list|"
+    r"merit\s+list|waiting\s+list|seat\s+plan|user\s+manual|academic\s+regulations?|"
+    r"ordinance|flow\s+chart|selected\s+candidates|eligible\s+candidates|"
+    r"ফলাফল|মেধা\s*তালিকা|অপেক্ষমাণ\s*তালিকা|আসন\s*বিন্যাস)",
     re.I,
 )
 
 
 def _is_current_ug_admission_candidate(text: str, title: str = "", url: str = "") -> bool:
     """Keep real UG admission circulars; reject stale-cycle and unrelated source pages before Gemini."""
-    raw = repair_unicode_text(" ".join((str(title or ""), str(url or ""), str(text or ""))))
-    if len(raw.strip()) < 80:
-        return True  # Insufficient text: preserve the item for visual/PDF review.
+    from urllib.parse import unquote
+
+    url_str = unquote(str(url or ""))
+    title_str = str(title or "")
+    body_str = str(text or "")
+    if REVIEW_URL_EXCLUDE_RE.search(f"{title_str} {url_str}"):
+        return False
+    body_and_title = repair_unicode_text(" ".join((title_str, body_str)))
+    if len(body_and_title.strip()) < 80:
+        return True  # Insufficient extracted text: preserve for visual/PDF review.
+    raw = repair_unicode_text(" ".join((title_str, url_str, body_str)))
     if _is_postgraduate_only_source_text(raw):
         return False
 
@@ -1750,6 +1775,12 @@ def run_autonomous_cycle(
         "geminiCircuitBreakerReason": breaker.breaker_reason or None,
         "geminiReviewReport": gemini_review_report,
         "reviewQueueRemaining": len(state.get("reviewQueue") or []),
+        "pendingReviewCount": sum(
+            1 for item in (state.get("reviewQueue") or []) if isinstance(item, dict) and item.get("status") == "needs_review"
+        ),
+        "rejectedReviewCount": sum(
+            1 for item in (state.get("reviewQueue") or []) if isinstance(item, dict) and item.get("status") != "needs_review"
+        ),
         "incompleteMultiUnitCount": len(incomplete_multi_unit),
         "incompleteMultiUnitUniversities": incomplete_multi_unit,
         "lastSuccessfulScanAt": last_success_iso,

@@ -272,6 +272,8 @@
       "websiteUrl": "https://brur.ac.bd/",
       "admissionPortalUrl": "https://brur.ac.bd/admission/",
       "noticeBoardUrls": [
+        "https://www.brur.ac.bd/public/admission/undergraduate",
+        "https://www.brur.ac.bd/public/index.php/notice-section",
         "https://brur.ac.bd/public/admission/undergraduate",
         "https://brur.ac.bd/public/index.php/notice-section",
         "https://brur.ac.bd/admission/undergraduate",
@@ -279,7 +281,8 @@
         "https://brur.ac.bd/admission/"
       ],
       "allowedDomains": [
-        "brur.ac.bd"
+        "brur.ac.bd",
+        "www.brur.ac.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",

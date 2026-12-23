@@ -314,8 +314,24 @@ def _extract_digital_pypdf(content: bytes) -> tuple[str, int]:
     return repair_unicode_text("\n\n".join(pages)), len(reader.pages)
 
 
+BIJOY_ANSI_TOKEN_RE = re.compile(
+    r"(?:‡[A-Za-z`~^]|†[A-Za-z`~^]|©[A-Za-z]|¨[A-Za-z]|ÿ|wRwcG|c`v_©|weÁvb|b~b¨Zg|_vK‡Z|cixÿv|†gvU|wel‡q|†MÖW|imvqb|RxeweÁvb)"
+)
+
+
+def is_bijoy_ansi_mojibake(text: str) -> bool:
+    """Detect legacy Bijoy/SutonnyMJ ANSI-encoded Bengali text masquerading as ASCII/Latin-1."""
+    sample = str(text or "")
+    if not sample:
+        return False
+    hits = len(BIJOY_ANSI_TOKEN_RE.findall(sample))
+    return hits >= 3 or (len(sample) < 120 and hits >= 2)
+
+
 def _is_sparse_or_garbled(text: str, page_count: int) -> bool:
     if not text or not text.strip():
+        return True
+    if is_bijoy_ansi_mojibake(text):
         return True
     meaningful = MEANINGFUL_TEXT_RE.findall(text)
     if len(meaningful) < 120:

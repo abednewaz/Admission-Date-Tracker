@@ -58,6 +58,11 @@ function examStartDate(value) {
   return match ? parseDate(match[1]) : null;
 }
 
+function isInactiveExamStatus(e) {
+  const status = String(e?.examDateStatus || '').toLowerCase();
+  return status === 'cancelled' || status === 'canceled' || status === 'postponed';
+}
+
 function chooseNextExam(exams, universityName, today, systemStatus) {
   const rows = exams
     .filter(
@@ -67,6 +72,7 @@ function chooseNextExam(exams, universityName, today, systemStatus) {
         e.examDate &&
         e.examDate !== 'Not published yet' &&
         e.examDate !== 'Better check Yourself' &&
+        !isInactiveExamStatus(e) &&
         !isCourtSuspended(e, systemStatus)
     )
     .map((e) => ({ e, date: examStartDate(e.examDate) }))

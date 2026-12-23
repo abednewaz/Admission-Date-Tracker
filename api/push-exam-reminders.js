@@ -158,7 +158,16 @@ export default async function handler(req, res) {
       let expired = false;
 
       for (const exam of exams) {
-        if (!marked.includes(exam.universityName) || suspended(exam, systemStatus)) continue;
+        const examStatus = String(exam?.examDateStatus || '').toLowerCase();
+        if (
+          !marked.includes(exam.universityName) ||
+          suspended(exam, systemStatus) ||
+          examStatus === 'cancelled' ||
+          examStatus === 'canceled' ||
+          examStatus === 'postponed'
+        ) {
+          continue;
+        }
         const moment = examDateTime(exam);
         if (!moment) continue;
         const diff = moment.getTime() - now;

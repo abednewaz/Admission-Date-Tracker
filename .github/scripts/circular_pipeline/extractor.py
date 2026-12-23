@@ -20,7 +20,7 @@ except ImportError:  # pragma: no cover
     requests = None  # type: ignore
 
 BANGLA_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
-DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_OCR_MODEL", "gemini-4-hydrogen")
+DEFAULT_GEMINI_MODEL = os.environ.get("GEMINI_OCR_MODEL", "gemini-3.5-flash-lite")
 
 MONTH_MAP = {
     "january": 1, "jan": 1, "জানুয়ারি": 1, "জানুয়ারি": 1,
@@ -115,8 +115,11 @@ STATUS_POSTPONED_RE = re.compile(r"\bpostponed\b|স্থগিত", re.I)
 STATUS_RESCHEDULED_RE = re.compile(r"\brescheduled\b|পুনঃ?\s*নির্ধারিত|পুনর্নির্ধারিত|তারিখ\s+পরিবর্তন", re.I)
 STATUS_CANCELLED_RE = re.compile(r"\bcancelled\b|\bcanceled\b|বাতিল", re.I)
 STATUS_CANCELLED_CONTEXT_RE = re.compile(
-    r"(?:admission|written|unit|entrance|entry|exam(?:ination)?|test|পরীক্ষা)[^.!?।\n]{0,120}(?:cancelled|canceled|বাতিল)|"
-    r"(?:cancelled|canceled|বাতিল)[^.!?।\n]{0,120}(?:admission|written|unit|entrance|entry|exam(?:ination)?|test|পরীক্ষা)",
+    r"(?:(?:admission|entrance|entry|written|mcq|preliminary|unit)\s+(?:test|exam(?:ination)?|schedule)|"
+    r"\bexam(?:ination)?\b|ভর্তি\s*পরীক্ষা|পরীক্ষা)"
+    r"[^.!?।\n]{0,60}(?:has\s+been\s+|have\s+been\s+|is\s+|was\s+|are\s+|stands?\s+)?(?:cancelled|canceled|বাতিল)|"
+    r"(?:cancelled|canceled|বাতিল)\s+(?:the\s+|this\s+|all\s+)?(?:(?:admission|entrance|entry|written|mcq|preliminary)\s+(?:test|exam(?:ination)?|schedule)|"
+    r"\bexam(?:ination)?\b|ভর্তি\s*পরীক্ষা|পরীক্ষা)",
     re.I,
 )
 STATUS_TENTATIVE_RE = re.compile(r"\btentative\b|\bprovisional\b|\blikely\b|subject\s+to\s+change|সম্ভাব্য|অস্থায়ী", re.I)
