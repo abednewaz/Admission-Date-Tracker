@@ -667,9 +667,10 @@
       "websiteUrl": "https://jnu.ac.bd/",
       "admissionPortalUrl": "https://admission.jnu.ac.bd/",
       "noticeBoardUrls": [
+        "https://jnu.ac.bd/newsite/newsdetails/138779",
+        "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
         "https://admission.jnu.ac.bd/",
-        "https://jnu.ac.bd/",
-        "https://admission.jnu.ac.bd"
+        "https://jnu.ac.bd/"
       ],
       "allowedDomains": [
         "jnu.ac.bd",
