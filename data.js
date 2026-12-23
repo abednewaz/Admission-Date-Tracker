@@ -4216,7 +4216,7 @@ window.ADMISSION_EXAMS = [
     "canonicalUnitKey": "unit_c",
     "canonicalUnitLabel": "C Unit — Business Studies"
   },
-  {
+    {
     "admissionType": "Public / Centralized GST Cluster",
     "applicationOpenDate": "2026-12-15",
     "applicationDeadline": "2027-01-15",
@@ -6694,8 +6694,8 @@ window.ADMISSION_EXAMS = [
         "eligible": true,
         "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
         "status": "verified",
-        "sscMin": 3,
-        "hscMin": 3,
+        "sscMin": 3.0,
+        "hscMin": 3.0,
         "combinedMin": null
       },
       "business": {
@@ -6712,16 +6712,16 @@ window.ADMISSION_EXAMS = [
         "eligible": true,
         "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
         "status": "verified",
-        "sscMin": 3,
-        "hscMin": 3,
+        "sscMin": 3.0,
+        "hscMin": 3.0,
         "combinedMin": null
       },
       "technical": {
         "eligible": true,
         "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
         "status": "verified",
-        "sscMin": 3,
-        "hscMin": 3,
+        "sscMin": 3.0,
+        "hscMin": 3.0,
         "combinedMin": null
       },
       "oLevelALevel": {
@@ -6749,7 +6749,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -6759,7 +6759,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -6769,7 +6769,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -6779,7 +6779,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -6789,21 +6789,21 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T17:16:08+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/",
         "documentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
     },
     "manualOverrides": {},
-    "confidenceScore": 1,
+    "confidenceScore": 1.0,
     "sourceDocumentHash": "b85660fe100d5240490137b46d305685c8acc85686b2bb73e9fa46b5d69205ea",
     "revisionNumber": 1,
     "revisionHistory": [],
     "lastVerifiedAt": "2026-12-23T17:16:08+06:00",
     "applicationFee": "BDT 1,250/-",
     "gpaRequirements": {
-      "sscMin": 3,
-      "hscMin": 3,
+      "sscMin": 3.0,
+      "hscMin": 3.0,
       "summary": "HSC GPA 3.00 and SSC GPA 3.00"
     },
     "applicationInstructions": "Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd"
