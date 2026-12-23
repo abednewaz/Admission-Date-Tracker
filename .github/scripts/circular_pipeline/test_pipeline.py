@@ -14,7 +14,7 @@ if str(SCRIPTS_ROOT) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_ROOT))
 
 from circular_pipeline.discovery import discover_and_verify_universities, verify_discovered_university
-from circular_pipeline.extractor import extract_circular_fields
+from circular_pipeline.extractor import extract_circular_fields, _detect_exam_status_and_type, _extract_fields_from_text_block
 from circular_pipeline.pdf_ocr import download_pdf, extract_pdf_content, is_valid_pdf_bytes
 from circular_pipeline.publisher import (
     load_data_exams,
@@ -237,18 +237,18 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertEqual(by_slug["bracu"]["admissionPortalUrl"], "https://www.bracu.ac.bd/ug-domestic-applicant")
             self.assertIn("mic.mist.ac.bd", by_slug["mist"]["allowedDomains"])
             self.assertIn("admissions.northsouth.edu", by_slug["nsu"]["allowedDomains"])
-            self.assertEqual(by_slug["kuet"]["noticeBoardUrls"][:3], ["https://admission.kuet.ac.bd/", "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf", "https://www.kuet.ac.bd/registrar"])
+            self.assertEqual(by_slug["kuet"]["noticeBoardUrls"][:3], ["https://kuet.ac.bd/notices/all", "https://kuet.ac.bd/", "https://admission.kuet.ac.bd/"])
             self.assertIn("https://mic.mist.ac.bd/notices", by_slug["mist"]["noticeBoardUrls"])
             self.assertEqual(by_slug["mist"]["noticeBoardUrls"][:3], ["https://admission.mist.ac.bd/apply", "https://special-enrollment.mist.ac.bd/", "https://mic.mist.ac.bd/notices"])
             self.assertIn("admission.mist.ac.bd", by_slug["mist"]["allowedDomains"])
             self.assertIn("special-enrollment.mist.ac.bd", by_slug["mist"]["allowedDomains"])
-            self.assertEqual(by_slug["seu"]["noticeBoardUrls"][:3], ["https://seu.edu.bd/admissions", "https://seu.edu.bd/public/admission-faqs", "https://seu.edu.bd/admission-requirements-undergraduate"])
+            self.assertEqual(by_slug["seu"]["noticeBoardUrls"][:3], ["https://seu.edu.bd/public/admissions", "https://admission.seu.edu.bd/", "https://admission.seu.edu.bd/index"])
             self.assertNotIn("english.seu.edu.bd", by_slug["seu"]["allowedDomains"])
             self.assertNotIn("bangla.seu.edu.bd", by_slug["seu"]["allowedDomains"])
             self.assertIn("https://admission.iutoic-dhaka.edu/notice", by_slug["iut"]["noticeBoardUrls"])
-            self.assertIn("https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html", by_slug["nsu"]["noticeBoardUrls"])
+            self.assertIn("https://admissions.northsouth.edu/", by_slug["nsu"]["noticeBoardUrls"])
             self.assertEqual(by_slug["nsu"]["admissionPortalUrl"], "https://apply.northsouth.edu/admission_registration_office.view")
-            self.assertEqual(by_slug["nsu"]["noticeBoardUrls"][:3], ["https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html", "https://www.northsouth.edu/", "https://admissions.northsouth.edu/requirement"])
+            self.assertEqual(by_slug["nsu"]["noticeBoardUrls"][:3], ["https://admissions.northsouth.edu/", "https://apply.northsouth.edu/", "https://apply.northsouth.edu/admission_registration_office.view"])
             self.assertIn("https://seu.edu.bd/admissions", by_slug["seu"]["noticeBoardUrls"])
             self.assertEqual(by_slug["seu"]["admissionPortalUrl"], "https://seu.edu.bd/admissions")
             self.assertNotIn("admission.seu.edu.bd", by_slug["seu"]["allowedDomains"])
@@ -359,6 +359,32 @@ class PdfDownloadAndOcrTests(unittest.TestCase):
         self.assertEqual(res.ocr_method, "gemini")
         self.assertEqual(res.ocr_pages_processed, 4)
         self.assertIn("BDT 1,000", res.text)
+
+
+class ExamFieldSemanticsTests(unittest.TestCase):
+    def test_shortlist_date_is_not_admit_card_date_and_exam_time_is_labeled(self):
+        sample = """
+        Application deadline: 14 January 2027 at 11:59 PM.
+        Admit card download will be available after publication of the eligible examinees list on 18 January 2027.
+        Admission test will be held on 5 February 2027 from 10:00 AM to 11:00 AM.
+        """
+        extracted = _extract_fields_from_text_block(
+            sample,
+            university_name="MIST",
+            source_url="https://special-enrollment.mist.ac.bd/",
+        )
+        self.assertIsNone(extracted["admitCardDate"])
+        self.assertEqual(extracted["examTime"], "10:00 AM–11:00 AM")
+        self.assertEqual(extracted["examDateStatus"], "confirmed")
+
+    def test_application_cancellation_does_not_cancel_the_exam(self):
+        status, _ = _detect_exam_status_and_type(
+            "The application may be cancelled if the fee is not paid. The admission test will be held on 5 February 2027.",
+            False,
+        )
+        self.assertEqual(status, "confirmed")
+        status, _ = _detect_exam_status_and_type("The admission test has been cancelled.", False)
+        self.assertEqual(status, "cancelled")
 
 
 class ExtractionValidationAndPublishingTests(unittest.TestCase):
