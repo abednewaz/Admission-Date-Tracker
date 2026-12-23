@@ -119,10 +119,10 @@ CURATED_REGISTRY_SEEDS: list[dict[str, Any]] = [
         "shortName": "KUET",
         "institutionType": "Public / Centralized",
         "conductsAdmissionTest": True,
-        "websiteUrl": "https://www.kuet.ac.bd/",
+        "websiteUrl": "https://kuet.ac.bd/",
         "admissionPortalUrl": "https://admission.kuet.ac.bd/",
-        "noticeBoardUrls": ["https://www.kuet.ac.bd/","https://admission.kuet.ac.bd/","https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf","https://www.kuet.ac.bd/registrar"],
-        "allowedDomains": ["kuet.ac.bd","admission.kuet.ac.bd","www.kuet.ac.bd"],
+        "noticeBoardUrls": ["https://kuet.ac.bd/notices/all","https://kuet.ac.bd/","https://admission.kuet.ac.bd/","https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf"],
+        "allowedDomains": ["kuet.ac.bd","admission.kuet.ac.bd"],
         "logoFilename": "KUET.webp",
     },
     {
