@@ -39,6 +39,19 @@ window.ADMISSION_NOTICES = [
     "generatedBy": "autonomous-circular-monitor"
   },
   {
+    "university": "BUTEX",
+    "title": "BUTEX Admission Circular 2026-27 Updated",
+    "date": "2026-12-23",
+    "url": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+    "source": "BUTEX Official Circular",
+    "sourceUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+    "noticeBoardUrl": "https://www.butex.edu.bd/admission/",
+    "summary": "Verified official circular processed via Gemini review (gemini-vision).",
+    "important": true,
+    "notify": true,
+    "generatedBy": "autonomous-circular-monitor"
+  },
+  {
     "university": "Shahjalal University of Science & Technology (SUST)",
     "title": "SUST Admission Guidelines | Academic Session 2026–2027",
     "date": "2026-12-22",

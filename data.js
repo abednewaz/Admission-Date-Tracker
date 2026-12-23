@@ -3152,7 +3152,7 @@ window.ADMISSION_EXAMS = [
     "applicationDeadline": "2027-01-14",
     "examDate": "2027-02-05",
     "examTime": "10:00 AM–11:00 AM",
-    "examLocation": "Dhaka",
+    "examLocation": "All test centers will be in Dhaka",
     "officialUrl": "https://admission.mist.ac.bd/apply",
     "status": "Admission Open",
     "dateChanged": true,
@@ -3208,7 +3208,7 @@ window.ADMISSION_EXAMS = [
       }
     },
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-23T17:16:08+06:00",
+    "requirementsLastChecked": "2026-12-23T18:10:23+06:00",
     "requirementsSource": "https://special-enrollment.mist.ac.bd/apply",
     "previousRequirements": "Eligibility\nEnter result information and check your eligibility. 4\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5\nStep 5: Fill up Application Form\nEnter required information and submit form.",
     "fieldProvenance": {
@@ -3225,34 +3225,42 @@ window.ADMISSION_EXAMS = [
       "applicationDeadline": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1,
+        "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "2027-01-14",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
         "ocrMethod": "gemini-vision"
       },
       "examDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1,
+        "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "2027-02-05",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "ocrMethod": "digital"
       },
       "examTime": {
-        "sourceUrl": "https://admission.mist.ac.bd/apply",
-        "activeSource": "official",
-        "confidence": 1,
-        "overrideActive": false
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "10:00 AM–11:00 AM",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "ocrMethod": "digital"
       },
       "applicationFee": {
-        "sourceUrl": "https://admission.mist.ac.bd/apply",
-        "activeSource": "official",
-        "confidence": 1,
-        "overrideActive": false
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "Tk 1,100",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "ocrMethod": "gemini-vision"
       },
       "requirements": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
@@ -3260,16 +3268,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": false,
         "aiValue": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc.",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "documentHash": "31b7988a116c20daeab53fee7c1676b6781f4c59fec58a4b2474633a5598c892",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "documentHash": "90088d2b3b43824e38a73dad14e1544fb319aadf47ae5d7ff4d7e2032e7a1c41",
         "ocrMethod": "digital"
       },
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "31b7988a116c20daeab53fee7c1676b6781f4c59fec58a4b2474633a5598c892",
+        "documentHash": "90088d2b3b43824e38a73dad14e1544fb319aadf47ae5d7ff4d7e2032e7a1c41",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3279,9 +3287,9 @@ window.ADMISSION_EXAMS = [
           "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "31b7988a116c20daeab53fee7c1676b6781f4c59fec58a4b2474633a5598c892",
+        "documentHash": "90088d2b3b43824e38a73dad14e1544fb319aadf47ae5d7ff4d7e2032e7a1c41",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3289,9 +3297,9 @@ window.ADMISSION_EXAMS = [
       "subjectEligibility": {
         "aiValue": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "31b7988a116c20daeab53fee7c1676b6781f4c59fec58a4b2474633a5598c892",
+        "documentHash": "90088d2b3b43824e38a73dad14e1544fb319aadf47ae5d7ff4d7e2032e7a1c41",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3299,9 +3307,9 @@ window.ADMISSION_EXAMS = [
       "specialConditions": {
         "aiValue": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "31b7988a116c20daeab53fee7c1676b6781f4c59fec58a4b2474633a5598c892",
+        "documentHash": "90088d2b3b43824e38a73dad14e1544fb319aadf47ae5d7ff4d7e2032e7a1c41",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3309,9 +3317,9 @@ window.ADMISSION_EXAMS = [
       "documentTitle": {
         "aiValue": "MIST - Admission Portal",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.mist.ac.bd/apply",
-        "documentHash": "121b49c08a573aaaa81e93c300b517ed6ee486e5937818f40fee827e1a1d8e68",
+        "documentHash": "4f2e1e1db7f8f5538cb0bb1aec2a21fc97131502a6af2735ee888c14ad53d1fd",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3319,9 +3327,9 @@ window.ADMISSION_EXAMS = [
       "ocrMethod": {
         "aiValue": "digital",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.mist.ac.bd/apply",
-        "documentHash": "121b49c08a573aaaa81e93c300b517ed6ee486e5937818f40fee827e1a1d8e68",
+        "documentHash": "4f2e1e1db7f8f5538cb0bb1aec2a21fc97131502a6af2735ee888c14ad53d1fd",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3329,86 +3337,90 @@ window.ADMISSION_EXAMS = [
       "examDateStart": {
         "aiValue": "2027-02-05",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1,
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examDateEnd": {
         "aiValue": "2027-02-05",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1,
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examDateStatus": {
-        "sourceUrl": "https://admission.mist.ac.bd/apply",
-        "activeSource": "official",
-        "confidence": 1,
-        "overrideActive": false
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "confirmed",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "ocrMethod": "digital"
       },
       "examDateType": {
         "aiValue": "written",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1,
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "syllabus": {
         "aiValue": "syllabus? • Unit C: 1-hour MCQ examination in Mathematics, Physics, Chemistry, and English. 0.25 Marks will be deducted for each wrong answer. All examinations cover the HSC 2026/equivalent syllabus. What is the minimum qualifying mark?",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1,
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "applicationInstructions": {
         "aiValue": "application instructions, examination rules, and updates. Read all questions\nLife at MIST\nNotices\nNo notices have been published yet. Please check back later. Helpline\nAdmission Help Desk\n01769-02405401769-024056\nContact Hours: (9:00 am – 4:00 pm, except holidays)\nLocation: MIST Tower 2, Ground Floor\nVisit MIST Website\nwww.mist.ac.bd",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1,
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "requiredDocuments": {
         "aiValue": "required documents, pay the prescribed fee, and submit the application according to the official instructions. Applicants under the GCE/equivalent or BTEB/other categories must upload scanned copies of their original academic transcripts, certificates and other relevant supporting documents.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1,
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "publicationDate": {
         "aiValue": "2027-01-18",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-        "confidence": 1,
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examLocation": {
-        "aiValue": "Dhaka",
+        "aiValue": "All test centers will be in Dhaka",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3459,35 +3471,45 @@ window.ADMISSION_EXAMS = [
           }
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
       "marksDistribution": {
-        "aiValue": "Written test 80%, HSC subject marks 10%, SSC subject marks 10%",
+        "aiValue": "Written test 80%, HSC/equivalent subject marks 10%, SSC/equivalent subject marks 10%",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "admitCardDate": {
+        "aiValue": "2027-01-18",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
     },
-    "applicationFee": "BDT 1,100 (Unit C)",
+    "applicationFee": "Tk 1,100",
     "examDateStatus": "confirmed",
     "examDateType": "written",
-    "lastVerifiedAt": "2026-12-23T17:16:08+06:00",
+    "lastVerifiedAt": "2026-12-23T18:10:23+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
       "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
     },
     "subjectEligibility": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
-    "marksDistribution": "Written test 80%, HSC subject marks 10%, SSC subject marks 10%",
+    "marksDistribution": "Written test 80%, HSC/equivalent subject marks 10%, SSC/equivalent subject marks 10%",
     "syllabus": "syllabus? • Unit C: 1-hour MCQ examination in Mathematics, Physics, Chemistry, and English. 0.25 Marks will be deducted for each wrong answer. All examinations cover the HSC 2026/equivalent syllabus. What is the minimum qualifying mark?",
     "specialConditions": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
     "applicationInstructions": "application instructions, examination rules, and updates. Read all questions\nLife at MIST\nNotices\nNo notices have been published yet. Please check back later. Helpline\nAdmission Help Desk\n01769-02405401769-024056\nContact Hours: (9:00 am – 4:00 pm, except holidays)\nLocation: MIST Tower 2, Ground Floor\nVisit MIST Website\nwww.mist.ac.bd",
@@ -3496,8 +3518,8 @@ window.ADMISSION_EXAMS = [
     "sourceUrl": "https://admission.mist.ac.bd/apply",
     "documentTitle": "MIST - Admission Portal",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "31b7988a116c20daeab53fee7c1676b6781f4c59fec58a4b2474633a5598c892",
-    "revisionNumber": 11,
+    "sourceDocumentHash": "90088d2b3b43824e38a73dad14e1544fb319aadf47ae5d7ff4d7e2032e7a1c41",
+    "revisionNumber": 15,
     "revisionHistory": [
       {
         "field": "examTime",
@@ -3575,11 +3597,40 @@ window.ADMISSION_EXAMS = [
         "new": "written",
         "at": "2026-12-23T17:16:08+06:00",
         "hash": "984110784ced"
+      },
+      {
+        "field": "admitCardDate",
+        "old": null,
+        "new": "2027-01-18",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "7a9e566032a7"
+      },
+      {
+        "field": "examDateType",
+        "old": "written",
+        "new": "exact",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "7a9e566032a7"
+      },
+      {
+        "field": "examLocation",
+        "old": "Dhaka",
+        "new": "All test centers will be in Dhaka",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "7a9e566032a7"
+      },
+      {
+        "field": "examDateType",
+        "old": "exact",
+        "new": "written",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "4bc3808bb9f8"
       }
     ],
     "examDateStart": "2027-02-05",
     "examDateEnd": "2027-02-05",
-    "publicationDate": "2027-01-18"
+    "publicationDate": "2027-01-18",
+    "admitCardDate": "2027-01-18"
   },
   {
     "id": "auto-mist-ab",
@@ -3591,7 +3642,7 @@ window.ADMISSION_EXAMS = [
     "applicationDeadline": "2027-01-14",
     "examDate": "2027-02-06",
     "examTime": "09:00 AM–12:00 PM",
-    "examLocation": "Dhaka",
+    "examLocation": "All test centers will be in Dhaka",
     "officialUrl": "https://admission.mist.ac.bd/apply",
     "status": "Admission Open",
     "dateChanged": true,
@@ -3606,7 +3657,7 @@ window.ADMISSION_EXAMS = [
         "eligible": true,
         "text": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
         "status": "verified",
-        "sscMin": 4,
+        "sscMin": 4.0,
         "hscMin": null,
         "combinedMin": null,
         "previousText": "(Hons.) in Chemistry and Nanoscience (CHN) B.Sc. (Hons.) in Mathematics and Data Science (MDS) Application fee If you apply for You pay C Unit C only Science Tk 1,100 Step 4 : Create Account Create account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5 Step 5 : Fill up Application Form Enter required information and submit form. The following must be uploaded to submit the application: Photo Signature Quota-supporting documents (if applicable) 6 Step 6 : Pay Application Fee Pay application fee within the timeline"
@@ -3647,7 +3698,7 @@ window.ADMISSION_EXAMS = [
       }
     },
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-23T17:16:08+06:00",
+    "requirementsLastChecked": "2026-12-23T18:10:23+06:00",
     "requirementsSource": "https://special-enrollment.mist.ac.bd/",
     "previousRequirements": "What are the eligibility requirements for Units A, B and D? Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least ",
     "fieldProvenance": {
@@ -3664,11 +3715,11 @@ window.ADMISSION_EXAMS = [
       "applicationDeadline": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1,
+        "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "2027-01-14",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
         "ocrMethod": "gemini-vision"
       },
       "examDate": {
@@ -3695,16 +3746,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": false,
         "aiValue": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "ocrMethod": "digital"
       },
       "examShift": {
         "aiValue": "afternoon",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3712,9 +3763,9 @@ window.ADMISSION_EXAMS = [
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3724,9 +3775,9 @@ window.ADMISSION_EXAMS = [
           "summary": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry."
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3734,9 +3785,9 @@ window.ADMISSION_EXAMS = [
       "subjectEligibility": {
         "aiValue": "Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry. GCE/equivalent applicants must upload scanned copies of original transcripts and certificates at the time of application.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3744,9 +3795,9 @@ window.ADMISSION_EXAMS = [
       "documentTitle": {
         "aiValue": "MIST - Admission Portal",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3754,9 +3805,9 @@ window.ADMISSION_EXAMS = [
       "publicationDate": {
         "aiValue": "2027-01-18",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3764,20 +3815,20 @@ window.ADMISSION_EXAMS = [
       "ocrMethod": {
         "aiValue": "digital",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+        "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examLocation": {
-        "aiValue": "Dhaka",
+        "aiValue": "All test centers will be in Dhaka",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3787,7 +3838,7 @@ window.ADMISSION_EXAMS = [
             "eligible": true,
             "text": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
             "status": "verified",
-            "sscMin": 4,
+            "sscMin": 4.0,
             "hscMin": null,
             "combinedMin": null,
             "previousText": "(Hons.) in Chemistry and Nanoscience (CHN) B.Sc. (Hons.) in Mathematics and Data Science (MDS) Application fee If you apply for You pay C Unit C only Science Tk 1,100 Step 4 : Create Account Create account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5 Step 5 : Fill up Application Form Enter required information and submit form. The following must be uploaded to submit the application: Photo Signature Quota-supporting documents (if applicable) 6 Step 6 : Pay Application Fee Pay application fee within the timeline"
@@ -3828,30 +3879,30 @@ window.ADMISSION_EXAMS = [
           }
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
       "marksDistribution": {
-        "aiValue": "Written test 60%, HSC subject marks 20%, SSC subject marks 20%",
+        "aiValue": "Written test 60%, HSC/equivalent subject marks 20%, SSC/equivalent subject marks 20%",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
       "syllabus": {
-        "aiValue": "HSC 2026/equivalent syllabus",
+        "aiValue": "Mathematics, Physics, Chemistry, and English covering the HSC 2026/equivalent syllabus.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3866,22 +3917,22 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "requiredDocuments": {
-        "aiValue": "Photo, Signature, Quota-supporting documents (if applicable), scanned copies of original academic transcripts and certificates for GCE/equivalent applicants",
+        "aiValue": "Photo, Signature, Quota-supporting documents (if applicable), scanned copies of original academic transcripts and certificates for GCE/equivalent applicants.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
       "specialConditions": {
-        "aiValue": "Architecture applicants must sit for both Unit A and Unit B examinations. Biomedical Engineering applicants must have Biology with at least A- at HSC/equivalent level or C at GCE 'A' Level/equivalent level.",
+        "aiValue": "Architecture applicants must sit for both Unit A and Unit B examinations. Biomedical Engineering applicants must have Biology with at least A-.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T17:16:08+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-        "confidence": 1,
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -3890,31 +3941,41 @@ window.ADMISSION_EXAMS = [
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
+      },
+      "admitCardDate": {
+        "aiValue": "2027-01-18",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "documentHash": "7a9e566032a75b49867950e80a3ab0786b17f54efd549aae8f4ab1223677b084",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
       }
     },
     "applicationFee": "BDT 1,300–1,700 depending on unit combination: A only Tk 1,300; A+B Tk 1,500; D only Tk 1,300; A+D Tk 1,500; A+B+D Tk 1,700.",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-23T17:16:08+06:00",
+    "lastVerifiedAt": "2026-12-23T18:10:23+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
       "summary": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry."
     },
     "subjectEligibility": "Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry. GCE/equivalent applicants must upload scanned copies of original transcripts and certificates at the time of application.",
-    "marksDistribution": "Written test 60%, HSC subject marks 20%, SSC subject marks 20%",
-    "syllabus": "HSC 2026/equivalent syllabus",
-    "specialConditions": "Architecture applicants must sit for both Unit A and Unit B examinations. Biomedical Engineering applicants must have Biology with at least A- at HSC/equivalent level or C at GCE 'A' Level/equivalent level.",
+    "marksDistribution": "Written test 60%, HSC/equivalent subject marks 20%, SSC/equivalent subject marks 20%",
+    "syllabus": "Mathematics, Physics, Chemistry, and English covering the HSC 2026/equivalent syllabus.",
+    "specialConditions": "Architecture applicants must sit for both Unit A and Unit B examinations. Biomedical Engineering applicants must have Biology with at least A-.",
     "applicationInstructions": "Complete the online application, provide accurate academic information, upload required documents, pay the prescribed fee, and submit the application according to the official instructions.",
-    "requiredDocuments": "Photo, Signature, Quota-supporting documents (if applicable), scanned copies of original academic transcripts and certificates for GCE/equivalent applicants",
+    "requiredDocuments": "Photo, Signature, Quota-supporting documents (if applicable), scanned copies of original academic transcripts and certificates for GCE/equivalent applicants.",
     "canonicalUnitKey": "unit_abd",
     "sourceUrl": "https://admission.mist.ac.bd/apply",
     "examShift": "afternoon",
     "documentTitle": "MIST - Admission Portal",
     "publicationDate": "2027-01-18",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-    "revisionNumber": 4,
+    "sourceDocumentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
+    "revisionNumber": 6,
     "revisionHistory": [
       {
         "field": "admitCardDate",
@@ -3964,10 +4025,25 @@ window.ADMISSION_EXAMS = [
         "new": "afternoon",
         "at": "2026-12-23T17:16:08+06:00",
         "hash": "984110784ced"
+      },
+      {
+        "field": "admitCardDate",
+        "old": null,
+        "new": "2027-01-18",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "7a9e566032a7"
+      },
+      {
+        "field": "examLocation",
+        "old": "Dhaka",
+        "new": "All test centers will be in Dhaka",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "7a9e566032a7"
       }
     ],
     "examDateStart": "2027-02-06",
-    "examDateEnd": "2027-02-06"
+    "examDateEnd": "2027-02-06",
+    "admitCardDate": "2027-01-18"
   },
   {
     "id": "auto-iut",
@@ -4020,15 +4096,16 @@ window.ADMISSION_EXAMS = [
     "examDate": "2027-03-20",
     "examTime": "11:00 AM–12:00 PM",
     "previousRequirements": "Applicants from the Humanities group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). Music, Home Economics and Madrasah General/Muzabbid are treated as Humanities. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
-    "requirements": "Applicants from the Humanities group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). Music, Home Economics and Madrasah General/Muzabbid are treated as Humanities. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
-    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+    "requirementsLastChecked": "2026-12-23T18:10:21+06:00",
+    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": false,
-        "text": "Not eligible for Science group applicants. Minimum 2.75 in each and 6.00 combined."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "Not eligible for Science group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "business": {
         "eligible": false,
@@ -4036,7 +4113,8 @@ window.ADMISSION_EXAMS = [
       },
       "humanities": {
         "eligible": true,
-        "text": "Eligible for Humanities group applicants. Minimum 2.75 in each and 6.00 combined."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "Eligible for Humanities group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "madrasa": {
         "eligible": true,
@@ -4048,7 +4126,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "text": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
       },
       "others": {
         "eligible": null,
@@ -4126,15 +4205,16 @@ window.ADMISSION_EXAMS = [
     "examDate": "2027-03-19",
     "examTime": "11:00 AM–12:00 PM",
     "previousRequirements": "Applicants from the Business Studies group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). Diploma in Business Studies, HSC Business Management and Diploma in Commerce are included. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
-    "requirements": "Applicants from the Business Studies group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). Diploma in Business Studies, HSC Business Management and Diploma in Commerce are included. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
-    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+    "requirementsLastChecked": "2026-12-23T18:10:21+06:00",
+    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": false,
-        "text": "Not eligible for Science group applicants. Minimum 2.75 in each and 6.00 combined."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "Not eligible for Science group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "business": {
         "eligible": true,
@@ -4142,7 +4222,8 @@ window.ADMISSION_EXAMS = [
       },
       "humanities": {
         "eligible": false,
-        "text": "Not eligible for Humanities group applicants. Minimum 2.75 in each and 6.00 combined."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "Not eligible for Humanities group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "madrasa": {
         "eligible": false,
@@ -4154,7 +4235,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "text": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
       },
       "others": {
         "eligible": null,
@@ -4216,7 +4298,7 @@ window.ADMISSION_EXAMS = [
     "canonicalUnitKey": "unit_c",
     "canonicalUnitLabel": "C Unit — Business Studies"
   },
-    {
+  {
     "admissionType": "Public / Centralized GST Cluster",
     "applicationOpenDate": "2026-12-15",
     "applicationDeadline": "2027-01-15",
@@ -4232,15 +4314,16 @@ window.ADMISSION_EXAMS = [
     "examDate": "2027-03-27",
     "examTime": "11:00 AM–12:00 PM",
     "previousRequirements": "Applicants from the Science group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 3.00 in both examinations and combined GPA at least 6.50 (including 4th subject). Madrasah Science and HSC Vocational Science are treated as Science. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
-    "requirements": "Applicants from the Science group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 3.00 in both examinations and combined GPA at least 6.50 (including 4th subject). Madrasah Science and HSC Vocational Science are treated as Science. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
-    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+    "requirementsLastChecked": "2026-12-23T18:10:21+06:00",
+    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "text": "Eligible for Science group applicants. Minimum 3.00 in each and 6.50 combined."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "Eligible for Science group applicants. Minimum 3.00 in each and 6.50 combined."
       },
       "business": {
         "eligible": false,
@@ -4248,7 +4331,8 @@ window.ADMISSION_EXAMS = [
       },
       "humanities": {
         "eligible": false,
-        "text": "Not eligible for Humanities group applicants. Minimum 3.00 in each and 6.50 combined."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "Not eligible for Humanities group applicants. Minimum 3.00 in each and 6.50 combined."
       },
       "madrasa": {
         "eligible": true,
@@ -4260,7 +4344,8 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": true,
-        "text": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
+        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+        "previousText": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
       },
       "others": {
         "eligible": null,
@@ -4375,7 +4460,7 @@ window.ADMISSION_EXAMS = [
     "applicationOpenDate": "2026-12-12",
     "applicationDeadline": "2027-01-07",
     "examDate": "2027-01-20",
-    "examTime": "12:15 PM",
+    "examTime": "05:00 PM",
     "examLocation": "RUET campus",
     "officialUrl": "https://admission.ruet.ac.bd/",
     "status": "Automatically updated from verified official circular",
@@ -4421,7 +4506,7 @@ window.ADMISSION_EXAMS = [
     "requirementsLastChecked": "2026-12-23T13:02:20+06:00",
     "applicationFee": "BDT 1,700 (excluding service charge)",
     "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-    "lastVerifiedAt": "2026-12-23T13:02:20+06:00",
+    "lastVerifiedAt": "2026-12-23T18:10:23+06:00",
     "gpaRequirements": {
       "summary": "Qualification for Admission:\n(a) The merit position of the candidates will be determined based on the total marks obtained in the Admission Test. A\nwill be prepared for the Architecture department (group ‘KHA’)."
     },
@@ -4446,20 +4531,20 @@ window.ADMISSION_EXAMS = [
       "examDate": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "activeSource": "ai",
-        "confidence": 1,
+        "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "2027-01-20",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
         "ocrMethod": "digital"
       },
       "examTime": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "activeSource": "ai",
-        "confidence": 1,
+        "confidence": 1.0,
         "overrideActive": false,
-        "aiValue": "12:15 PM",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "aiValue": "05:00 PM",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
         "ocrMethod": "digital"
       },
@@ -4492,50 +4577,50 @@ window.ADMISSION_EXAMS = [
       "examDateStart": {
         "aiValue": "2027-01-20",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examDateEnd": {
         "aiValue": "2027-01-20",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examDateStatus": {
         "aiValue": "cancelled",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examDateType": {
         "aiValue": "exact",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4653,8 +4738,8 @@ window.ADMISSION_EXAMS = [
     "publicationDate": "2026-12-12",
     "ocrMethod": "digital",
     "sourceDocumentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-    "confidenceScore": 1,
-    "revisionNumber": 2,
+    "confidenceScore": 1.0,
+    "revisionNumber": 3,
     "revisionHistory": [
       {
         "field": "admitCardDate",
@@ -4696,6 +4781,13 @@ window.ADMISSION_EXAMS = [
         "old": "MCQ: 09:30 AM–12:00 PM; Drawing & Visual-Spatial Intelligence: 12:15 PM–01:15 PM",
         "new": "12:15 PM",
         "at": "2026-12-23T13:02:20+06:00",
+        "hash": "b0138f6b7acd"
+      },
+      {
+        "field": "examTime",
+        "old": "12:15 PM",
+        "new": "05:00 PM",
+        "at": "2026-12-23T18:10:23+06:00",
         "hash": "b0138f6b7acd"
       }
     ]
@@ -6443,24 +6535,24 @@ window.ADMISSION_EXAMS = [
     "applicationOpenDate": "Not published yet",
     "applicationDeadline": "Not published yet",
     "admitCardDate": null,
-    "examDate": "2027-01-17",
+    "examDate": "2026-12-20",
     "examDateStart": "2026-12-20",
-    "examDateEnd": "2027-01-02",
+    "examDateEnd": "2026-12-20",
     "examDateStatus": "cancelled",
-    "examDateType": "range",
+    "examDateType": "exact",
     "examTime": "Not published yet",
     "examShift": null,
     "examLocation": "Not published yet",
     "officialUrl": "https://admission.sust.edu.bd/",
-    "status": "Automatically updated from official source",
+    "status": "Automatically updated from verified official circular",
     "dateChanged": true,
-    "previousExamDate": "2026-12-20 to 2027-01-02",
+    "previousExamDate": "2027-01-17",
     "notes": "Auto-detected admission-test date from official source: https://admission.sust.edu.bd/",
     "cycle": "2026-27",
     "requirementsStatus": "verified",
-    "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-    "requirementsSource": "https://admission.sust.edu.bd/",
-    "requirementsLastChecked": "2026-12-23T13:02:19+06:00",
+    "requirements": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test.",
+    "requirementsSource": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+    "requirementsLastChecked": "2026-12-23T18:10:23+06:00",
     "requirementsByGroup": {
       "science": {
         "eligible": null,
@@ -6489,8 +6581,16 @@ window.ADMISSION_EXAMS = [
       },
       "oLevelALevel": {
         "eligible": false,
-        "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
-        "previousText": "For GCE students, those who have Physics and Chemistry at the A (GCE/IAL) level will be considered under the GCE candidates must have passed at least five subjects at IGCSE/O Level, including at least two subjects with Grade B, and at least three subjects at English (not applicable to A Level candidates) Bangla (not applicable to A Level candidates) For GCE candidates, the admission test will be held in English with"
+        "text": "For GCE students, those who have Physics and Chemistry at the A (GCE/IAL) level will be considered under the GCE candidates must have passed at least five subjects at IGCSE/O Level, including at least two subjects with Grade B, and at least three subjects at English (not applicable to A Level candidates) Bangla (not applicable to A Level candidates) For GCE candidates, the admission test will be held in English with",
+        "status": "verified",
+        "requiredSubjects": [
+          "Physics",
+          "Chemistry",
+          "English",
+          "Bangla"
+        ],
+        "minimumGrades": "Grade B",
+        "previousText": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test"
       },
       "others": {
         "eligible": null,
@@ -6504,12 +6604,12 @@ window.ADMISSION_EXAMS = [
     "ocrMethod": "digital",
     "fieldProvenance": {
       "examDate": {
-        "aiValue": "2026-12-20 to 2027-01-02",
+        "aiValue": "2026-12-20",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
         "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1,
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -6526,20 +6626,146 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "aiValue": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
         "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1,
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDateStart": {
+        "aiValue": "2026-12-20",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDateEnd": {
+        "aiValue": "2026-12-20",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDateStatus": {
+        "aiValue": "cancelled",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDateType": {
+        "aiValue": "exact",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "cycle": {
+        "aiValue": "2026-27",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "requirementsByGroup": {
+        "aiValue": {
+          "science": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          },
+          "business": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          },
+          "humanities": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          },
+          "madrasa": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          },
+          "technical": {
+            "eligible": null,
+            "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+            "previousText": ""
+          },
+          "oLevelALevel": {
+            "eligible": false,
+            "text": "For GCE students, those who have Physics and Chemistry at the A (GCE/IAL) level will be considered under the GCE candidates must have passed at least five subjects at IGCSE/O Level, including at least two subjects with Grade B, and at least three subjects at English (not applicable to A Level candidates) Bangla (not applicable to A Level candidates) For GCE candidates, the admission test will be held in English with",
+            "status": "verified",
+            "requiredSubjects": [
+              "Physics",
+              "Chemistry",
+              "English",
+              "Bangla"
+            ],
+            "minimumGrades": "Grade B",
+            "previousText": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test"
+          },
+          "others": {
+            "eligible": null,
+            "text": "",
+            "status": "not_published"
+          }
+        },
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+        "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
+        "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
       }
     },
     "manualOverrides": {},
-    "confidenceScore": 1,
+    "confidenceScore": 1.0,
     "sourceDocumentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-    "revisionNumber": 1,
-    "revisionHistory": [],
-    "lastVerifiedAt": "2026-12-22T13:59:44+06:00",
+    "revisionNumber": 2,
+    "revisionHistory": [
+      {
+        "field": "examDate",
+        "old": "2027-01-17",
+        "new": "2026-12-20",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "2eafc66c819b"
+      },
+      {
+        "field": "examDateEnd",
+        "old": "2027-01-02",
+        "new": "2026-12-20",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "2eafc66c819b"
+      },
+      {
+        "field": "examDateType",
+        "old": "range",
+        "new": "exact",
+        "at": "2026-12-23T18:10:23+06:00",
+        "hash": "2eafc66c819b"
+      }
+    ],
+    "lastVerifiedAt": "2026-12-23T18:10:23+06:00",
     "applicationFee": "BDT 500",
     "circularPdfUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
     "gpaRequirements": {
@@ -6552,7 +6778,7 @@ window.ADMISSION_EXAMS = [
     "applicationInstructions": "Application Procedure\n8.1 Online application\nStudents wishing to apply for the SUST first-year, first-semester undergraduate (Honours/Engineering) admission test for 2026–2027 must apply online\nonly through https://admission.sust.edu.bd.",
     "requiredDocuments": "required documents for evaluation to abroad-application@sust.edu by 25 December 2026. The\ndocuments include a passport-size colour photograph; passport/citizenship certificate; and certificates and mark sheets for Grade 10/O\nLevel/SSC/equivalent and Grade 12/A Level/HSC/equivalent.",
     "specialConditions": "calculator, candidates are strictly prohibited from bringing mobile\nphones, wristwatches, or any other electronic devices into the examination hall.",
-    "previousRequirements": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test.",
+    "previousRequirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
     "requirementsChanged": true
   },
   {
@@ -6686,9 +6912,9 @@ window.ADMISSION_EXAMS = [
     "notes": "Verified official circular detected at https://admission.sust.edu.bd/",
     "cycle": "2026-27",
     "requirementsStatus": "verified",
-    "requirements": "HSC (General/Madrasah/Technical) or Equivalent (Passing Year 2025 or 2026) GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent (Passing Year 2023 or 2024) GPA 3.00",
+    "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
     "requirementsSource": "https://admission.sust.edu.bd/",
-    "requirementsLastChecked": "2026-12-23T17:16:08+06:00",
+    "requirementsLastChecked": "2026-12-23T18:10:23+06:00",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -6718,19 +6944,13 @@ window.ADMISSION_EXAMS = [
       },
       "technical": {
         "eligible": true,
-        "text": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00",
-        "status": "verified",
-        "sscMin": 3.0,
-        "hscMin": 3.0,
-        "combinedMin": null
+        "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+        "previousText": "HSC (General/Madrasah/Technical) or Equivalent | 2025 or 2026 | GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent | 2023 or 2024 | GPA 3.00"
       },
       "oLevelALevel": {
         "eligible": true,
-        "text": "GCE IAL or A-Level | 2026 or 2025 | At least 3 passes, with at least one B. GCE IGCSE or O-Level | 2023 or 2024 | At least 5 passes, with at least two B",
-        "status": "verified",
-        "sscMin": null,
-        "hscMin": null,
-        "combinedMin": null
+        "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+        "previousText": "GCE IAL or A-Level | 2026 or 2025 | At least 3 passes, with at least one B. GCE IGCSE or O-Level | 2023 or 2024 | At least 5 passes, with at least two B"
       },
       "others": {
         "eligible": null,
@@ -6806,6 +7026,113 @@ window.ADMISSION_EXAMS = [
       "hscMin": 3.0,
       "summary": "HSC GPA 3.00 and SSC GPA 3.00"
     },
-    "applicationInstructions": "Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd"
+    "applicationInstructions": "Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd",
+    "previousRequirements": "HSC (General/Madrasah/Technical) or Equivalent (Passing Year 2025 or 2026) GPA 3.00, SSC (General/Madrasah/Technical) or Equivalent (Passing Year 2023 or 2024) GPA 3.00",
+    "requirementsChanged": true
+  },
+  {
+    "id": "auto-butex-bsc-in-textile-engineeri",
+    "universityName": "Bangladesh University of Textiles (BUTEX)",
+    "universityShortName": "BUTEX",
+    "unit": "BSc in Textile Engineering",
+    "canonicalUnitKey": "bsc_in_textile_engineering",
+    "admissionType": "Public",
+    "applicationOpenDate": "2026-12-10",
+    "applicationDeadline": "Not published yet",
+    "admitCardDate": null,
+    "examDate": "Not published yet",
+    "examDateStart": null,
+    "examDateEnd": null,
+    "examDateStatus": "tentative",
+    "examDateType": "exact",
+    "examTime": "Not published yet",
+    "examShift": null,
+    "examLocation": "Not published yet",
+    "officialUrl": "https://www.butex.edu.bd/",
+    "status": "Automatically published from verified official circular",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "notes": "Verified official circular detected at https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+    "cycle": "2026-27",
+    "requirementsStatus": "verified",
+    "requirements": "Candidates for admission in B. Sc. in Textile Engineering program must passed the HSC or equivalent examination from a Higher Secondary Education Board in Bangladesh (after 12 years of schooling) with Physics, Chemistry and Mathematics or any examination in Higher Secondary level recognized as equivalent by the Equivalence Committee of this University and must also fulfill all other requirements prescribed by the Adm",
+    "requirementsSource": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+    "requirementsLastChecked": "2026-12-23T18:10:23+06:00",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": true,
+        "text": "Candidates for admission in B. Sc. in Textile Engineering program must passed the HSC or equivalent examination from a Higher Secondary Education Board in Bangladesh (after 12 years of schooling) with Physics, Chemistry and Mathematics",
+        "status": "verified",
+        "sscMin": null,
+        "hscMin": null,
+        "combinedMin": null
+      },
+      "business": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "humanities": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "technical": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "others": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      }
+    },
+    "documentTitle": "BSc in Textile Engineering Undergraduate Admission Session: 2026-27",
+    "publicationDate": null,
+    "evidencePageNumber": 1,
+    "ocrMethod": "gemini-vision",
+    "fieldProvenance": {
+      "applicationOpenDate": {
+        "aiValue": "2026-12-10",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+        "documentHash": "caa58e68e3fa56a25acf0c93945fc67db507ced85bbe2cb810ab83860c8f3030",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "pageNumber": 1,
+        "overrideActive": false
+      },
+      "requirements": {
+        "aiValue": "Candidates for admission in B. Sc. in Textile Engineering program must passed the HSC or equivalent examination from a Higher Secondary Education Board in Bangladesh (after 12 years of schooling) with Physics, Chemistry and Mathematics or any examination in Higher Secondary level recognized as equivalent by the Equivalence Committee of this University and must also fulfill all other requirements prescribed by the Adm",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T18:10:23+06:00",
+        "sourceUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+        "documentHash": "caa58e68e3fa56a25acf0c93945fc67db507ced85bbe2cb810ab83860c8f3030",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "pageNumber": 1,
+        "overrideActive": false
+      }
+    },
+    "manualOverrides": {},
+    "confidenceScore": 1.0,
+    "sourceDocumentHash": "caa58e68e3fa56a25acf0c93945fc67db507ced85bbe2cb810ab83860c8f3030",
+    "revisionNumber": 1,
+    "revisionHistory": [],
+    "lastVerifiedAt": "2026-12-23T18:10:23+06:00",
+    "circularPdfUrl": "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf",
+    "subjectEligibility": "Physics, Chemistry and Mathematics"
   }
 ];
