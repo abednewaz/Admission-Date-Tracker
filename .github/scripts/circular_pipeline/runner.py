@@ -1422,19 +1422,20 @@ def run_autonomous_cycle(
                             ),
                         )
                         stats["ocrPagesProcessed"] += ext.ocr_pages_processed
-                        candidate_texts.append(
-                            (
-                                pdf_res.final_url,
-                                "pdf",
-                                pdf_res.content_hash,
-                                ext.is_scanned_pdf,
-                                ext.ocr_method,
-                                ext.text,
-                                ext.page_count,
-                                ext.ocr_pages_processed,
-                                f"{uni['shortName']} PDF Circular",
+                        if _is_current_ug_admission_candidate(ext.text, f"{uni['shortName']} PDF Circular", pdf_res.final_url):
+                            candidate_texts.append(
+                                (
+                                    pdf_res.final_url,
+                                    "pdf",
+                                    pdf_res.content_hash,
+                                    ext.is_scanned_pdf,
+                                    ext.ocr_method,
+                                    ext.text,
+                                    ext.page_count,
+                                    ext.ocr_pages_processed,
+                                    f"{uni['shortName']} PDF Circular",
+                                )
                             )
-                        )
                         source_cache_map[pdf_url] = {
                             "hash": pdf_res.content_hash,
                             "etag": pdf_res.etag,
