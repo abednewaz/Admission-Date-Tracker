@@ -315,21 +315,31 @@ def _pick_labeled_items(
         val = str(item.get(value_key) or "")
         if not val:
             continue
-        # Use the immediately preceding clause first. The wider pre_context can
-        # contain a different field label from the previous date (e.g. an
-        # application deadline before an exam date), causing cross-field leakage.
-        pre = str(item.get("pre") or item.get("context") or item.get("pre_context") or "")
-        ctx = str(item.get("context") or "")
+        # Keep enough look-behind to support headings on the preceding line,
+        # but bind a date only to the most recent field label. This prevents a
+        # prior application deadline from capturing a later exam date.
+        pre = str(item.get("pre_context") or item.get("pre") or item.get("context") or "")
         pre_matches = list(label_re.finditer(pre))
         excl_matches = list(exclude_re.finditer(pre)) if exclude_re else []
+        other_label_patterns = (
+            SECTION_LABEL_OPEN_RE,
+            SECTION_LABEL_DEADLINE_RE,
+            SECTION_LABEL_ADMIT_RE,
+            SECTION_LABEL_EXAM_RE,
+            PUBLICATION_DATE_RE,
+        )
+        other_ends = [
+            match.end()
+            for pattern in other_label_patterns
+            if pattern.pattern != label_re.pattern
+            for match in pattern.finditer(pre)
+        ]
         matched = False
-        if pre_matches or excl_matches:
-            last_target_end = pre_matches[-1].end() if pre_matches else -1
+        if pre_matches:
+            last_target_end = pre_matches[-1].end()
+            last_other_end = max(other_ends, default=-1)
             last_excl_end = excl_matches[-1].end() if excl_matches else -1
-            if last_target_end > last_excl_end:
-                matched = True
-        elif not (exclude_re and exclude_re.search(ctx) and not label_re.search(ctx)) and label_re.search(ctx):
-            matched = True
+            matched = last_target_end > max(last_other_end, last_excl_end)
         if matched and val not in seen_vals:
             seen_vals.add(val)
             matches.append(item)
