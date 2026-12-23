@@ -25,7 +25,7 @@ from circular_pipeline.publisher import (
     upsert_admission_box,
 )
 from circular_pipeline.registry import ensure_registry, save_registry
-from circular_pipeline.runner import run_autonomous_cycle, _is_admission_candidate_page
+from circular_pipeline.runner import _is_current_ug_admission_candidate, run_autonomous_cycle, _is_admission_candidate_page
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
 from circular_pipeline.unit_registry import check_university_unit_completeness
