@@ -32,6 +32,13 @@ from circular_pipeline.validator import validate_extracted_circular
 from circular_pipeline.unit_registry import check_university_unit_completeness, get_university_unit_specs, resolve_canonical_unit
 
 
+class MonitorRuntimeBudgetTests(unittest.TestCase):
+    def test_monitor_has_time_for_full_scan_and_30_reviews(self):
+        repo_root = Path(__file__).resolve().parents[3]
+        workflow = (repo_root / ".github" / "workflows" / "admission-date-check.yml").read_text(encoding="utf-8")
+        self.assertIn("--max-runtime 3000", workflow)
+
+
 class GeminiReviewCapacityTests(unittest.TestCase):
     def test_default_review_capacity_covers_26_circulars(self):
         self.assertEqual(DEFAULT_MAX_GEMINI_REVIEWS_PER_RUN, 30)

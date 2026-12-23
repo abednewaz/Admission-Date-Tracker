@@ -96,7 +96,7 @@ jobs:
             mode="autonomous"
             extra_args="${extra_args} --review-queue-only"
           fi
-          python .github/scripts/check_admission_dates.py --mode "${mode}" --max-runtime 2400 --report-file /tmp/admission-report.json ${extra_args}
+          python .github/scripts/check_admission_dates.py --mode "${mode}" --max-runtime 3000 --report-file /tmp/admission-report.json ${extra_args}
 
       - name: Sync React app snapshot from monitored data
         run: node scripts/sync-snapshot.cjs
