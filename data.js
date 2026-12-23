@@ -3169,7 +3169,7 @@ window.ADMISSION_EXAMS = [
       "examDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-02-05",
         "updatedAt": "2026-12-23T13:02:20+06:00",
@@ -3270,7 +3270,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3280,7 +3280,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3290,7 +3290,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3300,7 +3300,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3310,7 +3310,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-22T13:59:44+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3320,7 +3320,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-22T13:59:44+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3330,7 +3330,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-22T13:59:44+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3340,7 +3340,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-22T13:59:44+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       }
@@ -3514,16 +3514,6 @@ window.ADMISSION_EXAMS = [
         "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
         "ocrMethod": "digital"
       },
-      "admitCardDate": {
-        "aiValue": "2027-01-18",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T13:02:20+06:00",
-        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
-        "confidence": 0.75,
-        "ocrMethod": "digital",
-        "overrideActive": false
-      },
       "examShift": {
         "aiValue": "afternoon",
         "activeSource": "ai",
@@ -3603,7 +3593,6 @@ window.ADMISSION_EXAMS = [
     "lastVerifiedAt": "2026-12-23T13:02:20+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
-    "admitCardDate": "2027-01-18",
     "gpaRequirements": {
       "summary": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry."
     },
@@ -4208,7 +4197,7 @@ window.ADMISSION_EXAMS = [
       "examDate": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-01-20",
         "updatedAt": "2026-12-23T13:02:20+06:00",
@@ -4218,7 +4207,7 @@ window.ADMISSION_EXAMS = [
       "examTime": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "12:15 PM",
         "updatedAt": "2026-12-23T13:02:20+06:00",
@@ -4234,7 +4223,7 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "Qualification for Admission:\n(a) The merit position of the candidates will be determined based on the total marks obtained in the Admission Test. A\nwill be prepared for the Architecture department (group ‘KHA’).",
         "updatedAt": "2026-12-23T13:02:20+06:00",
@@ -4247,7 +4236,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4257,7 +4246,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4267,7 +4256,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4277,7 +4266,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4287,7 +4276,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4297,7 +4286,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4307,7 +4296,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4319,7 +4308,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4329,7 +4318,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4339,7 +4328,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4349,7 +4338,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4359,7 +4348,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4369,7 +4358,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4379,7 +4368,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4389,7 +4378,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4399,7 +4388,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       }
@@ -4415,7 +4404,7 @@ window.ADMISSION_EXAMS = [
     "publicationDate": "2026-12-12",
     "ocrMethod": "digital",
     "sourceDocumentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-    "confidenceScore": 1.0,
+    "confidenceScore": 1,
     "revisionNumber": 2,
     "revisionHistory": [
       {
@@ -6190,7 +6179,7 @@ window.ADMISSION_EXAMS = [
     "gpaRequirements": {
       "sscMin": 3.5,
       "hscMin": 3.5,
-      "combinedMin": 8.0,
+      "combinedMin": 8,
       "summary": "SSC I HSC cixÿvq †gvU GPA 8.00 (Dfq cixÿvq b~b¨Zg 3.5)"
     },
     "applicationInstructions": "ভর্তি সংক্রান্ত সকল তথ্য gstadmission.ac.bd-এ পাওয়া যাবে।"
@@ -6271,7 +6260,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-22T13:59:44+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
         "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -6281,7 +6270,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-22T13:59:44+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
         "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -6291,13 +6280,13 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-22T13:59:44+06:00",
         "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
         "documentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       }
     },
     "manualOverrides": {},
-    "confidenceScore": 1.0,
+    "confidenceScore": 1,
     "sourceDocumentHash": "2eafc66c819b5a227f1c5e7d7b05f5f2fce6e6418ece6b45faee6c8945b8e63f",
     "revisionNumber": 1,
     "revisionHistory": [],
@@ -6306,7 +6295,7 @@ window.ADMISSION_EXAMS = [
     "circularPdfUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
     "gpaRequirements": {
       "sscMin": 2.1,
-      "hscMin": 3.0,
+      "hscMin": 3,
       "summary": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test."
     },
     "subjectEligibility": "Physics and Chemistry at the A (GCE/IAL) level will be considered under the\nScience unit. Those with Accounting and Business Studies will be considered under the Business Studies unit, and otherwise under the\nHumanities unit.",

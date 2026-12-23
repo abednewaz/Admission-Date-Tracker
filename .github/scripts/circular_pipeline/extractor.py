@@ -315,18 +315,31 @@ def _pick_labeled_items(
         val = str(item.get(value_key) or "")
         if not val:
             continue
+        # Keep enough look-behind to support headings on the preceding line,
+        # but bind a date only to the most recent field label. This prevents a
+        # prior application deadline from capturing a later exam date.
         pre = str(item.get("pre_context") or item.get("pre") or item.get("context") or "")
-        ctx = str(item.get("context") or "")
         pre_matches = list(label_re.finditer(pre))
         excl_matches = list(exclude_re.finditer(pre)) if exclude_re else []
+        other_label_patterns = (
+            SECTION_LABEL_OPEN_RE,
+            SECTION_LABEL_DEADLINE_RE,
+            SECTION_LABEL_ADMIT_RE,
+            SECTION_LABEL_EXAM_RE,
+            PUBLICATION_DATE_RE,
+        )
+        other_ends = [
+            match.end()
+            for pattern in other_label_patterns
+            if pattern.pattern != label_re.pattern
+            for match in pattern.finditer(pre)
+        ]
         matched = False
-        if pre_matches or excl_matches:
-            last_target_end = pre_matches[-1].end() if pre_matches else -1
+        if pre_matches:
+            last_target_end = pre_matches[-1].end()
+            last_other_end = max(other_ends, default=-1)
             last_excl_end = excl_matches[-1].end() if excl_matches else -1
-            if last_target_end > last_excl_end:
-                matched = True
-        elif not (exclude_re and exclude_re.search(ctx) and not label_re.search(ctx)) and label_re.search(ctx):
-            matched = True
+            matched = last_target_end > max(last_other_end, last_excl_end)
         if matched and val not in seen_vals:
             seen_vals.add(val)
             matches.append(item)
@@ -1128,10 +1141,19 @@ def _apply_gemini_safe_fill(
     if not gem:
         return
     dates = find_dates_with_context(norm_text)
-    all_text_dates = {d["date"] for d in dates}
-    for date_key in ("applicationOpenDate", "applicationDeadline", "admitCardDate", "examDate"):
+    # A date's presence in the source is not enough to establish its meaning.
+    # Gemini previously promoted shortlist/publication dates to admit-card dates.
+    # Only accept a model date when deterministic extraction independently finds
+    # that exact date under the matching field label.
+    labeled_dates = {
+        "applicationOpenDate": set(_pick_labeled_dates(dates, SECTION_LABEL_OPEN_RE)),
+        "applicationDeadline": set(_pick_labeled_dates(dates, SECTION_LABEL_DEADLINE_RE)),
+        "admitCardDate": set(_pick_labeled_dates(dates, SECTION_LABEL_ADMIT_RE)),
+        "examDate": set(_pick_labeled_dates(dates, SECTION_LABEL_EXAM_RE, exclude_re=SECTION_LABEL_EXCL_EXAM_RE)),
+    }
+    for date_key, allowed_dates in labeled_dates.items():
         cand = gem.get(date_key)
-        if not extracted.get(date_key) and isinstance(cand, str) and cand in all_text_dates:
+        if not extracted.get(date_key) and isinstance(cand, str) and cand in allowed_dates:
             extracted[date_key] = cand
     source_norm = re.sub(r"\s+", " ", normalize_for_extraction(norm_text)).casefold()
     for str_key in (

@@ -3515,16 +3515,6 @@
           "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
           "ocrMethod": "digital"
         },
-        "admitCardDate": {
-          "aiValue": "2027-01-18",
-          "activeSource": "ai",
-          "updatedAt": "2026-12-23T13:02:20+06:00",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
-          "confidence": 0.75,
-          "ocrMethod": "digital",
-          "overrideActive": false
-        },
         "examShift": {
           "aiValue": "afternoon",
           "activeSource": "ai",
@@ -3604,7 +3594,6 @@
       "lastVerifiedAt": "2026-12-23T13:02:20+06:00",
       "confidenceScore": 0.75,
       "autoDateCheck": true,
-      "admitCardDate": "2027-01-18",
       "gpaRequirements": {
         "summary": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry."
       },
