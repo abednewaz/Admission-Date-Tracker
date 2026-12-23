@@ -41,7 +41,7 @@ DEFAULT_GEMINI_REVIEW_MODEL = os.environ.get(
 ).strip() or "gemini-3.5-flash-lite"
 DEFAULT_MAX_GEMINI_REVIEWS_PER_RUN = max(
     0,
-    int(os.environ.get("GEMINI_MAX_REVIEW_ITEMS", "20") or "20"),
+    int(os.environ.get("GEMINI_MAX_REVIEW_ITEMS", "30") or "30"),
 )
 DEFAULT_MIN_REQUEST_INTERVAL_SEC = 4.5
 MAX_INLINE_PDF_BYTES = 10 * 1024 * 1024
