@@ -1,5 +1,31 @@
 window.ADMISSION_NOTICES = [
   {
+    "university": "RUET",
+    "title": "RUET (KHA Unit — Engineering, Urban & Regional Planning and Architecture) Admission Circular 2026-27 Updated",
+    "date": "2026-12-23",
+    "url": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+    "source": "RUET Official Circular",
+    "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+    "noticeBoardUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+    "summary": "Verified official circular processed (digital extraction) (KHA Unit — Engineering, Urban & Regional Planning and Architecture). Exam date: 2027-01-20.",
+    "important": true,
+    "notify": true,
+    "generatedBy": "autonomous-circular-monitor"
+  },
+  {
+    "university": "CUET",
+    "title": "CUET Admission Circular 2026-27 Updated",
+    "date": "2026-12-23",
+    "url": "https://cuet.ac.bd/admission",
+    "source": "CUET Official Circular",
+    "sourceUrl": "https://cuet.ac.bd/admission",
+    "noticeBoardUrl": "https://cuet.ac.bd/admission",
+    "summary": "Verified official circular processed (digital extraction). Exam date: 2027-01-23.",
+    "important": true,
+    "notify": true,
+    "generatedBy": "autonomous-circular-monitor"
+  },
+  {
     "university": "Shahjalal University of Science & Technology (SUST)",
     "title": "SUST Admission Guidelines | Academic Session 2026–2027",
     "date": "2026-12-22",

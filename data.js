@@ -3150,7 +3150,7 @@ window.ADMISSION_EXAMS = [
       }
     },
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-22T13:59:44+06:00",
+    "requirementsLastChecked": "2026-12-23T13:02:20+06:00",
     "requirementsSource": "https://special-enrollment.mist.ac.bd/apply",
     "previousRequirements": "Eligibility\nEnter result information and check your eligibility. 4\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5\nStep 5: Fill up Application Form\nEnter required information and submit form.",
     "fieldProvenance": {
@@ -3172,8 +3172,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "2027-02-05",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "ocrMethod": "digital"
       },
       "examTime": {
@@ -3182,8 +3182,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": false,
         "aiValue": "11:59 PM",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
-        "documentHash": "9c2dfeb5e9ef2d0486a3c60f05f9540f03a047d2b9e7e2fdd13592e5b7d3b59d",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "documentHash": "eb90005bb46216abfba646108544c7065bfca0ec1f8f8a61fd2850cd8eb66272",
         "ocrMethod": "digital"
       },
       "applicationFee": {
@@ -3198,16 +3198,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": false,
         "aiValue": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc.",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
-        "documentHash": "9c2dfeb5e9ef2d0486a3c60f05f9540f03a047d2b9e7e2fdd13592e5b7d3b59d",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "documentHash": "eb90005bb46216abfba646108544c7065bfca0ec1f8f8a61fd2850cd8eb66272",
         "ocrMethod": "digital"
       },
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "9c2dfeb5e9ef2d0486a3c60f05f9540f03a047d2b9e7e2fdd13592e5b7d3b59d",
+        "documentHash": "eb90005bb46216abfba646108544c7065bfca0ec1f8f8a61fd2850cd8eb66272",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3217,9 +3217,9 @@ window.ADMISSION_EXAMS = [
           "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "9c2dfeb5e9ef2d0486a3c60f05f9540f03a047d2b9e7e2fdd13592e5b7d3b59d",
+        "documentHash": "eb90005bb46216abfba646108544c7065bfca0ec1f8f8a61fd2850cd8eb66272",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3227,9 +3227,9 @@ window.ADMISSION_EXAMS = [
       "subjectEligibility": {
         "aiValue": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "9c2dfeb5e9ef2d0486a3c60f05f9540f03a047d2b9e7e2fdd13592e5b7d3b59d",
+        "documentHash": "eb90005bb46216abfba646108544c7065bfca0ec1f8f8a61fd2850cd8eb66272",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3237,9 +3237,9 @@ window.ADMISSION_EXAMS = [
       "specialConditions": {
         "aiValue": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "9c2dfeb5e9ef2d0486a3c60f05f9540f03a047d2b9e7e2fdd13592e5b7d3b59d",
+        "documentHash": "eb90005bb46216abfba646108544c7065bfca0ec1f8f8a61fd2850cd8eb66272",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3267,9 +3267,9 @@ window.ADMISSION_EXAMS = [
       "examDateStart": {
         "aiValue": "2027-02-05",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3277,9 +3277,9 @@ window.ADMISSION_EXAMS = [
       "examDateEnd": {
         "aiValue": "2027-02-05",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3287,9 +3287,9 @@ window.ADMISSION_EXAMS = [
       "examDateStatus": {
         "aiValue": "cancelled",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3297,9 +3297,9 @@ window.ADMISSION_EXAMS = [
       "examDateType": {
         "aiValue": "written",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "confidence": 1.0,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3348,7 +3348,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "BDT 1,100 (Unit C)",
     "examDateStatus": "cancelled",
     "examDateType": "written",
-    "lastVerifiedAt": "2026-12-22T13:59:44+06:00",
+    "lastVerifiedAt": "2026-12-23T13:02:20+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "admitCardDate": null,
@@ -3365,8 +3365,8 @@ window.ADMISSION_EXAMS = [
     "sourceUrl": "https://admission.mist.ac.bd/apply",
     "documentTitle": "MIST - Admission Portal",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "9c2dfeb5e9ef2d0486a3c60f05f9540f03a047d2b9e7e2fdd13592e5b7d3b59d",
-    "revisionNumber": 4,
+    "sourceDocumentHash": "eb90005bb46216abfba646108544c7065bfca0ec1f8f8a61fd2850cd8eb66272",
+    "revisionNumber": 7,
     "revisionHistory": [
       {
         "field": "examTime",
@@ -3494,8 +3494,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": false,
         "aiValue": "11:59 PM",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "ocrMethod": "digital"
       },
       "applicationFee": {
@@ -3517,9 +3517,9 @@ window.ADMISSION_EXAMS = [
       "admitCardDate": {
         "aiValue": "2027-01-18",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3527,9 +3527,9 @@ window.ADMISSION_EXAMS = [
       "examShift": {
         "aiValue": "afternoon",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3537,9 +3537,9 @@ window.ADMISSION_EXAMS = [
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-22T13:59:44+06:00",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+        "documentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3600,7 +3600,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "BDT 1,300–1,700 depending on unit combination: A only Tk 1,300; A+B Tk 1,500; D only Tk 1,300; A+D Tk 1,500; A+B+D Tk 1,700.",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-22T13:59:44+06:00",
+    "lastVerifiedAt": "2026-12-23T13:02:20+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "admitCardDate": "2027-01-18",
@@ -3619,7 +3619,7 @@ window.ADMISSION_EXAMS = [
     "documentTitle": "MIST - Admission Portal",
     "publicationDate": "2027-01-18",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "e15ca17e6b5a1749b1dafb20e4a9ecd78e760a8772e45ee6573fdbbe342eb90b",
+    "sourceDocumentHash": "7f6d6adc891b0a64093f61e842a2260b9dd179bb0d66fbe0def771e5022c6b47",
     "revisionNumber": 2,
     "revisionHistory": [
       {
@@ -4136,17 +4136,17 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-12-12",
     "applicationDeadline": "2027-01-07",
-    "examDate": "2027-01-28",
-    "examTime": "MCQ: 09:30 AM–12:00 PM; Drawing & Visual-Spatial Intelligence: 12:15 PM–01:15 PM",
+    "examDate": "2027-01-20",
+    "examTime": "12:15 PM",
     "examLocation": "RUET campus",
     "officialUrl": "https://admission.ruet.ac.bd/",
-    "status": "Official 2026-27 admission guidelines published",
+    "status": "Automatically updated from verified official circular",
     "dateChanged": true,
-    "previousExamDate": "2027-01-14",
+    "previousExamDate": "2027-01-28",
     "cycle": "2026-27",
     "requirementsStatus": "verified",
     "requirementsSource": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-    "requirements": "Bangladeshi applicants: SSC/equivalent passed in 2023 or 2024 with GPA at least 4.00; HSC/equivalent passed in 2026 with a combined grade point of at least 13.00 in Higher Mathematics, Physics and Chemistry, and at least GPA 4.00 in each of those three subjects. GCE O-Level: at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level: at least B in Mathematics, Physics and Chemistry, with A-Level certificate from November 2025 or later. KHA includes Engineering, URP and Architecture; Architecture candidates also sit Freehand Drawing and Visual-Spatial Intelligence.",
+    "requirements": "Qualification for Admission:\n(a) The merit position of the candidates will be determined based on the total marks obtained in the Admission Test. A\nwill be prepared for the Architecture department (group ‘KHA’).",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -4178,22 +4178,19 @@ window.ADMISSION_EXAMS = [
       }
     },
     "notes": "KHA group test on 28 January 2027. MCQ runs 9:30 AM–12:00 PM; drawing and visual-spatial test runs 12:15–1:15 PM. Application closes 7 January; fee payment closes 10 January at noon.",
-    "previousRequirements": "Check the official RUET admission circular for 2026-27 eligibility and group-specific requirements.",
+    "previousRequirements": "Bangladeshi applicants: SSC/equivalent passed in 2023 or 2024 with GPA at least 4.00; HSC/equivalent passed in 2026 with a combined grade point of at least 13.00 in Higher Mathematics, Physics and Chemistry, and at least GPA 4.00 in each of those three subjects. GCE O-Level: at least B in five subjects including Mathematics, Physics, Chemistry and English; A-Level: at least B in Mathematics, Physics and Chemistry, with A-Level certificate from November 2025 or later. KHA includes Engineering, URP and Architecture; Architecture candidates also sit Freehand Drawing and Visual-Spatial Intelligence.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+    "requirementsLastChecked": "2026-12-23T13:02:20+06:00",
     "applicationFee": "BDT 1,700 (excluding service charge)",
     "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-    "lastVerifiedAt": "2026-12-22",
+    "lastVerifiedAt": "2026-12-23T13:02:20+06:00",
     "gpaRequirements": {
-      "sscMin": 4,
-      "hscMin": 4,
-      "combinedMin": 13,
-      "summary": "SSC GPA at least 4.00; HSC total grade points at least 13.00 across Higher Mathematics, Physics and Chemistry, with at least 4.00 in each subject."
+      "summary": "Qualification for Admission:\n(a) The merit position of the candidates will be determined based on the total marks obtained in the Admission Test. A\nwill be prepared for the Architecture department (group ‘KHA’)."
     },
-    "subjectEligibility": "Higher Mathematics, Physics, Chemistry and English; KHA candidates additionally sit Freehand Drawing and Visual-Spatial Intelligence.",
-    "applicationInstructions": "Apply online 12 December 2026–7 January 2027. Last date for application-fee payment is 10 January 2027 at 12:00 PM. Eligible-candidate list is expected 14 January; seat plan 17 January; admit-card download from 20 January.",
-    "specialConditions": "KHA examination centre: RUET. Test date may be changed by official notice.",
-    "examDateStatus": "confirmed",
+    "subjectEligibility": "Mathematics\nHigher Mathematics\n20\n120\n400\n2 Hours 30\nMinutes\nPhysics\nPhysics\n20\n120\nChemistry\nChemistry\n20\n120\nEnglish\nEnglish\n20\n40\n-\nFree-hand Drawing\n02\n100\n200\n1 Hour\n-\nVisual-Spatial\nIntelligence\n02\n100\n10.",
+    "applicationInstructions": "Application Processes for Domestic Students Passed from Foreign Institutions:\nStudents who have passed from foreign institutions or completed GCE ‘O’ Level and GCE ‘A’ Level (must be\nBangladeshi student) can apply online.",
+    "specialConditions": "Quota’ at this stage. If students\nselect Quota, they will have to upload Quota-related relevant certificates in JPEG format. Recently snapped colorful\nphoto and signature need to be uploaded following the instructions (Section 11.1). After that, students can see the\nPreview.",
+    "examDateStatus": "cancelled",
     "examDateType": "exact",
     "fieldProvenance": {
       "applicationOpenDate": {
@@ -4210,15 +4207,23 @@ window.ADMISSION_EXAMS = [
       },
       "examDate": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-        "activeSource": "official",
-        "confidence": 1,
-        "overrideActive": false
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "2027-01-20",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "ocrMethod": "digital"
       },
       "examTime": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-        "activeSource": "official",
-        "confidence": 1,
-        "overrideActive": false
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "12:15 PM",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "ocrMethod": "digital"
       },
       "applicationFee": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
@@ -4228,11 +4233,234 @@ window.ADMISSION_EXAMS = [
       },
       "requirements": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-        "activeSource": "official",
-        "confidence": 1,
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "Qualification for Admission:\n(a) The merit position of the candidates will be determined based on the total marks obtained in the Admission Test. A\nwill be prepared for the Architecture department (group ‘KHA’).",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "ocrMethod": "digital"
+      },
+      "admitCardDate": {
+        "aiValue": "2027-01-20",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDateStart": {
+        "aiValue": "2027-01-20",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDateEnd": {
+        "aiValue": "2027-01-20",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDateStatus": {
+        "aiValue": "cancelled",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "examDateType": {
+        "aiValue": "exact",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "cycle": {
+        "aiValue": "2026-27",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "circularPdfUrl": {
+        "aiValue": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "gpaRequirements": {
+        "aiValue": {
+          "summary": "Qualification for Admission:\n(a) The merit position of the candidates will be determined based on the total marks obtained in the Admission Test. A\nwill be prepared for the Architecture department (group ‘KHA’)."
+        },
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "subjectEligibility": {
+        "aiValue": "Mathematics\nHigher Mathematics\n20\n120\n400\n2 Hours 30\nMinutes\nPhysics\nPhysics\n20\n120\nChemistry\nChemistry\n20\n120\nEnglish\nEnglish\n20\n40\n-\nFree-hand Drawing\n02\n100\n200\n1 Hour\n-\nVisual-Spatial\nIntelligence\n02\n100\n10.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "marksDistribution": {
+        "aiValue": "question patterns, and marks distribution are given in Section 9. (b) If an examinee marks more than one circle for a question on the OMR answer sheet, the answer will be\nconsidered incorrect. (c) An examinee must fill in the circles using a black ballpoint pen. Pencils, gel pens, and fountain pens are not\npermitted.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "syllabus": {
+        "aiValue": "syllabus for the Admission Test:\nGroup\nSubjects\nSyllabus\n‘Kha’\nFreehand Drawing, and Visual Spatial Intelligence\nOpen\n7. Centers for the Admission Test:\nThe list of centers for the Admission Test is given below:\nGroup\nCentre of Examination\n1.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "applicationInstructions": {
+        "aiValue": "Application Processes for Domestic Students Passed from Foreign Institutions:\nStudents who have passed from foreign institutions or completed GCE ‘O’ Level and GCE ‘A’ Level (must be\nBangladeshi student) can apply online.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "specialConditions": {
+        "aiValue": "Quota’ at this stage. If students\nselect Quota, they will have to upload Quota-related relevant certificates in JPEG format. Recently snapped colorful\nphoto and signature need to be uploaded following the instructions (Section 11.1). After that, students can see the\nPreview.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "documentTitle": {
+        "aiValue": "RUET PDF Circular",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "publicationDate": {
+        "aiValue": "2026-12-12",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "ocrMethod": {
+        "aiValue": "digital",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+        "confidence": 1.0,
+        "ocrMethod": "digital",
         "overrideActive": false
       }
-    }
+    },
+    "canonicalUnitKey": "kha",
+    "admitCardDate": "2027-01-20",
+    "examDateStart": "2027-01-20",
+    "examDateEnd": "2027-01-20",
+    "circularPdfUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+    "marksDistribution": "question patterns, and marks distribution are given in Section 9. (b) If an examinee marks more than one circle for a question on the OMR answer sheet, the answer will be\nconsidered incorrect. (c) An examinee must fill in the circles using a black ballpoint pen. Pencils, gel pens, and fountain pens are not\npermitted.",
+    "syllabus": "syllabus for the Admission Test:\nGroup\nSubjects\nSyllabus\n‘Kha’\nFreehand Drawing, and Visual Spatial Intelligence\nOpen\n7. Centers for the Admission Test:\nThe list of centers for the Admission Test is given below:\nGroup\nCentre of Examination\n1.",
+    "documentTitle": "RUET PDF Circular",
+    "publicationDate": "2026-12-12",
+    "ocrMethod": "digital",
+    "sourceDocumentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
+    "confidenceScore": 1.0,
+    "revisionNumber": 2,
+    "revisionHistory": [
+      {
+        "field": "admitCardDate",
+        "old": null,
+        "new": "2027-01-20",
+        "at": "2026-12-23T13:02:20+06:00",
+        "hash": "b0138f6b7acd"
+      },
+      {
+        "field": "examDate",
+        "old": "2027-01-28",
+        "new": "2027-01-20",
+        "at": "2026-12-23T13:02:20+06:00",
+        "hash": "b0138f6b7acd"
+      },
+      {
+        "field": "examDateStart",
+        "old": null,
+        "new": "2027-01-20",
+        "at": "2026-12-23T13:02:20+06:00",
+        "hash": "b0138f6b7acd"
+      },
+      {
+        "field": "examDateEnd",
+        "old": null,
+        "new": "2027-01-20",
+        "at": "2026-12-23T13:02:20+06:00",
+        "hash": "b0138f6b7acd"
+      },
+      {
+        "field": "examDateStatus",
+        "old": "confirmed",
+        "new": "cancelled",
+        "at": "2026-12-23T13:02:20+06:00",
+        "hash": "b0138f6b7acd"
+      },
+      {
+        "field": "examTime",
+        "old": "MCQ: 09:30 AM–12:00 PM; Drawing & Visual-Spatial Intelligence: 12:15 PM–01:15 PM",
+        "new": "12:15 PM",
+        "at": "2026-12-23T13:02:20+06:00",
+        "hash": "b0138f6b7acd"
+      }
+    ]
   },
   {
     "id": "sust-2026-27-a1",
@@ -4681,7 +4909,8 @@ window.ADMISSION_EXAMS = [
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "text": "Unit A/B/E require GPA 3.25 in each examination and 7.00 combined; C/D may be available under unit-specific subject conditions with GPA 3.00 each and 6.00 combined."
+        "text": "02:15 PM Read more 04 Mar 2022 \"ঐতিহাসিক 7 মার্চ\" 2022 উপলক্ষ্যে হাবিপ্রবি কর্তৃক গৃহীত কর্মসূচি সমূহ 08:35 AM Read more 01 Mar 2022 এ বিশ্ববিদ্যালয়ের শিক্ষার্থীদের স্বাস্থ্যবীমা চালুকরণ সংক্রান্ত বিজ্ঞপ্তি 11:11 AM Read more 26 Feb 2022 অপেক্ষমান তালিকার প্রার্থীদের মধ্য থেকে 4র্থ পর্যায়ে ভর্তি সংক্রান্ত বিশেষ বিজ্ঞপ্তি এবং 4র্থ অপেক্ষমান তালিকা 02:31 PM Read more 23 Feb 2022 Online workshop on “Smart Village and Smart City: Perspective Digital Bangladesh” hosted by Department of Architecture, HSTU 12:48 PM Read more 22 Feb 2022 26/02/2022 খ্রিঃ তারিখে ইন্টারনেট সেবা বন্ধ সংক্রান্ত বিজ্ঞপ্তি 02:31 PM Read more 22 Feb 2022 Seminar on \"Bangladesh National Qualifications Framework (BNQF) and Accreditation Standards & Criteria\" 02:28 PM Read more 20 Feb 2022 New bus schedule effective from 22/02/2022 07:01 PM Read more 20 Feb 2022 মহান শহীদ দিবস এবং আন্তর্জাতিক মাতৃভাষা দিবস – 2022 উপলক্ষ্যে জরূরী বাস সিডিউল 06:19 PM Read more 17 Feb 2022 সশরীরে শ্রেনী কার্যক্রম সম্পর্কিত বিশেষ বিজ্ঞপ্তি 08:12 PM Read more 15 Feb 2022 মহান শহীদ দিবস এবং আন্তর্জাতিক মাতৃভাষা দিবস – 2022 উপলক্ষ্যে হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় কর্তৃক গৃহীত কর্মসূচি সমূহ 07:43 PM Read more 14 Feb 2022 শহীদ দিবস এবং আন্তর্জাতিক মাতৃভাষা দিবস-2022 উপলক্ষ্যে শিক্ষার্থীদের নিকট থেকে লেখা আহবান 07:43 PM Read more 13 Feb 2022 \"র ্যাগিং প্রতিরোধ ও প্রতিকার নীতিমালা-2021\" সংক্রান্ত বিজ্ঞপ্তি 05:32 PM Read more 10 Feb 2022 কৃষিবিদ দিবস-2022 উদযাপন সম্পর্কিত বিজ্ঞপ্তি 02:55 PM Read more 09 Feb 2022 পুরাতন মালামাল নিলামে বিক্রয় বিজ্ঞপ্তি 02:55 PM Read more 07 Feb 2022 New Bus Schedule 09:10 PM Read more 03 Feb 2022 “Counseling and motivation for Level-1 Semester-I 2021 students” শীর্ষক সেমিনারে অংশগ্রহন প্রসঙ্গে 06:35 PM Read more 03 Feb 2022 জরুরী বিজ্ঞপ্তি 06:04 PM Read more 03 Feb 2022 2022-2023 শিক্ষাবর্ষের (জানুয়ারি-জুন) সেমিস্টারে এম. এস/এম. এ/এম. এস",
+        "previousText": "Unit A/B/E require GPA 3.25 in each examination and 7.00 combined; C/D may be available under unit-specific subject conditions with GPA 3.00 each and 6.00 combined."
       },
       "business": {
         "eligible": true,
@@ -4710,10 +4939,10 @@ window.ADMISSION_EXAMS = [
     },
     "notes": "Official circular dated 13 December 2026 sets the application window at 23 December 2026–15 January 2027 and the test window at 2–5 February 2027. Unit-wise timetable will be published separately.",
     "applicationFee": "BDT 1,000 per unit; Architecture additional BDT 200",
-    "requirementsSource": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
+    "requirementsSource": "https://hstu.ac.bd/admission/index",
     "sourceUrl": "https://hstu.ac.bd/uploads/admission_2027/admission_circular_updated_13_12_26.pdf",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-22T13:00:00+06:00",
+    "requirementsLastChecked": "2026-12-23T13:02:19+06:00",
     "lastVerifiedAt": "2026-12-22",
     "gpaRequirements": null,
     "applicationInstructions": "Apply online through hstu.ac.bd/admission/index from 23 December 2026 to 15 January 2027. Download the admit card from five days before the relevant unit test.",
@@ -5976,7 +6205,7 @@ window.ADMISSION_EXAMS = [
     "applicationOpenDate": "Not published yet",
     "applicationDeadline": "Not published yet",
     "admitCardDate": null,
-    "examDate": "2026-12-20 to 2027-01-02",
+    "examDate": "2027-01-17",
     "examDateStart": "2026-12-20",
     "examDateEnd": "2027-01-02",
     "examDateStatus": "cancelled",
@@ -5985,15 +6214,15 @@ window.ADMISSION_EXAMS = [
     "examShift": null,
     "examLocation": "Not published yet",
     "officialUrl": "https://admission.sust.edu.bd/",
-    "status": "Automatically published from verified official circular",
-    "dateChanged": false,
-    "previousExamDate": null,
-    "notes": "Verified official circular detected at https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+    "status": "Automatically updated from official source",
+    "dateChanged": true,
+    "previousExamDate": "2026-12-20 to 2027-01-02",
+    "notes": "Auto-detected admission-test date from official source: https://admission.sust.edu.bd/",
     "cycle": "2026-27",
     "requirementsStatus": "verified",
-    "requirements": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test.",
-    "requirementsSource": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
-    "requirementsLastChecked": "2026-12-22T13:59:44+06:00",
+    "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+    "requirementsSource": "https://admission.sust.edu.bd/",
+    "requirementsLastChecked": "2026-12-23T13:02:19+06:00",
     "requirementsByGroup": {
       "science": {
         "eligible": null,
@@ -6017,20 +6246,13 @@ window.ADMISSION_EXAMS = [
       },
       "technical": {
         "eligible": null,
-        "text": "",
-        "status": "not_published"
+        "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+        "previousText": ""
       },
       "oLevelALevel": {
         "eligible": false,
-        "text": "For GCE students, those who have Physics and Chemistry at the A (GCE/IAL) level will be considered under the GCE candidates must have passed at least five subjects at IGCSE/O Level, including at least two subjects with Grade B, and at least three subjects at English (not applicable to A Level candidates) Bangla (not applicable to A Level candidates) For GCE candidates, the admission test will be held in English with",
-        "status": "verified",
-        "requiredSubjects": [
-          "Physics",
-          "Chemistry",
-          "English",
-          "Bangla"
-        ],
-        "minimumGrades": "Grade B"
+        "text": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+        "previousText": "For GCE students, those who have Physics and Chemistry at the A (GCE/IAL) level will be considered under the GCE candidates must have passed at least five subjects at IGCSE/O Level, including at least two subjects with Grade B, and at least three subjects at English (not applicable to A Level candidates) Bangla (not applicable to A Level candidates) For GCE candidates, the admission test will be held in English with"
       },
       "others": {
         "eligible": null,
@@ -6091,6 +6313,112 @@ window.ADMISSION_EXAMS = [
     "syllabus": "syllabus. 2.",
     "applicationInstructions": "Application Procedure\n8.1 Online application\nStudents wishing to apply for the SUST first-year, first-semester undergraduate (Honours/Engineering) admission test for 2026–2027 must apply online\nonly through https://admission.sust.edu.bd.",
     "requiredDocuments": "required documents for evaluation to abroad-application@sust.edu by 25 December 2026. The\ndocuments include a passport-size colour photograph; passport/citizenship certificate; and certificates and mark sheets for Grade 10/O\nLevel/SSC/equivalent and Grade 12/A Level/HSC/equivalent.",
-    "specialConditions": "calculator, candidates are strictly prohibited from bringing mobile\nphones, wristwatches, or any other electronic devices into the examination hall."
+    "specialConditions": "calculator, candidates are strictly prohibited from bringing mobile\nphones, wristwatches, or any other electronic devices into the examination hall.",
+    "previousRequirements": "Eligibility to Apply for the Admission Test\n2.1 General eligibility\nThe candidates who passed HSC (General and Technical/ Alim/ Diploma-in-Commerce/ Equivalent) in 2025 or 2026, and those who passed SSC (General\nand Technical), Dakhil or Equivalent in 2023 or 2024 can apply for admission test.",
+    "requirementsChanged": true
+  },
+  {
+    "id": "auto-cuet-undergraduate-2026-27",
+    "universityName": "Chittagong University of Engineering & Technology (CUET)",
+    "universityShortName": "CUET",
+    "unit": "Undergraduate — 2026-27",
+    "canonicalUnitKey": null,
+    "admissionType": "Public / Centralized",
+    "applicationOpenDate": "Not published yet",
+    "applicationDeadline": "Not published yet",
+    "admitCardDate": null,
+    "examDate": "2027-01-23",
+    "examDateStart": "2027-01-23",
+    "examDateEnd": "2027-01-23",
+    "examDateStatus": "confirmed",
+    "examDateType": "exact",
+    "examTime": "Not published yet",
+    "examShift": null,
+    "examLocation": "Not published yet",
+    "officialUrl": "https://cuet.ac.bd/admission",
+    "status": "Automatically published from verified official circular",
+    "dateChanged": false,
+    "previousExamDate": null,
+    "notes": "Verified official circular detected at https://cuet.ac.bd/admission",
+    "cycle": "2026-27",
+    "requirementsStatus": "verified",
+    "requirements": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
+    "requirementsSource": "https://cuet.ac.bd/admission",
+    "requirementsLastChecked": "2026-12-23T13:02:20+06:00",
+    "requirementsByGroup": {
+      "science": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "business": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "humanities": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "madrasa": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "technical": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "oLevelALevel": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      },
+      "others": {
+        "eligible": null,
+        "text": "",
+        "status": "not_published"
+      }
+    },
+    "documentTitle": "Admission - CUET",
+    "publicationDate": null,
+    "evidencePageNumber": null,
+    "ocrMethod": "digital",
+    "fieldProvenance": {
+      "examDate": {
+        "aiValue": "2027-01-23",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://cuet.ac.bd/admission",
+        "documentHash": "07fb66be27a19ba3622357e183a3ca4b4dc989ba22f52c3761381d0e7ff10605",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      },
+      "requirements": {
+        "aiValue": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-23T13:02:20+06:00",
+        "sourceUrl": "https://cuet.ac.bd/admission",
+        "documentHash": "07fb66be27a19ba3622357e183a3ca4b4dc989ba22f52c3761381d0e7ff10605",
+        "confidence": 0.85,
+        "ocrMethod": "digital",
+        "overrideActive": false
+      }
+    },
+    "manualOverrides": {},
+    "confidenceScore": 0.85,
+    "sourceDocumentHash": "07fb66be27a19ba3622357e183a3ca4b4dc989ba22f52c3761381d0e7ff10605",
+    "revisionNumber": 1,
+    "revisionHistory": [],
+    "lastVerifiedAt": "2026-12-23T13:02:20+06:00",
+    "gpaRequirements": {
+      "summary": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions."
+    },
+    "subjectEligibility": "Mathematics, Science, Chemistry and English in Higher Secondary or equivalent examination and the candidates preference. The university and the department for admission will be determined according to the merit rank obtained in the admission test by the candidate and his/her preference.",
+    "applicationInstructions": "application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
+    "requiredDocuments": "required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs."
   }
 ];
