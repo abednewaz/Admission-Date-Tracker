@@ -28,7 +28,20 @@ from circular_pipeline.registry import ensure_registry, save_registry
 from circular_pipeline.runner import _is_current_ug_admission_candidate, run_autonomous_cycle, _is_admission_candidate_page
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
-from circular_pipeline.unit_registry import check_university_unit_completeness, get_university_unit_specs
+from circular_pipeline.unit_registry import check_university_unit_completeness, get_university_unit_specs, resolve_canonical_unit
+
+
+class SpecialInstituteUnitResolutionTests(unittest.TestCase):
+    def test_iba_ju_wins_over_any_regular_unit_alias(self):
+        resolved = resolve_canonical_unit("ju", "BBA — IBA-JU Admission Test")
+        self.assertIsNotNone(resolved)
+        self.assertEqual(resolved.canonical_key, "iba_ju")
+
+    def test_ru_c_unit_requires_specific_science_label(self):
+        resolved = resolve_canonical_unit("ru", "C Unit — Science (Engg, Life Sci, Agri)")
+        self.assertIsNotNone(resolved)
+        self.assertEqual(resolved.canonical_key, "unit_c")
+        self.assertIsNone(resolve_canonical_unit("ru", "Science"))
 
 
 class JnUOfficialUnitMappingTests(unittest.TestCase):
