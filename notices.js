@@ -1,5 +1,18 @@
 window.ADMISSION_NOTICES = [
   {
+    "university": "SUST",
+    "title": "SUST (A1 Unit — Science, Engineering & Technology) Admission Circular 2026-27 Updated",
+    "date": "2026-12-23",
+    "url": "https://admission.sust.edu.bd/",
+    "source": "SUST Official Circular",
+    "sourceUrl": "https://admission.sust.edu.bd/",
+    "noticeBoardUrl": "https://admission.sust.edu.bd/",
+    "summary": "Verified official circular processed via Gemini review (gemini-vision) (A1 Unit — Science, Engineering & Technology). Exam date: 2027-01-17. Deadline: 2027-01-02.",
+    "important": true,
+    "notify": true,
+    "generatedBy": "autonomous-circular-monitor"
+  },
+  {
     "university": "RUET",
     "title": "RUET (KHA Unit — Engineering, Urban & Regional Planning and Architecture) Admission Circular 2026-27 Updated",
     "date": "2026-12-23",

@@ -1,5 +1,5 @@
 {
-  "runKey": "run-20261223-130220",
+  "runKey": "run-20261223-171608",
   "mode": "autonomous-daily",
   "timezone": "Asia/Dhaka",
   "status": "partial",
@@ -10,35 +10,52 @@
   "universitiesRemainingThisRun": 0,
   "successfullyScannedUniversities": 39,
   "failedScans": 4,
-  "candidateDocumentsDetected": 35,
-  "validatedUGCirculars": 6,
-  "newlyDetectedCirculars": 6,
+  "candidateDocumentsDetected": 25,
+  "validatedUGCirculars": 5,
+  "newlyDetectedCirculars": 5,
   "autoPublishedBoxes": 1,
-  "updatedCirculars": 4,
-  "heldForReview": 33,
+  "updatedCirculars": 6,
+  "heldForReview": 23,
   "newlyDiscoveredUniversities": 0,
-  "ocrPagesProcessed": 35,
+  "ocrPagesProcessed": 49,
   "geminiModel": "gemini-3.5-flash-lite",
   "geminiModelStatus": "verified",
   "geminiMaxReviewsPerRun": 20,
   "geminiReviewsAttempted": 20,
-  "geminiReviewsCompleted": 19,
-  "geminiReviewsSucceeded": 0,
+  "geminiReviewsCompleted": 15,
+  "geminiReviewsSucceeded": 3,
   "geminiReviewResolvedItems": 0,
-  "geminiDuplicatesSuppressed": 6,
+  "geminiDuplicatesSuppressed": 16,
   "geminiQuotaLimited": false,
   "geminiCircuitBreakerReason": null,
   "geminiReviewReport": {
-    "verifiedItems": [],
-    "rejectedItems": [
+    "verifiedItems": [
       {
-        "slug": "bmu",
-        "university": "Bangladesh Maritime University (BMU)",
-        "sourceUrl": "https://applyonline.bmu.edu.bd/ApplicationDocs/Masters_Instruction_2027.pdf",
-        "reasons": [
-          "Gemini confirmed circular is postgraduate-only or non-undergraduate."
-        ]
+        "slug": "sust",
+        "university": "Shahjalal University of Science & Technology (SUST)",
+        "sourceUrl": "https://admission.sust.edu.bd/",
+        "unitKey": "unit_a1",
+        "action": "created",
+        "examDate": "2027-01-17"
       },
+      {
+        "slug": "mist",
+        "university": "Military Institute of Science and Technology (MIST)",
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "unitKey": "unit_abd",
+        "action": "updated",
+        "examDate": "2027-02-06"
+      },
+      {
+        "slug": "mist",
+        "university": "Military Institute of Science and Technology (MIST)",
+        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
+        "unitKey": "unit_c",
+        "action": "updated",
+        "examDate": "2027-02-05"
+      }
+    ],
+    "rejectedItems": [
       {
         "slug": "dgme-medical",
         "university": "Medical Admission (DGME Central MBBS / BDS)",
@@ -50,7 +67,7 @@
       {
         "slug": "jnu",
         "university": "Jagannath University (JnU)",
-        "sourceUrl": "https://jnu.ac.bd/assets/notice/c546ca71178d075108d2aa3c2fdb66c8.pdf",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/c53de1afed2464521c3ddd2c20e2dd04.pdf",
         "reasons": [
           "Gemini confirmed circular is postgraduate-only or non-undergraduate."
         ]
@@ -58,7 +75,15 @@
       {
         "slug": "ku",
         "university": "Khulna University (KU)",
-        "sourceUrl": "https://ku.ac.bd/uploads/noticeboardfiles/List%20of%20Eligible%20Candidates%20for%20MS%20Admission%20Test%20(BGE%20Discipline)%20for%20the%20Sesssion%202026-2027.pdf",
+        "sourceUrl": "https://ku.ac.bd/uploads/form/1674121984KU%20UG%20Examination%20Ordinance_01_01_2023.pdf",
+        "reasons": [
+          "Gemini confirmed circular is postgraduate-only or non-undergraduate."
+        ]
+      },
+      {
+        "slug": "bup",
+        "university": "Bangladesh University of Professionals (BUP)",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/MISS%20Final%20Selected%20List%20Session%202026-2027.pdf",
         "reasons": [
           "Gemini confirmed circular is postgraduate-only or non-undergraduate."
         ]
@@ -90,7 +115,8 @@
         "sourceUrl": "https://admission.sust.edu.bd/",
         "unitKey": null,
         "reasons": [
-          "Unit ownership unclear or missing for multi-unit university (SUST); held for review."
+          "Missing verified source evidence for undergraduate eligibility criteria (A2 Unit — Architecture).",
+          "Missing verified source evidence for undergraduate eligibility criteria (B Unit — Social Sciences, Humanities & Business)."
         ]
       },
       {
@@ -185,15 +211,6 @@
         "unitKey": null,
         "reasons": [
           "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-        ]
-      },
-      {
-        "slug": "cuet",
-        "university": "Chittagong University of Engineering & Technology (CUET)",
-        "sourceUrl": "https://cuet.ac.bd/admission",
-        "unitKey": null,
-        "reasons": [
-          "The source page indicates that no admission schedule or specific circular details are currently published (Data Not Found / At present, no admission test is scheduled for these programs)."
         ]
       },
       {
@@ -355,8 +372,7 @@
         "sourceUrl": "https://admissions.ulab.edu.bd/",
         "unitKey": null,
         "reasons": [
-          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-          "Admission cycle year is missing; held to prevent stale or cross-year publication."
+          "Detailed undergraduate eligibility thresholds (such as minimum GPA or marks for SSC/HSC) are missing from the text.; Application start and deadline dates are not explicitly stated."
         ]
       },
       {
@@ -408,16 +424,6 @@
         ]
       },
       {
-        "slug": "jnu",
-        "university": "Jagannath University (JnU)",
-        "sourceUrl": "https://jnu.ac.bd/assets/notice/c53de1afed2464521c3ddd2c20e2dd04.pdf",
-        "unitKey": null,
-        "reasons": [
-          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-        ]
-      },
-      {
         "slug": "ju",
         "university": "Jahangirnagar University (JU)",
         "sourceUrl": "https://juadmission.org/",
@@ -462,8 +468,7 @@
         "sourceUrl": "https://www.uiu.ac.bd/admission/",
         "unitKey": null,
         "reasons": [
-          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          "The provided document only shows general overview text and links regarding undergraduate programs at United International University (UIU), without specific undergraduate admission circular details such as application dates, deadlines, fees, exact GPA cutoffs, or detailed eligibility criteria."
         ]
       },
       {
@@ -535,16 +540,6 @@
         "university": "Bangladesh University of Professionals (BUP)",
         "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
         "unitKey": "fsss",
-        "reasons": [
-          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-        ]
-      },
-      {
-        "slug": "bup",
-        "university": "Bangladesh University of Professionals (BUP)",
-        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/MISS%20Final%20Selected%20List%20Session%202026-2027.pdf",
-        "unitKey": null,
         "reasons": [
           "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
           "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
@@ -776,16 +771,6 @@
       {
         "slug": "ku",
         "university": "Khulna University (KU)",
-        "sourceUrl": "https://ku.ac.bd/uploads/form/1674121984KU%20UG%20Examination%20Ordinance_01_01_2023.pdf",
-        "unitKey": null,
-        "reasons": [
-          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-        ]
-      },
-      {
-        "slug": "ku",
-        "university": "Khulna University (KU)",
         "sourceUrl": "https://ku.ac.bd/uploads/form/1674122081KU%20UG%20Program%20Ordinance_01_01_2023.pdf",
         "unitKey": null,
         "reasons": [
@@ -875,8 +860,7 @@
         "sourceUrl": "https://admission.uap-bd.edu/ApplicationDocs/UAP_Admission_User_Manual.pdf",
         "unitKey": null,
         "reasons": [
-          "Mixed UG/PG page could not be cleanly separated; held for manual verification.",
-          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+          "This document is an application user manual/instruction guide rather than an official admission circular containing specific application deadlines, exam dates, or GPA eligibility criteria."
         ]
       },
       {
@@ -905,7 +889,8 @@
         "sourceUrl": "https://www.aiub.edu/admission",
         "unitKey": null,
         "reasons": [
-          "Admission cycle year is missing; held to prevent stale or cross-year publication."
+          "Conflicting examDate values across official sources (2026-12-01, 2027-01-05) from https://www.aiub.edu/admission, https://www.aiub.edu/admission",
+          "Conflicting applicationDeadline values across official sources (2026-11-29, 2027-01-03) from https://www.aiub.edu/admission, https://www.aiub.edu/admission"
         ]
       },
       {
@@ -1113,19 +1098,10 @@
       {
         "slug": "cuet",
         "university": "Chittagong University of Engineering & Technology (CUET)",
-        "sourceUrl": "https://cuet.ac.bd/admission",
-        "unitKey": null,
-        "reasons": [
-          "The source page indicates that no admission schedule or specific circular details are currently published (Data Not Found / At present, no admission test is scheduled for these programs)."
-        ]
-      },
-      {
-        "slug": "cuet",
-        "university": "Chittagong University of Engineering & Technology (CUET)",
         "sourceUrl": "https://cuet.ac.bd/",
         "unitKey": null,
         "reasons": [
-          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          "Detailed undergraduate eligibility criteria, GPA requirements, and application procedures are missing from this notice; only the exam date has been announced."
         ]
       },
       {
@@ -1209,10 +1185,58 @@
         "reasons": [
           "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
         ]
+      },
+      {
+        "slug": "aiub",
+        "university": "American International University-Bangladesh (AIUB)",
+        "sourceUrl": "https://study.aiub.edu/admission",
+        "unitKey": null,
+        "reasons": [
+          "Conflicting examDate values across official sources (2026-12-01, 2027-01-05) from https://study.aiub.edu/admission, https://study.aiub.edu/admission",
+          "Conflicting applicationDeadline values across official sources (2026-11-29, 2027-01-03) from https://study.aiub.edu/admission, https://study.aiub.edu/admission"
+        ]
+      },
+      {
+        "slug": "jnu",
+        "university": "Jagannath University (JnU)",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/6fc81be295e0dd62747e3ad8f60bb336.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+          "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
+        ]
+      },
+      {
+        "slug": "pust",
+        "university": "Pabna University of Science and Technology (PUST)",
+        "sourceUrl": "https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
+        "unitKey": null,
+        "reasons": [
+          "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+        ]
+      },
+      {
+        "slug": "ru",
+        "university": "University of Rajshahi (RU)",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "unitKey": null,
+        "reasons": [
+          "Unit ownership unclear or missing for multi-unit university (RU); held for review."
+        ]
+      },
+      {
+        "slug": "ruet",
+        "university": "Rajshahi University of Engineering & Technology (RUET)",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "unitKey": "ka",
+        "reasons": [
+          "Missing verified source evidence for undergraduate eligibility criteria (KA).",
+          "Missing verified source evidence for undergraduate eligibility criteria (KHA)."
+        ]
       }
     ]
   },
-  "reviewQueueRemaining": 193,
+  "reviewQueueRemaining": 197,
   "incompleteMultiUnitCount": 1,
   "incompleteMultiUnitUniversities": [
     {
@@ -1242,32 +1266,32 @@
       ]
     }
   ],
-  "lastSuccessfulScanAt": "2026-12-23T13:15:25+06:00",
-  "durationSec": 785.24,
+  "lastSuccessfulScanAt": "2026-12-23T17:30:08+06:00",
+  "durationSec": 839.69,
   "recentErrors": [
     {
       "university": "Khulna University of Engineering & Technology (KUET)",
       "shortName": "KUET",
       "error": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ve",
-      "at": "2026-12-23T13:02:20+06:00"
+      "at": "2026-12-23T17:16:08+06:00"
     },
     {
       "university": "North South University (NSU)",
       "shortName": "NSU",
       "error": "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html: 403 Client Error: Forbidden for url: https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-se",
-      "at": "2026-12-23T13:02:20+06:00"
+      "at": "2026-12-23T17:16:08+06:00"
     },
     {
       "university": "Begum Rokeya University, Rangpur (BRUR)",
       "shortName": "BRUR",
       "error": "https://www.brur.ac.bd/admission/undergraduate: HTTPSConnectionPool(host='www.brur.ac.bd', port=443): Max retries exceeded with url: /admission/undergraduate (Caused by NameResolutionError(\"HTTPSConnection(host='www.brur",
-      "at": "2026-12-23T13:02:20+06:00"
+      "at": "2026-12-23T17:16:08+06:00"
     },
     {
       "university": "Southeast University (SEU)",
       "shortName": "SEU",
       "error": "https://seu.edu.bd/admissions: 403 Client Error: Forbidden for url: https://seu.edu.bd/admissions; https://seu.edu.bd/public/admission-faqs: 403 Client Error: Forbidden for url: https://seu.edu.bd/public/admission-faqs",
-      "at": "2026-12-23T13:02:20+06:00"
+      "at": "2026-12-23T17:16:08+06:00"
     }
   ],
   "universities": [
@@ -1277,8 +1301,8 @@
       "shortName": "BRAC",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.bracu.ac.bd/ug-domestic-applicant",
@@ -1290,7 +1314,7 @@
       "shortName": "KUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://admission.kuet.ac.bd/: HTTPSConnectionPool(host='admission.kuet.ac.bd', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer ",
@@ -1303,8 +1327,8 @@
       "shortName": "MIST",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.mist.ac.bd/apply",
@@ -1329,7 +1353,7 @@
       "shortName": "NSU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html: 403 Client Error: Forbidden for url: https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html; https://www.n",
@@ -1342,7 +1366,7 @@
       "shortName": "BRUR",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
       "lastSuccessAt": "2026-12-22T13:59:44+06:00",
       "lastStatus": "failed",
       "lastError": "https://www.brur.ac.bd/admission/undergraduate: HTTPSConnectionPool(host='www.brur.ac.bd', port=443): Max retries exceeded with url: /admission/undergraduate (Caused by NameResolutionError(\"HTTPSConnection(host='www.brur.ac.bd', port=443): Failed to resolve 'w",
@@ -1355,8 +1379,8 @@
       "shortName": "NSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.nstu.edu.bd/",
@@ -1368,7 +1392,7 @@
       "shortName": "SEU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
       "lastSuccessAt": null,
       "lastStatus": "failed",
       "lastError": "https://seu.edu.bd/admissions: 403 Client Error: Forbidden for url: https://seu.edu.bd/admissions; https://seu.edu.bd/public/admission-faqs: 403 Client Error: Forbidden for url: https://seu.edu.bd/public/admission-faqs",
@@ -1381,8 +1405,8 @@
       "shortName": "AAUB",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.aaub.edu.bd/",
@@ -1394,8 +1418,8 @@
       "shortName": "ACAS",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://acas.edu.bd/",
@@ -1407,8 +1431,8 @@
       "shortName": "AFMC",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.afmc.edu.bd/",
@@ -1420,8 +1444,8 @@
       "shortName": "AIUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://study.aiub.edu/admission",
@@ -1433,8 +1457,8 @@
       "shortName": "AUST",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.aust.edu/",
@@ -1446,8 +1470,8 @@
       "shortName": "BMU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://applyonline.bmu.edu.bd/Admission/Home",
@@ -1459,8 +1483,8 @@
       "shortName": "BUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://ugadmission.buet.ac.bd/",
@@ -1472,8 +1496,8 @@
       "shortName": "BUP",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.bup.edu.bd/",
@@ -1503,8 +1527,8 @@
       "shortName": "BUTEX",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.butex.edu.bd/",
@@ -1516,8 +1540,8 @@
       "shortName": "CoU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.cou.ac.bd/index.php/admission",
@@ -1529,8 +1553,8 @@
       "shortName": "CU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.cu.ac.bd/",
@@ -1560,8 +1584,8 @@
       "shortName": "CUET",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://cuet.ac.bd/admission",
@@ -1573,8 +1597,8 @@
       "shortName": "DGME",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://dgme.teletalk.com.bd/mbbs/",
@@ -1586,8 +1610,8 @@
       "shortName": "DIU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.daffodilvarsity.edu.bd/",
@@ -1599,8 +1623,8 @@
       "shortName": "DU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.eis.du.ac.bd/",
@@ -1628,8 +1652,8 @@
       "shortName": "DUET",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.duetbd.org/",
@@ -1641,8 +1665,8 @@
       "shortName": "EWU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.ewubd.edu/undergraduate-dates-deadline",
@@ -1654,8 +1678,8 @@
       "shortName": "GST",
       "institutionType": "Public / Centralized GST Cluster",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://gstadmission.ac.bd/",
@@ -1689,8 +1713,8 @@
       "shortName": "GUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://applyonline.green.edu.bd/admission/Candidate/SelectProgramBachelor.aspx?ecat=4",
@@ -1702,8 +1726,8 @@
       "shortName": "HSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://hstu.ac.bd/admission/index",
@@ -1715,8 +1739,8 @@
       "shortName": "IIUC",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://web.iiuc.ac.bd/",
@@ -1728,8 +1752,8 @@
       "shortName": "IU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://iu.ac.bd/",
@@ -1741,8 +1765,8 @@
       "shortName": "IUB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://iub.ac.bd/admissions/undergraduate-admissions",
@@ -1754,8 +1778,8 @@
       "shortName": "IUT",
       "institutionType": "Public / OIC",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.iutoic-dhaka.edu/",
@@ -1767,8 +1791,8 @@
       "shortName": "JnU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.jnu.ac.bd/",
@@ -1796,8 +1820,8 @@
       "shortName": "JU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.juniv.edu/",
@@ -1827,8 +1851,8 @@
       "shortName": "JUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.just.edu.bd/Home/Index",
@@ -1840,8 +1864,8 @@
       "shortName": "KU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.ku.ac.bd/",
@@ -1868,8 +1892,8 @@
       "shortName": "MBSTU",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://mbstu.ac.bd/",
@@ -1881,8 +1905,8 @@
       "shortName": "PUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://www.pust.ac.bd/admission",
@@ -1894,8 +1918,8 @@
       "shortName": "RU",
       "institutionType": "Public / Centralized",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.ru.ac.bd/",
@@ -1922,8 +1946,8 @@
       "shortName": "RUET",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.ruet.ac.bd/",
@@ -1948,8 +1972,8 @@
       "shortName": "SUST",
       "institutionType": "Public",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.sust.edu.bd/",
@@ -1975,8 +1999,8 @@
       "shortName": "UAP",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.uap-bd.edu/",
@@ -1988,8 +2012,8 @@
       "shortName": "UIU",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
@@ -2001,8 +2025,8 @@
       "shortName": "ULAB",
       "institutionType": "Private",
       "conductsAdmissionTest": true,
-      "lastScannedAt": "2026-12-23T13:02:20+06:00",
-      "lastSuccessAt": "2026-12-23T13:02:20+06:00",
+      "lastScannedAt": "2026-12-23T17:16:08+06:00",
+      "lastSuccessAt": "2026-12-23T17:16:08+06:00",
       "lastStatus": "ok",
       "lastError": null,
       "admissionPortalUrl": "https://admissions.ulab.edu.bd/",
