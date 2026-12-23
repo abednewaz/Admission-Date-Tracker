@@ -28,7 +28,40 @@ from circular_pipeline.registry import ensure_registry, save_registry
 from circular_pipeline.runner import run_autonomous_cycle, _is_admission_candidate_page
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
-from circular_pipeline.unit_registry import check_university_unit_completeness
+from circular_pipeline.unit_registry import check_university_unit_completeness, get_university_unit_specs
+
+
+class JnUOfficialUnitMappingTests(unittest.TestCase):
+    def test_jnu_canonical_units_match_2026_27_faculties(self):
+        labels = {spec.canonical_key: spec.unit_label for spec in get_university_unit_specs("jnu")}
+        self.assertEqual(labels, {
+            "unit_a": "A Unit — Science & Life and Earth Sciences",
+            "unit_b": "B Unit — Arts & Law",
+            "unit_c": "C Unit — Business Studies",
+            "unit_d": "D Unit — Social Sciences",
+            "unit_e": "E Unit — Fine Arts",
+        })
+
+    def test_jnu_data_has_correct_unit_names_and_thresholds(self):
+        repo_root = Path(__file__).resolve().parents[3]
+        exams = load_data_exams(repo_root / "data.js")
+        rows = {row["id"]: row for row in exams if str(row.get("id", "")).startswith("jnu-2026-27-")}
+        expected = {
+            "jnu-2026-27-a": ("unit_a", 7.00, 3.00, "BDT 1,200"),
+            "jnu-2026-27-b": ("unit_b", 6.00, 2.75, "BDT 1,200"),
+            "jnu-2026-27-c": ("unit_c", 6.50, 3.00, "BDT 1,200"),
+            "jnu-2026-27-d": ("unit_d", 6.00, 2.75, "BDT 1,200"),
+            "jnu-2026-27-e": ("unit_e", 5.50, 2.50, "BDT 1,500"),
+        }
+        self.assertEqual(set(rows), set(expected))
+        for row_id, (unit_key, combined, individual, fee) in expected.items():
+            row = rows[row_id]
+            self.assertEqual(row["canonicalUnitKey"], unit_key)
+            self.assertEqual(row["gpaRequirements"]["combinedMin"], combined)
+            self.assertEqual(row["gpaRequirements"]["sscMin"], individual)
+            self.assertEqual(row["gpaRequirements"]["hscMin"], individual)
+            self.assertEqual(row["applicationFee"], fee)
+            self.assertIn("https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf", row["circularPdfUrl"])
 
 
 class CurrentMultiUnitDataIntegrityTests(unittest.TestCase):
