@@ -249,10 +249,10 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertIn("https://admissions.northsouth.edu/", by_slug["nsu"]["noticeBoardUrls"])
             self.assertEqual(by_slug["nsu"]["admissionPortalUrl"], "https://apply.northsouth.edu/admission_registration_office.view")
             self.assertEqual(by_slug["nsu"]["noticeBoardUrls"][:3], ["https://admissions.northsouth.edu/", "https://apply.northsouth.edu/", "https://apply.northsouth.edu/admission_registration_office.view"])
-            self.assertIn("https://seu.edu.bd/admissions", by_slug["seu"]["noticeBoardUrls"])
-            self.assertEqual(by_slug["seu"]["admissionPortalUrl"], "https://seu.edu.bd/admissions")
-            self.assertNotIn("admission.seu.edu.bd", by_slug["seu"]["allowedDomains"])
-            self.assertIn("https://www.brur.ac.bd/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
+            self.assertIn("https://seu.edu.bd/public/admissions", by_slug["seu"]["noticeBoardUrls"])
+            self.assertEqual(by_slug["seu"]["admissionPortalUrl"], "https://admission.seu.edu.bd/")
+            self.assertIn("admission.seu.edu.bd", by_slug["seu"]["allowedDomains"])
+            self.assertIn("https://brur.ac.bd/public/admission/undergraduate", by_slug["brur"]["noticeBoardUrls"])
             self.assertIn("https://www.nstu.edu.bd/", by_slug["nstu"]["noticeBoardUrls"])
             self.assertIn("https://www.nstu.edu.bd/services/ViewNoticeDetails/336", by_slug["nstu"]["noticeBoardUrls"])
             self.assertIn("https://applyonline.bmu.edu.bd/Admission/Home", by_slug["bmu"]["noticeBoardUrls"])
@@ -401,6 +401,10 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
         self.assertTrue(all(row.get("requirementsStatus") == "verified" for row in mist_rows))
         self.assertTrue(all(row.get("cycle") == "2026-27" for row in mist_rows))
         self.assertTrue(all(row.get("admitCardDate") is None for row in mist_rows))
+        by_unit = {row.get("canonicalUnitKey"): row for row in mist_rows}
+        self.assertEqual(by_unit["unit_c"].get("examTime"), "10:00 AM–11:00 AM")
+        self.assertEqual(by_unit["unit_abd"].get("examTime"), "09:00 AM–12:00 PM")
+        self.assertTrue(all(row.get("examDateStatus") != "cancelled" for row in mist_rows))
 
     def test_shortlist_publication_date_is_not_misclassified_as_exam_date(self):
         sample_text = """
@@ -417,6 +421,8 @@ class ExtractionValidationAndPublishingTests(unittest.TestCase):
         )
         self.assertEqual(extracted["examDate"], "2027-02-05")
         self.assertIsNone(extracted["admitCardDate"])
+        self.assertEqual(extracted["examTime"], "10:00 AM–11:00 AM")
+        self.assertEqual(extracted["examDateStatus"], "confirmed")
 
     def test_extracts_bilingual_fields_and_rejects_chronology_or_domain_errors(self):
         sample_text = """
