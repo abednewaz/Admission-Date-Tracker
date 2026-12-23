@@ -25,7 +25,7 @@ from circular_pipeline.publisher import (
     upsert_admission_box,
 )
 from circular_pipeline.registry import ensure_registry, save_registry
-from circular_pipeline.runner import run_autonomous_cycle, _is_admission_candidate_page
+from circular_pipeline.runner import _is_current_ug_admission_candidate, run_autonomous_cycle, _is_admission_candidate_page
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
 from circular_pipeline.unit_registry import check_university_unit_completeness
@@ -42,6 +42,36 @@ class CurrentMultiUnitDataIntegrityTests(unittest.TestCase):
             report = check_university_unit_completeness(by_slug[slug], exams, cycle_prefix="2026-27")
             self.assertEqual(report.expected_count, count, slug)
             self.assertTrue(report.complete, f"{slug}: {report}")
+
+class ReviewCandidateFilteringTests(unittest.TestCase):
+    def test_accepts_current_cycle_undergraduate_circular(self):
+        self.assertTrue(_is_current_ug_admission_candidate(
+            "Undergraduate Admission Circular Session 2026-27. Application starts 10 November 2026. Eligibility requires SSC and HSC GPA.",
+            "Admission Circular",
+            "https://uni.edu.bd/admission/circular.pdf",
+        ))
+
+    def test_accepts_bangla_current_cycle_admission_notice(self):
+        self.assertTrue(_is_current_ug_admission_candidate(
+            "স্নাতক ভর্তি বিজ্ঞপ্তি শিক্ষাবর্ষ ২০২৬-২৭। অনলাইনে আবেদন শুরু।",
+            "ভর্তি বিজ্ঞপ্তি",
+            "https://uni.ac.bd/notice.pdf",
+        ))
+
+    def test_rejects_old_cycle_undergraduate_notice(self):
+        self.assertFalse(_is_current_ug_admission_candidate(
+            "Undergraduate Admission Circular Session 2025-26. Application deadline 10 January 2026.",
+            "Admission Circular",
+            "https://uni.edu.bd/admission/circular.pdf",
+        ))
+
+    def test_rejects_generic_academic_regulations_page(self):
+        self.assertFalse(_is_current_ug_admission_candidate(
+            "Academic regulations for enrolled undergraduate students. The university has an admission office.",
+            "Academic Regulations",
+            "https://uni.edu.bd/regulations.pdf",
+        ))
+
 
 class RegistryAndDiscoveryTests(unittest.TestCase):
     def test_generic_notice_pages_do_not_download_unrelated_pdfs(self):
