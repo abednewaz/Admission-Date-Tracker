@@ -31,6 +31,29 @@ from circular_pipeline.validator import validate_extracted_circular
 from circular_pipeline.unit_registry import check_university_unit_completeness, get_university_unit_specs, resolve_canonical_unit
 
 
+class GSTOfficialUnitStructureTests(unittest.TestCase):
+    def test_gst_has_only_three_official_units(self):
+        specs = {spec.canonical_key: spec.unit_label for spec in get_university_unit_specs("gst-cluster")}
+        self.assertEqual(specs, {
+            "unit_a": "A Unit — Science",
+            "unit_b": "B Unit — Humanities",
+            "unit_c": "C Unit — Business Studies",
+        })
+        self.assertNotIn("unit_d", specs)
+
+    def test_gst_architecture_is_a_practical_not_a_fourth_unit(self):
+        repo_root = Path(__file__).resolve().parents[3]
+        exams = load_data_exams(repo_root / "data.js")
+        rows = {row["id"]: row for row in exams if str(row.get("id", "")).startswith("gst-")}
+        self.assertEqual(set(rows), {"gst-a-2026-27", "gst-b-2026-27", "gst-c-2026-27"})
+        a = rows["gst-a-2026-27"]
+        self.assertIn("27 March 2027", a["specialConditions"])
+        self.assertIn("additional practical fee BDT 600", a["specialConditions"])
+        self.assertEqual(a["applicationFee"], "BDT 1,600 (Architecture drawing practical: additional BDT 600)")
+        self.assertEqual(rows["gst-b-2026-27"]["examDate"], "2027-03-20")
+        self.assertEqual(rows["gst-c-2026-27"]["examDate"], "2027-03-19")
+
+
 class SpecialInstituteUnitResolutionTests(unittest.TestCase):
     def test_iba_ju_wins_over_any_regular_unit_alias(self):
         resolved = resolve_canonical_unit("ju", "BBA — IBA-JU Admission Test")
