@@ -115,8 +115,8 @@ STATUS_POSTPONED_RE = re.compile(r"\bpostponed\b|স্থগিত", re.I)
 STATUS_RESCHEDULED_RE = re.compile(r"\brescheduled\b|পুনঃ?\s*নির্ধারিত|পুনর্নির্ধারিত|তারিখ\s+পরিবর্তন", re.I)
 STATUS_CANCELLED_RE = re.compile(r"\bcancelled\b|\bcanceled\b|বাতিল", re.I)
 STATUS_CANCELLED_CONTEXT_RE = re.compile(
-    r"(?:admission|written|unit|entrance|entry|exam(?:ination)?|test|পরীক্ষা)[^.!?।\\n]{0,120}(?:cancelled|canceled|বাতিল)|"
-    r"(?:cancelled|canceled|বাতিল)[^.!?।\\n]{0,120}(?:admission|written|unit|entrance|entry|exam(?:ination)?|test|পরীক্ষা)",
+    r"(?:admission|written|unit|entrance|entry|exam(?:ination)?|test|পরীক্ষা)[^.!?।\n]{0,120}(?:cancelled|canceled|বাতিল)|"
+    r"(?:cancelled|canceled|বাতিল)[^.!?।\n]{0,120}(?:admission|written|unit|entrance|entry|exam(?:ination)?|test|পরীক্ষা)",
     re.I,
 )
 STATUS_TENTATIVE_RE = re.compile(r"\btentative\b|\bprovisional\b|\blikely\b|subject\s+to\s+change|সম্ভাব্য|অস্থায়ী", re.I)
@@ -149,9 +149,9 @@ SECTION_LABEL_ADMIT_RE = re.compile(
     re.I,
 )
 SECTION_LABEL_EXCL_ADMIT_RE = re.compile(
-    r"shortlist|short\\s+list|eligible\\s+examinees|eligible\\s+candidates|selected\\s+candidates|"
-    r"merit\\s+list|result|publication|published\\s*on|প্রাথমিক\\s*তালিকা|যোগ্য\\s+পরীক্ষার্থী|"
-    r"মেধা\\s+তালিকা|ফলাফল|প্রকাশের\\s*তারিখ",
+    r"shortlist|short\s+list|eligible\s+examinees|eligible\s+candidates|selected\s+candidates|"
+    r"merit\s+list|result|publication|published\s*on|প্রাথমিক\s*তালিকা|যোগ্য\s+পরীক্ষার্থী|"
+    r"মেধা\s+তালিকা|ফলাফল|প্রকাশের\s*তারিখ",
     re.I,
 )
 SECTION_LABEL_EXAM_RE = re.compile(
@@ -167,13 +167,13 @@ SECTION_LABEL_EXCL_EXAM_RE = re.compile(
     re.I,
 )
 EXAM_TIME_EXCL_RE = re.compile(
-    r"application|deadline|last\\s+date|payment|fee|admit\\s*card|result|shortlist|eligible\\s+examinees|"
-    r"publication|published\\s*on|আবেদন|শেষ\\s*তারিখ|ফি|প্রবেশপত্র|ফলাফল|প্রকাশের\\s*তারিখ|"
-    r"প্রাথমিক\\s*তালিকা|যোগ্য\\s+পরীক্ষার্থী",
+    r"application|deadline|last\s+date|payment|fee|admit\s*card|result|shortlist|eligible\s+examinees|"
+    r"publication|published\s*on|আবেদন|শেষ\s*তারিখ|ফি|প্রবেশপত্র|ফলাফল|প্রকাশের\s*তারিখ|"
+    r"প্রাথমিক\s*তালিকা|যোগ্য\s+পরীক্ষার্থী",
     re.I,
 )
 TIME_VALUE_RE = re.compile(
-    r"\\b\\d{1,2}[:.]\\d{2}\\s*(?:AM|PM|টা)\\b(?:\\s*(?:[-–—]|to)\\s*\\d{1,2}[:.]\\d{2}\\s*(?:AM|PM|টা)\\b)?",
+    r"\b\d{1,2}[:.]\d{2}\s*(?:AM|PM|টা)\b(?:\s*(?:[-–—]|to)\s*\d{1,2}[:.]\d{2}\s*(?:AM|PM|টা)\b)?",
     re.I,
 )
 PUBLICATION_DATE_RE = re.compile(
@@ -387,8 +387,8 @@ def _pick_labeled_times(text: str) -> list[str]:
             continue
         if labels[-1].end() <= max((item.end() for item in exclusions), default=-1):
             continue
-        value = re.sub(r"\\s*to\\s*", "–", match.group(0), flags=re.I)
-        value = re.sub(r"\\s*[-–—]\\s*", "–", value).upper()
+        value = re.sub(r"\s*to\s*", "–", match.group(0), flags=re.I)
+        value = re.sub(r"\s*[-–—]\s*", "–", value).upper()
         if value not in values:
             values.append(value)
     return values
