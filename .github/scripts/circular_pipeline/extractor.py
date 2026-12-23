@@ -315,7 +315,10 @@ def _pick_labeled_items(
         val = str(item.get(value_key) or "")
         if not val:
             continue
-        pre = str(item.get("pre_context") or item.get("pre") or item.get("context") or "")
+        # Use the immediately preceding clause first. The wider pre_context can
+        # contain a different field label from the previous date (e.g. an
+        # application deadline before an exam date), causing cross-field leakage.
+        pre = str(item.get("pre") or item.get("context") or item.get("pre_context") or "")
         ctx = str(item.get("context") or "")
         pre_matches = list(label_re.finditer(pre))
         excl_matches = list(exclude_re.finditer(pre)) if exclude_re else []
@@ -1128,10 +1131,19 @@ def _apply_gemini_safe_fill(
     if not gem:
         return
     dates = find_dates_with_context(norm_text)
-    all_text_dates = {d["date"] for d in dates}
-    for date_key in ("applicationOpenDate", "applicationDeadline", "admitCardDate", "examDate"):
+    # A date's presence in the source is not enough to establish its meaning.
+    # Gemini previously promoted shortlist/publication dates to admit-card dates.
+    # Only accept a model date when deterministic extraction independently finds
+    # that exact date under the matching field label.
+    labeled_dates = {
+        "applicationOpenDate": set(_pick_labeled_dates(dates, SECTION_LABEL_OPEN_RE)),
+        "applicationDeadline": set(_pick_labeled_dates(dates, SECTION_LABEL_DEADLINE_RE)),
+        "admitCardDate": set(_pick_labeled_dates(dates, SECTION_LABEL_ADMIT_RE)),
+        "examDate": set(_pick_labeled_dates(dates, SECTION_LABEL_EXAM_RE, exclude_re=SECTION_LABEL_EXCL_EXAM_RE)),
+    }
+    for date_key, allowed_dates in labeled_dates.items():
         cand = gem.get(date_key)
-        if not extracted.get(date_key) and isinstance(cand, str) and cand in all_text_dates:
+        if not extracted.get(date_key) and isinstance(cand, str) and cand in allowed_dates:
             extracted[date_key] = cand
     source_norm = re.sub(r"\s+", " ", normalize_for_extraction(norm_text)).casefold()
     for str_key in (
