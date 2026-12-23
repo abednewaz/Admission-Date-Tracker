@@ -490,7 +490,7 @@
     },
     {
       "slug": "gst-cluster",
-      "name": "GST Cluster — 20 Public Universities",
+      "name": "GST Cluster — 23 Public Universities",
       "shortName": "GST",
       "institutionType": "Public / Centralized GST Cluster",
       "conductsAdmissionTest": true,
@@ -498,8 +498,9 @@
       "websiteUrl": "https://gstadmission.ac.bd/",
       "admissionPortalUrl": "https://gstadmission.ac.bd/",
       "noticeBoardUrls": [
+        "https://neu.ac.bd/gst-notice/",
+        "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "https://gstadmission.ac.bd/",
-        "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
         "https://admission.just.edu.bd/Home/Index"
       ],
       "allowedDomains": [

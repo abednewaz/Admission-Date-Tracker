@@ -298,7 +298,6 @@ CANONICAL_UNIVERSITY_UNITS: dict[str, tuple[CanonicalUnitSpec, ...]] = {
         CanonicalUnitSpec(canonical_key="unit_a", unit_label="A Unit — Science", aliases=("a unit", "unit a", "এ ইউনিট")),
         CanonicalUnitSpec(canonical_key="unit_b", unit_label="B Unit — Humanities", aliases=("b unit", "unit b", "বি ইউনিট")),
         CanonicalUnitSpec(canonical_key="unit_c", unit_label="C Unit — Business Studies", aliases=("c unit", "unit c", "সি ইউনিট")),
-        CanonicalUnitSpec(canonical_key="unit_d", unit_label="D Unit — Architecture", aliases=("d unit", "unit d", "ডি ইউনিট")),
     ),
     "sust": (
         CanonicalUnitSpec(canonical_key="unit_a1", unit_label="A1 Unit — Science, Engineering & Technology", aliases=("a1 unit", "unit a1", "a group#1")),
