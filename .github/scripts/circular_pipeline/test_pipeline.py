@@ -261,7 +261,7 @@ class RegistryAndDiscoveryTests(unittest.TestCase):
             self.assertEqual(by_slug["ruet"]["admissionPortalUrl"], "https://admission.ruet.ac.bd/")
             self.assertIn("https://admission.sust.edu.bd/prospectus_eng_2026.pdf", by_slug["sust"]["noticeBoardUrls"])
             self.assertIn("https://admission.cu.ac.bd/fee-payment-rules", by_slug["cu"]["noticeBoardUrls"])
-            self.assertIn("https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf", by_slug["gst-cluster"]["noticeBoardUrls"])
+            self.assertIn("https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf", by_slug["gst-cluster"]["noticeBoardUrls"])
 
     def test_discovery_verifies_admission_test_university_and_excludes_gpa_only(self):
         def fake_fetch(url: str) -> tuple[str, str]:
