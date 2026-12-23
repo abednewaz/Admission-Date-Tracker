@@ -26,6 +26,32 @@ window.ADMISSION_NOTICES = [
     "generatedBy": "autonomous-circular-monitor"
   },
   {
+    "university": "RU",
+    "title": "RU (Science (Engg, Life Sci, Agri)) Admission Circular 2026-27 Updated",
+    "date": "2026-12-23",
+    "url": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
+    "source": "RU Official Circular",
+    "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
+    "noticeBoardUrl": "https://admission.ru.ac.bd/",
+    "summary": "Verified official circular processed via Gemini review (digital+gemini) (Science (Engg, Life Sci, Agri)). Deadline: 2027-01-31.",
+    "important": true,
+    "notify": true,
+    "generatedBy": "autonomous-circular-monitor"
+  },
+  {
+    "university": "GST",
+    "title": "GST (A Unit — Science) Admission Circular 2026-27 Updated",
+    "date": "2026-12-23",
+    "url": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+    "source": "GST Official Circular",
+    "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+    "noticeBoardUrl": "https://neu.ac.bd/gst-notice/",
+    "summary": "Verified official circular processed via Gemini review (digital+gemini) (A Unit — Science).",
+    "important": true,
+    "notify": true,
+    "generatedBy": "autonomous-circular-monitor"
+  },
+  {
     "university": "CUET",
     "title": "CUET Admission Circular 2026-27 Updated",
     "date": "2026-12-23",
