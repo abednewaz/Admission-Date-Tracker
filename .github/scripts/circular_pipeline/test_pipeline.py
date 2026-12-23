@@ -15,6 +15,7 @@ if str(SCRIPTS_ROOT) not in sys.path:
 
 from circular_pipeline.discovery import discover_and_verify_universities, verify_discovered_university
 from circular_pipeline.extractor import extract_circular_fields, _detect_exam_status_and_type, _extract_fields_from_text_block
+from circular_pipeline.gemini_reviewer import DEFAULT_MAX_GEMINI_REVIEWS_PER_RUN
 from circular_pipeline.pdf_ocr import download_pdf, extract_pdf_content, is_valid_pdf_bytes
 from circular_pipeline.publisher import (
     load_data_exams,
@@ -29,6 +30,11 @@ from circular_pipeline.runner import _is_current_ug_admission_candidate, run_aut
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
 from circular_pipeline.unit_registry import check_university_unit_completeness, get_university_unit_specs, resolve_canonical_unit
+
+
+class GeminiReviewCapacityTests(unittest.TestCase):
+    def test_default_review_capacity_covers_26_circulars(self):
+        self.assertEqual(DEFAULT_MAX_GEMINI_REVIEWS_PER_RUN, 30)
 
 
 class CuratedOfficialSourceSeedTests(unittest.TestCase):
