@@ -466,21 +466,21 @@ REVIEW_URL_EXCLUDE_RE = re.compile(
 REVIEW_CURRENT_CYCLE_RE = re.compile(r"(?:2026[-_/ ]?27|2027|spring[-_/ ]?2027|2026)", re.I)
 
 REVIEW_UG_ADMISSION_RE = re.compile(
-    r"(?:undergraduate|under-graduate|ug\\s+admission|1st\\s*year|first\\s*year|"
-    r"bachelor|honou?rs|b\\.?sc|bba|mbbs|bds|স্নাতক|১ম\\s*বর্ষ|প্রথম\\s*বর্ষ)",
+    r"(?:undergraduate|under-graduate|ug\s+admission|1st\s*year|first\s*year|"
+    r"bachelor|honou?rs|b\.?sc|bba|mbbs|bds|স্নাতক|১ম\s*বর্ষ|প্রথম\s*বর্ষ)",
     re.I,
 )
 REVIEW_ADMISSION_ACTION_RE = re.compile(
-    r"(?:admission|application|apply\\s+now|admission\\s+test|ভর্তি|আবেদন|ভর্তি\\s*পরীক্ষা)",
+    r"(?:admission|application|apply\s+now|admission\s+test|ভর্তি|আবেদন|ভর্তি\s*পরীক্ষা)",
     re.I,
 )
 REVIEW_CIRCULAR_TITLE_RE = re.compile(
-    r"(?:circular|admission\\s+notice|admission\\s+advertisement|prospectus|ভর্তি\\s*বিজ্ঞপ্তি|ভর্তি\\s*নোটিশ)",
+    r"(?:circular|admission\s+notice|admission\s+advertisement|prospectus|ভর্তি\s*বিজ্ঞপ্তি|ভর্তি\s*নোটিশ)",
     re.I,
 )
 REVIEW_RESULT_ONLY_RE = re.compile(
-    r"(?:admission\\s+(?:test\\s+)?result|merit\\s+list|waiting\\s+list|seat\\s+plan|"
-    r"selected\\s+candidates|eligible\\s+candidates|ফলাফল|মেধা\\s*তালিকা|অপেক্ষমাণ\\s*তালিকা|আসন\\s*বিন্যাস)",
+    r"(?:admission\s+(?:test\s+)?result|merit\s+list|waiting\s+list|seat\s+plan|"
+    r"selected\s+candidates|eligible\s+candidates|ফলাফল|মেধা\s*তালিকা|অপেক্ষমাণ\s*তালিকা|আসন\s*বিন্যাস)",
     re.I,
 )
 
@@ -503,13 +503,13 @@ def _is_current_ug_admission_candidate(text: str, title: str = "", url: str = ""
     current = datetime.now(DHAKA_TZ)
     cycle_start = current.year if current.month >= 5 else current.year - 1
     current_cycle_re = re.compile(
-        rf"\\b{cycle_start}\\s*[-/–—]\\s*(?:20)?{str(cycle_start + 1)[-2:]}\\b|"
-        rf"\\b{cycle_start}\\s*[-/]\\s*{cycle_start + 1}\\b",
+        rf"\b{cycle_start}\s*[-/–—]\s*(?:20)?{str(cycle_start + 1)[-2:]}\b|"
+        rf"\b{cycle_start}\s*[-/]\s*{cycle_start + 1}\b",
         re.I,
     )
     cycle_mentions = [
         int(year)
-        for year in re.findall(r"\\b(20\\d{2})\\s*[-/–—/]\\s*(?:20)?\\d{2}\\b", normalized)
+        for year in re.findall(r"\b(20\d{2})\s*[-/–—/]\s*(?:20)?\d{2}\b", normalized)
     ]
     if cycle_mentions and max(cycle_mentions) < cycle_start:
         return False
