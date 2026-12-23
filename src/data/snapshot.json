@@ -3152,7 +3152,7 @@
       "applicationOpenDate": "2026-12-21",
       "applicationDeadline": "2027-01-14",
       "examDate": "2027-02-05",
-      "examTime": "11:59 PM",
+      "examTime": "10:00 AM–11:00 AM",
       "examLocation": "Dhaka",
       "officialUrl": "https://admission.mist.ac.bd/apply",
       "status": "Admission Open",
@@ -3244,14 +3244,10 @@
           "ocrMethod": "digital"
         },
         "examTime": {
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-          "activeSource": "ai",
-          "confidence": 0.75,
-          "overrideActive": false,
-          "aiValue": "11:59 PM",
-          "updatedAt": "2026-12-23T17:16:08+06:00",
-          "documentHash": "31b7988a116c20daeab53fee7c1676b6781f4c59fec58a4b2474633a5598c892",
-          "ocrMethod": "digital"
+          "sourceUrl": "https://admission.mist.ac.bd/apply",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
         "applicationFee": {
           "sourceUrl": "https://admission.mist.ac.bd/apply",
@@ -3352,13 +3348,9 @@
           "overrideActive": false
         },
         "examDateStatus": {
-          "aiValue": "cancelled",
-          "activeSource": "ai",
-          "updatedAt": "2026-12-23T17:16:08+06:00",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
+          "sourceUrl": "https://admission.mist.ac.bd/apply",
+          "activeSource": "official",
           "confidence": 1,
-          "ocrMethod": "digital",
           "overrideActive": false
         },
         "examDateType": {
@@ -3409,16 +3401,6 @@
           "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
           "confidence": 1,
           "ocrMethod": "digital",
-          "overrideActive": false
-        },
-        "admitCardDate": {
-          "aiValue": "2027-01-18",
-          "activeSource": "ai",
-          "updatedAt": "2026-12-23T17:16:08+06:00",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-          "confidence": 1,
-          "ocrMethod": "gemini-vision",
           "overrideActive": false
         },
         "examLocation": {
@@ -3497,12 +3479,11 @@
         }
       },
       "applicationFee": "BDT 1,100 (Unit C)",
-      "examDateStatus": "cancelled",
+      "examDateStatus": "confirmed",
       "examDateType": "written",
       "lastVerifiedAt": "2026-12-23T17:16:08+06:00",
       "confidenceScore": 0.75,
       "autoDateCheck": true,
-      "admitCardDate": "2027-01-18",
       "gpaRequirements": {
         "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
       },
@@ -3610,7 +3591,7 @@
       "applicationOpenDate": "2026-12-21",
       "applicationDeadline": "2027-01-14",
       "examDate": "2027-02-06",
-      "examTime": "11:59 PM",
+      "examTime": "09:00 AM–12:00 PM",
       "examLocation": "Dhaka",
       "officialUrl": "https://admission.mist.ac.bd/apply",
       "status": "Admission Open",
@@ -3698,14 +3679,10 @@
           "overrideActive": false
         },
         "examTime": {
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "activeSource": "ai",
-          "confidence": 0.75,
-          "overrideActive": false,
-          "aiValue": "11:59 PM",
-          "updatedAt": "2026-12-23T17:16:08+06:00",
-          "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
-          "ocrMethod": "digital"
+          "sourceUrl": "https://admission.mist.ac.bd/apply",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         },
         "applicationFee": {
           "sourceUrl": "https://admission.mist.ac.bd/apply",
@@ -3793,16 +3770,6 @@
           "documentHash": "984110784cedb507f0e805d6660b1d59565f77d8c1238c3998b15db8da05ffaf",
           "confidence": 0.75,
           "ocrMethod": "digital",
-          "overrideActive": false
-        },
-        "admitCardDate": {
-          "aiValue": "2027-01-18",
-          "activeSource": "ai",
-          "updatedAt": "2026-12-23T17:16:08+06:00",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "documentHash": "4eb08e8b7510aff077d5e65e0b499e2500520819594b9ce3bab1c7781eab6136",
-          "confidence": 1,
-          "ocrMethod": "gemini-vision",
           "overrideActive": false
         },
         "examLocation": {
@@ -3918,6 +3885,12 @@
           "confidence": 1,
           "ocrMethod": "gemini-vision",
           "overrideActive": false
+        },
+        "examDateStatus": {
+          "sourceUrl": "https://admission.mist.ac.bd/apply",
+          "activeSource": "official",
+          "confidence": 1,
+          "overrideActive": false
         }
       },
       "applicationFee": "BDT 1,300–1,700 depending on unit combination: A only Tk 1,300; A+B Tk 1,500; D only Tk 1,300; A+D Tk 1,500; A+B+D Tk 1,700.",
@@ -3994,7 +3967,6 @@
           "hash": "984110784ced"
         }
       ],
-      "admitCardDate": "2027-01-18",
       "examDateStart": "2027-02-06",
       "examDateEnd": "2027-02-06"
     },

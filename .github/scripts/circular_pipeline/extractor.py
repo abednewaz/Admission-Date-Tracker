@@ -114,6 +114,11 @@ UG_SCOPE_RE = re.compile(
 STATUS_POSTPONED_RE = re.compile(r"\bpostponed\b|স্থগিত", re.I)
 STATUS_RESCHEDULED_RE = re.compile(r"\brescheduled\b|পুনঃ?\s*নির্ধারিত|পুনর্নির্ধারিত|তারিখ\s+পরিবর্তন", re.I)
 STATUS_CANCELLED_RE = re.compile(r"\bcancelled\b|\bcanceled\b|বাতিল", re.I)
+STATUS_CANCELLED_CONTEXT_RE = re.compile(
+    r"(?:admission|written|unit|entrance|entry|exam(?:ination)?|test|পরীক্ষা)[^.!?।\n]{0,120}(?:cancelled|canceled|বাতিল)|"
+    r"(?:cancelled|canceled|বাতিল)[^.!?।\n]{0,120}(?:admission|written|unit|entrance|entry|exam(?:ination)?|test|পরীক্ষা)",
+    re.I,
+)
 STATUS_TENTATIVE_RE = re.compile(r"\btentative\b|\bprovisional\b|\blikely\b|subject\s+to\s+change|সম্ভাব্য|অস্থায়ী", re.I)
 STATUS_CONFIRMED_RE = re.compile(r"\bconfirmed\b|\bfinal\s+(?:date|schedule)\b|\bfixed\b|চূড়ান্ত", re.I)
 
@@ -143,6 +148,12 @@ SECTION_LABEL_ADMIT_RE = re.compile(
     r"admit\s*card(?:\s*download|\s*issue|\s*collection)?|প্রবেশপত্র(?:\s*ডাউনলোড|\s*সংগ্রহ)?",
     re.I,
 )
+SECTION_LABEL_EXCL_ADMIT_RE = re.compile(
+    r"shortlist|short\s+list|eligible\s+examinees|eligible\s+candidates|selected\s+candidates|"
+    r"merit\s+list|result|publication|published\s*on|প্রাথমিক\s*তালিকা|যোগ্য\s+পরীক্ষার্থী|"
+    r"মেধা\s+তালিকা|ফলাফল|প্রকাশের\s*তারিখ",
+    re.I,
+)
 SECTION_LABEL_EXAM_RE = re.compile(
     r"(?:admission|written|entry|unit|tentative|final|preliminary)?\s*(?:tests?|exams?|examinations?)\s*(?:date|schedule|dates|will\s*be\s*held|held\s+on)?|"
     r"ভর্তি\s*পরীক্ষার\s*(?:তারিখ|সময়সূচি)|ভর্তি\s*পরীক্ষা\s*অনুষ্ঠিত|সম্ভাব্য\s*ভর্তি\s*পরীক্ষা",
@@ -153,6 +164,16 @@ SECTION_LABEL_EXCL_EXAM_RE = re.compile(
     r"shortlist|short\s+list|eligible\s+examinees|selected\s+candidates|merit\s+list|"
     r"published\s*on|আবেদন\s*(?:শুরু|শেষ)|প্রবেশপত্র|ফলাফল|প্রকাশের\s*তারিখ|"
     r"প্রাথমিক\s*তালিকা|যোগ্য\s+পরীক্ষার্থী|মেধা\s+তালিকা",
+    re.I,
+)
+EXAM_TIME_EXCL_RE = re.compile(
+    r"application|deadline|last\s+date|payment|fee|admit\s*card|result|shortlist|eligible\s+examinees|"
+    r"publication|published\s*on|আবেদন|শেষ\s*তারিখ|ফি|প্রবেশপত্র|ফলাফল|প্রকাশের\s*তারিখ|"
+    r"প্রাথমিক\s*তালিকা|যোগ্য\s+পরীক্ষার্থী",
+    re.I,
+)
+TIME_VALUE_RE = re.compile(
+    r"\b\d{1,2}[:.]\d{2}\s*(?:AM|PM|টা)\b(?:\s*(?:[-–—]|to)\s*\d{1,2}[:.]\d{2}\s*(?:AM|PM|টা)\b)?",
     re.I,
 )
 PUBLICATION_DATE_RE = re.compile(
@@ -352,6 +373,25 @@ def _pick_labeled_dates(
     exclude_re: re.Pattern[str] | None = None,
 ) -> list[str]:
     return [str(m["date"]) for m in _pick_labeled_items(date_items, label_re, exclude_re, value_key="date")]
+
+
+def _pick_labeled_times(text: str) -> list[str]:
+    """Extract only times attached to an exam/test label, never application/payment times."""
+    norm = normalize_for_extraction(text)
+    values: list[str] = []
+    for match in TIME_VALUE_RE.finditer(norm):
+        pre = norm[max(0, match.start() - 180) : match.start()]
+        labels = list(SECTION_LABEL_EXAM_RE.finditer(pre))
+        exclusions = list(EXAM_TIME_EXCL_RE.finditer(pre))
+        if not labels:
+            continue
+        if labels[-1].end() <= max((item.end() for item in exclusions), default=-1):
+            continue
+        value = re.sub(r"\s*to\s*", "–", match.group(0), flags=re.I)
+        value = re.sub(r"\s*[-–—]\s*", "–", value).upper()
+        if value not in values:
+            values.append(value)
+    return values
 
 
 def _extract_snippet_section(text: str, heading_re: re.Pattern[str], max_len: int = 360) -> str | None:
@@ -696,7 +736,7 @@ def _extract_session_cycle(text: str) -> str | None:
 
 def _detect_exam_status_and_type(text: str, is_range: bool) -> tuple[str, str]:
     norm = normalize_for_extraction(text)
-    if STATUS_CANCELLED_RE.search(norm):
+    if STATUS_CANCELLED_RE.search(norm) and STATUS_CANCELLED_CONTEXT_RE.search(norm):
         status = "cancelled"
     elif STATUS_POSTPONED_RE.search(norm):
         status = "postponed"
@@ -791,8 +831,8 @@ def _extract_fields_from_text_block(
         exclude_re=SECTION_LABEL_EXAM_RE,
         value_key="rangeStr",
     )
-    admit_ranges = _pick_labeled_items(ranges, SECTION_LABEL_ADMIT_RE, value_key="rangeStr")
-    admit_dates = _pick_labeled_dates(dates, SECTION_LABEL_ADMIT_RE)
+    admit_ranges = _pick_labeled_items(ranges, SECTION_LABEL_ADMIT_RE, exclude_re=SECTION_LABEL_EXCL_ADMIT_RE, value_key="rangeStr")
+    admit_dates = _pick_labeled_dates(dates, SECTION_LABEL_ADMIT_RE, exclude_re=SECTION_LABEL_EXCL_ADMIT_RE)
     pub_dates = _pick_labeled_dates(dates, PUBLICATION_DATE_RE)
 
     app_open_val = open_dates[0] if open_dates else (app_ranges[0]["startDate"] if app_ranges else None)
@@ -845,8 +885,8 @@ def _extract_fields_from_text_block(
     elif admit_dates:
         admit_card_val = admit_dates[0]
 
-    time_match = re.search(r"\b(\d{1,2}[:.]\d{2}\s*(?:AM|PM|am|pm|টা))(?:\s*[-–]\s*\d{1,2}[:.]\d{2}\s*(?:AM|PM|am|pm|টা))?\b", norm)
-    exam_time = time_match.group(0).upper() if time_match else None
+    exam_times = _pick_labeled_times(norm)
+    exam_time = exam_times[0] if exam_times else None
 
     shift_match = SHIFT_RE.search(norm)
     exam_shift = shift_match.group(0).strip() if shift_match else None
@@ -1148,7 +1188,7 @@ def _apply_gemini_safe_fill(
     labeled_dates = {
         "applicationOpenDate": set(_pick_labeled_dates(dates, SECTION_LABEL_OPEN_RE)),
         "applicationDeadline": set(_pick_labeled_dates(dates, SECTION_LABEL_DEADLINE_RE)),
-        "admitCardDate": set(_pick_labeled_dates(dates, SECTION_LABEL_ADMIT_RE)),
+        "admitCardDate": set(_pick_labeled_dates(dates, SECTION_LABEL_ADMIT_RE, exclude_re=SECTION_LABEL_EXCL_ADMIT_RE)),
         "examDate": set(_pick_labeled_dates(dates, SECTION_LABEL_EXAM_RE, exclude_re=SECTION_LABEL_EXCL_EXAM_RE)),
     }
     for date_key, allowed_dates in labeled_dates.items():
@@ -1158,7 +1198,6 @@ def _apply_gemini_safe_fill(
     source_norm = re.sub(r"\s+", " ", normalize_for_extraction(norm_text)).casefold()
     for str_key in (
         "cycle",
-        "examTime",
         "examShift",
         "examLocation",
         "applicationFee",
