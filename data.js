@@ -3984,7 +3984,7 @@ window.ADMISSION_EXAMS = [
     },
     "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "lastVerifiedAt": "2026-12-23",
-    "applicationFee": "BDT 1,600; additional BDT 600 for Architecture drawing practical",
+    "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
     "gpaRequirements": {
       "sscMin": 3,
       "hscMin": 3,
