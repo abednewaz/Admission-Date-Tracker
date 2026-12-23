@@ -272,7 +272,9 @@
       "websiteUrl": "https://brur.ac.bd/",
       "admissionPortalUrl": "https://brur.ac.bd/admission/",
       "noticeBoardUrls": [
-        "https://www.brur.ac.bd/admission/undergraduate",
+        "https://brur.ac.bd/public/admission/undergraduate",
+        "https://brur.ac.bd/storage/notice/2026/Dec/2026-12-08_2026-27-sikshabrshe-_1796725147_225.pdf",
+        "https://brur.ac.bd/admission/undergraduate",
         "https://brur.ac.bd/notices/",
         "https://brur.ac.bd/admission/"
       ],
@@ -783,10 +785,10 @@
       "websiteUrl": "https://kuet.ac.bd/",
       "admissionPortalUrl": "https://admission.kuet.ac.bd/",
       "noticeBoardUrls": [
+        "https://www.kuet.ac.bd/",
         "https://admission.kuet.ac.bd/",
         "https://admission.kuet.ac.bd/uploads/notices/2.Prospectus-Ban.pdf",
         "https://www.kuet.ac.bd/registrar",
-        "https://www.kuet.ac.bd/",
         "https://admission.kuet.ac.bd"
       ],
       "allowedDomains": [
@@ -933,12 +935,11 @@
       "websiteUrl": "https://www.northsouth.edu/",
       "admissionPortalUrl": "https://apply.northsouth.edu/admission_registration_office.view",
       "noticeBoardUrls": [
-        "https://northsouth.edu/news-events/nsu-hosts-admission-test-for-spring-2027-semester-in-two-shifts.html",
-        "https://www.northsouth.edu/",
-        "https://admissions.northsouth.edu/requirement",
-        "https://admissions.northsouth.edu/images/ug/proctor_guide/proctor_guide_general_morning.pdf",
         "https://admissions.northsouth.edu/",
-        "https://apply.northsouth.edu/admission_registration_office.view"
+        "https://apply.northsouth.edu/",
+        "https://apply.northsouth.edu/admission_registration_office.view",
+        "https://admissions.northsouth.edu/requirement",
+        "https://www.northsouth.edu/"
       ],
       "allowedDomains": [
         "northsouth.edu",
@@ -1050,15 +1051,17 @@
       "websiteUrl": "https://seu.edu.bd/",
       "admissionPortalUrl": "https://seu.edu.bd/admissions",
       "noticeBoardUrls": [
-        "https://seu.edu.bd/admissions",
+        "https://seu.edu.bd/public/admissions",
+        "https://admission.seu.edu.bd/",
+        "https://admission.seu.edu.bd/index",
         "https://seu.edu.bd/public/admission-faqs",
         "https://seu.edu.bd/admission-requirements-undergraduate",
-        "https://seu.edu.bd/admission-and-promotion-office",
-        "https://seu.edu.bd/"
+        "https://seu.edu.bd/admission-and-promotion-office"
       ],
       "allowedDomains": [
         "seu.edu.bd",
-        "www.seu.edu.bd"
+        "www.seu.edu.bd",
+        "admission.seu.edu.bd"
       ],
       "discoverySource": "curated-seed",
       "verificationStatus": "verified",
