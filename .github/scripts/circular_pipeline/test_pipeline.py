@@ -35,7 +35,7 @@ class CuratedOfficialSourceSeedTests(unittest.TestCase):
     def test_curated_seeds_prioritize_working_official_sources(self):
         seeds = {item["slug"]: item for item in CURATED_REGISTRY_SEEDS}
         expected = {
-            "kuet": "https://www.kuet.ac.bd/",
+            "kuet": "https://kuet.ac.bd/notices/all",
             "nsu": "https://admissions.northsouth.edu/",
             "brur": "https://brur.ac.bd/public/admission/undergraduate",
             "seu": "https://seu.edu.bd/public/admissions",
