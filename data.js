@@ -3723,203 +3723,213 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public / Centralized GST Cluster",
     "applicationOpenDate": "2026-12-15",
     "applicationDeadline": "2027-01-15",
-    "examLocation": "Not published yet",
+    "examLocation": "One of the designated GST examination centres selected during application.",
     "officialUrl": "https://gstadmission.ac.bd/",
-    "status": "Official 2026-27 GST schedule and eligibility verified",
+    "status": "Official GST 2026-27 prospectus verified",
     "cycle": "2026-27 / HSC Batch 2026",
-    "notes": "GST integrated test: C Unit 19 March, B Unit 20 March, A Unit 27 March 2027; 11:00 AM–12:00 PM. Current official JUST page lists application 15 Dec 2026–15 Jan 2027.",
+    "notes": "GST B Unit — Humanities examination: 2027-03-20 at 11:00 AM–12:00 PM. Application window: 15 December 2026–15 January 2027.",
     "id": "gst-b-2026-27",
-    "universityName": "GST Cluster — 20 Public Universities",
+    "universityName": "GST Cluster — 23 Public Universities",
     "universityShortName": "GST",
     "unit": "B Unit — Humanities",
     "examDate": "2027-03-20",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Humanities applicants: SSC/equivalent 2022, 2023 or 2024 and HSC/equivalent 2025 or 2026; minimum GPA 2.75 in each examination and combined GPA at least 6.00. Music, Home Economics and specified Madrasah streams are treated as Humanities. GCE: O-Level at least five passes including three B grades; A-Level at least three passes including two B grades, subject to equivalence approval. The admission test is 100 marks, pass mark 30, with 0.25 negative marking per wrong answer.",
-    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "previousRequirements": "Applicants from the Humanities group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Applicants from the Humanities group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-22T13:59:44+06:00",
-    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
+    "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
+    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": false,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "Not eligible for this GST unit under the stated HSC group rules."
+        "text": "Not eligible for Science group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "business": {
         "eligible": false,
-        "text": "Not eligible for this GST unit under the stated HSC group rules."
+        "text": "Not eligible for Business Studies group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "humanities": {
         "eligible": true,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "Humanities applicants need 2.75 in both SSC and HSC and 6.00 combined."
+        "text": "Eligible for Humanities group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "madrasa": {
         "eligible": true,
-        "text": "Specified Madrasah streams are treated as Science or Humanities according to the official circular."
+        "text": "Madrasah General and Muzabbid are treated as Humanities for Unit B."
       },
       "technical": {
         "eligible": false,
-        "text": "HSC Vocational Science is included in Unit A; specified Diploma/Business streams are included in Unit C."
+        "text": "Not eligible for Unit B under the published stream rules."
       },
       "oLevelALevel": {
         "eligible": true,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "O-Level: five passes including at least three B grades; A-Level: three passes including at least two B grades; equivalence approval required."
+        "text": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
       },
       "others": {
         "eligible": null,
-        "text": "Other equivalent qualifications require approval by the GST equivalence committee."
+        "text": "Other equivalent qualifications require approval by the GST Equivalence and Eligibility Determination Committee."
       }
     },
-    "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+    "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "lastVerifiedAt": "2026-12-22",
-    "applicationFee": null,
+    "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
     "gpaRequirements": {
       "sscMin": 2.75,
       "hscMin": 2.75,
       "combinedMin": 6,
-      "summary": "Unit B/C: at least 2.75 in each examination and 6.00 combined."
+      "summary": "Minimum GPA 2.75 in each SSC/HSC examination; combined GPA 6.00."
     },
-    "applicationInstructions": "Apply through the central GST admission portal. The current official JUST admission page lists the application window as 15 December 2026–15 January 2027; confirm any revision on gstadmission.ac.bd.",
-    "subjectEligibility": "Unit B Humanities.",
-    "specialConditions": "A GST pass mark of 30 is required; 0.25 marks are deducted for each wrong answer. University/subject choice is subject to each participating university's own admission conditions.",
+    "applicationInstructions": "Apply through the central GST admission portal at https://gstadmission.ac.bd/ during the published application window. Choose one examination centre; centre changes are restricted after the application deadline.",
+    "subjectEligibility": "Humanities HSC/equivalent applicants.",
+    "specialConditions": "100-mark MCQ test; pass mark 30; 0.25 marks deducted for each wrong answer. ",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
     "fieldProvenance": {
       "examDate": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "examTime": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "requirements": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "applicationOpenDate": {
-        "sourceUrl": "https://admission.just.edu.bd/Home/Index",
-        "activeSource": "official-member-university",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "applicationDeadline": {
-        "sourceUrl": "https://admission.just.edu.bd/Home/Index",
-        "activeSource": "official-member-university",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
+        "confidence": 1,
+        "overrideActive": false
+      },
+      "applicationFee": {
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       }
-    }
+    },
+    "canonicalUnitKey": "unit_b",
+    "canonicalUnitLabel": "B Unit — Humanities"
   },
   {
     "admissionType": "Public / Centralized GST Cluster",
     "applicationOpenDate": "2026-12-15",
     "applicationDeadline": "2027-01-15",
-    "examLocation": "Not published yet",
+    "examLocation": "One of the designated GST examination centres selected during application.",
     "officialUrl": "https://gstadmission.ac.bd/",
-    "status": "Official 2026-27 GST schedule and eligibility verified",
+    "status": "Official GST 2026-27 prospectus verified",
     "cycle": "2026-27 / HSC Batch 2026",
-    "notes": "GST integrated test: C Unit 19 March, B Unit 20 March, A Unit 27 March 2027; 11:00 AM–12:00 PM. Current official JUST page lists application 15 Dec 2026–15 Jan 2027.",
+    "notes": "GST C Unit — Business Studies examination: 2027-03-19 at 11:00 AM–12:00 PM. Application window: 15 December 2026–15 January 2027.",
     "id": "gst-c-2026-27",
-    "universityName": "GST Cluster — 20 Public Universities",
+    "universityName": "GST Cluster — 23 Public Universities",
     "universityShortName": "GST",
     "unit": "C Unit — Business Studies",
     "examDate": "2027-03-19",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Business Studies applicants: SSC/equivalent 2022, 2023 or 2024 and HSC/equivalent 2025 or 2026; minimum GPA 2.75 in each examination and combined GPA at least 6.00. Diploma in Business Studies, HSC Business Management and Diploma in Commerce are included. GCE: O-Level at least five passes including three B grades; A-Level at least three passes including two B grades, subject to equivalence approval. The admission test is 100 marks, pass mark 30, with 0.25 negative marking per wrong answer.",
-    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "previousRequirements": "Applicants from the Business Studies group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Applicants from the Business Studies group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-22T13:59:44+06:00",
-    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
+    "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
+    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": false,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "Not eligible for this GST unit under the stated HSC group rules."
+        "text": "Not eligible for Science group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "business": {
         "eligible": true,
-        "text": "Business Studies applicants need 2.75 in both SSC and HSC and 6.00 combined."
+        "text": "Eligible for Business Studies group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "humanities": {
         "eligible": false,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "Not eligible for this GST unit under the stated HSC group rules."
+        "text": "Not eligible for Humanities group applicants. Minimum 2.75 in each and 6.00 combined."
       },
       "madrasa": {
         "eligible": false,
-        "text": "Specified Madrasah streams are treated as Science or Humanities according to the official circular."
+        "text": "Not eligible for Unit C under the published stream rules."
       },
       "technical": {
         "eligible": true,
-        "text": "HSC Vocational Science is included in Unit A; specified Diploma/Business streams are included in Unit C."
+        "text": "Diploma in Business Studies, HSC Business Management and Diploma in Commerce are treated as Business Studies for Unit C."
       },
       "oLevelALevel": {
         "eligible": true,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "O-Level: five passes including at least three B grades; A-Level: three passes including at least two B grades; equivalence approval required."
+        "text": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
       },
       "others": {
         "eligible": null,
-        "text": "Other equivalent qualifications require approval by the GST equivalence committee."
+        "text": "Other equivalent qualifications require approval by the GST Equivalence and Eligibility Determination Committee."
       }
     },
-    "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+    "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "lastVerifiedAt": "2026-12-22",
-    "applicationFee": null,
+    "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
     "gpaRequirements": {
       "sscMin": 2.75,
       "hscMin": 2.75,
       "combinedMin": 6,
-      "summary": "Unit B/C: at least 2.75 in each examination and 6.00 combined."
+      "summary": "Minimum GPA 2.75 in each SSC/HSC examination; combined GPA 6.00."
     },
-    "applicationInstructions": "Apply through the central GST admission portal. The current official JUST admission page lists the application window as 15 December 2026–15 January 2027; confirm any revision on gstadmission.ac.bd.",
-    "subjectEligibility": "Unit C Business Studies.",
-    "specialConditions": "A GST pass mark of 30 is required; 0.25 marks are deducted for each wrong answer. University/subject choice is subject to each participating university's own admission conditions.",
+    "applicationInstructions": "Apply through the central GST admission portal at https://gstadmission.ac.bd/ during the published application window. Choose one examination centre; centre changes are restricted after the application deadline.",
+    "subjectEligibility": "Business Studies HSC/equivalent applicants.",
+    "specialConditions": "100-mark MCQ test; pass mark 30; 0.25 marks deducted for each wrong answer. ",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
     "fieldProvenance": {
       "examDate": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "examTime": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "requirements": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "applicationOpenDate": {
-        "sourceUrl": "https://admission.just.edu.bd/Home/Index",
-        "activeSource": "official-member-university",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "applicationDeadline": {
-        "sourceUrl": "https://admission.just.edu.bd/Home/Index",
-        "activeSource": "official-member-university",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
+        "confidence": 1,
+        "overrideActive": false
+      },
+      "applicationFee": {
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       }
-    }
+    },
+    "canonicalUnitKey": "unit_c",
+    "canonicalUnitLabel": "C Unit — Business Studies"
   },
   {
     "admissionType": "Public / Centralized GST Cluster",
@@ -4026,102 +4036,107 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public / Centralized GST Cluster",
     "applicationOpenDate": "2026-12-15",
     "applicationDeadline": "2027-01-15",
-    "examLocation": "Not published yet",
+    "examLocation": "One of the designated GST examination centres selected during application.",
     "officialUrl": "https://gstadmission.ac.bd/",
-    "status": "Official 2026-27 GST schedule and eligibility verified",
+    "status": "Official GST 2026-27 prospectus verified",
     "cycle": "2026-27 / HSC Batch 2026",
-    "notes": "GST integrated test: C Unit 19 March, B Unit 20 March, A Unit 27 March 2027; 11:00 AM–12:00 PM. Current official JUST page lists application 15 Dec 2026–15 Jan 2027.",
+    "notes": "GST A Unit — Science examination: 2027-03-27 at 11:00 AM–12:00 PM. Application window: 15 December 2026–15 January 2027. Architecture applicants must also sit the drawing practical on 27 March 2027, 3:00–4:00 PM; the A Unit MCQ is mandatory.",
     "id": "gst-a-2026-27",
-    "universityName": "GST Cluster — 20 Public Universities",
+    "universityName": "GST Cluster — 23 Public Universities",
     "universityShortName": "GST",
     "unit": "A Unit — Science",
     "examDate": "2027-03-27",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Science applicants: SSC/equivalent 2022, 2023 or 2024 and HSC/equivalent 2025 or 2026; minimum GPA 3.00 in each examination and combined GPA at least 6.50. Science stream of Madrasah and HSC Vocational are treated as Science. GCE: O-Level at least five passes including three B grades; A-Level at least three passes including two B grades, subject to equivalence approval. The admission test is 100 marks, pass mark 30, with 0.25 negative marking per wrong answer.",
-    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "previousRequirements": "Applicants from the Science group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 3.00 in both examinations and combined GPA at least 6.50 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Applicants from the Science group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 3.00 in both examinations and combined GPA at least 6.50 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-22T13:59:44+06:00",
-    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
+    "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
+    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "Science applicants need 3.00 in both SSC and HSC and 6.50 combined."
+        "text": "Eligible for Science group applicants. Minimum 3.00 in each and 6.50 combined."
       },
       "business": {
         "eligible": false,
-        "text": "Not eligible for this GST unit under the stated HSC group rules."
+        "text": "Not eligible for Business Studies group applicants. Minimum 3.00 in each and 6.50 combined."
       },
       "humanities": {
         "eligible": false,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "Not eligible for this GST unit under the stated HSC group rules."
+        "text": "Not eligible for Humanities group applicants. Minimum 3.00 in each and 6.50 combined."
       },
       "madrasa": {
         "eligible": true,
-        "text": "Specified Madrasah streams are treated as Science or Humanities according to the official circular."
+        "text": "Madrasah Science is treated as Science for Unit A."
       },
       "technical": {
         "eligible": true,
-        "text": "HSC Vocational Science is included in Unit A; specified Diploma/Business streams are included in Unit C."
+        "text": "HSC Vocational Science is treated as Science for Unit A."
       },
       "oLevelALevel": {
         "eligible": true,
-        "text": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-        "previousText": "O-Level: five passes including at least three B grades; A-Level: three passes including at least two B grades; equivalence approval required."
+        "text": "GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee."
       },
       "others": {
         "eligible": null,
-        "text": "Other equivalent qualifications require approval by the GST equivalence committee."
+        "text": "Other equivalent qualifications require approval by the GST Equivalence and Eligibility Determination Committee."
       }
     },
-    "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+    "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "lastVerifiedAt": "2026-12-22",
-    "applicationFee": null,
+    "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
     "gpaRequirements": {
       "sscMin": 3,
       "hscMin": 3,
       "combinedMin": 6.5,
-      "summary": "Unit A/Architecture: at least 3.00 in each examination and 6.50 combined."
+      "summary": "Minimum GPA 3.00 in each SSC/HSC examination; combined GPA 6.50."
     },
-    "applicationInstructions": "Apply through the central GST admission portal. The current official JUST admission page lists the application window as 15 December 2026–15 January 2027; confirm any revision on gstadmission.ac.bd.",
-    "subjectEligibility": "Unit A Science; Architecture additionally requires a drawing practical.",
-    "specialConditions": "A GST pass mark of 30 is required; 0.25 marks are deducted for each wrong answer. University/subject choice is subject to each participating university's own admission conditions.",
+    "applicationInstructions": "Apply through the central GST admission portal at https://gstadmission.ac.bd/ during the published application window. Choose one examination centre; centre changes are restricted after the application deadline.",
+    "subjectEligibility": "Science HSC/equivalent applicants.",
+    "specialConditions": "100-mark MCQ test; pass mark 30; 0.25 marks deducted for each wrong answer. Architecture applicants must sit Unit A MCQ and the drawing practical on 27 March 2027, 3:00–4:00 PM; additional practical fee BDT 600.",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
     "fieldProvenance": {
       "examDate": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "examTime": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "requirements": {
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "applicationOpenDate": {
-        "sourceUrl": "https://admission.just.edu.bd/Home/Index",
-        "activeSource": "official-member-university",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       },
       "applicationDeadline": {
-        "sourceUrl": "https://admission.just.edu.bd/Home/Index",
-        "activeSource": "official-member-university",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
+        "confidence": 1,
+        "overrideActive": false
+      },
+      "applicationFee": {
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "activeSource": "official",
         "confidence": 1,
         "overrideActive": false
       }
-    }
+    },
+    "canonicalUnitKey": "unit_a",
+    "canonicalUnitLabel": "A Unit — Science"
   },
   {
     "universityName": "International Islamic University Chittagong",
