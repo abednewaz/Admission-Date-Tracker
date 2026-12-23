@@ -24,11 +24,28 @@ from circular_pipeline.publisher import (
     save_notices_list,
     upsert_admission_box,
 )
-from circular_pipeline.registry import ensure_registry, save_registry
+from circular_pipeline.registry import CURATED_REGISTRY_SEEDS, ensure_registry, save_registry
 from circular_pipeline.runner import _is_current_ug_admission_candidate, run_autonomous_cycle, _is_admission_candidate_page
 from circular_pipeline.supabase_sync import build_admission_record_rows, build_university_rows
 from circular_pipeline.validator import validate_extracted_circular
 from circular_pipeline.unit_registry import check_university_unit_completeness, get_university_unit_specs, resolve_canonical_unit
+
+
+class CuratedOfficialSourceSeedTests(unittest.TestCase):
+    def test_curated_seeds_prioritize_working_official_sources(self):
+        seeds = {item["slug"]: item for item in CURATED_REGISTRY_SEEDS}
+        expected = {
+            "kuet": "https://www.kuet.ac.bd/",
+            "nsu": "https://admissions.northsouth.edu/",
+            "brur": "https://brur.ac.bd/public/admission/undergraduate",
+            "seu": "https://seu.edu.bd/public/admissions",
+            "jnu": "https://jnu.ac.bd/newsite/newsdetails/138779",
+            "gst-cluster": "https://neu.ac.bd/gst-notice/",
+        }
+        for slug, first_url in expected.items():
+            self.assertEqual(seeds[slug]["noticeBoardUrls"][0], first_url)
+        self.assertIn("admission.seu.edu.bd", seeds["seu"]["allowedDomains"])
+        self.assertEqual(seeds["gst-cluster"]["name"], "GST Cluster — 23 Public Universities")
 
 
 class GSTOfficialUnitStructureTests(unittest.TestCase):
