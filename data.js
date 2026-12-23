@@ -3734,8 +3734,8 @@ window.ADMISSION_EXAMS = [
     "unit": "B Unit — Humanities",
     "examDate": "2027-03-20",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Applicants from the Humanities group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
-    "requirements": "Applicants from the Humanities group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "previousRequirements": "Applicants from the Humanities group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). Music, Home Economics and Madrasah General/Muzabbid are treated as Humanities. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Applicants from the Humanities group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). Music, Home Economics and Madrasah General/Muzabbid are treated as Humanities. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
     "requirementsChanged": true,
     "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
     "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
@@ -3771,8 +3771,8 @@ window.ADMISSION_EXAMS = [
       }
     },
     "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "lastVerifiedAt": "2026-12-22",
-    "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
+    "lastVerifiedAt": "2026-12-23",
+    "applicationFee": "BDT 1,600",
     "gpaRequirements": {
       "sscMin": 2.75,
       "hscMin": 2.75,
@@ -3840,8 +3840,8 @@ window.ADMISSION_EXAMS = [
     "unit": "C Unit — Business Studies",
     "examDate": "2027-03-19",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Applicants from the Business Studies group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
-    "requirements": "Applicants from the Business Studies group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "previousRequirements": "Applicants from the Business Studies group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). Diploma in Business Studies, HSC Business Management and Diploma in Commerce are included. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Applicants from the Business Studies group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 2.75 in both examinations and combined GPA at least 6.00 (including 4th subject). Diploma in Business Studies, HSC Business Management and Diploma in Commerce are included. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
     "requirementsChanged": true,
     "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
     "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
@@ -3877,8 +3877,8 @@ window.ADMISSION_EXAMS = [
       }
     },
     "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "lastVerifiedAt": "2026-12-22",
-    "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
+    "lastVerifiedAt": "2026-12-23",
+    "applicationFee": "BDT 1,600",
     "gpaRequirements": {
       "sscMin": 2.75,
       "hscMin": 2.75,
@@ -3986,8 +3986,8 @@ window.ADMISSION_EXAMS = [
       }
     },
     "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/Circular-GST-2026-27.pdf",
-    "lastVerifiedAt": "2026-12-22",
-    "applicationFee": null,
+    "lastVerifiedAt": "2026-12-23",
+    "applicationFee": "BDT 1,600",
     "gpaRequirements": {
       "sscMin": 3,
       "hscMin": 3,
@@ -4047,8 +4047,8 @@ window.ADMISSION_EXAMS = [
     "unit": "A Unit — Science",
     "examDate": "2027-03-27",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Applicants from the Science group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 3.00 in both examinations and combined GPA at least 6.50 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
-    "requirements": "Applicants from the Science group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 3.00 in both examinations and combined GPA at least 6.50 (including 4th subject). GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "previousRequirements": "Applicants from the Science group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 3.00 in both examinations and combined GPA at least 6.50 (including 4th subject). Madrasah Science and HSC Vocational Science are treated as Science. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
+    "requirements": "Applicants from the Science group: SSC/equivalent passed in 2022, 2023 or 2024 and HSC/equivalent in 2025 or 2026; minimum GPA 3.00 in both examinations and combined GPA at least 6.50 (including 4th subject). Madrasah Science and HSC Vocational Science are treated as Science. GCE candidates must pass at least five O-Level subjects including three B grades and at least three A-Level subjects including two B grades, subject to approval by the Equivalence and Eligibility Determination Committee.",
     "requirementsChanged": true,
     "requirementsLastChecked": "2026-12-23T17:25:00+06:00",
     "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
@@ -4084,8 +4084,8 @@ window.ADMISSION_EXAMS = [
       }
     },
     "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "lastVerifiedAt": "2026-12-22",
-    "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
+    "lastVerifiedAt": "2026-12-23",
+    "applicationFee": "BDT 1,600; additional BDT 600 for Architecture drawing practical",
     "gpaRequirements": {
       "sscMin": 3,
       "hscMin": 3,
