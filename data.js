@@ -3753,7 +3753,7 @@ window.ADMISSION_EXAMS = [
     "cycle": "2026-27",
     "source": "https://www.admission.mist.ac.bd/",
     "requirementsStatus": "verified",
-    "requirements": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc.",
+    "requirements": "SSC 2023/2024 and HSC 2025/2026, minimum GPA 3.50 in each. GCE: five O-Level B grades including Mathematics, Physics, Chemistry and English, and three A-Level B grades in Mathematics, Physics and Chemistry.",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -3801,7 +3801,7 @@ window.ADMISSION_EXAMS = [
     },
     "requirementsChanged": true,
     "requirementsLastChecked": "2026-12-24T13:11:02+06:00",
-    "requirementsSource": "https://special-enrollment.mist.ac.bd/apply",
+    "requirementsSource": "https://admission.mist.ac.bd/",
     "previousRequirements": "Eligibility\nEnter result information and check your eligibility. 4\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5\nStep 5: Fill up Application Form\nEnter required information and submit form.",
     "fieldProvenance": {
       "applicationOpenDate": {
@@ -4234,13 +4234,19 @@ window.ADMISSION_EXAMS = [
     "publicationDate": "2027-01-18",
     "admitCardDate": "2027-01-18",
     "admitCardNote": "Eligible candidates list scheduled for 18 January 2027; admit cards available after publication.",
-    "examShift": "Morning"
+    "examShift": "Morning",
+    "manualOverrides": {
+      "requirements": {
+        "value": "SSC 2023/2024 and HSC 2025/2026, minimum GPA 3.50 in each. GCE: five O-Level B grades including Mathematics, Physics, Chemistry and English, and three A-Level B grades in Mathematics, Physics and Chemistry.",
+        "sourceUrl": "https://admission.mist.ac.bd/"
+      }
+    }
   },
   {
     "id": "auto-mist-ab",
     "universityName": "Military Institute of Science and Technology",
     "universityShortName": "MIST",
-    "unit": "Units A, B & D (Engineering, Architecture & MIST–Deakin Dual Degree)",
+    "unit": "Units A, B & D — Engineering, Architecture and MIST–Deakin",
     "admissionType": "Public / Centralized",
     "applicationOpenDate": "2026-12-21",
     "applicationDeadline": "2027-01-14",
@@ -4255,7 +4261,7 @@ window.ADMISSION_EXAMS = [
     "cycle": "2026-27",
     "source": "https://www.admission.mist.ac.bd/",
     "requirementsStatus": "verified",
-    "requirements": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
+    "requirements": "Science: SSC 2023/2024 GPA at least 4.00 excluding fourth subject; HSC 2025/2026, Higher Mathematics, Physics and Chemistry total GP at least 12.00, minimum 3.50 each. O/A Level: five O-Level B grades including Mathematics, Physics, Chemistry and English; three A-Level B grades in Mathematics, Physics and Chemistry. Architecture requires both A and B tests; Biomedical Engineering requires HSC Biology A− or A-Level Biology C.",
     "requirementsByGroup": {
       "science": {
         "eligible": true,
@@ -4303,7 +4309,7 @@ window.ADMISSION_EXAMS = [
     },
     "requirementsChanged": true,
     "requirementsLastChecked": "2026-12-24T13:11:02+06:00",
-    "requirementsSource": "https://special-enrollment.mist.ac.bd/",
+    "requirementsSource": "https://admission.mist.ac.bd/",
     "previousRequirements": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
     "fieldProvenance": {
       "applicationOpenDate": {
@@ -4561,7 +4567,7 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       }
     },
-    "applicationFee": "Tk 1,300 to 1,700",
+    "applicationFee": "Unit A: BDT 1,300; A+B: BDT 1,500 (see portal for D)",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
     "lastVerifiedAt": "2026-12-24T13:11:02+06:00",
@@ -4694,7 +4700,13 @@ window.ADMISSION_EXAMS = [
     "examDateStart": "2027-02-06",
     "examDateEnd": "2027-02-06",
     "admitCardDate": "2027-01-18",
-    "admitCardNote": "Eligible candidates list scheduled for 18 January 2027; admit cards available after publication."
+    "admitCardNote": "Eligible candidates list scheduled for 18 January 2027; admit cards available after publication.",
+    "manualOverrides": {
+      "requirements": {
+        "value": "Science: SSC 2023/2024 GPA at least 4.00 excluding fourth subject; HSC 2025/2026, Higher Mathematics, Physics and Chemistry total GP at least 12.00, minimum 3.50 each. O/A Level: five O-Level B grades including Mathematics, Physics, Chemistry and English; three A-Level B grades in Mathematics, Physics and Chemistry. Architecture requires both A and B tests; Biomedical Engineering requires HSC Biology A− or A-Level Biology C.",
+        "sourceUrl": "https://admission.mist.ac.bd/"
+      }
+    }
   },
   {
     "id": "auto-iut",
