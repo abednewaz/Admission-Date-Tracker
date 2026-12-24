@@ -2391,31 +2391,41 @@
       "slug": "mist",
       "unitKey": "unit_a",
       "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-22T11:40:14+06:00"
+      "detectedAt": "2026-12-22T11:40:14+06:00",
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "slug": "mist",
       "unitKey": "unit_b",
       "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-22T11:40:14+06:00"
+      "detectedAt": "2026-12-22T11:40:14+06:00",
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "slug": "mist",
       "unitKey": "unit_a",
       "sourceUrl": "https://admission.mist.ac.bd/apply",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_abd).",
@@ -2423,14 +2433,19 @@
       ],
       "detectedAt": "2026-12-22T11:40:14+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 8
+      "reviewAttempts": 8,
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "slug": "mist",
       "unitKey": "unit_b",
       "sourceUrl": "https://admission.mist.ac.bd/apply",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_abd).",
@@ -2438,14 +2453,19 @@
       ],
       "detectedAt": "2026-12-22T11:40:14+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 8
+      "reviewAttempts": 8,
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "slug": "mist",
       "unitKey": "unit_d",
       "sourceUrl": "https://admission.mist.ac.bd/apply",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_abd).",
@@ -2453,14 +2473,19 @@
       ],
       "detectedAt": "2026-12-22T11:40:14+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 8
+      "reviewAttempts": 8,
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "slug": "mist",
       "unitKey": "unit_a",
       "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (Unit A, B & D).",
@@ -2468,14 +2493,19 @@
       ],
       "detectedAt": "2026-12-22T11:40:14+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "slug": "mist",
       "unitKey": "unit_b",
       "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (Unit A, B & D).",
@@ -2483,14 +2513,19 @@
       ],
       "detectedAt": "2026-12-22T11:40:14+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "slug": "mist",
       "unitKey": "unit_d",
       "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (Unit A, B & D).",
@@ -2498,19 +2533,29 @@
       ],
       "detectedAt": "2026-12-22T11:40:14+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
       "slug": "mist",
       "unitKey": "unit_d",
       "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.75,
       "reasons": [
         "Box verification failed after publication attempt; item retained in review queue."
       ],
-      "detectedAt": "2026-12-22T11:40:14+06:00"
+      "detectedAt": "2026-12-22T11:40:14+06:00",
+      "resolution": {
+        "boxId": "auto-mist-ab",
+        "sourceUrl": "https://admission.mist.ac.bd/",
+        "reason": "Official FAQ confirms A/B/D eligibility and exam date; shared box covers these units."
+      }
     },
     {
       "university": "Bangladesh Maritime University (BMU)",
