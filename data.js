@@ -7679,10 +7679,10 @@ window.ADMISSION_EXAMS = [
     "examLocation": "JU campus",
     "applicationFee": "BDT 600 + 1.2% service charge",
     "officialUrl": "https://admission.juniv.edu/",
-    "circularPdfUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-    "requirementsSource": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+    "circularPdfUrl": "https://universityadmission.bd/wp-content/uploads/2026/11/%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%80%E0%A6%B0%E0%A6%A8%E0%A6%97%E0%A6%B0-%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC-%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF-%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AD-%E0%A6%86%E0%A6%87%E0%A6%AC%E0%A6%BF%E0%A6%8F-%E0%A6%9C%E0%A7%87%E0%A6%87%E0%A6%89-IBA-JU.pdf",
+    "requirementsSource": "https://universityadmission.bd/wp-content/uploads/2026/11/%E0%A6%9C%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%80%E0%A6%B0%E0%A6%A8%E0%A6%97%E0%A6%B0-%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%AC%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC-%E0%A6%AD%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%BF-%E0%A6%AC%E0%A6%BF%E0%A6%9C%E0%A7%8D%E0%A6%9E%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BF-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AC-%E0%A7%A8%E0%A7%A6%E0%A7%A8%E0%A7%AD-%E0%A6%86%E0%A6%87%E0%A6%AC%E0%A6%BF%E0%A6%8F-%E0%A6%9C%E0%A7%87%E0%A6%87%E0%A6%89-IBA-JU.pdf",
     "requirementsStatus": "verified",
-    "requirements": "SSC 2023/2024 and HSC 2025/2026. Science: combined GPA 7.50, minimum 3.50 each; HSC English and Higher Mathematics/Statistics each at least B. Humanities, Business and others: combined 6.50, minimum 3.00 each; HSC English and one of Accounting, Economics, Mathematics, Business Organization and Management, or Finance, Banking and Insurance each at least B. See circular for O/A Level requirements.",
+    "requirements": "SSC 2023/2024 and HSC 2025/2026. Science: combined GPA 7.50, minimum 3.50 each; HSC English and Higher Mathematics/Statistics each at least B. Humanities, Business and others: combined 6.50, minimum 3.00 each; HSC English and one of Accounting, Economics, Mathematics, Business Organization and Management, or Finance, Banking and Insurance each at least B. See circular for O/A Level requirements. O/A Level: 5 O-Level and 2 A-Level subjects; at least B in four and C in three, with relevant subject grades as specified in the circular.",
     "status": "Published",
     "notes": "IBA-JU undergraduate admission; see official circular and routine.",
     "dateChanged": false
