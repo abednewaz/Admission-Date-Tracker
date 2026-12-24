@@ -68,3 +68,35 @@ export async function shareExam(exam: Pick<ExamRecord, 'id' | 'universityShortNa
   const copied = await copyToClipboard(url);
   return copied ? 'copied' : 'failed';
 }
+
+export function buildInstitutionShareUrl(slug: string): string {
+  const clean = encodeURIComponent(String(slug || '').trim().toUpperCase());
+  if (typeof window === 'undefined') {
+    return `https://www.admissiontracker.site/${clean}`;
+  }
+  const u = new URL(window.location.href);
+  u.pathname = `/${clean}`;
+  u.search = '';
+  u.hash = '';
+  return u.toString();
+}
+
+export async function shareInstitution(hub: { slug: string; shortName: string; name: string }): Promise<ShareOutcome> {
+  const url = buildInstitutionShareUrl(hub.slug);
+  const title = `${hub.shortName} Admission Hub — ${hub.name}`;
+  const text = `Check ${hub.name} (${hub.shortName}) application status, exam dates, fees, eligibility, and official circulars on Admission Tracker.`;
+
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title, text, url });
+      return 'shared';
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') {
+        return 'cancelled';
+      }
+    }
+  }
+
+  const copied = await copyToClipboard(url);
+  return copied ? 'copied' : 'failed';
+}

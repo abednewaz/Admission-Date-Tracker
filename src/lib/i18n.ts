@@ -119,6 +119,22 @@ export interface Translations {
   rescheduledLabel: string;
   cancelledLabel: string;
   preliminaryLabel: string;
+  seeMoreHub: string;
+  backToExams: string;
+  notAnnounced: string;
+  notVerified: string;
+  applicationStatusLabel: string;
+  examScheduleLabel: string;
+  shareHub: string;
+  hubCopied: string;
+  aboutInstitution: string;
+  qsRankingHeading: string;
+  establishedLabel: string;
+  lastVerifiedLabel: string;
+  officialPortalsHeading: string;
+  circularsHeading: string;
+  unitsAndProgramsHeading: string;
+  institutionNoticesHeading: string;
 }
 
 const EN: Translations = {
@@ -241,6 +257,22 @@ const EN: Translations = {
   rescheduledLabel: 'Rescheduled',
   cancelledLabel: 'Cancelled',
   preliminaryLabel: 'Preliminary',
+  seeMoreHub: 'See more →',
+  backToExams: 'Back to all exams',
+  notAnnounced: 'Not announced',
+  notVerified: 'Not verified',
+  applicationStatusLabel: 'Application Status',
+  examScheduleLabel: 'Exam Schedule',
+  shareHub: 'Share hub',
+  hubCopied: 'Hub link copied',
+  aboutInstitution: 'About the Institution',
+  qsRankingHeading: 'QS World University Ranking',
+  establishedLabel: 'Established',
+  lastVerifiedLabel: 'Last verified',
+  officialPortalsHeading: 'Official Portals & Notice Boards',
+  circularsHeading: 'Admission Circulars & Sources',
+  unitsAndProgramsHeading: 'Units & Programs',
+  institutionNoticesHeading: 'Related Admission Notices',
 };
 
 const BN: Translations = {
@@ -363,6 +395,22 @@ const BN: Translations = {
   rescheduledLabel: 'পুনঃনির্ধারিত',
   cancelledLabel: 'বাতিল',
   preliminaryLabel: 'প্রাথমিক',
+  seeMoreHub: 'আরও দেখুন →',
+  backToExams: 'সব পরীক্ষায় ফিরুন',
+  notAnnounced: 'ঘোষিত হয়নি',
+  notVerified: 'যাচাইকৃত নয়',
+  applicationStatusLabel: 'আবেদনের অবস্থা',
+  examScheduleLabel: 'পরীক্ষার সময়সূচি',
+  shareHub: 'হাব শেয়ার করুন',
+  hubCopied: 'হাব লিংক কপি হয়েছে',
+  aboutInstitution: 'প্রতিষ্ঠান সম্পর্কে',
+  qsRankingHeading: 'QS ওয়ার্ল্ড ইউনিভার্সিটি র‍্যাংকিং',
+  establishedLabel: 'প্রতিষ্ঠিত',
+  lastVerifiedLabel: 'সর্বশেষ যাচাই',
+  officialPortalsHeading: 'অফিশিয়াল পোর্টাল ও নোটিশ বোর্ড',
+  circularsHeading: 'ভর্তি বিজ্ঞপ্তি ও সূত্রসমূহ',
+  unitsAndProgramsHeading: 'ইউনিট ও প্রোগ্রামসমূহ',
+  institutionNoticesHeading: 'সংশ্লিষ্ট ভর্তি নোটিশ',
 };
 
 export function getTranslations(lang: Language): Translations {

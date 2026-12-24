@@ -217,6 +217,295 @@ export function getApplicationStatus(
   };
 }
 
+export type DetailedApplicationStatusCode =
+  | 'open'
+  | 'closing_soon'
+  | 'upcoming'
+  | 'closed'
+  | 'unknown';
+
+export interface DetailedApplicationStatus {
+  code: DetailedApplicationStatusCode;
+  label: string;
+  shortLabel: string;
+  detail: string | null;
+  openMomentMs: number | null;
+  deadlineMomentMs: number | null;
+  explicitOpenTime: string | null;
+  explicitDeadlineTime: string | null;
+  isClosingSoon: boolean;
+}
+
+const CLOSING_SOON_WINDOW_MS = 72 * 60 * 60 * 1000;
+
+const MONTH_MAP: Record<string, number> = {
+  jan: 0,
+  january: 0,
+  feb: 1,
+  february: 1,
+  mar: 2,
+  march: 2,
+  apr: 3,
+  april: 3,
+  may: 4,
+  jun: 5,
+  june: 5,
+  jul: 6,
+  july: 6,
+  aug: 7,
+  august: 7,
+  sep: 8,
+  sept: 8,
+  september: 8,
+  oct: 9,
+  october: 9,
+  nov: 10,
+  november: 10,
+  dec: 11,
+  december: 11,
+};
+
+function parseTimeClock(raw: string): { hour24: number; minute: number; label: string } | null {
+  const m = raw.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+  if (!m) return null;
+  let hh = Number(m[1]);
+  const mm = Number(m[2]);
+  const ap = (m[4] || '').toUpperCase();
+  if (Number.isNaN(hh) || Number.isNaN(mm) || mm > 59) return null;
+  if (ap === 'PM' && hh < 12) hh += 12;
+  if (ap === 'AM' && hh === 12) hh = 0;
+  if (hh < 0 || hh > 23) return null;
+  const displayHour = hh % 12 === 0 ? 12 : hh % 12;
+  const suffix = hh >= 12 ? 'PM' : 'AM';
+  const label = `${displayHour}:${String(mm).padStart(2, '0')} ${suffix}`;
+  return { hour24: hh, minute: mm, label };
+}
+
+function dhakaDateTimeToUtcMs(
+  year: number,
+  monthZeroBased: number,
+  day: number,
+  hour24: number,
+  minute: number,
+  second = 0
+): number {
+  // Asia/Dhaka is UTC+06:00 with no DST
+  return Date.UTC(year, monthZeroBased, day, hour24 - 6, minute, second);
+}
+
+function extractExplicitTimeForDate(
+  notes: string | undefined,
+  isoDate: string,
+  kind: 'deadline' | 'open'
+): { hour24: number; minute: number; label: string } | null {
+  if (!notes) return null;
+  const m = isoDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return null;
+  const year = Number(m[1]);
+  const monthIdx = Number(m[2]) - 1;
+  const day = Number(m[3]);
+  const monthEntry = Object.entries(MONTH_MAP).find(([, v]) => v === monthIdx);
+  if (!monthEntry) return null;
+  const monthFull = Object.keys(MONTH_MAP).find((k) => MONTH_MAP[k] === monthIdx && k.length > 4) || monthEntry[0];
+  const monthShort = monthFull.slice(0, 3);
+  const datePattern = `(?:0?${day}\\s+${monthShort}[a-z]*\\.?\\s*(?:${year})?|${monthShort}[a-z]*\\.?\\s+0?${day}(?:st|nd|rd|th)?,?(?:\\s+${year})?|${isoDate})`;
+  const kwPattern =
+    kind === 'deadline'
+      ? '(?:deadline|closes?|closing|last\\s+date|ends?)'
+      : '(?:opens?|starts?|begins?|from)';
+
+  const afterDateRe = new RegExp(`${kwPattern}[^.\\n;]{0,40}${datePattern}[^.\\n;]{0,20}(?:at|@|by|until|till)\\s*(\\d{1,2}:\\d{2}\\s*(?:AM|PM)?)`, 'i');
+  const m1 = notes.match(afterDateRe);
+  if (m1) return parseTimeClock(m1[1]);
+
+  const directRe = new RegExp(`${datePattern}\\s*(?:at|@)\\s*(\\d{1,2}:\\d{2}\\s*(?:AM|PM)?)`, 'i');
+  const m2 = notes.match(directRe);
+  if (m2) return parseTimeClock(m2[1]);
+
+  return null;
+}
+
+function parseApplicationBoundary(
+  rawDate: string | null | undefined,
+  notes: string | undefined,
+  kind: 'deadline' | 'open'
+): { ms: number | null; explicitTime: string | null } {
+  if (!rawDate || rawDate === 'Not published yet' || rawDate === 'Better check Yourself') {
+    return { ms: null, explicitTime: null };
+  }
+  const str = String(rawDate).trim();
+  const rangeMatch = str.match(/^(\d{4}-\d{2}-\d{2})\s+to\s+(\d{4}-\d{2}-\d{2})$/i);
+  const isoDate = rangeMatch ? (kind === 'deadline' ? rangeMatch[2] : rangeMatch[1]) : str.match(/^(\d{4}-\d{2}-\d{2})/)?.[1];
+  if (!isoDate) return { ms: null, explicitTime: null };
+
+  const [y, mo, d] = isoDate.split('-').map(Number);
+  const dtCheck = new Date(Date.UTC(y, mo - 1, d));
+  if (dtCheck.getUTCFullYear() !== y || dtCheck.getUTCMonth() !== mo - 1 || dtCheck.getUTCDate() !== d) {
+    return { ms: null, explicitTime: null };
+  }
+
+  // Check if time is embedded right inside the field value
+  const embeddedTime = str.match(/(?:T|\s+|at\s+|@\s*)(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)/i);
+  const parsedClock = embeddedTime
+    ? parseTimeClock(embeddedTime[1])
+    : extractExplicitTimeForDate(notes, isoDate, kind);
+
+  if (parsedClock) {
+    return {
+      ms: dhakaDateTimeToUtcMs(y, mo - 1, d, parsedClock.hour24, parsedClock.minute, kind === 'deadline' ? 59 : 0),
+      explicitTime: parsedClock.label,
+    };
+  }
+
+  // Default boundaries in Asia/Dhaka: start of day for open, end of day (23:59:59) for deadline
+  return {
+    ms:
+      kind === 'deadline'
+        ? dhakaDateTimeToUtcMs(y, mo - 1, d, 23, 59, 59)
+        : dhakaDateTimeToUtcMs(y, mo - 1, d, 0, 0, 0),
+    explicitTime: null,
+  };
+}
+
+function formatRemainingShort(diffMs: number, isBn: boolean): string {
+  const totalMinutes = Math.max(1, Math.ceil(diffMs / 60000));
+  if (totalMinutes < 60) {
+    return isBn ? `${totalMinutes} মিনিট বাকি` : `${totalMinutes}m left`;
+  }
+  const totalHours = Math.floor(totalMinutes / 60);
+  if (totalHours < 24) {
+    const remMins = totalMinutes % 60;
+    return isBn
+      ? `${totalHours} ঘণ্টা বাকি`
+      : remMins > 0
+        ? `${totalHours}h ${remMins}m left`
+        : `${totalHours}h left`;
+  }
+  const days = Math.floor(totalHours / 24);
+  const remHours = totalHours % 24;
+  return isBn
+    ? `${days} দিন বাকি`
+    : remHours > 0
+      ? `${days}d ${remHours}h left`
+      : `${days}d left`;
+}
+
+/**
+ * Evaluates live application status strictly from application open/deadline dates
+ * (including explicit Asia/Dhaka times when stated). A future exam date NEVER
+ * implies applications are open.
+ */
+export function getDetailedApplicationStatus(
+  e: Partial<ExamRecord> | null | undefined,
+  nowMs: number = Date.now(),
+  language: 'en' | 'bn' = 'en'
+): DetailedApplicationStatus {
+  const isBn = language === 'bn';
+  const combinedNotes = [e?.notes, e?.status].filter(Boolean).join(' · ');
+  const openInfo = parseApplicationBoundary(e?.applicationOpenDate, combinedNotes, 'open');
+  const dlInfo = parseApplicationBoundary(e?.applicationDeadline, combinedNotes, 'deadline');
+
+  // Deadline explicitly in the past -> Applications closed
+  if (dlInfo.ms !== null && nowMs > dlInfo.ms) {
+    return {
+      code: 'closed',
+      label: isBn ? 'আবেদন বন্ধ হয়েছে' : 'Applications closed',
+      shortLabel: isBn ? 'আবেদন বন্ধ' : 'Applications closed',
+      detail: dlInfo.explicitTime
+        ? isBn
+          ? `শেষ সময়: ${formatExamDate(e?.applicationDeadline)} · ${dlInfo.explicitTime} (BST)`
+          : `Closed ${formatExamDate(e?.applicationDeadline)} at ${dlInfo.explicitTime} (BST)`
+        : isBn
+          ? `শেষ তারিখ: ${formatExamDate(e?.applicationDeadline)}`
+          : `Closed on ${formatExamDate(e?.applicationDeadline)}`,
+      openMomentMs: openInfo.ms,
+      deadlineMomentMs: dlInfo.ms,
+      explicitOpenTime: openInfo.explicitTime,
+      explicitDeadlineTime: dlInfo.explicitTime,
+      isClosingSoon: false,
+    };
+  }
+
+  // Open date explicitly in the future -> Applications upcoming
+  if (openInfo.ms !== null && nowMs < openInfo.ms) {
+    return {
+      code: 'upcoming',
+      label: isBn ? 'আবেদন শুরু হতে যাচ্ছে' : 'Applications upcoming',
+      shortLabel: isBn ? 'আবেদন আসন্ন' : 'Applications upcoming',
+      detail: openInfo.explicitTime
+        ? isBn
+          ? `শুরু: ${formatExamDate(e?.applicationOpenDate)} · ${openInfo.explicitTime} (BST)`
+          : `Opens ${formatExamDate(e?.applicationOpenDate)} at ${openInfo.explicitTime} (BST)`
+        : isBn
+          ? `শুরু: ${formatExamDate(e?.applicationOpenDate)}`
+          : `Opens ${formatExamDate(e?.applicationOpenDate)}`,
+      openMomentMs: openInfo.ms,
+      deadlineMomentMs: dlInfo.ms,
+      explicitOpenTime: openInfo.explicitTime,
+      explicitDeadlineTime: dlInfo.explicitTime,
+      isClosingSoon: false,
+    };
+  }
+
+  // Verified future deadline (and either open date has passed or isn't listed) -> Open / Closing soon
+  if (dlInfo.ms !== null && nowMs <= dlInfo.ms) {
+    const remaining = dlInfo.ms - nowMs;
+    const isClosingSoon = remaining <= CLOSING_SOON_WINDOW_MS;
+    const remainingLabel = formatRemainingShort(remaining, isBn);
+    const deadlineText = dlInfo.explicitTime
+      ? `${formatExamDate(e?.applicationDeadline)} · ${dlInfo.explicitTime}`
+      : formatExamDate(e?.applicationDeadline);
+    if (isClosingSoon) {
+      return {
+        code: 'closing_soon',
+        label: isBn ? 'আবেদন শীঘ্রই শেষ হচ্ছে' : 'Applications closing soon',
+        shortLabel: isBn ? 'শীঘ্রই শেষ' : 'Closing soon',
+        detail: isBn
+          ? `${remainingLabel} · শেষ ${deadlineText}`
+          : `${remainingLabel} · closes ${deadlineText}`,
+        openMomentMs: openInfo.ms,
+        deadlineMomentMs: dlInfo.ms,
+        explicitOpenTime: openInfo.explicitTime,
+        explicitDeadlineTime: dlInfo.explicitTime,
+        isClosingSoon: true,
+      };
+    }
+    return {
+      code: 'open',
+      label: isBn ? 'আবেদন চলছে' : 'Applications open',
+      shortLabel: isBn ? 'আবেদন চলছে' : 'Applications open',
+      detail: isBn
+        ? `${remainingLabel} · শেষ ${deadlineText}`
+        : `${remainingLabel} · closes ${deadlineText}`,
+      openMomentMs: openInfo.ms,
+      deadlineMomentMs: dlInfo.ms,
+      explicitOpenTime: openInfo.explicitTime,
+      explicitDeadlineTime: dlInfo.explicitTime,
+      isClosingSoon: false,
+    };
+  }
+
+  // No verified deadline (even if exam date is in the future!) -> Status not confirmed
+  return {
+    code: 'unknown',
+    label: isBn ? 'আবেদনের অবস্থা নিশ্চিত নয়' : 'Status not confirmed',
+    shortLabel: isBn ? 'নিশ্চিত নয়' : 'Status not confirmed',
+    detail:
+      openInfo.ms !== null
+        ? isBn
+          ? `আবেদন শুরু ${formatExamDate(e?.applicationOpenDate)} · শেষ তারিখ যাচাইকৃত নয়`
+          : `Opened ${formatExamDate(e?.applicationOpenDate)} · deadline not verified`
+        : isBn
+          ? 'অফিশিয়াল পোর্টালে আবেদনের সময়সূচি যাচাই করুন'
+          : 'Official deadline not verified',
+    openMomentMs: openInfo.ms,
+    deadlineMomentMs: null,
+    explicitOpenTime: openInfo.explicitTime,
+    explicitDeadlineTime: null,
+    isClosingSoon: false,
+  };
+}
+
 export function examMoment(e: Partial<ExamRecord> | null | undefined): Date | null {
   if (!e || !e.examDate || e.examDate === 'Not published yet' || e.examDate === 'Better check Yourself') {
     return null;

@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bookmark, BookmarkCheck, Check, ChevronRight, Share2 } from 'lucide-react';
+import { Bookmark, BookmarkCheck, Check, Share2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import {
   fieldValue,
-  getApplicationStatus,
   getCountdownStatus,
   getLiveCountdown,
   getScheduleStatusInfo,
 } from '../lib/admission';
+import { getInstitutionPath, getInstitutionSlugForExam } from '../lib/institutions';
 import { shareExam } from '../lib/share';
 import type { ExamRecord, ViewMode } from '../types';
+import { ApplicationStatusBadge } from './ApplicationStatusBadge';
 import { UniversityLogo } from './UniversityLogo';
 
 interface UniversityCardProps {
@@ -25,7 +26,7 @@ export function UniversityCard({
   onOpenDetails,
   index,
 }: UniversityCardProps) {
-  const { isMarked, toggleMarked, nowMs, language, t } = useApp();
+  const { isMarked, toggleMarked, navigateToInstitution, nowMs, language, t } = useApp();
   const cardRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(index < 8);
   const [copied, setCopied] = useState(false);
@@ -54,8 +55,9 @@ export function UniversityCard({
   const marked = isMarked(exam.universityName);
   const cd = getCountdownStatus(exam.examDate, undefined, language);
   const live = getLiveCountdown(exam, nowMs);
-  const app = getApplicationStatus(exam, undefined, language);
   const sched = getScheduleStatusInfo(exam, language);
+  const hubSlug = getInstitutionSlugForExam(exam);
+  const hubPath = getInstitutionPath(hubSlug);
 
   const countdownDisplay = exam.courtSuspended
     ? (isBn ? 'আদালতের স্থগিতাদেশ' : 'Court suspended')
@@ -103,6 +105,13 @@ export function UniversityCard({
     }
   };
 
+  const handleSeeMoreClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    navigateToInstitution(hubSlug);
+  };
+
   return (
     <article
       ref={cardRef}
@@ -148,12 +157,16 @@ export function UniversityCard({
               </div>
             </div>
 
-            <p className="mt-3 text-xs sm:text-sm font-semibold text-[var(--text)]/90 line-clamp-2 break-words leading-snug">
+            <div className="mt-2.5">
+              <ApplicationStatusBadge exam={exam} nowMs={nowMs} language={language} />
+            </div>
+
+            <p className="mt-2.5 text-xs sm:text-sm font-semibold text-[var(--text)]/90 line-clamp-2 break-words leading-snug">
               {exam.universityName}
               {exam.unit ? ` — ${exam.unit}` : ''}
             </p>
 
-            <div className="mt-3 space-y-0.5 text-xs min-w-0">
+            <div className="mt-2.5 space-y-0.5 text-xs min-w-0">
               <div className="font-semibold text-[var(--text)] break-words">
                 {dateDisplay}
               </div>
@@ -164,31 +177,35 @@ export function UniversityCard({
           </button>
 
           <div className="mt-3.5 pt-3 border-t border-[var(--border)]/75 flex items-center justify-between gap-1.5 min-w-0">
-            <button
-              type="button"
-              data-card-share="true"
-              onClick={(e) => void handleCardShare(e)}
-              aria-label={
-                copied
-                  ? `${t.linkCopied} (${exam.universityShortName})`
-                  : `${t.share} ${exam.universityShortName}`
-              }
-              title={t.share}
-              className={`btn-press h-8 sm:h-9 px-2.5 rounded-lg border text-[11px] sm:text-xs font-bold inline-flex items-center gap-1 cursor-pointer min-w-0 shrink-0 whitespace-nowrap ${
-                copied
-                  ? 'border-[var(--good)]/50 bg-[var(--good-soft)] text-[var(--good)]'
-                  : 'border-[var(--border)] bg-[var(--bg)]/80 text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)]'
-              }`}
+            <a
+              href={hubPath}
+              onClick={handleSeeMoreClick}
+              data-hub-link="true"
+              className="btn-press text-xs font-extrabold text-[var(--pri)] hover:text-[var(--accent)] hover:underline whitespace-nowrap shrink-0 rounded-lg py-1"
             >
-              {copied ? (
-                <Check className="h-3.5 w-3.5 shrink-0" />
-              ) : (
-                <Share2 className="h-3.5 w-3.5 shrink-0" />
-              )}
-              <span className="truncate">{copied ? t.copiedShort : t.share}</span>
-            </button>
+              {t.seeMoreHub}
+            </a>
 
             <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                data-card-share="true"
+                onClick={(e) => void handleCardShare(e)}
+                aria-label={
+                  copied
+                    ? `${t.linkCopied} (${exam.universityShortName})`
+                    : `${t.share} ${exam.universityShortName}`
+                }
+                title={t.share}
+                className={`btn-press h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-lg border cursor-pointer ${
+                  copied
+                    ? 'border-[var(--good)]/50 bg-[var(--good-soft)] text-[var(--good)]'
+                    : 'border-[var(--border)] bg-[var(--bg)]/80 text-[var(--muted)] hover:border-[var(--pri)] hover:text-[var(--pri)]'
+                }`}
+              >
+                {copied ? <Check className="h-3.5 w-3.5" /> : <Share2 className="h-3.5 w-3.5" />}
+              </button>
+
               <button
                 type="button"
                 onClick={(e) => {
@@ -210,28 +227,11 @@ export function UniversityCard({
               >
                 {marked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
               </button>
-
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onOpenDetails(exam);
-                }}
-                aria-label={
-                  isBn
-                    ? `${exam.universityShortName} বিস্তারিত দেখুন`
-                    : `View ${exam.universityShortName} details`
-                }
-                title={isBn ? 'বিস্তারিত দেখুন' : 'View details'}
-                className="btn-press h-8 w-8 sm:h-9 sm:w-9 flex items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--pri)] cursor-pointer"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
             </div>
           </div>
         </>
       ) : (
-        <div className="flex items-start sm:items-center justify-between gap-2.5 sm:gap-3 min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
           <button
             type="button"
             onClick={() => onOpenDetails(exam)}
@@ -260,92 +260,78 @@ export function UniversityCard({
                 )}
               </div>
 
-              <p className="text-xs sm:text-sm font-medium text-[var(--muted)] line-clamp-2 break-words mt-0.5 leading-snug">
+              <div className="mt-1.5">
+                <ApplicationStatusBadge exam={exam} nowMs={nowMs} language={language} />
+              </div>
+
+              <p className="text-xs sm:text-sm font-medium text-[var(--muted)] line-clamp-2 break-words mt-1.5 leading-snug">
                 {exam.universityName}
                 {exam.unit ? ` — ${exam.unit}` : ''}
               </p>
 
-              <div className="mt-1.5 sm:mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
                 <span className="font-semibold text-[var(--text)]">
                   {dateDisplay}
                 </span>
                 <span className={`font-mono font-bold tabular-nums ${statusToneClass}`}>
                   {countdownDisplay}
                 </span>
-                <span
-                  className={`hidden sm:inline font-semibold ${
-                    app.tone === 'closed'
-                      ? 'text-[var(--danger)]'
-                      : app.tone === 'ongoing'
-                        ? 'text-[var(--good)]'
-                        : 'text-[var(--muted)]'
-                  }`}
-                >
-                  · {app.label}
-                </span>
               </div>
             </div>
           </button>
 
-          <div className="flex items-center gap-1 shrink-0">
-            <button
-              type="button"
-              data-card-share="true"
-              onClick={(e) => void handleCardShare(e)}
-              aria-label={
-                copied
-                  ? `${t.linkCopied} (${exam.universityShortName})`
-                  : `${t.share} ${exam.universityShortName}`
-              }
-              title={t.share}
-              className={`btn-press h-9 w-9 sm:w-auto sm:px-2.5 flex items-center justify-center gap-1 rounded-xl border text-xs font-bold cursor-pointer whitespace-nowrap ${
-                copied
-                  ? 'border-[var(--good)]/50 bg-[var(--good-soft)] text-[var(--good)]'
-                  : 'border-[var(--border)] bg-[var(--bg)]/80 text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)]'
-              }`}
+          <div className="flex items-center justify-between sm:justify-end gap-2 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-[var(--border)]/70 shrink-0">
+            <a
+              href={hubPath}
+              onClick={handleSeeMoreClick}
+              data-hub-link="true"
+              className="btn-press inline-flex items-center h-9 px-3 rounded-xl bg-[var(--pri-soft)] text-[var(--pri)] hover:bg-[var(--pri)] hover:text-[var(--pri-fg)] text-xs font-extrabold whitespace-nowrap transition-colors"
             >
-              {copied ? <Check className="h-4 w-4 shrink-0" /> : <Share2 className="h-4 w-4 shrink-0" />}
-              <span className="hidden sm:inline">{copied ? t.copiedShort : t.share}</span>
-            </button>
+              {t.seeMoreHub}
+            </a>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleMarked(exam.universityName);
-              }}
-              aria-label={
-                marked
-                  ? `${t.unmark} ${exam.universityShortName}`
-                  : `${t.markUniversity} ${exam.universityShortName}`
-              }
-              aria-pressed={marked}
-              title={marked ? t.marked : t.markUniversity}
-              className={`btn-press h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-xl cursor-pointer ${
-                marked
-                  ? 'bg-[var(--pri-soft)] text-[var(--pri)]'
-                  : 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
-              }`}
-            >
-              {marked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-            </button>
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                data-card-share="true"
+                onClick={(e) => void handleCardShare(e)}
+                aria-label={
+                  copied
+                    ? `${t.linkCopied} (${exam.universityShortName})`
+                    : `${t.share} ${exam.universityShortName}`
+                }
+                title={t.share}
+                className={`btn-press h-9 w-9 flex items-center justify-center rounded-xl border text-xs font-bold cursor-pointer ${
+                  copied
+                    ? 'border-[var(--good)]/50 bg-[var(--good-soft)] text-[var(--good)]'
+                    : 'border-[var(--border)] bg-[var(--bg)]/80 text-[var(--text)] hover:border-[var(--pri)] hover:text-[var(--pri)]'
+                }`}
+              >
+                {copied ? <Check className="h-4 w-4 shrink-0" /> : <Share2 className="h-4 w-4 shrink-0" />}
+              </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpenDetails(exam);
-              }}
-              aria-label={
-                isBn
-                  ? `${exam.universityShortName} বিস্তারিত দেখুন`
-                  : `View ${exam.universityShortName} details`
-              }
-              title={isBn ? 'বিস্তারিত দেখুন' : 'View details'}
-              className="btn-press h-9 w-9 sm:h-10 sm:w-10 flex items-center justify-center rounded-xl text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--pri)] cursor-pointer"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleMarked(exam.universityName);
+                }}
+                aria-label={
+                  marked
+                    ? `${t.unmark} ${exam.universityShortName}`
+                    : `${t.markUniversity} ${exam.universityShortName}`
+                }
+                aria-pressed={marked}
+                title={marked ? t.marked : t.markUniversity}
+                className={`btn-press h-9 w-9 flex items-center justify-center rounded-xl cursor-pointer ${
+                  marked
+                    ? 'bg-[var(--pri-soft)] text-[var(--pri)]'
+                    : 'text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
+                }`}
+              >
+                {marked ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
         </div>
       )}

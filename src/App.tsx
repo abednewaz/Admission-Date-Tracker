@@ -19,6 +19,9 @@ const ToolsPage = lazy(() =>
 const StaticPages = lazy(() =>
   import('./pages/StaticPages').then((m) => ({ default: m.StaticPages }))
 );
+const InstitutionHubPage = lazy(() =>
+  import('./pages/InstitutionHubPage').then((m) => ({ default: m.InstitutionHubPage }))
+);
 const UniversityDetailModal = lazy(() =>
   import('./components/UniversityDetailModal').then((m) => ({ default: m.UniversityDetailModal }))
 );
@@ -53,12 +56,28 @@ function PageFallback() {
 }
 
 function AppShell() {
-  const { route, exams, sharedExamId, setSharedExamId, language, tourOpen, updateNoticeOpen, swUpdateReady } =
-    useApp();
+  const {
+    route,
+    activeInstitutionSlug,
+    activeInstitutionHub,
+    exams,
+    sharedExamId,
+    setSharedExamId,
+    language,
+    tourOpen,
+    updateNoticeOpen,
+    swUpdateReady,
+  } = useApp();
 
   useEffect(() => {
-    const seo = PAGE_SEO[route] || PAGE_SEO['/'];
-    const canonical = `https://www.admissiontracker.site${route === '/' ? '/' : route}`;
+    const seo = activeInstitutionHub
+      ? {
+          title: `${activeInstitutionHub.shortName} Admission 2026–27 — ${activeInstitutionHub.name} | Admission Tracker`,
+          description: `Live application status, exam dates, fees, eligibility, circulars, and notices for ${activeInstitutionHub.name} (${activeInstitutionHub.shortName}).`,
+        }
+      : PAGE_SEO[route] || PAGE_SEO['/'];
+    const canonicalPath = activeInstitutionHub ? `/${activeInstitutionHub.slug}` : route === '/' ? '/' : route;
+    const canonical = `https://www.admissiontracker.site${canonicalPath}`;
     document.title = seo.title;
     setMeta('description', seo.description);
     setMeta('og:title', seo.title, true);
@@ -73,7 +92,7 @@ function AppShell() {
       document.head.appendChild(link);
     }
     link.href = canonical;
-  }, [route]);
+  }, [route, activeInstitutionHub]);
 
   const sharedExam = useMemo(() => {
     if (!sharedExamId) return null;
@@ -102,6 +121,7 @@ function AppShell() {
               route === '/contact' ||
               route === '/disclaimer' ||
               route === '/privacy') && <StaticPages />}
+            {activeInstitutionSlug && <InstitutionHubPage />}
           </div>
         </Suspense>
 

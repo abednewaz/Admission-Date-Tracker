@@ -165,6 +165,10 @@
     {
       "source": "/contact/",
       "destination": "/contact/index.html"
+    },
+    {
+      "source": "/((?!api/|assets/|data/|logos/|sw\\.js|manifest\\.|favicon|icon|apple-touch-icon|robots\\.txt|sitemap\\.xml|Abed_Newaz_Profile|.*\\.[a-zA-Z0-9]+$).*)",
+      "destination": "/index.html"
     }
   ]
 }

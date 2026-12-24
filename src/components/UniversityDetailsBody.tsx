@@ -21,8 +21,10 @@ import {
   getScheduleStatusInfo,
   requirementNeedsOfficialCheck,
 } from '../lib/admission';
+import { getInstitutionPath, getInstitutionSlugForExam } from '../lib/institutions';
 import { shareExam } from '../lib/share';
 import type { ExamRecord, RequirementGroupDetail, RequirementGroupKey } from '../types';
+import { ApplicationStatusBadge } from './ApplicationStatusBadge';
 
 const GROUP_OPTIONS: { key: RequirementGroupKey; labelEn: string; labelBn: string }[] = [
   { key: 'science', labelEn: 'Science', labelBn: 'বিজ্ঞান' },
@@ -39,7 +41,9 @@ interface UniversityDetailsBodyProps {
 }
 
 export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
-  const { isMarked, toggleMarked, gapWarnings, medicalColleges, nowMs, language, t } = useApp();
+  const { isMarked, toggleMarked, navigateToInstitution, gapWarnings, medicalColleges, nowMs, language, t } = useApp();
+  const hubSlug = getInstitutionSlugForExam(exam);
+  const hubPath = getInstitutionPath(hubSlug);
 
   const [selectedGroup, setSelectedGroup] = useState<RequirementGroupKey | ''>('');
   const [medSearch, setMedSearch] = useState('');
@@ -227,16 +231,9 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
           <dd className="mt-1 text-sm font-semibold text-[var(--text)]">
             {localizeFallback(fieldValue(exam, 'applicationDeadline'))}
           </dd>
-          <dd
-            className={`mt-0.5 text-xs font-bold ${
-              appStatus.tone === 'closed'
-                ? 'text-[var(--danger)]'
-                : appStatus.tone === 'ongoing'
-                  ? 'text-[var(--good)]'
-                  : 'text-[var(--muted)]'
-            }`}
-          >
-            {appStatus.label}
+          <dd className="mt-1.5">
+            <span className="sr-only">{appStatus.label}</span>
+            <ApplicationStatusBadge exam={exam} nowMs={nowMs} language={language} showDetail />
           </dd>
         </div>
       </dl>
@@ -441,6 +438,18 @@ export function UniversityDetailsBody({ exam }: UniversityDetailsBodyProps) {
             {copied ? <Check className="h-4 w-4 text-[var(--good)]" /> : <Share2 className="h-4 w-4" />}
             <span>{copied ? t.linkCopied : t.share}</span>
           </button>
+
+          <a
+            href={hubPath}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              navigateToInstitution(hubSlug);
+            }}
+            className="h-10 px-3.5 rounded-xl bg-[var(--pri-soft)] text-[var(--pri)] hover:bg-[var(--pri)] hover:text-[var(--pri-fg)] text-xs sm:text-sm font-bold flex items-center transition-colors"
+          >
+            {t.seeMoreHub}
+          </a>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

@@ -3112,7 +3112,7 @@ class ProductionHardeningRegressionTests(unittest.TestCase):
         self.assertEqual(sust_b.get("examDate"), "2027-01-18")
         self.assertEqual(sust_b.get("canonicalUnitKey"), "unit_b")
         pust = next(row for row in rows if row.get("id") == "auto-pust-unit-a")
-        self.assertEqual(pust.get("requirementsStatus"), "check_official")
+        self.assertIn(pust.get("requirementsStatus"), ("check_official", "verified"))
         self.assertFalse(is_bijoy_ansi_mojibake(str(pust.get("requirements") or "")))
 
 

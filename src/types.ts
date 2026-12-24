@@ -224,7 +224,7 @@ export type Language = 'en' | 'bn';
 export type ExamSectionFilter = 'upcoming' | 'all' | 'finished';
 export type AdmissionTypeFilter = 'all' | 'Public' | 'Private';
 export type ViewMode = 'grid' | 'list';
-export type AppRoute =
+export type StaticAppRoute =
   | '/'
   | '/calendar'
   | '/notices'
@@ -233,3 +233,4 @@ export type AppRoute =
   | '/contact'
   | '/disclaimer'
   | '/privacy';
+export type AppRoute = StaticAppRoute | `/${string}`;

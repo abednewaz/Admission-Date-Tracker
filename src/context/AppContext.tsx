@@ -19,6 +19,14 @@ import {
   STORAGE_KEYS,
   writeStorage,
 } from '../lib/storage';
+import {
+  buildInstitutionDirectory,
+  getInstitutionPath,
+  RESERVED_ROUTES,
+  resolveInstitutionBySlug,
+  sanitizeSlugSegment,
+  type InstitutionHub,
+} from '../lib/institutions';
 import type {
   AdmissionTypeFilter,
   AppearanceMode,
@@ -30,11 +38,12 @@ import type {
   LiveAdmissionPayload,
   MonitoringStatusSummary,
   NoticeRecord,
+  StaticAppRoute,
   SystemStatus,
   ViewMode,
 } from '../types';
 
-const VALID_ROUTES = new Set<AppRoute>([
+const VALID_STATIC_ROUTES = new Set<StaticAppRoute>([
   '/',
   '/calendar',
   '/notices',
@@ -45,9 +54,21 @@ const VALID_ROUTES = new Set<AppRoute>([
   '/privacy',
 ]);
 
+function extractSlugFromPath(pathname: string): string | null {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/' || VALID_STATIC_ROUTES.has(clean as StaticAppRoute)) return null;
+  const seg = clean.slice(1);
+  if (!seg || seg.includes('/') || seg.includes('.')) return null;
+  if (RESERVED_ROUTES.has(seg.toLowerCase())) return null;
+  return sanitizeSlugSegment(seg) || null;
+}
+
 function parseRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  return VALID_ROUTES.has(clean as AppRoute) ? (clean as AppRoute) : '/';
+  if (VALID_STATIC_ROUTES.has(clean as StaticAppRoute)) return clean as StaticAppRoute;
+  const slug = extractSlugFromPath(clean);
+  if (slug) return getInstitutionPath(slug) as AppRoute;
+  return '/';
 }
 
 function readFiltersFromUrl(search: string = typeof window !== 'undefined' ? window.location.search : '') {
@@ -127,6 +148,10 @@ function persistCachedSnapshot(fetchedAt: string | null, data: LiveAdmissionPayl
 interface AppContextValue {
   route: AppRoute;
   navigate: (to: AppRoute, options?: { replace?: boolean }) => void;
+  navigateToInstitution: (slug: string, options?: { replace?: boolean }) => void;
+  activeInstitutionSlug: string | null;
+  activeInstitutionHub: InstitutionHub | null;
+  institutionDirectory: Map<string, InstitutionHub>;
   exams: ExamRecord[];
   notices: NoticeRecord[];
   medicalColleges: { public: string[]; private: string[] };
@@ -420,13 +445,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           type: typeFilter,
           category: categoryFilter,
           view: viewMode,
-          share: sharedExamId,
+          share: to.startsWith('/') && !VALID_STATIC_ROUTES.has(to as StaticAppRoute) ? null : sharedExamId,
         },
         Boolean(options?.replace)
       );
+      if (to.startsWith('/') && !VALID_STATIC_ROUTES.has(to as StaticAppRoute)) {
+        setSharedExamIdState(null);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [query, statusFilter, typeFilter, categoryFilter, viewMode, sharedExamId, syncUrlParams]
+  );
+
+  const navigateToInstitution = useCallback(
+    (slug: string, options?: { replace?: boolean }) => {
+      const target = getInstitutionPath(slug) as AppRoute;
+      navigate(target, options);
+    },
+    [navigate]
   );
 
   useEffect(() => {
@@ -564,6 +600,25 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const exams = useMemo(() => normalizeExams(payload.exams || [], payload.systemStatus), [payload]);
   const gapWarnings = useMemo(() => computeGapWarnings(exams), [exams]);
+  const institutionDirectory = useMemo(
+    () => buildInstitutionDirectory(exams, payload.notices || []),
+    [exams, payload.notices]
+  );
+  const activeInstitutionSlug = useMemo(() => extractSlugFromPath(route), [route]);
+  const activeInstitutionHub = useMemo(
+    () => (activeInstitutionSlug ? resolveInstitutionBySlug(institutionDirectory, activeInstitutionSlug) : null),
+    [institutionDirectory, activeInstitutionSlug]
+  );
+
+  // Normalize alias URLs like /IBA-JU -> /JU or lowercase /du -> /DU seamlessly
+  useEffect(() => {
+    if (!activeInstitutionSlug || !activeInstitutionHub) return;
+    const canonicalPath = getInstitutionPath(activeInstitutionHub.slug) as AppRoute;
+    if (route !== canonicalPath && typeof window !== 'undefined') {
+      setRoute(canonicalPath);
+      window.history.replaceState(null, '', canonicalPath);
+    }
+  }, [activeInstitutionSlug, activeInstitutionHub, route]);
 
   const didReconcilePushRef = useRef(false);
   const skipNextDebouncedSyncRef = useRef(false);
@@ -640,6 +695,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const value: AppContextValue = {
     route,
     navigate,
+    navigateToInstitution,
+    activeInstitutionSlug,
+    activeInstitutionHub,
+    institutionDirectory,
     exams,
     notices: payload.notices || [],
     medicalColleges: payload.medicalColleges || { public: [], private: [] },

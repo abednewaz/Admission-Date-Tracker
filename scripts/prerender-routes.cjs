@@ -7,7 +7,53 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
 const DIST_INDEX = path.join(DIST_DIR, 'index.html');
 const SEO_ROUTES_PATH = path.join(ROOT, 'src', 'data', 'seoRoutes.json');
+const SNAPSHOT_PATH = path.join(ROOT, 'src', 'data', 'snapshot.json');
+const PROFILES_PATH = path.join(ROOT, 'src', 'data', 'institutionProfiles.json');
 const ORIGIN = 'https://www.admissiontracker.site';
+
+const RESERVED = new Set([
+  'calendar',
+  'notices',
+  'tools',
+  'about',
+  'contact',
+  'disclaimer',
+  'privacy',
+  'api',
+  'assets',
+  'data',
+  'logos',
+]);
+
+const ALIASES = {
+  'IBA-JU': 'JU',
+  IBAJU: 'JU',
+  'RU-IBA': 'RU',
+  RUIBA: 'RU',
+  RU_IBA: 'RU',
+  MEDICAL: 'DGME',
+  MBBS: 'DGME',
+};
+
+function sanitizeSlug(raw) {
+  return String(raw || '')
+    .trim()
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toUpperCase();
+}
+
+function canonicalSlug(exam) {
+  if (exam && exam.medicalCentral) return 'DGME';
+  const raw = sanitizeSlug(exam && exam.universityShortName);
+  if (raw) {
+    if (ALIASES[raw]) return ALIASES[raw];
+    const compact = raw.replace(/-/g, '');
+    if (ALIASES[compact]) return ALIASES[compact];
+    if (!RESERVED.has(raw.toLowerCase())) return raw;
+  }
+  return sanitizeSlug((exam && exam.universityName) || (exam && exam.id) || 'INSTITUTION');
+}
 
 function escapeHtml(value) {
   return String(value)
@@ -56,15 +102,39 @@ function renderRouteHtml(baseHtml, route, meta) {
   return out;
 }
 
+function buildInstitutionSeoRoutes() {
+  if (!fs.existsSync(SNAPSHOT_PATH)) return {};
+  const snapshot = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'));
+  const profiles = fs.existsSync(PROFILES_PATH)
+    ? JSON.parse(fs.readFileSync(PROFILES_PATH, 'utf8'))
+    : {};
+  const map = {};
+  for (const exam of snapshot.exams || []) {
+    if (!exam || !exam.id) continue;
+    const slug = canonicalSlug(exam);
+    if (!slug || RESERVED.has(slug.toLowerCase()) || map[`/${slug}`]) continue;
+    const prof = profiles[slug];
+    const displayName = (prof && prof.displayName) || exam.universityName || slug;
+    const shortName = (prof && prof.shortName) || exam.universityShortName || slug;
+    map[`/${slug}`] = {
+      title: `${shortName} Admission 2026–27 — ${displayName} | Admission Tracker`,
+      description: `Live application status, exam dates, fees, eligibility, circulars, and notices for ${displayName} (${shortName}).`,
+    };
+  }
+  return map;
+}
+
 function main() {
   if (!fs.existsSync(DIST_INDEX)) {
     throw new Error(`Missing build output ${DIST_INDEX}; run vite build before prerender-routes.cjs`);
   }
   const baseHtml = fs.readFileSync(DIST_INDEX, 'utf8');
-  const routes = JSON.parse(fs.readFileSync(SEO_ROUTES_PATH, 'utf8'));
+  const staticRoutes = JSON.parse(fs.readFileSync(SEO_ROUTES_PATH, 'utf8'));
+  const institutionRoutes = buildInstitutionSeoRoutes();
+  const allRoutes = { ...staticRoutes, ...institutionRoutes };
 
   let generated = 0;
-  for (const [route, meta] of Object.entries(routes)) {
+  for (const [route, meta] of Object.entries(allRoutes)) {
     if (route === '/') continue;
     const clean = route.replace(/^\/+|\/+$/g, '');
     if (!clean) continue;
@@ -74,11 +144,13 @@ function main() {
     fs.writeFileSync(path.join(outDir, 'index.html'), outHtml, 'utf8');
     generated++;
   }
-  console.log(`Prerendered ${generated} route HTML documents in dist/`);
+  console.log(
+    `Prerendered ${generated} route HTML documents (${Object.keys(institutionRoutes).length} institution hubs) in dist/`
+  );
 }
 
 if (require.main === module) {
   main();
 }
 
-module.exports = { renderRouteHtml };
+module.exports = { renderRouteHtml, buildInstitutionSeoRoutes };

@@ -3754,7 +3754,7 @@
       "cycle": "2026-27",
       "source": "https://www.admission.mist.ac.bd/",
       "requirementsStatus": "verified",
-      "requirements": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc.",
+      "requirements": "SSC 2023/2024 and HSC 2025/2026, minimum GPA 3.50 in each. GCE: five O-Level B grades including Mathematics, Physics, Chemistry and English, and three A-Level B grades in Mathematics, Physics and Chemistry.",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
@@ -3802,7 +3802,7 @@
       },
       "requirementsChanged": true,
       "requirementsLastChecked": "2026-12-24T13:11:02+06:00",
-      "requirementsSource": "https://special-enrollment.mist.ac.bd/apply",
+      "requirementsSource": "https://admission.mist.ac.bd/",
       "previousRequirements": "Eligibility\nEnter result information and check your eligibility. 4\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5\nStep 5: Fill up Application Form\nEnter required information and submit form.",
       "fieldProvenance": {
         "applicationOpenDate": {
@@ -4233,15 +4233,21 @@
       "examDateStart": "2027-02-05",
       "examDateEnd": "2027-02-05",
       "publicationDate": "2027-01-18",
-      "admitCardDate": "2027-01-18",
+      "admitCardDate": null,
       "admitCardNote": "Eligible candidates list scheduled for 18 January 2027; admit cards available after publication.",
-      "examShift": "Morning"
+      "examShift": "Morning",
+      "manualOverrides": {
+        "requirements": {
+          "value": "SSC 2023/2024 and HSC 2025/2026, minimum GPA 3.50 in each. GCE: five O-Level B grades including Mathematics, Physics, Chemistry and English, and three A-Level B grades in Mathematics, Physics and Chemistry.",
+          "sourceUrl": "https://admission.mist.ac.bd/"
+        }
+      }
     },
     {
       "id": "auto-mist-ab",
       "universityName": "Military Institute of Science and Technology",
       "universityShortName": "MIST",
-      "unit": "Units A, B & D (Engineering, Architecture & MIST–Deakin Dual Degree)",
+      "unit": "Units A, B & D — Engineering, Architecture and MIST–Deakin",
       "admissionType": "Public / Centralized",
       "applicationOpenDate": "2026-12-21",
       "applicationDeadline": "2027-01-14",
@@ -4256,7 +4262,7 @@
       "cycle": "2026-27",
       "source": "https://www.admission.mist.ac.bd/",
       "requirementsStatus": "verified",
-      "requirements": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
+      "requirements": "Science: SSC 2023/2024 GPA at least 4.00 excluding fourth subject; HSC 2025/2026, Higher Mathematics, Physics and Chemistry total GP at least 12.00, minimum 3.50 each. O/A Level: five O-Level B grades including Mathematics, Physics, Chemistry and English; three A-Level B grades in Mathematics, Physics and Chemistry. Architecture requires both A and B tests; Biomedical Engineering requires HSC Biology A− or A-Level Biology C.",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
@@ -4304,7 +4310,7 @@
       },
       "requirementsChanged": true,
       "requirementsLastChecked": "2026-12-24T13:11:02+06:00",
-      "requirementsSource": "https://special-enrollment.mist.ac.bd/",
+      "requirementsSource": "https://admission.mist.ac.bd/",
       "previousRequirements": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
       "fieldProvenance": {
         "applicationOpenDate": {
@@ -4562,7 +4568,7 @@
           "overrideActive": false
         }
       },
-      "applicationFee": "Tk 1,300 to 1,700",
+      "applicationFee": "Unit A: BDT 1,300; A+B: BDT 1,500 (see portal for D)",
       "examDateStatus": "confirmed",
       "examDateType": "exact",
       "lastVerifiedAt": "2026-12-24T13:11:02+06:00",
@@ -4694,8 +4700,14 @@
       ],
       "examDateStart": "2027-02-06",
       "examDateEnd": "2027-02-06",
-      "admitCardDate": "2027-01-18",
-      "admitCardNote": "Eligible candidates list scheduled for 18 January 2027; admit cards available after publication."
+      "admitCardDate": null,
+      "admitCardNote": "Eligible candidates list scheduled for 18 January 2027; admit cards available after publication.",
+      "manualOverrides": {
+        "requirements": {
+          "value": "Science: SSC 2023/2024 GPA at least 4.00 excluding fourth subject; HSC 2025/2026, Higher Mathematics, Physics and Chemistry total GP at least 12.00, minimum 3.50 each. O/A Level: five O-Level B grades including Mathematics, Physics, Chemistry and English; three A-Level B grades in Mathematics, Physics and Chemistry. Architecture requires both A and B tests; Biomedical Engineering requires HSC Biology A− or A-Level Biology C.",
+          "sourceUrl": "https://admission.mist.ac.bd/"
+        }
+      }
     },
     {
       "id": "auto-iut",
@@ -5862,7 +5874,7 @@
       "previousExamDate": "2027-01-26",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "verified",
-      "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+      "requirements": "Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
@@ -5969,7 +5981,7 @@
       "previousExamDate": "2027-01-26",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "verified",
-      "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+      "requirements": "Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
@@ -6067,16 +6079,16 @@
       "admissionType": "Public",
       "applicationOpenDate": "2026-12-20",
       "applicationDeadline": "2027-01-02",
-      "examDate": "2027-01-17",
+      "examDate": "2027-01-18",
       "examTime": "02:30 PM–04:00 PM",
       "examLocation": "SUST, Sylhet and selected centres in Dhaka",
       "officialUrl": "https://admission.sust.edu.bd/",
-      "status": "Automatically updated from official source",
+      "status": "Official 2026-27 admission schedule and eligibility verified",
       "dateChanged": true,
       "previousExamDate": "2027-01-18",
       "cycle": "2026-27 / HSC Batch 2026",
       "requirementsStatus": "verified",
-      "requirements": "SSC Pass Year Select Pass Year 2024 2023 Enter your HSC and SSC information correctly. Check Info Cancel Online Application Closes on January 02, 2027 @ 11:59PM Days Hours Minutes Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
+      "requirements": "Seconds Eligibility Information for Application Exam Level Passing Year Minimum GPA or Subject Grade HSC (General/Madrasah/Technical) or Equivalent 2025 or 2026 GPA 3.00 SSC (General/Madrasah/Technical * ) or Equivalent 2023 or 2024 GPA 3.00 GCE IAL or A-Level 2026 or 2025 At least 3 passes, with at least one B GCE IGCSE or O-Level 2023 or 2024 At least 5 passes, with at least two B * Diploma-in-Engineering (DIE) : Must have passed SSC/Equivalent in 2021 or 2022 Unit-wise Information and Fees Unit Departments Exam Date Application Fee A Group#1 ADE, BMB, CEE, CEP, CHE, CSE, CYE, EEE, FES, FET, GEB, GEE, IPE, MAT, MEE, OCG, PHY, PME, STA, SWE 17 January 2027 (Sunday) 2:30 PM – 4:00 PM BDT 1,250/- A Group#2 ARC (including ALL subjects in Group#1) Same as Group#1 Additional 1-Hour Drawing Exam BDT 1,400/- B AIS, ANP, BNG, BUS, ECO, ENG, PAD, PSS, SCW, SOC 18 January 2027 (Monday) 2:30 PM – 4:00 PM BDT 1,250/- GCE (A-Level/IAL) applicants must pay an additional BDT 500/- per unit. Applicants choosing an exam center in Dhaka must pay an additional BDT 300/- per unit. Important Instructions Application Window Apply from 20/12/2026 to 02/01/2027 exclusively at admission.sust.edu.bd Exam Reporting Time On your scheduled exam day, take your assigned seat in the exam hall by 2:00 PM . Architecture Drawing Exam Applicants targeting ARC must sit for an extra 1-hour exam in the same room right after the main MCQ test",
       "requirementsByGroup": {
         "science": {
           "eligible": true,
@@ -6163,7 +6175,9 @@
           "overrideActive": false
         }
       },
-      "canonicalUnitKey": "unit_b"
+      "canonicalUnitKey": "unit_b",
+      "examDateStart": "2027-01-18",
+      "examDateEnd": "2027-01-18"
     },
     {
       "id": "cou-2026-27",
@@ -6497,10 +6511,10 @@
       "admissionType": "Public",
       "applicationOpenDate": "2026-11-22",
       "applicationDeadline": "2026-12-18",
-      "examDate": "2027-01-10 to 2027-01-21",
-      "examDateStart": "2027-01-10",
-      "examDateEnd": "2027-01-21",
-      "examDateStatus": "tentative",
+      "examDate": "2027-01-12 to 2027-01-13",
+      "examDateStart": "2027-01-12",
+      "examDateEnd": "2027-01-13",
+      "examDateStatus": "confirmed",
       "examDateType": "range",
       "examTime": "Final unit-wise schedule pending",
       "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
@@ -6544,7 +6558,7 @@
           "text": "Other Science-equivalent qualifications require JU central equivalence verification before application."
         }
       },
-      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716).",
+      "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
       "admitCardDate": "2026-12-25"
     },
     {
@@ -6556,11 +6570,11 @@
       "admissionType": "Public",
       "applicationOpenDate": "2026-11-22",
       "applicationDeadline": "2026-12-18",
-      "examDate": "2027-01-10 to 2027-01-21",
-      "examDateStart": "2027-01-10",
-      "examDateEnd": "2027-01-21",
-      "examDateStatus": "tentative",
-      "examDateType": "range",
+      "examDate": "2027-01-14",
+      "examDateStart": "2027-01-14",
+      "examDateEnd": "2027-01-14",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
       "examTime": "Final unit-wise schedule pending",
       "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
       "officialUrl": "https://admission.juniv.edu/",
@@ -6603,7 +6617,7 @@
           "text": "Equivalent board applicants should consult the official JU circular for subject-specific rules."
         }
       },
-      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716).",
+      "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
       "admitCardDate": "2026-12-25"
     },
     {
@@ -6615,10 +6629,10 @@
       "admissionType": "Public",
       "applicationOpenDate": "2026-11-22",
       "applicationDeadline": "2026-12-18",
-      "examDate": "2027-01-10 to 2027-01-21",
-      "examDateStart": "2027-01-10",
-      "examDateEnd": "2027-01-21",
-      "examDateStatus": "tentative",
+      "examDate": "2027-01-17 to 2027-01-18",
+      "examDateStart": "2027-01-17",
+      "examDateEnd": "2027-01-18",
+      "examDateStatus": "confirmed",
       "examDateType": "range",
       "examTime": "Final unit-wise schedule pending",
       "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
@@ -6662,7 +6676,7 @@
           "text": "Consult the official JU circular for equivalent qualifications and any department-specific practical test requirements."
         }
       },
-      "notes": "C Unit — Arts & Humanities and Institute of Comparative Literature & Culture. Application fee BDT 800. Admit card download from 25 December 2026. Tentative exam window 10–21 January 2027, excluding Fridays, Saturdays and government holidays; final unit-wise date and time to be announced.",
+      "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
       "admitCardDate": "2026-12-25"
     },
     {
@@ -6674,10 +6688,10 @@
       "admissionType": "Public",
       "applicationOpenDate": "2026-11-22",
       "applicationDeadline": "2026-12-18",
-      "examDate": "2027-01-10 to 2027-01-21",
-      "examDateStart": "2027-01-10",
+      "examDate": "2027-01-13 to 2027-01-21",
+      "examDateStart": "2027-01-13",
       "examDateEnd": "2027-01-21",
-      "examDateStatus": "tentative",
+      "examDateStatus": "confirmed",
       "examDateType": "range",
       "examTime": "Final unit-wise schedule pending",
       "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
@@ -6721,7 +6735,7 @@
           "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
         }
       },
-      "notes": "C1 Unit covers Drama & Dramatics and Fine Arts. Application fee BDT 600. Admit card download from 25 December 2026. Tentative exam window 10–21 January 2027, excluding Fridays, Saturdays and government holidays.",
+      "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf (MCQ Jan 13; practical Jan 19–21).",
       "subjectEligibility": null,
       "admitCardDate": "2026-12-25"
     },
@@ -6734,10 +6748,10 @@
       "admissionType": "Public",
       "applicationOpenDate": "2026-11-22",
       "applicationDeadline": "2026-12-18",
-      "examDate": "2027-01-10 to 2027-01-21",
+      "examDate": "2027-01-10 to 2027-01-11",
       "examDateStart": "2027-01-10",
-      "examDateEnd": "2027-01-21",
-      "examDateStatus": "tentative",
+      "examDateEnd": "2027-01-11",
+      "examDateStatus": "confirmed",
       "examDateType": "range",
       "examTime": "Final unit-wise schedule pending",
       "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
@@ -6781,7 +6795,7 @@
           "text": "Requires official JU central equivalence verification."
         }
       },
-      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026.",
+      "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
       "admitCardDate": "2026-12-25"
     },
     {
@@ -6793,11 +6807,11 @@
       "admissionType": "Public",
       "applicationOpenDate": "2026-11-22",
       "applicationDeadline": "2026-12-18",
-      "examDate": "2027-01-10 to 2027-01-21",
-      "examDateStart": "2027-01-10",
-      "examDateEnd": "2027-01-21",
-      "examDateStatus": "tentative",
-      "examDateType": "range",
+      "examDate": "2027-01-11",
+      "examDateStart": "2027-01-11",
+      "examDateEnd": "2027-01-11",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
       "examTime": "Final unit-wise schedule pending",
       "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
       "officialUrl": "https://admission.juniv.edu/",
@@ -6840,66 +6854,7 @@
           "text": "Consult the official JU circular for equivalent qualification rules."
         }
       },
-      "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026.",
-      "admitCardDate": "2026-12-25"
-    },
-    {
-      "id": "iba-ju-2026-27",
-      "universityName": "Jahangirnagar University — IBA-JU",
-      "universityShortName": "IBA-JU",
-      "unit": "BBA — IBA-JU Admission Test",
-      "canonicalUnitKey": "iba_ju",
-      "admissionType": "Public",
-      "applicationOpenDate": "2026-11-22",
-      "applicationDeadline": "2026-12-18",
-      "examDate": "2027-01-10 to 2027-01-21",
-      "examDateStart": "2027-01-10",
-      "examDateEnd": "2027-01-21",
-      "examDateStatus": "tentative",
-      "examDateType": "range",
-      "examTime": "Final unit-wise schedule pending",
-      "examLocation": "Jahangirnagar University / designated centres",
-      "officialUrl": "https://admission.juniv.edu/",
-      "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
-      "applicationFee": "BDT 600",
-      "status": "Officially published; tentative exam window (deadline extended to 18 Dec 2026)",
-      "dateChanged": false,
-      "previousExamDate": null,
-      "cycle": "2026-27 / HSC Batch 2026",
-      "requirementsStatus": "verified",
-      "requirementsSource": "https://www.iba-ju.edu.bd/admission",
-      "requirements": "70 seats (35 male, 35 female). Science applicants: combined SSC+HSC/equivalent GPA 7.50 with at least 3.50 separately. Business Studies/Humanities/Other applicants: combined GPA 6.50 with at least 3.00 separately. Additional subject requirements apply: Science applicants need at least B in English and Higher Mathematics/Statistics; Humanities/Business/Other applicants need at least B in English and one of Accounting, Economics, Mathematics, Business Organization & Management, or Finance, Banking & Insurance.",
-      "requirementsByGroup": {
-        "science": {
-          "eligible": true,
-          "text": "SSC and HSC/equivalent combined GPA at least 7.50, with at least 3.50 in each; additional B-grade requirements in English and Higher Mathematics/Statistics apply."
-        },
-        "business": {
-          "eligible": true,
-          "text": "Combined GPA at least 6.50, with at least 3.00 in each; additional B-grade requirements in English and an accepted business/math/economics subject apply."
-        },
-        "humanities": {
-          "eligible": true,
-          "text": "Combined GPA at least 6.50, with at least 3.00 in each; additional B-grade requirements in English and an accepted subject apply."
-        },
-        "madrasa": {
-          "eligible": null,
-          "text": "Check the official equivalence and subject requirements."
-        },
-        "technical": {
-          "eligible": null,
-          "text": "Check the official equivalence and subject requirements."
-        },
-        "oLevelALevel": {
-          "eligible": null,
-          "text": "Check the official IBA-JU equivalence and subject-grade rules."
-        },
-        "others": {
-          "eligible": true,
-          "text": "The published IBA-JU criteria allow Other backgrounds at the 6.50 combined GPA threshold with at least 3.00 separately, subject to the additional subject requirements."
-        }
-      },
-      "notes": "Admission test: 80 MCQ questions carrying 90 marks. Subjects: Bangla 5, English 30, Mathematical Aptitude & IQ 30, Contemporary & Analytical Issues 15. Except Bangla, the question paper is in English. 70 seats.",
+      "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
       "admitCardDate": "2026-12-25"
     },
     {
@@ -7168,7 +7123,7 @@
       "notes": "Spring 2026–27 Slot 2. Application opens 14 December 2026; form deadline 3 January 2027 at 2:00 PM; payment deadline 4 January at 2:00 PM; undergraduate written test 5 January at 12:00 PM. Written result 10 January, viva 11 January, final result 14 January, registration 17–20 January, waiting list 21 January. Freshmen classes start 24 January (tentative).",
       "cycle": "Spring 2026-27 / HSC Batch 2026",
       "previousRequirements": "Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
-      "requirements": "Kindly check the Notices on the AIUB Website for relevant announcements on a regular basis. In case of any issues, please email us at apply@aiub.edu Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
+      "requirements": "Admission Requirements Undergraduate Program Requirements 1. For Bachelor of Pharmacy (BPharm) Applicants must be permanent residents of Bangladesh. Foreign applicants may apply only for the reserved seats allocated by the Government of Bangladesh. Applicants must have passed SSC/O-level or recognized equivalents and HSC/A-level or recognized equivalents in the Science group , with a minimum total GPA of 8.00 (on a scale of 10) and a minimum GPA of 3.50 (on a scale of 5) separately",
       "requirementsChanged": true,
       "requirementsLastChecked": "2026-12-23T21:33:34+06:00",
       "requirementsSource": "https://study.aiub.edu/admission",
@@ -7659,6 +7614,64 @@
       "previousRequirements": "Detailed Unit A eligibility criteria are published in a legacy Bijoy-encoded Bengali PDF and require OCR/visual verification before publishing verbatim. Check the official PUST PDF.",
       "requirementsChanged": true,
       "subjectEligibility": "Department-specific conditions apply; consult the official circular."
+    },
+    {
+      "id": "ju-2026-27-iba",
+      "universityName": "Jahangirnagar University — IBA-JU",
+      "universityShortName": "IBA-JU",
+      "unit": "IBA-JU — Institute of Business Administration",
+      "canonicalUnitKey": "iba_ju",
+      "admissionType": "Public",
+      "cycle": "2026-27",
+      "applicationOpenDate": "2026-11-22",
+      "applicationDeadline": "2026-12-18",
+      "admitCardDate": "2026-12-25",
+      "examDate": "2027-01-12",
+      "examDateStart": "2027-01-12",
+      "examDateEnd": "2027-01-12",
+      "examDateStatus": "confirmed",
+      "examDateType": "exact",
+      "examTime": "09:00–10:00",
+      "examLocation": "JU campus",
+      "applicationFee": "BDT 600 + 1.2% service charge",
+      "officialUrl": "https://admission.juniv.edu/",
+      "circularPdfUrl": "https://juniv.edu/discussion/18670/file/18081",
+      "requirementsSource": "https://www.iba-ju.edu.bd/admission",
+      "requirementsStatus": "verified",
+      "requirements": "SSC 2023/2024 and HSC 2025/2026. Science: combined GPA 7.50, minimum 3.50 each; HSC English and Higher Mathematics/Statistics each at least B. Humanities, Business and others: combined 6.50, minimum 3.00 each; HSC English and one of Accounting, Economics, Mathematics, Business Organization and Management, or Finance, Banking and Insurance each at least B. See circular for O/A Level requirements. O/A Level: 5 O-Level and 2 A-Level subjects; at least B in four and C in three, with relevant subject grades as specified in the circular.",
+      "status": "Published",
+      "notes": "Admission test: 80 MCQ questions carrying 90 marks. Subjects: Bangla 5, English 30, Mathematical Aptitude & IQ 30, Contemporary & Analytical Issues 15. Except Bangla, the question paper is in English. 70 seats. IBA-JU undergraduate admission; see official circular and routine.",
+      "dateChanged": false,
+      "requirementsByGroup": {
+        "science": {
+          "eligible": true,
+          "text": "SSC and HSC/equivalent combined GPA at least 7.50, with at least 3.50 in each; additional B-grade requirements in English and Higher Mathematics/Statistics apply."
+        },
+        "business": {
+          "eligible": true,
+          "text": "Combined GPA at least 6.50, with at least 3.00 in each; additional B-grade requirements in English and an accepted business/math/economics subject apply."
+        },
+        "humanities": {
+          "eligible": true,
+          "text": "Combined GPA at least 6.50, with at least 3.00 in each; additional B-grade requirements in English and an accepted subject apply."
+        },
+        "madrasa": {
+          "eligible": null,
+          "text": "Check the official equivalence and subject requirements."
+        },
+        "technical": {
+          "eligible": null,
+          "text": "Check the official equivalence and subject requirements."
+        },
+        "oLevelALevel": {
+          "eligible": null,
+          "text": "Check the official IBA-JU equivalence and subject-grade rules."
+        },
+        "others": {
+          "eligible": true,
+          "text": "The published IBA-JU criteria allow Other backgrounds at the 6.50 combined GPA threshold with at least 3.00 separately, subject to the additional subject requirements."
+        }
+      }
     },
     {
       "id": "medical-2026-27-central",

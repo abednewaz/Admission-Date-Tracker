@@ -987,7 +987,11 @@ def verify_and_map_gemini_review(
             "examDateStart": exam_start,
             "examDateEnd": exam_end,
             "examDateStatus": str(uitem.get("examDateStatus") or "confirmed").lower(),
-            "examDateType": str(uitem.get("examDateType") or ("range" if exam_date_val and " to " in exam_date_val else "exact")).lower(),
+            "examDateType": (
+                str(uitem.get("examDateType") or "").strip().lower()
+                if str(uitem.get("examDateType") or "").strip().lower() in {"exact", "range", "preliminary", "final", "written", "mcq"}
+                else ("range" if exam_date_val and " to " in exam_date_val else "exact")
+            ),
             "examTime": exam_time,
             "examShift": str(uitem.get("examShift") or "").strip()[:80] or None,
             "examLocation": str(uitem.get("examLocation") or "").strip()[:140] or None,

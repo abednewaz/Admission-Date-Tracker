@@ -470,6 +470,14 @@ def upsert_admission_box(
 
         # Exam date + schedule status/type transition logic
         new_exam = extracted.get("examDate")
+        _valid_date_types = {"exact", "range", "preliminary", "final", "written", "mcq"}
+        if extracted.get("examDateType"):
+            _raw_type = str(extracted.get("examDateType")).strip().lower()
+            if _raw_type not in _valid_date_types:
+                extracted["examDateType"] = "range" if " to " in str(extracted.get("examDate") or "") else "exact"
+            else:
+                extracted["examDateType"] = _raw_type
+
         if new_exam and _can_update_exam_schedule(target_row, extracted):
             old_exam = target_row.get("examDate")
             date_value_changed = _apply_field("examDate", new_exam)
@@ -649,7 +657,11 @@ def upsert_admission_box(
         "examDateStart": extracted.get("examDateStart"),
         "examDateEnd": extracted.get("examDateEnd"),
         "examDateStatus": extracted.get("examDateStatus") or ("tentative" if extracted.get("examDateType") == "range" else "confirmed"),
-        "examDateType": extracted.get("examDateType") or "exact",
+        "examDateType": (
+            str(extracted.get("examDateType")).strip().lower()
+            if str(extracted.get("examDateType") or "").strip().lower() in {"exact", "range", "preliminary", "final", "written", "mcq"}
+            else ("range" if " to " in str(extracted.get("examDate") or "") else "exact")
+        ),
         "examTime": extracted.get("examTime") or "Not published yet",
         "examShift": extracted.get("examShift"),
         "examLocation": extracted.get("examLocation") or "Not published yet",
