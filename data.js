@@ -7682,7 +7682,7 @@ window.ADMISSION_EXAMS = [
     "circularPdfUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
     "requirementsSource": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
     "requirementsStatus": "verified",
-    "requirements": "Science: SSC + HSC GPA 7.50, minimum 3.50 each. Humanities, Business and others: 6.50 combined, minimum 3.00 each. SSC 2023/2024 and HSC 2025/2026. See official circular for subject and equivalent qualifications.",
+    "requirements": "SSC 2023/2024 and HSC 2025/2026. Science: combined GPA 7.50, minimum 3.50 each; HSC English and Higher Mathematics/Statistics each at least B. Humanities, Business and others: combined 6.50, minimum 3.00 each; HSC English and one of Accounting, Economics, Mathematics, Business Organization and Management, or Finance, Banking and Insurance each at least B. See circular for O/A Level requirements.",
     "status": "Published",
     "notes": "IBA-JU undergraduate admission; see official circular and routine.",
     "dateChanged": false
