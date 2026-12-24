@@ -165,10 +165,6 @@
     {
       "source": "/contact/",
       "destination": "/contact/index.html"
-    },
-    {
-      "source": "/:slug([A-Z0-9-]+)",
-      "destination": "/index.html"
     }
   ]
 }
