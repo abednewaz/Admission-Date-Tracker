@@ -2753,7 +2753,7 @@
       "slug": "ruet",
       "unitKey": "ka",
       "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.85,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (KA).",
@@ -2762,14 +2762,19 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:21:48+06:00",
-      "reviewAttempts": 1
+      "reviewAttempts": 1,
+      "resolution": {
+        "boxId": "ruet-2026-27-ka",
+        "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
+        "reason": "Existing verified current-cycle unit box matches reviewed circular."
+      }
     },
     {
       "university": "Jagannath University (JnU)",
       "slug": "jnu",
       "unitKey": "unit_a",
       "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.55,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2779,14 +2784,19 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:21:48+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxId": "jnu-2026-27-a",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+        "reason": "Existing verified current-cycle unit box matches reviewed circular."
+      }
     },
     {
       "university": "Jagannath University (JnU)",
       "slug": "jnu",
       "unitKey": "unit_e",
       "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.8,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2796,14 +2806,19 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:21:48+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxId": "jnu-2026-27-e",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+        "reason": "Existing verified current-cycle unit box matches reviewed circular."
+      }
     },
     {
       "university": "Jagannath University (JnU)",
       "slug": "jnu",
       "unitKey": "unit_b",
       "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.55,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2813,14 +2828,19 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:21:48+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxId": "jnu-2026-27-b",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+        "reason": "Existing verified current-cycle unit box matches reviewed circular."
+      }
     },
     {
       "university": "Jagannath University (JnU)",
       "slug": "jnu",
       "unitKey": "unit_c",
       "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.55,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2830,14 +2850,19 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:21:48+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxId": "jnu-2026-27-c",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+        "reason": "Existing verified current-cycle unit box matches reviewed circular."
+      }
     },
     {
       "university": "Jagannath University (JnU)",
       "slug": "jnu",
       "unitKey": "unit_d",
       "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.95,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2847,7 +2872,12 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:21:48+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxId": "jnu-2026-27-d",
+        "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
+        "reason": "Existing verified current-cycle unit box matches reviewed circular."
+      }
     },
     {
       "university": "Begum Rokeya University, Rangpur (BRUR)",
