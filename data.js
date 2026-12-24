@@ -7444,53 +7444,10 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": null,
     "notes": "Verified official circular detected at https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
     "cycle": "2026-27",
-    "requirementsStatus": "verified",
-    "requirements": "র ও অঞ্চল পরিকল্পনা (072) 40 00 00 40 - 1) গণিত (MATH) 40 00 00 40 - গণিত বিষয়ে 20% 2) পদার্থবিজ্ঞান (PHY) 40 00 55 80 বিষে 20% নর থাকতে হবে। 3 লনিভ ও নদাবীনভান ARGH নূন্যতম সিএ 5:65 থাকতে হবো 2. SSC 6 HSC পরীক্ষায় মোট GPA 8.00 (উভয় পরীক্ষায় নূন্যতম 3.5)। ",
+    "requirementsStatus": "check_official",
+    "requirements": "Eligibility details require verification against the official circular; extracted text is unreliable.",
     "requirementsSource": "https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
     "requirementsLastChecked": "2026-12-23T21:33:34+06:00",
-    "requirementsByGroup": {
-      "science": {
-        "eligible": true,
-        "text": "For Pharmacy: SSC & HSC total GPA 8.00 (min 3.5 in each), Chemistry and Biology min 4.00 in SSC & HSC. O & A Level: Chemistry & Biology min grade B, Physics & Mathematics min grade C.",
-        "status": "verified",
-        "sscMin": 3.5,
-        "hscMin": 3.5,
-        "combinedMin": 8
-      },
-      "business": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "humanities": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "madrasa": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "technical": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      },
-      "oLevelALevel": {
-        "eligible": true,
-        "text": "Chemistry & Biology min grade B, Physics & Mathematics min grade C.",
-        "status": "verified",
-        "sscMin": null,
-        "hscMin": null,
-        "combinedMin": null
-      },
-      "others": {
-        "eligible": null,
-        "text": "",
-        "status": "not_published"
-      }
-    },
     "documentTitle": "PUST GST Admission Eligibility Criteria (2026–2027)",
     "publicationDate": "2026-11-25",
     "evidencePageNumber": 1,
@@ -7629,9 +7586,6 @@ window.ADMISSION_EXAMS = [
     "revisionHistory": [],
     "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
     "circularPdfUrl": "https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
-    "gpaRequirements": {
-      "summary": "General criteria apply for specific departments like Pharmacy (Total GPA 8.00, individual min 3.5)"
-    },
     "applicationInstructions": "Admission related all information will be found on gstadmission.ac.bd",
     "previousRequirements": "Detailed Unit A eligibility criteria are published in a legacy Bijoy-encoded Bengali PDF and require OCR/visual verification before publishing verbatim. Check the official PUST PDF.",
     "requirementsChanged": true,
