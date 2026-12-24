@@ -5,7 +5,6 @@ import { Navbar } from './components/Navbar';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
 import { AppProvider, useApp } from './context/AppContext';
 import seoRoutes from './data/seoRoutes.json';
-import { InstitutionHub, hubSlug } from './pages/InstitutionHub';
 import { HomePage } from './pages/HomePage';
 
 const CalendarPage = lazy(() =>
@@ -58,8 +57,7 @@ function AppShell() {
     useApp();
 
   useEffect(() => {
-    const institution = exams.find(e => `/${hubSlug(e)}` === route);
-    const seo = institution ? { title: `${institution.universityName} Admission | Admission Tracker`, description: `Admission dates, fees, requirements and official circulars for ${institution.universityName}.` } : PAGE_SEO[route] || PAGE_SEO['/'];
+    const seo = PAGE_SEO[route] || PAGE_SEO['/'];
     const canonical = `https://www.admissiontracker.site${route === '/' ? '/' : route}`;
     document.title = seo.title;
     setMeta('description', seo.description);
@@ -75,7 +73,7 @@ function AppShell() {
       document.head.appendChild(link);
     }
     link.href = canonical;
-  }, [route, exams]);
+  }, [route]);
 
   const sharedExam = useMemo(() => {
     if (!sharedExamId) return null;
@@ -97,7 +95,6 @@ function AppShell() {
         <Suspense fallback={<PageFallback />}>
           <div key={route} className="animate-section">
             {route === '/' && <HomePage />}
-            {/^\/[A-Z0-9-]+$/.test(route) && <InstitutionHub slug={route.slice(1)} />}
             {route === '/calendar' && <CalendarPage />}
             {route === '/notices' && <NoticesPage />}
             {route === '/tools' && <ToolsPage />}
