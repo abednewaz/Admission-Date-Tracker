@@ -2013,7 +2013,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2024,7 +2024,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2072,7 +2072,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2083,7 +2083,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2096,7 +2096,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2107,7 +2107,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2118,7 +2118,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2129,7 +2129,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2140,7 +2140,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2151,7 +2151,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2168,7 +2168,7 @@ window.ADMISSION_EXAMS = [
     "evidencePageNumber": 1,
     "ocrMethod": "digital+gemini",
     "sourceDocumentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-    "confidenceScore": 1.0,
+    "confidenceScore": 1,
     "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
     "revisionNumber": 2,
     "revisionHistory": [
@@ -2249,7 +2249,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2260,7 +2260,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2307,7 +2307,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2318,7 +2318,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2331,7 +2331,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2342,7 +2342,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2353,7 +2353,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2364,7 +2364,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2375,7 +2375,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2386,7 +2386,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
         "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital+gemini",
         "pageNumber": 1,
         "overrideActive": false
@@ -2403,7 +2403,7 @@ window.ADMISSION_EXAMS = [
     "evidencePageNumber": 1,
     "ocrMethod": "digital+gemini",
     "sourceDocumentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-    "confidenceScore": 1.0,
+    "confidenceScore": 1,
     "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
     "revisionNumber": 2,
     "revisionHistory": [
@@ -3811,7 +3811,7 @@ window.ADMISSION_EXAMS = [
       "applicationOpenDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2026-12-21",
         "updatedAt": "2026-12-23T21:33:34+06:00",
@@ -3821,7 +3821,7 @@ window.ADMISSION_EXAMS = [
       "applicationDeadline": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-01-14",
         "updatedAt": "2026-12-23T21:33:34+06:00",
@@ -3831,7 +3831,7 @@ window.ADMISSION_EXAMS = [
       "examDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-02-05",
         "updatedAt": "2026-12-23T21:33:34+06:00",
@@ -3841,7 +3841,7 @@ window.ADMISSION_EXAMS = [
       "examTime": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "10:00 AM–11:00 AM",
         "updatedAt": "2026-12-23T21:33:34+06:00",
@@ -3851,7 +3851,7 @@ window.ADMISSION_EXAMS = [
       "applicationFee": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "Tk 1,100",
         "updatedAt": "2026-12-23T18:10:23+06:00",
@@ -3936,7 +3936,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e5744fdbe084853a174fbcd17d017be2690a4ad9b1ca21314292c5676ee83bb4",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3946,14 +3946,14 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e5744fdbe084853a174fbcd17d017be2690a4ad9b1ca21314292c5676ee83bb4",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examDateStatus": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "confirmed",
         "updatedAt": "2026-12-23T21:33:34+06:00",
@@ -3966,7 +3966,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e5744fdbe084853a174fbcd17d017be2690a4ad9b1ca21314292c5676ee83bb4",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3976,7 +3976,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e5744fdbe084853a174fbcd17d017be2690a4ad9b1ca21314292c5676ee83bb4",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3986,7 +3986,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e5744fdbe084853a174fbcd17d017be2690a4ad9b1ca21314292c5676ee83bb4",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3996,7 +3996,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "e5744fdbe084853a174fbcd17d017be2690a4ad9b1ca21314292c5676ee83bb4",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4006,7 +4006,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4bc3808bb9f843106d44a54d7335203e7390497be0c86a0078f50a28a49e55ff",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4016,7 +4016,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4070,7 +4070,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4080,17 +4080,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
-        "overrideActive": false
-      },
-      "admitCardDate": {
-        "aiValue": "2027-01-18",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
@@ -4226,7 +4216,8 @@ window.ADMISSION_EXAMS = [
     "examDateStart": "2027-02-05",
     "examDateEnd": "2027-02-05",
     "publicationDate": "2027-01-18",
-    "admitCardDate": "2027-01-18"
+    "admitCardDate": null,
+    "admitCardNote": "Eligible candidates list scheduled for 18 January 2027; admit cards available after publication."
   },
   {
     "id": "auto-mist-ab",
@@ -4253,7 +4244,7 @@ window.ADMISSION_EXAMS = [
         "eligible": true,
         "text": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
         "status": "verified",
-        "sscMin": 4.0,
+        "sscMin": 4,
         "hscMin": null,
         "combinedMin": null,
         "previousText": "(Hons.) in Chemistry and Nanoscience (CHN) B.Sc. (Hons.) in Mathematics and Data Science (MDS) Application fee If you apply for You pay C Unit C only Science Tk 1,100 Step 4 : Create Account Create account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5 Step 5 : Fill up Application Form Enter required information and submit form. The following must be uploaded to submit the application: Photo Signature Quota-supporting documents (if applicable) 6 Step 6 : Pay Application Fee Pay application fee within the timeline"
@@ -4301,7 +4292,7 @@ window.ADMISSION_EXAMS = [
       "applicationOpenDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2026-12-21",
         "updatedAt": "2026-12-23T21:33:34+06:00",
@@ -4311,7 +4302,7 @@ window.ADMISSION_EXAMS = [
       "applicationDeadline": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-01-14",
         "updatedAt": "2026-12-23T21:33:34+06:00",
@@ -4424,7 +4415,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4434,7 +4425,7 @@ window.ADMISSION_EXAMS = [
             "eligible": true,
             "text": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
             "status": "verified",
-            "sscMin": 4.0,
+            "sscMin": 4,
             "hscMin": null,
             "combinedMin": null,
             "previousText": "(Hons.) in Chemistry and Nanoscience (CHN) B.Sc. (Hons.) in Mathematics and Data Science (MDS) Application fee If you apply for You pay C Unit C only Science Tk 1,100 Step 4 : Create Account Create account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5 Step 5 : Fill up Application Form Enter required information and submit form. The following must be uploaded to submit the application: Photo Signature Quota-supporting documents (if applicable) 6 Step 6 : Pay Application Fee Pay application fee within the timeline"
@@ -4478,7 +4469,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4488,7 +4479,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4498,7 +4489,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4508,7 +4499,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4518,7 +4509,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4528,7 +4519,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4536,16 +4527,6 @@ window.ADMISSION_EXAMS = [
         "sourceUrl": "https://admission.mist.ac.bd/apply",
         "activeSource": "official",
         "confidence": 1,
-        "overrideActive": false
-      },
-      "admitCardDate": {
-        "aiValue": "2027-01-18",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "4353f7330cb1657815ca714dcf169e4acedc652931d44f3a7e59dbef8ad7ee10",
-        "confidence": 1.0,
-        "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
     },
@@ -4653,7 +4634,8 @@ window.ADMISSION_EXAMS = [
     ],
     "examDateStart": "2027-02-06",
     "examDateEnd": "2027-02-06",
-    "admitCardDate": "2027-01-18"
+    "admitCardDate": null,
+    "admitCardNote": "Eligible candidates list scheduled for 18 January 2027; admit cards available after publication."
   },
   {
     "id": "auto-iut",
@@ -4750,7 +4732,7 @@ window.ADMISSION_EXAMS = [
     "gpaRequirements": {
       "sscMin": 2.75,
       "hscMin": 2.75,
-      "combinedMin": 6.0,
+      "combinedMin": 6,
       "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭ প্রতিষ্ঠাতা সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
     },
     "applicationInstructions": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
@@ -4813,7 +4795,7 @@ window.ADMISSION_EXAMS = [
         "aiValue": {
           "sscMin": 2.75,
           "hscMin": 2.75,
-          "combinedMin": 6.0,
+          "combinedMin": 6,
           "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭ প্রতিষ্ঠাতা সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
         },
         "activeSource": "ai",
@@ -4996,7 +4978,7 @@ window.ADMISSION_EXAMS = [
     "gpaRequirements": {
       "sscMin": 2.75,
       "hscMin": 2.75,
-      "combinedMin": 6.0,
+      "combinedMin": 6,
       "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭৫ সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
     },
     "applicationInstructions": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
@@ -5059,7 +5041,7 @@ window.ADMISSION_EXAMS = [
         "aiValue": {
           "sscMin": 2.75,
           "hscMin": 2.75,
-          "combinedMin": 6.0,
+          "combinedMin": 6,
           "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭৫ সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
         },
         "activeSource": "ai",
@@ -5240,14 +5222,14 @@ window.ADMISSION_EXAMS = [
     "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
     "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
     "gpaRequirements": {
-      "sscMin": 3.0,
-      "hscMin": 3.0,
+      "sscMin": 3,
+      "hscMin": 3,
       "combinedMin": 6.5,
       "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ সর্বমোট জিপিএ কমপক্ষে ৬.৫০ থাকতে হবে।"
     },
     "applicationInstructions": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
     "subjectEligibility": "পদার্থবিজ্ঞান ও রসায়ন বিষয়ে পরীক্ষা দেওয়া বাধ্যতামূলক। গণিত ও জীববিদ্যার মধ্যে অন্তত একটি বিষয়ে অবশ্যই পরীক্ষা দিতে হবে। তবে অন্যটির পরিবর্তে বাংলা অথবা ইংরেজি বিষয়ে পরীক্ষা দেওয়া যাবে।",
-    "specialConditions": "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে। আর্কিটেকচার বিষয়ে আবেদনকারীর ক্ষেত্রে ব্যবহারিক পরীক্ষায় অংশগ্রহণের জন্য A ইউনিটের MCQ পরীক্ষায় অংশগ্রহণ করা বাধ্যতামূলক।",
+    "specialConditions": "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে। আর্কিটেকচার বিষয়ে আবেদনকারীর ক্ষেত্রে ব্যবহারিক পরীক্ষায় অংশগ্রহণের জন্য A ইউনিটের MCQ পরীক্ষায় অংশগ্রহণ করা বাধ্যতামূলক। Architecture drawing practical: 27 March 2027, 3:00–4:00 PM; additional practical fee BDT 600.",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
     "fieldProvenance": {
@@ -5303,8 +5285,8 @@ window.ADMISSION_EXAMS = [
       },
       "gpaRequirements": {
         "aiValue": {
-          "sscMin": 3.0,
-          "hscMin": 3.0,
+          "sscMin": 3,
+          "hscMin": 3,
           "combinedMin": 6.5,
           "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ সর্বমোট জিপিএ কমপক্ষে ৬.৫০ থাকতে হবে।"
         },
@@ -5348,16 +5330,6 @@ window.ADMISSION_EXAMS = [
       },
       "applicationInstructions": {
         "aiValue": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
-        "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
-        "ocrMethod": "digital+gemini",
-        "overrideActive": false
-      },
-      "specialConditions": {
-        "aiValue": "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে। আর্কিটেকচার বিষয়ে আবেদনকারীর ক্ষেত্রে ব্যবহারিক পরীক্ষায় অংশগ্রহণের জন্য A ইউনিটের MCQ পরীক্ষায় অংশগ্রহণ করা বাধ্যতামূলক।",
         "activeSource": "ai",
         "updatedAt": "2026-12-23T21:33:34+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
@@ -5552,7 +5524,7 @@ window.ADMISSION_EXAMS = [
       "examDate": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-01-20",
         "updatedAt": "2026-12-23T18:10:23+06:00",
@@ -5562,7 +5534,7 @@ window.ADMISSION_EXAMS = [
       "examTime": {
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "05:00 PM",
         "updatedAt": "2026-12-23T18:10:23+06:00",
@@ -5601,7 +5573,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -5611,7 +5583,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -5621,7 +5593,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -5631,7 +5603,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -5641,7 +5613,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-23T18:10:23+06:00",
         "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
         "documentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -5759,7 +5731,7 @@ window.ADMISSION_EXAMS = [
     "publicationDate": "2026-12-12",
     "ocrMethod": "digital",
     "sourceDocumentHash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
-    "confidenceScore": 1.0,
+    "confidenceScore": 1,
     "revisionNumber": 3,
     "revisionHistory": [
       {
@@ -6035,7 +6007,7 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-12-20",
     "applicationDeadline": "2027-01-02",
-    "examDate": "2027-01-17",
+    "examDate": "2027-01-18",
     "examTime": "02:30 PM–04:00 PM",
     "examLocation": "SUST, Sylhet and selected centres in Dhaka",
     "officialUrl": "https://admission.sust.edu.bd/",
@@ -6110,7 +6082,6 @@ window.ADMISSION_EXAMS = [
       "examDate": {
         "sourceUrl": "https://admission.sust.edu.bd/",
         "activeSource": "official",
-        "confidence": 1,
         "overrideActive": false
       },
       "examTime": {
@@ -7484,7 +7455,7 @@ window.ADMISSION_EXAMS = [
         "status": "verified",
         "sscMin": 3.5,
         "hscMin": 3.5,
-        "combinedMin": 8.0
+        "combinedMin": 8
       },
       "business": {
         "eligible": null,
@@ -7554,7 +7525,7 @@ window.ADMISSION_EXAMS = [
             "status": "verified",
             "sscMin": 3.5,
             "hscMin": 3.5,
-            "combinedMin": 8.0
+            "combinedMin": 8
           },
           "business": {
             "eligible": null,
