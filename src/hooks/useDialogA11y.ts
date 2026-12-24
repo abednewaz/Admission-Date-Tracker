@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 const FOCUSABLE_SELECTOR = [
   'a[href]',
@@ -15,12 +15,31 @@ function getFocusableElements(container: HTMLElement): HTMLElement[] {
   );
 }
 
+function focusWithoutScroll(el: HTMLElement) {
+  try {
+    el.focus({ preventScroll: true });
+  } catch {
+    el.focus();
+  }
+}
+
 export function useDialogA11y(
   open: boolean,
   containerRef: RefObject<HTMLElement | null>,
   onClose: () => void,
   options?: { restoreFocus?: boolean }
 ) {
+  const onCloseRef = useRef(onClose);
+  const restoreFocusRef = useRef(options?.restoreFocus !== false);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    restoreFocusRef.current = options?.restoreFocus !== false;
+  }, [options?.restoreFocus]);
+
   useEffect(() => {
     if (!open) return;
 
@@ -35,16 +54,16 @@ export function useDialogA11y(
       if (container.contains(document.activeElement)) return;
       const focusable = getFocusableElements(container);
       if (focusable.length > 0) {
-        focusable[0].focus();
+        focusWithoutScroll(focusable[0]);
       } else {
-        container.focus();
+        focusWithoutScroll(container);
       }
     });
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (e.key !== 'Tab') return;
@@ -53,7 +72,7 @@ export function useDialogA11y(
       const focusable = getFocusableElements(container);
       if (focusable.length === 0) {
         e.preventDefault();
-        container.focus();
+        focusWithoutScroll(container);
         return;
       }
       const first = focusable[0];
@@ -62,11 +81,11 @@ export function useDialogA11y(
       if (e.shiftKey) {
         if (active === first || !container.contains(active)) {
           e.preventDefault();
-          last.focus();
+          focusWithoutScroll(last);
         }
       } else if (active === last || !container.contains(active)) {
         e.preventDefault();
-        first.focus();
+        focusWithoutScroll(first);
       }
     };
 
@@ -74,9 +93,9 @@ export function useDialogA11y(
     return () => {
       window.cancelAnimationFrame(raf);
       document.removeEventListener('keydown', onKeyDown);
-      if (options?.restoreFocus !== false && previouslyFocused && previouslyFocused.isConnected) {
-        previouslyFocused.focus();
+      if (restoreFocusRef.current && previouslyFocused && previouslyFocused.isConnected) {
+        focusWithoutScroll(previouslyFocused);
       }
     };
-  }, [open, containerRef, onClose, options?.restoreFocus]);
+  }, [open, containerRef]);
 }

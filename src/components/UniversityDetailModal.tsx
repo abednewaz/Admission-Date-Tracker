@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
@@ -19,7 +20,7 @@ export function UniversityDetailModal({ exam, onClose }: UniversityDetailModalPr
   useBodyScrollLock(Boolean(exam));
   useDialogA11y(Boolean(exam), dialogRef, onClose);
 
-  if (!exam) return null;
+  if (!exam || typeof document === 'undefined') return null;
 
   const isBn = language === 'bn';
   const typeLabel = isBn
@@ -30,18 +31,18 @@ export function UniversityDetailModal({ exam, onClose }: UniversityDetailModalPr
         : exam.admissionType
     : exam.admissionType;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="shared-exam-title"
-      className="animate-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4"
+      className="animate-backdrop fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-xs p-0 sm:p-4 overscroll-contain"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="animate-modal w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none"
+        className="animate-modal w-full max-w-2xl max-h-[88svh] sm:max-h-[90vh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl focus:outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="shrink-0 flex items-start justify-between gap-3 px-4 sm:px-6 pt-4 sm:pt-6 pb-3 border-b border-[var(--border)]/60">
@@ -71,10 +72,11 @@ export function UniversityDetailModal({ exam, onClose }: UniversityDetailModalPr
           </button>
         </div>
 
-        <div className="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 pb-5 sm:pb-6">
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 pb-5 sm:pb-6">
           <UniversityDetailsBody exam={exam} />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
