@@ -10,7 +10,6 @@ import {
 } from '../lib/admission';
 import { shareExam } from '../lib/share';
 import type { ExamRecord, ViewMode } from '../types';
-import { hubSlug } from '../pages/InstitutionHub';
 import { UniversityLogo } from './UniversityLogo';
 
 interface UniversityCardProps {
@@ -55,7 +54,7 @@ export function UniversityCard({
   const marked = isMarked(exam.universityName);
   const cd = getCountdownStatus(exam.examDate, undefined, language);
   const live = getLiveCountdown(exam, nowMs);
-  const app = getApplicationStatus(exam, new Date(nowMs + 6 * 3600000).toISOString().slice(0, 10), language);
+  const app = getApplicationStatus(exam, undefined, language);
   const sched = getScheduleStatusInfo(exam, language);
 
   const countdownDisplay = exam.courtSuspended
@@ -350,10 +349,6 @@ export function UniversityCard({
           </div>
         </div>
       )}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2">
-        <span className={`rounded-lg px-2 py-1 text-xs font-bold ${app.tone === 'ongoing' ? 'bg-[var(--good-soft)] text-[var(--good)]' : app.tone === 'closed' ? 'text-[var(--danger)]' : 'text-[var(--muted)]'}`}>{app.label}</span>
-        <a className="inline-flex items-center gap-1 text-sm font-bold text-[var(--pri)] hover:underline" href={`/${hubSlug(exam)}`}>{isBn ? 'আরও দেখুন' : 'See more'} <ChevronRight className="h-4 w-4" /></a>
-      </div>
     </article>
   );
 }
