@@ -1724,7 +1724,7 @@
       "slug": "ju",
       "unitKey": null,
       "sourceUrl": "https://juadmission.org/",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -1734,7 +1734,20 @@
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 3
+      "reviewAttempts": 3,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-a",
+          "ju-2026-27-b",
+          "ju-2026-27-c",
+          "ju-2026-27-c1",
+          "ju-2026-27-d",
+          "ju-2026-27-e",
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://juadmission.org/"
+      }
     },
     {
       "university": "Aviation and Aerospace University, Bangladesh (AAUB)",
@@ -1962,34 +1975,54 @@
       "slug": "ju",
       "unitKey": null,
       "sourceUrl": "https://juniv.edu/discussion/18716",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.45,
       "reasons": [
         "Detailed undergraduate eligibility criteria, GPA requirements, application fees, and application deadlines are not provided in this specific schedule and instructions notice."
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-a",
+          "ju-2026-27-b",
+          "ju-2026-27-c",
+          "ju-2026-27-c1",
+          "ju-2026-27-d",
+          "ju-2026-27-e",
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://juniv.edu/discussion/18716"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "iba_ju",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_6_1797332775ab91.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (iba_ju).",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_6_1797332775ab91.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": null,
       "sourceUrl": "https://juniv.edu/discussion/18670",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.45,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -1999,14 +2032,27 @@
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-23T21:33:34+06:00",
-      "reviewAttempts": 1
+      "reviewAttempts": 1,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-a",
+          "ju-2026-27-b",
+          "ju-2026-27-c",
+          "ju-2026-27-c1",
+          "ju-2026-27-d",
+          "ju-2026-27-e",
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://juniv.edu/discussion/18670"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_c1",
       "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2016,14 +2062,21 @@
       ],
       "detectedAt": "2026-12-21T17:09:51+06:00",
       "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 1
+      "reviewAttempts": 1,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-c1"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://juniv.edu/discussion/18670/file/18081"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_b",
       "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2033,14 +2086,21 @@
       ],
       "detectedAt": "2026-12-21T17:09:51+06:00",
       "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 1
+      "reviewAttempts": 1,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-b"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://juniv.edu/discussion/18670/file/18081"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_c",
       "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2050,14 +2110,21 @@
       ],
       "detectedAt": "2026-12-21T17:09:51+06:00",
       "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 1
+      "reviewAttempts": 1,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-c"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://juniv.edu/discussion/18670/file/18081"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "iba_ju",
       "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -2067,7 +2134,14 @@
       ],
       "detectedAt": "2026-12-21T17:09:51+06:00",
       "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 1
+      "reviewAttempts": 1,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://juniv.edu/discussion/18670/file/18081"
+      }
     },
     {
       "university": "Khulna University (KU)",
@@ -2143,112 +2217,174 @@
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.5,
       "reasons": [
         "Ambiguous multi-unit segment(s) skipped from auto-publishing: 19-01-2027, | C1 Unit কলা ও মানবিকী অনুষদ্"
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-a",
+          "ju-2026-27-b",
+          "ju-2026-27-c",
+          "ju-2026-27-c1",
+          "ju-2026-27-d",
+          "ju-2026-27-e",
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_d",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-d"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_e",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-e"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "iba_ju",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_a",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-a"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_c1",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-c1"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_c",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-c"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_b",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
       "detectedAt": "2026-12-22T10:27:41+06:00",
       "lastReviewedAt": "2026-12-24T13:11:02+06:00",
-      "reviewAttempts": 5
+      "reviewAttempts": 5,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-b"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf"
+      }
     },
     {
       "university": "Military Institute of Science and Technology (MIST)",
@@ -2419,7 +2555,7 @@
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.5,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -2429,14 +2565,27 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-a",
+          "ju-2026-27-b",
+          "ju-2026-27-c",
+          "ju-2026-27-c1",
+          "ju-2026-27-d",
+          "ju-2026-27-e",
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_d",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -2446,14 +2595,21 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-d"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_e",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -2463,14 +2619,21 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-e"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "iba_ju",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -2480,14 +2643,21 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-iba"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_a",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -2497,14 +2667,21 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-a"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_c1",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -2514,14 +2691,21 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-c1"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_c",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -2531,14 +2715,21 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-c"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf"
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_b",
       "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
@@ -2548,7 +2739,14 @@
       ],
       "detectedAt": "2026-12-23T18:10:23+06:00",
       "lastReviewedAt": "2026-12-24T11:01:11+06:00",
-      "reviewAttempts": 2
+      "reviewAttempts": 2,
+      "resolution": {
+        "boxIds": [
+          "ju-2026-27-b"
+        ],
+        "reason": "Schedule/portal notice reconciled with current-cycle verified unit boxes; eligibility in separate admission circular.",
+        "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf"
+      }
     },
     {
       "university": "Rajshahi University of Engineering & Technology (RUET)",
