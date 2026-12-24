@@ -3807,7 +3807,7 @@ window.ADMISSION_EXAMS = [
       "applicationOpenDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2026-12-21",
         "updatedAt": "2026-12-24T11:21:48+06:00",
@@ -3817,7 +3817,7 @@ window.ADMISSION_EXAMS = [
       "applicationDeadline": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-01-14",
         "updatedAt": "2026-12-24T13:11:02+06:00",
@@ -3827,7 +3827,7 @@ window.ADMISSION_EXAMS = [
       "examDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-02-05",
         "updatedAt": "2026-12-24T13:11:02+06:00",
@@ -3837,7 +3837,7 @@ window.ADMISSION_EXAMS = [
       "examTime": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "10:00 AM–11:00 AM",
         "updatedAt": "2026-12-24T13:11:02+06:00",
@@ -3932,7 +3932,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3942,14 +3942,14 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
       "examDateStatus": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "confirmed",
         "updatedAt": "2026-12-24T13:11:02+06:00",
@@ -3962,7 +3962,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3972,7 +3972,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3982,7 +3982,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -3992,7 +3992,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4002,7 +4002,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "digital",
         "overrideActive": false
       },
@@ -4012,7 +4012,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4066,7 +4066,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4076,7 +4076,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4086,7 +4086,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4096,7 +4096,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T11:21:48+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "409689f3dfeb9089f10b49d7c3bf728de862dd26ee958b75cc35300ffc9b4053",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
@@ -4261,7 +4261,7 @@ window.ADMISSION_EXAMS = [
         "eligible": true,
         "text": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
         "status": "verified",
-        "sscMin": 4.0,
+        "sscMin": 4,
         "hscMin": null,
         "combinedMin": null,
         "previousText": "(Hons.) in Chemistry and Nanoscience (CHN) B.Sc. (Hons.) in Mathematics and Data Science (MDS) Application fee If you apply for You pay C Unit C only Science Tk 1,100 Step 4 : Create Account Create account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5 Step 5 : Fill up Application Form Enter required information and submit form. The following must be uploaded to submit the application: Photo Signature Quota-supporting documents (if applicable) 6 Step 6 : Pay Application Fee Pay application fee within the timeline"
@@ -4309,7 +4309,7 @@ window.ADMISSION_EXAMS = [
       "applicationOpenDate": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2026-12-21",
         "updatedAt": "2026-12-24T11:21:48+06:00",
@@ -4319,7 +4319,7 @@ window.ADMISSION_EXAMS = [
       "applicationDeadline": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "2027-01-14",
         "updatedAt": "2026-12-24T13:11:02+06:00",
@@ -4341,7 +4341,7 @@ window.ADMISSION_EXAMS = [
       "applicationFee": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1.0,
+        "confidence": 1,
         "overrideActive": false,
         "aiValue": "Tk 1,300 to 1,700",
         "updatedAt": "2026-12-24T13:11:02+06:00",
@@ -4436,7 +4436,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4446,7 +4446,7 @@ window.ADMISSION_EXAMS = [
             "eligible": true,
             "text": "Applicants must have passed SSC/ equivalent in Science in 2023 or 2024, with a minimum GPA of 4.00 (excluding the fourth subject) on a scale of 5.00, and HSC/equivalent in 2025 or 2026, with at least 12.00 combined Grade Points in Higher Mathematics, Physics, and Chemistry and at least 3.50 in each subject.",
             "status": "verified",
-            "sscMin": 4.0,
+            "sscMin": 4,
             "hscMin": null,
             "combinedMin": null,
             "previousText": "(Hons.) in Chemistry and Nanoscience (CHN) B.Sc. (Hons.) in Mathematics and Data Science (MDS) Application fee If you apply for You pay C Unit C only Science Tk 1,100 Step 4 : Create Account Create account and get password if you are eligible to apply. One mobile number can be used for one applicant only. 5 Step 5 : Fill up Application Form Enter required information and submit form. The following must be uploaded to submit the application: Photo Signature Quota-supporting documents (if applicable) 6 Step 6 : Pay Application Fee Pay application fee within the timeline"
@@ -4490,7 +4490,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4500,7 +4500,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4510,7 +4510,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4520,7 +4520,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T11:01:11+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "9826df6144a3550ad9b91329631764d07e2473b2dad6c74463c4a785cebe40f2",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4530,7 +4530,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4540,7 +4540,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       },
@@ -4556,7 +4556,7 @@ window.ADMISSION_EXAMS = [
         "updatedAt": "2026-12-24T13:11:02+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "documentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
-        "confidence": 1.0,
+        "confidence": 1,
         "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
@@ -6496,11 +6496,11 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-11-22",
     "applicationDeadline": "2026-12-18",
-    "examDate": "2027-01-10 to 2027-01-21",
-    "examDateStart": "2027-01-10",
-    "examDateEnd": "2027-01-21",
-    "examDateStatus": "tentative",
-    "examDateType": "range",
+    "examDate": "2027-01-12 to 2027-01-13",
+    "examDateStart": "2027-01-12",
+    "examDateEnd": "2027-01-13",
+    "examDateStatus": "confirmed",
+    "examDateType": "scheduled",
     "examTime": "Final unit-wise schedule pending",
     "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
     "officialUrl": "https://admission.juniv.edu/",
@@ -6543,7 +6543,7 @@ window.ADMISSION_EXAMS = [
         "text": "Other Science-equivalent qualifications require JU central equivalence verification before application."
       }
     },
-    "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716).",
+    "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
     "admitCardDate": "2026-12-25"
   },
   {
@@ -6555,11 +6555,11 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-11-22",
     "applicationDeadline": "2026-12-18",
-    "examDate": "2027-01-10 to 2027-01-21",
-    "examDateStart": "2027-01-10",
-    "examDateEnd": "2027-01-21",
-    "examDateStatus": "tentative",
-    "examDateType": "range",
+    "examDate": "2027-01-14",
+    "examDateStart": "2027-01-14",
+    "examDateEnd": "2027-01-14",
+    "examDateStatus": "confirmed",
+    "examDateType": "scheduled",
     "examTime": "Final unit-wise schedule pending",
     "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
     "officialUrl": "https://admission.juniv.edu/",
@@ -6602,7 +6602,7 @@ window.ADMISSION_EXAMS = [
         "text": "Equivalent board applicants should consult the official JU circular for subject-specific rules."
       }
     },
-    "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026 (Notice: juniv.edu/discussion/18716).",
+    "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
     "admitCardDate": "2026-12-25"
   },
   {
@@ -6614,11 +6614,11 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-11-22",
     "applicationDeadline": "2026-12-18",
-    "examDate": "2027-01-10 to 2027-01-21",
-    "examDateStart": "2027-01-10",
-    "examDateEnd": "2027-01-21",
-    "examDateStatus": "tentative",
-    "examDateType": "range",
+    "examDate": "2027-01-17 to 2027-01-18",
+    "examDateStart": "2027-01-17",
+    "examDateEnd": "2027-01-18",
+    "examDateStatus": "confirmed",
+    "examDateType": "scheduled",
     "examTime": "Final unit-wise schedule pending",
     "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
     "officialUrl": "https://admission.juniv.edu/",
@@ -6661,7 +6661,7 @@ window.ADMISSION_EXAMS = [
         "text": "Consult the official JU circular for equivalent qualifications and any department-specific practical test requirements."
       }
     },
-    "notes": "C Unit — Arts & Humanities and Institute of Comparative Literature & Culture. Application fee BDT 800. Admit card download from 25 December 2026. Tentative exam window 10–21 January 2027, excluding Fridays, Saturdays and government holidays; final unit-wise date and time to be announced.",
+    "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
     "admitCardDate": "2026-12-25"
   },
   {
@@ -6673,11 +6673,11 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-11-22",
     "applicationDeadline": "2026-12-18",
-    "examDate": "2027-01-10 to 2027-01-21",
-    "examDateStart": "2027-01-10",
+    "examDate": "2027-01-13 to 2027-01-21",
+    "examDateStart": "2027-01-13",
     "examDateEnd": "2027-01-21",
-    "examDateStatus": "tentative",
-    "examDateType": "range",
+    "examDateStatus": "confirmed",
+    "examDateType": "scheduled",
     "examTime": "Final unit-wise schedule pending",
     "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
     "officialUrl": "https://admission.juniv.edu/",
@@ -6720,7 +6720,7 @@ window.ADMISSION_EXAMS = [
         "text": "The official circular extract does not publish a separate stream-specific eligibility threshold for C1; see the overall C1 GPA requirement."
       }
     },
-    "notes": "C1 Unit covers Drama & Dramatics and Fine Arts. Application fee BDT 600. Admit card download from 25 December 2026. Tentative exam window 10–21 January 2027, excluding Fridays, Saturdays and government holidays.",
+    "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf (MCQ Jan 13; practical Jan 19–21).",
     "subjectEligibility": null,
     "admitCardDate": "2026-12-25"
   },
@@ -6733,11 +6733,11 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-11-22",
     "applicationDeadline": "2026-12-18",
-    "examDate": "2027-01-10 to 2027-01-21",
+    "examDate": "2027-01-10 to 2027-01-11",
     "examDateStart": "2027-01-10",
-    "examDateEnd": "2027-01-21",
-    "examDateStatus": "tentative",
-    "examDateType": "range",
+    "examDateEnd": "2027-01-11",
+    "examDateStatus": "confirmed",
+    "examDateType": "scheduled",
     "examTime": "Final unit-wise schedule pending",
     "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
     "officialUrl": "https://admission.juniv.edu/",
@@ -6780,7 +6780,7 @@ window.ADMISSION_EXAMS = [
         "text": "Requires official JU central equivalence verification."
       }
     },
-    "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026.",
+    "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
     "admitCardDate": "2026-12-25"
   },
   {
@@ -6792,11 +6792,11 @@ window.ADMISSION_EXAMS = [
     "admissionType": "Public",
     "applicationOpenDate": "2026-11-22",
     "applicationDeadline": "2026-12-18",
-    "examDate": "2027-01-10 to 2027-01-21",
-    "examDateStart": "2027-01-10",
-    "examDateEnd": "2027-01-21",
-    "examDateStatus": "tentative",
-    "examDateType": "range",
+    "examDate": "2027-01-11",
+    "examDateStart": "2027-01-11",
+    "examDateEnd": "2027-01-11",
+    "examDateStatus": "confirmed",
+    "examDateType": "scheduled",
     "examTime": "Final unit-wise schedule pending",
     "examLocation": "Jahangirnagar University Campus, Savar, Dhaka",
     "officialUrl": "https://admission.juniv.edu/",
@@ -6839,7 +6839,7 @@ window.ADMISSION_EXAMS = [
         "text": "Consult the official JU circular for equivalent qualification rules."
       }
     },
-    "notes": "JU 2026-27 admission test window is officially announced as 10–21 January 2027 (final unit-wise slot schedule to be announced). Application deadline extended to 18 December 2026.",
+    "notes": "Unit-wise schedule: https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
     "admitCardDate": "2026-12-25"
   },
   {
@@ -7658,5 +7658,33 @@ window.ADMISSION_EXAMS = [
     "previousRequirements": "Detailed Unit A eligibility criteria are published in a legacy Bijoy-encoded Bengali PDF and require OCR/visual verification before publishing verbatim. Check the official PUST PDF.",
     "requirementsChanged": true,
     "subjectEligibility": "Department-specific conditions apply; consult the official circular."
+  },
+  {
+    "id": "ju-2026-27-iba",
+    "universityName": "Jahangirnagar University",
+    "universityShortName": "JU",
+    "unit": "IBA-JU — Institute of Business Administration",
+    "canonicalUnitKey": "iba_ju",
+    "admissionType": "Public",
+    "cycle": "2026-27",
+    "applicationOpenDate": "2026-11-22",
+    "applicationDeadline": "2026-12-18",
+    "admitCardDate": "2026-12-25",
+    "examDate": "2027-01-12",
+    "examDateStart": "2027-01-12",
+    "examDateEnd": "2027-01-12",
+    "examDateStatus": "confirmed",
+    "examDateType": "scheduled",
+    "examTime": "09:00–10:00",
+    "examLocation": "JU campus",
+    "applicationFee": "BDT 600 + 1.2% service charge",
+    "officialUrl": "https://admission.juniv.edu/",
+    "circularPdfUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+    "requirementsSource": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+    "requirementsStatus": "verified",
+    "requirements": "Science: SSC + HSC GPA 7.50, minimum 3.50 each. Humanities, Business and others: 6.50 combined, minimum 3.00 each. SSC 2023/2024 and HSC 2025/2026. See official circular for subject and equivalent qualifications.",
+    "status": "Published",
+    "notes": "IBA-JU undergraduate admission; see official circular and routine.",
+    "dateChanged": false
   }
 ];
