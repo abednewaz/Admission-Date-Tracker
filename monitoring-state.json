@@ -1878,7 +1878,7 @@
       "slug": "ju",
       "unitKey": "unit_c1",
       "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -1887,14 +1887,19 @@
         "Missing verified source evidence for undergraduate eligibility criteria (unit_c1).",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "ju-2026-27-c1",
+        "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+        "reason": "Current cycle undergraduate unit box verified against JU circular."
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_b",
       "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -1903,14 +1908,19 @@
         "Missing verified source evidence for undergraduate eligibility criteria (unit_c1).",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "ju-2026-27-b",
+        "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+        "reason": "Current cycle undergraduate unit box verified against JU circular."
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "unit_c",
       "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -1919,14 +1929,19 @@
         "Missing verified source evidence for undergraduate eligibility criteria (unit_c1).",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "ju-2026-27-c",
+        "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+        "reason": "Current cycle undergraduate unit box verified against JU circular."
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
       "slug": "ju",
       "unitKey": "iba_ju",
       "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.6,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
@@ -1935,7 +1950,12 @@
         "Missing verified source evidence for undergraduate eligibility criteria (unit_c1).",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "ju-2026-27-iba",
+        "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
+        "reason": "Current cycle undergraduate unit box verified against JU circular."
+      }
     },
     {
       "university": "Jahangirnagar University (JU)",
