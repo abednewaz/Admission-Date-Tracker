@@ -225,6 +225,7 @@ export type ExamSectionFilter = 'upcoming' | 'all' | 'finished';
 export type AdmissionTypeFilter = 'all' | 'Public' | 'Private';
 export type ViewMode = 'grid' | 'list';
 export type AppRoute =
+  | `/${string}`
   | '/'
   | '/calendar'
   | '/notices'
