@@ -1648,7 +1648,7 @@
       "unitKey": null,
       "sourceUrl": "https://admission.ru.ac.bd/",
       "status": "needs_review",
-      "confidence": 1.0,
+      "confidence": 1,
       "reasons": [
         "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
         "Missing verified source evidence for undergraduate eligibility criteria (unit_b).",
@@ -1690,14 +1690,20 @@
       "slug": "bup",
       "unitKey": "fbs_bba_general",
       "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.55,
       "reasons": [
         "Unit 'fbs_bba_general' could not be mapped to an official BUP canonical unit.",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "auto-bup-fbs-2",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+        "reason": "Existing verified undergraduate faculty box matches 2026-27 official circular; no duplicate needed."
+      },
+      "lastReviewedAt": "2026-12-24T19:30:00+06:00"
     },
     {
       "university": "University of Chittagong (CU)",
@@ -1749,61 +1755,91 @@
       "slug": "bup",
       "unitKey": "fass",
       "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.7,
       "reasons": [
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "e15",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+        "reason": "Existing verified undergraduate faculty box matches 2026-27 official circular; no duplicate needed."
+      },
+      "lastReviewedAt": "2026-12-24T19:30:00+06:00"
     },
     {
       "university": "Bangladesh University of Professionals (BUP)",
       "slug": "bup",
       "unitKey": "fst",
       "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.7,
       "reasons": [
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "auto-bup-fst",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+        "reason": "Existing verified undergraduate faculty box matches 2026-27 official circular; no duplicate needed."
+      },
+      "lastReviewedAt": "2026-12-24T19:30:00+06:00"
     },
     {
       "university": "Bangladesh University of Professionals (BUP)",
       "slug": "bup",
       "unitKey": "fet",
       "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.7,
       "reasons": [
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "auto-bup-fet",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+        "reason": "Existing verified undergraduate faculty box matches 2026-27 official circular; no duplicate needed."
+      },
+      "lastReviewedAt": "2026-12-24T19:30:00+06:00"
     },
     {
       "university": "Bangladesh University of Professionals (BUP)",
       "slug": "bup",
       "unitKey": "fms",
       "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.95,
       "reasons": [
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
-      "detectedAt": "2026-12-21T17:09:51+06:00"
+      "detectedAt": "2026-12-21T17:09:51+06:00",
+      "resolution": {
+        "boxId": "auto-bup-fms",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+        "reason": "Existing verified undergraduate faculty box matches 2026-27 official circular; no duplicate needed."
+      },
+      "lastReviewedAt": "2026-12-24T19:30:00+06:00"
     },
     {
       "university": "Bangladesh University of Professionals (BUP)",
       "slug": "bup",
       "unitKey": "fsss",
       "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-      "status": "needs_review",
+      "status": "resolved",
       "confidence": 0.8,
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00"
+      "detectedAt": "2026-12-23T18:10:23+06:00",
+      "resolution": {
+        "boxId": "auto-bup-fsss",
+        "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
+        "reason": "Existing verified undergraduate faculty box matches 2026-27 official circular; no duplicate needed."
+      },
+      "lastReviewedAt": "2026-12-24T19:30:00+06:00"
     },
     {
       "university": "GST Cluster — 23 Public Universities",
@@ -2063,7 +2099,7 @@
       "unitKey": null,
       "sourceUrl": "https://admission.uiu.ac.bd/admission/Home.aspx",
       "status": "needs_review",
-      "confidence": 1.0,
+      "confidence": 1,
       "reasons": [
         "Missing verbatim source evidence for admission session/cycle.",
         "Admission cycle year is missing; held to prevent stale or cross-year publication."
@@ -2076,7 +2112,7 @@
       "unitKey": null,
       "sourceUrl": "https://admission.uiu.ac.bd/Admission/Home.aspx",
       "status": "needs_review",
-      "confidence": 1.0,
+      "confidence": 1,
       "reasons": [
         "Missing verbatim source evidence for admission session/cycle.",
         "Admission cycle year is missing; held to prevent stale or cross-year publication."
