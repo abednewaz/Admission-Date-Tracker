@@ -47,7 +47,7 @@ const VALID_ROUTES = new Set<AppRoute>([
 
 function parseRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  return VALID_ROUTES.has(clean as AppRoute) ? (clean as AppRoute) : '/';
+  return VALID_ROUTES.has(clean as AppRoute) || /^\/[A-Z0-9-]+$/.test(clean) ? (clean as AppRoute) : '/';
 }
 
 function readFiltersFromUrl(search: string = typeof window !== 'undefined' ? window.location.search : '') {
