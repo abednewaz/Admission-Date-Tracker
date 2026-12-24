@@ -7424,7 +7424,7 @@ window.ADMISSION_EXAMS = [
     "id": "auto-pust-unit-a",
     "universityName": "Pabna University of Science and Technology (PUST)",
     "universityShortName": "PUST",
-    "unit": "Unit A, Unit B, Unit C",
+    "unit": "Unit A",
     "canonicalUnitKey": "unit_a",
     "admissionType": "Public",
     "applicationOpenDate": "Not published yet",
@@ -7444,9 +7444,9 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": null,
     "notes": "Verified official circular detected at https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
     "cycle": "2026-27",
-    "requirementsStatus": "check_official",
-    "requirements": "Eligibility details require verification against the official circular; extracted text is unreliable.",
-    "requirementsSource": "https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
+    "requirementsStatus": "verified",
+    "requirements": "For engineering departments, candidates must have taken Physics, Chemistry and Mathematics in the GST test and obtained at least 20% in Mathematics. Mathematics and Physics departments require at least 20% in Mathematics. Pharmacy has separate GPA and subject requirements: see the official circular.",
+    "requirementsSource": "https://mail.pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
     "requirementsLastChecked": "2026-12-23T21:33:34+06:00",
     "documentTitle": "PUST GST Admission Eligibility Criteria (2026–2027)",
     "publicationDate": "2026-11-25",
@@ -7579,7 +7579,16 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       }
     },
-    "manualOverrides": {},
+    "manualOverrides": {
+      "requirements": {
+        "value": "For engineering departments, candidates must have taken Physics, Chemistry and Mathematics in the GST test and obtained at least 20% in Mathematics. Mathematics and Physics departments require at least 20% in Mathematics. Pharmacy has separate GPA and subject requirements: see the official circular.",
+        "sourceUrl": "https://mail.pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf"
+      },
+      "requirementsStatus": {
+        "value": "verified",
+        "sourceUrl": "https://mail.pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf"
+      }
+    },
     "confidenceScore": 0.75,
     "sourceDocumentHash": "fa12abb6353d86db8d2594b8d2bcadabe97b95d8b7cb1d0242fad16986006dfe",
     "revisionNumber": 2,
@@ -7589,6 +7598,6 @@ window.ADMISSION_EXAMS = [
     "applicationInstructions": "Admission related all information will be found on gstadmission.ac.bd",
     "previousRequirements": "Detailed Unit A eligibility criteria are published in a legacy Bijoy-encoded Bengali PDF and require OCR/visual verification before publishing verbatim. Check the official PUST PDF.",
     "requirementsChanged": true,
-    "subjectEligibility": "Department-wise specific subject requirements in HSC and Admission Test apply."
+    "subjectEligibility": "Department-specific conditions apply; consult the official circular."
   }
 ];
