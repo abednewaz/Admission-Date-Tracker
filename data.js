@@ -3319,7 +3319,7 @@ window.ADMISSION_EXAMS = [
     "previousRequirements": "Admission for foreign students is conducted directly through the International Affairs Office of CUET. All required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs. Admission is based on previous academic performance in Mathematics, Physics, Chemistry, and English, along with overall academic merit. Selected applicants will receive an official offer letter along with instructions regarding visa processing, enrollment, and accommodation",
     "requirements": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-24T20:17:58+06:00",
+    "requirementsLastChecked": "2026-12-25T13:32:28+06:00",
     "requirementsSource": "https://cuet.ac.bd/admission",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
@@ -3362,7 +3362,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": null,
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-24T20:17:58+06:00",
+    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
     "applicationInstructions": "application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
     "fieldProvenance": {
       "examDate": {
@@ -3418,9 +3418,9 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "aiValue": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://cuet.ac.bd/admission",
-        "documentHash": "c033cebf3676534b5a6f8ab828c3373f816317f266e97b5b5690fa01046d3e0e",
+        "documentHash": "68eb33f3c46e0e51d7e8abc366fec263518f229852d16dd8f92c3eb92822bf49",
         "confidence": 0.85,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3543,9 +3543,9 @@ window.ADMISSION_EXAMS = [
     "requiredDocuments": "required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs.",
     "documentTitle": "Admission - CUET",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "c033cebf3676534b5a6f8ab828c3373f816317f266e97b5b5690fa01046d3e0e",
+    "sourceDocumentHash": "68eb33f3c46e0e51d7e8abc366fec263518f229852d16dd8f92c3eb92822bf49",
     "confidenceScore": 0.85,
-    "revisionNumber": 6,
+    "revisionNumber": 7,
     "revisionHistory": [
       {
         "field": "examDateStart",
@@ -3832,8 +3832,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "10:00 AM–11:00 AM",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
-        "documentHash": "c5f28b185b2bb06887276ed80319fdb7872089e76258916b6aceefe01669dd8f",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "documentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
         "ocrMethod": "digital"
       },
       "applicationFee": {
@@ -3852,16 +3852,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": true,
         "aiValue": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc.",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
-        "documentHash": "fbdb160842b133a10b4a3e5379817d3ea496213b561317a3cb4a6d1610d945fe",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
         "ocrMethod": "digital"
       },
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "fbdb160842b133a10b4a3e5379817d3ea496213b561317a3cb4a6d1610d945fe",
+        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3871,9 +3871,9 @@ window.ADMISSION_EXAMS = [
           "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "fbdb160842b133a10b4a3e5379817d3ea496213b561317a3cb4a6d1610d945fe",
+        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3881,9 +3881,9 @@ window.ADMISSION_EXAMS = [
       "subjectEligibility": {
         "aiValue": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "fbdb160842b133a10b4a3e5379817d3ea496213b561317a3cb4a6d1610d945fe",
+        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3891,9 +3891,9 @@ window.ADMISSION_EXAMS = [
       "specialConditions": {
         "aiValue": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "fbdb160842b133a10b4a3e5379817d3ea496213b561317a3cb4a6d1610d945fe",
+        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4096,7 +4096,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "Tk 1,100",
     "examDateStatus": "confirmed",
     "examDateType": "written",
-    "lastVerifiedAt": "2026-12-24T20:17:58+06:00",
+    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
@@ -4112,8 +4112,8 @@ window.ADMISSION_EXAMS = [
     "sourceUrl": "https://admission.mist.ac.bd/apply",
     "documentTitle": "MIST - Admission Portal",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "fbdb160842b133a10b4a3e5379817d3ea496213b561317a3cb4a6d1610d945fe",
-    "revisionNumber": 33,
+    "sourceDocumentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
+    "revisionNumber": 35,
     "revisionHistory": [
       {
         "field": "admitCardDate",
@@ -4344,16 +4344,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": true,
         "aiValue": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
-        "documentHash": "c5f28b185b2bb06887276ed80319fdb7872089e76258916b6aceefe01669dd8f",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "documentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
         "ocrMethod": "digital"
       },
       "examShift": {
         "aiValue": "afternoon",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "c5f28b185b2bb06887276ed80319fdb7872089e76258916b6aceefe01669dd8f",
+        "documentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4361,9 +4361,9 @@ window.ADMISSION_EXAMS = [
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T20:17:58+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "c5f28b185b2bb06887276ed80319fdb7872089e76258916b6aceefe01669dd8f",
+        "documentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4554,7 +4554,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "Unit A: BDT 1,300; A+B: BDT 1,500 (see portal for D)",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-24T20:17:58+06:00",
+    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
@@ -4572,7 +4572,7 @@ window.ADMISSION_EXAMS = [
     "documentTitle": "MIST - Admission Portal",
     "publicationDate": "2027-01-18",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "c5f28b185b2bb06887276ed80319fdb7872089e76258916b6aceefe01669dd8f",
+    "sourceDocumentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
     "revisionNumber": 14,
     "revisionHistory": [
       {
@@ -4742,11 +4742,11 @@ window.ADMISSION_EXAMS = [
     "unit": "B Unit — Humanities",
     "examDate": "2027-03-20",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": ") HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Phy GP (6) HSC Chem GP (7) SSC GPA Unit-B: (1) MCQ score (2) MCQ BAN score (3) MCQ ENG scor",
-    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "previousRequirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "requirements": ") HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Phy GP (6) HSC Chem GP (7) SSC GPA Unit-B: (1) MCQ score (2) MCQ BAN score (3) MCQ ENG scor",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-24T11:01:09+06:00",
-    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
+    "requirementsLastChecked": "2026-12-25T13:32:28+06:00",
+    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
@@ -4782,16 +4782,16 @@ window.ADMISSION_EXAMS = [
       }
     },
     "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
+    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
     "applicationFee": "BDT 1,600",
     "gpaRequirements": {
       "sscMin": 2.75,
       "hscMin": 2.75,
-      "combinedMin": 6,
-      "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭ প্রতিষ্ঠাতা সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
+      "combinedMin": 6.0,
+      "summary": "এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭স সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
     },
-    "applicationInstructions": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
-    "subjectEligibility": "মানবিক শাখা হতে এইচএসিস/সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা নির্দিষ্ট যোগ্যতা সাপেক্ষে আবেদন করতে পারবে।",
+    "applicationInstructions": "ভর্তি পরীক্ষায় অংশগ্রহণের আবেদন ফি ১৬০০.০০ (এক হাজার ছয়শত মাত্র) টাকা অনলাইনে পরিশোধ করতে হবে।",
+    "subjectEligibility": "মানবিক শাখা সংক্রান্ত বিষয়সমূহ",
     "specialConditions": "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে।",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
@@ -4811,18 +4811,24 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "ai",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "overrideActive": false,
         "aiValue": ") HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Phy GP (6) HSC Chem GP (7) SSC GPA Unit-B: (1) MCQ score (2) MCQ BAN score (3) MCQ ENG scor",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "ocrMethod": "digital+gemini"
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1
       },
       "applicationOpenDate": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-        "activeSource": "official",
-        "confidence": 1,
-        "overrideActive": false
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "2026-12-15",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1
       },
       "applicationDeadline": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
@@ -4850,36 +4856,39 @@ window.ADMISSION_EXAMS = [
         "aiValue": {
           "sscMin": 2.75,
           "hscMin": 2.75,
-          "combinedMin": 6,
-          "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭ প্রতিষ্ঠাতা সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
+          "combinedMin": 6.0,
+          "summary": "এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭স সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "subjectEligibility": {
-        "aiValue": "মানবিক শাখা হতে এইচএসিস/সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা নির্দিষ্ট যোগ্যতা সাপেক্ষে আবেদন করতে পারবে।",
+        "aiValue": "মানবিক শাখা সংক্রান্ত বিষয়সমূহ",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "marksDistribution": {
-        "aiValue": "বাংলা: ৩৫, ইংরেজি: ৩৫, সাধারণ জ্ঞান: ৩০ (মোট ১০০ নম্বর)",
+        "aiValue": "বাংলা ৩৫, ইংরেজি ৩৫, সাধারণ জ্ঞান ৩০ (মোট ১০০ নম্বর)",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "syllabus": {
         "aiValue": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড, বাংলাদেশ কর্তৃক এইচএসসি পরীক্ষা ২০২৬-এর পাঠ্যসূচি অনুসারে",
@@ -4892,24 +4901,26 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "applicationInstructions": {
-        "aiValue": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
+        "aiValue": "ভর্তি পরীক্ষায় অংশগ্রহণের আবেদন ফি ১৬০০.০০ (এক হাজার ছয়শত মাত্র) টাকা অনলাইনে পরিশোধ করতে হবে।",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "documentTitle": {
-        "aiValue": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দে",
+        "aiValue": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালসমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দেশি",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "ocrMethod": {
         "aiValue": "digital+gemini",
@@ -4950,18 +4961,40 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "ocrMethod": "digital+gemini",
         "overrideActive": false
+      },
+      "examShift": {
+        "aiValue": "সকাল",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "confidence": 1.0,
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1,
+        "overrideActive": false
+      },
+      "evidencePageNumber": {
+        "aiValue": 1,
+        "activeSource": "ai",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "confidence": 1.0,
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1,
+        "overrideActive": false
       }
     },
     "canonicalUnitKey": "unit_b",
     "canonicalUnitLabel": "B Unit — Humanities",
     "circularPdfUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "marksDistribution": "বাংলা: ৩৫, ইংরেজি: ৩৫, সাধারণ জ্ঞান: ৩০ (মোট ১০০ নম্বর)",
+    "marksDistribution": "বাংলা ৩৫, ইংরেজি ৩৫, সাধারণ জ্ঞান ৩০ (মোট ১০০ নম্বর)",
     "syllabus": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড, বাংলাদেশ কর্তৃক এইচএসসি পরীক্ষা ২০২৬-এর পাঠ্যসূচি অনুসারে",
-    "documentTitle": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দে",
+    "documentTitle": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালসমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দেশি",
     "ocrMethod": "digital+gemini",
     "sourceDocumentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-    "confidenceScore": 0.75,
-    "revisionNumber": 3,
+    "confidenceScore": 1.0,
+    "revisionNumber": 4,
     "revisionHistory": [
       {
         "field": "examLocation",
@@ -4969,9 +5002,18 @@ window.ADMISSION_EXAMS = [
         "new": "নির্ধারিত কেন্দ্রে",
         "at": "2026-12-23T21:33:34+06:00",
         "hash": "575b88622835"
+      },
+      {
+        "field": "examShift",
+        "old": null,
+        "new": "সকাল",
+        "at": "2026-12-25T13:32:28+06:00",
+        "hash": "575b88622835"
       }
     ],
-    "requiredDocuments": "অনলাইনে সংশ্লিষ্ট নম্বরপত্র আপলোডসহ"
+    "requiredDocuments": "অনলাইনে সংশ্লিষ্ট নম্বরপত্র আপলোডসহ",
+    "examShift": "সকাল",
+    "evidencePageNumber": 1
   },
   {
     "admissionType": "Public / Centralized GST Cluster",
@@ -4988,11 +5030,11 @@ window.ADMISSION_EXAMS = [
     "unit": "C Unit — Business Studies",
     "examDate": "2027-03-19",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "HSC Marks (6) HSC BAN GP (7) HSC BAN Mark (8) HSC ENG GP (9) HSC ENG Mark (10) SSC GPA Unit-B (GCE & Others): (1) MCQ score (2) MCQ BAN score (3) MCQ ENG score (4) HSC GPA (5) HSC ENG GP (6) SSC GPA Unit-C: (1) MCQ score (2) MCQ ACC score (3) MCQ BOM score (4)",
-    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "previousRequirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "requirements": "HSC Marks (6) HSC BAN GP (7) HSC BAN Mark (8) HSC ENG GP (9) HSC ENG Mark (10) SSC GPA Unit-B (GCE & Others): (1) MCQ score (2) MCQ BAN score (3) MCQ ENG score (4) HSC GPA (5) HSC ENG GP (6) SSC GPA Unit-C: (1) MCQ score (2) MCQ ACC score (3) MCQ BOM score (4)",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-24T11:01:09+06:00",
-    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
+    "requirementsLastChecked": "2026-12-25T13:32:28+06:00",
+    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
@@ -5028,16 +5070,16 @@ window.ADMISSION_EXAMS = [
       }
     },
     "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
+    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
     "applicationFee": "BDT 1,600",
     "gpaRequirements": {
       "sscMin": 2.75,
       "hscMin": 2.75,
-      "combinedMin": 6,
-      "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭৫ সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
+      "combinedMin": 6.0,
+      "summary": "এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭৫ সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
     },
-    "applicationInstructions": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
-    "subjectEligibility": "বাণিজ্য শাখা হতে এইচএসিস/সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা নির্দিষ্ট যোগ্যতা সাপেক্ষে আবেদন করতে পারবে।",
+    "applicationInstructions": "ভর্তি পরীক্ষায় অংশগ্রহণের আবেদন ফি ১৬০০.০০ (এক হাজার ছয়শত মাত্র) টাকা অনলাইনে পরিশোধ করতে হবে।",
+    "subjectEligibility": "বাণিজ্য শাখা সংক্রান্ত বিষয়সমূহ",
     "specialConditions": "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে।",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
@@ -5057,18 +5099,24 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "ai",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "HSC Marks (6) HSC BAN GP (7) HSC BAN Mark (8) HSC ENG GP (9) HSC ENG Mark (10) SSC GPA Unit-B (GCE & Others): (1) MCQ score (2) MCQ BAN score (3) MCQ ENG score (4) HSC GPA (5) HSC ENG GP (6) SSC GPA Unit-C: (1) MCQ score (2) MCQ ACC score (3) MCQ BOM score (4)",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "ocrMethod": "digital+gemini"
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1
       },
       "applicationOpenDate": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-        "activeSource": "official",
-        "confidence": 1,
-        "overrideActive": false
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "2026-12-15",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1
       },
       "applicationDeadline": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
@@ -5096,36 +5144,39 @@ window.ADMISSION_EXAMS = [
         "aiValue": {
           "sscMin": 2.75,
           "hscMin": 2.75,
-          "combinedMin": 6,
-          "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭৫ সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
+          "combinedMin": 6.0,
+          "summary": "এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ২.৭৫ সহ সর্বমোট জিপিএ কমপক্ষে ৬.০০ থাকতে হবে।"
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "subjectEligibility": {
-        "aiValue": "বাণিজ্য শাখা হতে এইচএসিস/সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা নির্দিষ্ট যোগ্যতা সাপেক্ষে আবেদন করতে পারবে।",
+        "aiValue": "বাণিজ্য শাখা সংক্রান্ত বিষয়সমূহ",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "marksDistribution": {
-        "aiValue": "হিসাব বিজ্ঞান: ৩৫, ব্যবসায় সংগঠন ও ব্যবস্থাপনা: ৩৫, বাংলা: ১৫, ইংরেজি: ১৫ (মোট ১০০ নম্বর)",
+        "aiValue": "হিসাব বিজ্ঞান ৩৫, ব্যবসায় সংগঠন ও ব্যবস্থাপনা ৩৫, বাংলা ১৫, ইংরেজি ১৫ (মোট ১০০ নম্বর)",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "syllabus": {
         "aiValue": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড, বাংলাদেশ কর্তৃক এইচএসসি পরীক্ষা ২০২৬-এর পাঠ্যসূচি অনুসারে",
@@ -5138,24 +5189,26 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "applicationInstructions": {
-        "aiValue": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
+        "aiValue": "ভর্তি পরীক্ষায় অংশগ্রহণের আবেদন ফি ১৬০০.০০ (এক হাজার ছয়শত মাত্র) টাকা অনলাইনে পরিশোধ করতে হবে।",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "documentTitle": {
-        "aiValue": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দে",
+        "aiValue": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালসমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দেশি",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "ocrMethod": {
         "aiValue": "digital+gemini",
@@ -5196,18 +5249,40 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "ocrMethod": "digital+gemini",
         "overrideActive": false
+      },
+      "examShift": {
+        "aiValue": "সকাল",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "confidence": 1.0,
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1,
+        "overrideActive": false
+      },
+      "evidencePageNumber": {
+        "aiValue": 1,
+        "activeSource": "ai",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "confidence": 1.0,
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1,
+        "overrideActive": false
       }
     },
     "canonicalUnitKey": "unit_c",
     "canonicalUnitLabel": "C Unit — Business Studies",
     "circularPdfUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "marksDistribution": "হিসাব বিজ্ঞান: ৩৫, ব্যবসায় সংগঠন ও ব্যবস্থাপনা: ৩৫, বাংলা: ১৫, ইংরেজি: ১৫ (মোট ১০০ নম্বর)",
+    "marksDistribution": "হিসাব বিজ্ঞান ৩৫, ব্যবসায় সংগঠন ও ব্যবস্থাপনা ৩৫, বাংলা ১৫, ইংরেজি ১৫ (মোট ১০০ নম্বর)",
     "syllabus": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড, বাংলাদেশ কর্তৃক এইচএসসি পরীক্ষা ২০২৬-এর পাঠ্যসূচি অনুসারে",
-    "documentTitle": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দে",
+    "documentTitle": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালসমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দেশি",
     "ocrMethod": "digital+gemini",
     "sourceDocumentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-    "confidenceScore": 0.75,
-    "revisionNumber": 3,
+    "confidenceScore": 1.0,
+    "revisionNumber": 4,
     "revisionHistory": [
       {
         "field": "examLocation",
@@ -5215,9 +5290,18 @@ window.ADMISSION_EXAMS = [
         "new": "নির্ধারিত কেন্দ্রে",
         "at": "2026-12-23T21:33:34+06:00",
         "hash": "575b88622835"
+      },
+      {
+        "field": "examShift",
+        "old": null,
+        "new": "সকাল",
+        "at": "2026-12-25T13:32:28+06:00",
+        "hash": "575b88622835"
       }
     ],
-    "requiredDocuments": "অনলাইনে সংশ্লিষ্ট নম্বরপত্র আপলোডসহ"
+    "requiredDocuments": "অনলাইনে সংশ্লিষ্ট নম্বরপত্র আপলোডসহ",
+    "examShift": "সকাল",
+    "evidencePageNumber": 1
   },
   {
     "admissionType": "Public / Centralized GST Cluster",
@@ -5234,11 +5318,11 @@ window.ADMISSION_EXAMS = [
     "unit": "A Unit — Science",
     "examDate": "2027-03-27",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "ার িতনিট ইউিনেটর েমধাকৰ্ম পৰ্স্তুত করা হেব: Unit – A: (1) MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Marks (6) HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy sco",
-    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "previousRequirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
+    "requirements": "ার িতনিট ইউিনেটর েমধাকৰ্ম পৰ্স্তুত করা হেব: Unit – A: (1) MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Marks (6) HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy sco",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-24T11:01:09+06:00",
-    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
+    "requirementsLastChecked": "2026-12-25T13:32:28+06:00",
+    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
@@ -5274,17 +5358,17 @@ window.ADMISSION_EXAMS = [
       }
     },
     "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
+    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
     "applicationFee": "BDT 1,600 (Architecture drawing practical: additional BDT 600)",
     "gpaRequirements": {
-      "sscMin": 3,
-      "hscMin": 3,
+      "sscMin": 3.0,
+      "hscMin": 3.0,
       "combinedMin": 6.5,
-      "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ সর্বমোট জিপিএ কমপক্ষে ৬.৫০ থাকতে হবে।"
+      "summary": "এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ সর্বমোট জিপিএ কমপক্ষে ৬.৫০ থাকতে হবে।"
     },
-    "applicationInstructions": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
-    "subjectEligibility": "পদার্থবিজ্ঞান ও রসায়ন বিষয়ে পরীক্ষা দেওয়া বাধ্যতামূলক। গণিত ও জীববিদ্যার মধ্যে অন্তত একটি বিষয়ে অবশ্যই পরীক্ষা দিতে হবে। তবে অন্যটির পরিবর্তে বাংলা অথবা ইংরেজি বিষয়ে পরীক্ষা দেওয়া যাবে।",
-    "specialConditions": "প্রতিটি ভুল উত্তরের জন্য ০.২৫ নম্বর কাটা যাবে। আর্কিটেকচার বিষয়ে আবেদনকারীর ক্ষেত্রে ব্যবহারিক পরীক্ষায় অংশগ্রহণের জন্য A ইউনিটের MCQ পরীক্ষায় অংশগ্রহণ করা বাধ্যতামূলক। Architecture drawing practical: 27 March 2027, 3:00–4:00 PM; additional practical fee BDT 600.",
+    "applicationInstructions": "ভর্তি পরীক্ষায় অংশগ্রহণের আবেদন ফি ১৬০০.০০ (এক হাজার ছয়শত মাত্র) টাকা অনলাইনে পরিশোধ করতে হবে। আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd)-এ পাওয়া যাবে।",
+    "subjectEligibility": "পদার্থবিদ্যা ও রসায়ন বিষয়ে পরীক্ষা দেওয়া বাধ্যতামূলক। গণিত ও জীববিদ্যার মধ্যে অন্তত একটি বিষয়ে অবশ্যই পরীক্ষা দিতে হবে। তবে অন্যটির পরিবর্তে বাংলা অথবা ইংরেজি বিষয়ে পরীক্ষা দেওয়া যাবে।",
+    "specialConditions": "আর্কিটেকচার বিষয়ে আবেদনকারীর ক্ষেত্রে ব্যবহারিক পরীক্ষায় অংশগ্রহণের জন্য A ইউনিটের MCQ পরীক্ষায় অংশগ্রহণ করা বাধ্যতামূলক।",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
     "fieldProvenance": {
@@ -5303,18 +5387,24 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "activeSource": "ai",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "ার িতনিট ইউিনেটর েমধাকৰ্ম পৰ্স্তুত করা হেব: Unit – A: (1) MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Marks (6) HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy sco",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "ocrMethod": "digital+gemini"
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1
       },
       "applicationOpenDate": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-        "activeSource": "official",
-        "confidence": 1,
-        "overrideActive": false
+        "activeSource": "ai",
+        "confidence": 1.0,
+        "overrideActive": false,
+        "aiValue": "2026-12-15",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1
       },
       "applicationDeadline": {
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
@@ -5340,38 +5430,41 @@ window.ADMISSION_EXAMS = [
       },
       "gpaRequirements": {
         "aiValue": {
-          "sscMin": 3,
-          "hscMin": 3,
+          "sscMin": 3.0,
+          "hscMin": 3.0,
           "combinedMin": 6.5,
-          "summary": "এসএসিস/সমমান ও এইচএসিস/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ সর্বমোট জিপিএ কমপক্ষে ৬.৫০ থাকতে হবে।"
+          "summary": "এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ সর্বমোট জিপিএ কমপক্ষে ৬.৫০ থাকতে হবে।"
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "subjectEligibility": {
-        "aiValue": "পদার্থবিজ্ঞান ও রসায়ন বিষয়ে পরীক্ষা দেওয়া বাধ্যতামূলক। গণিত ও জীববিদ্যার মধ্যে অন্তত একটি বিষয়ে অবশ্যই পরীক্ষা দিতে হবে। তবে অন্যটির পরিবর্তে বাংলা অথবা ইংরেজি বিষয়ে পরীক্ষা দেওয়া যাবে।",
+        "aiValue": "পদার্থবিদ্যা ও রসায়ন বিষয়ে পরীক্ষা দেওয়া বাধ্যতামূলক। গণিত ও জীববিদ্যার মধ্যে অন্তত একটি বিষয়ে অবশ্যই পরীক্ষা দিতে হবে। তবে অন্যটির পরিবর্তে বাংলা অথবা ইংরেজি বিষয়ে পরীক্ষা দেওয়া যাবে।",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "marksDistribution": {
-        "aiValue": "পদার্থবিজ্ঞান: ২৫, রসায়ন: ২৫, গণিত: ২৫, জীববিদ্যা: ২৫, বাংলা: ২৫, ইংরেজি: ২৫ (মোট চারটি বিষয়ে পরীক্ষা দিতে হবে, ১০০ নম্বর)",
+        "aiValue": "পদার্থবিদ্যা ২৫, রসায়ন ২৫, গণিত ২৫, জীববিদ্যা ২৫, বাংলা ২৫, ইংরেজি ২৫ (মোট চারটি বিষয়ে পরীক্ষা দিতে হবে)",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "syllabus": {
         "aiValue": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড, বাংলাদেশ কর্তৃক এইচএসসি পরীক্ষা ২০২৬-এর পাঠ্যসূচি অনুসারে",
@@ -5384,24 +5477,26 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "applicationInstructions": {
-        "aiValue": "আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd) পাওয়া যাবে।",
+        "aiValue": "ভর্তি পরীক্ষায় অংশগ্রহণের আবেদন ফি ১৬০০.০০ (এক হাজার ছয়শত মাত্র) টাকা অনলাইনে পরিশোধ করতে হবে। আবেদন করার পদ্ধতি GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের সমন্বিত ভর্তি পরীক্ষার ওয়েবসাইটে (www.gstadmission.ac.bd)-এ পাওয়া যাবে।",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "documentTitle": {
-        "aiValue": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দে",
+        "aiValue": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালসমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দেশি",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
         "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
         "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-        "confidence": 0.75,
+        "confidence": 1.0,
         "ocrMethod": "digital+gemini",
-        "overrideActive": false
+        "overrideActive": false,
+        "pageNumber": 1
       },
       "ocrMethod": {
         "aiValue": "digital+gemini",
@@ -5432,18 +5527,51 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "ocrMethod": "digital+gemini",
         "overrideActive": false
+      },
+      "examShift": {
+        "aiValue": "সকাল",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "confidence": 1.0,
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1,
+        "overrideActive": false
+      },
+      "specialConditions": {
+        "aiValue": "আর্কিটেকচার বিষয়ে আবেদনকারীর ক্ষেত্রে ব্যবহারিক পরীক্ষায় অংশগ্রহণের জন্য A ইউনিটের MCQ পরীক্ষায় অংশগ্রহণ করা বাধ্যতামূলক।",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "confidence": 1.0,
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1,
+        "overrideActive": false
+      },
+      "evidencePageNumber": {
+        "aiValue": 1,
+        "activeSource": "ai",
+        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "sourceUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+        "documentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
+        "confidence": 1.0,
+        "ocrMethod": "digital+gemini",
+        "pageNumber": 1,
+        "overrideActive": false
       }
     },
     "canonicalUnitKey": "unit_a",
     "canonicalUnitLabel": "A Unit — Science",
     "circularPdfUrl": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
-    "marksDistribution": "পদার্থবিজ্ঞান: ২৫, রসায়ন: ২৫, গণিত: ২৫, জীববিদ্যা: ২৫, বাংলা: ২৫, ইংরেজি: ২৫ (মোট চারটি বিষয়ে পরীক্ষা দিতে হবে, ১০০ নম্বর)",
+    "marksDistribution": "পদার্থবিদ্যা ২৫, রসায়ন ২৫, গণিত ২৫, জীববিদ্যা ২৫, বাংলা ২৫, ইংরেজি ২৫ (মোট চারটি বিষয়ে পরীক্ষা দিতে হবে)",
     "syllabus": "জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড, বাংলাদেশ কর্তৃক এইচএসসি পরীক্ষা ২০২৬-এর পাঠ্যসূচি অনুসারে",
-    "documentTitle": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দে",
+    "documentTitle": "GST (General, Science & Technology) গুচ্ছভুক্ত বিশ্ববিদ্যালসমূহের স্নাতক প্রথম বর্ষ সমন্বিত ভর্তি পরীক্ষা শিক্ষাবর্ষ: ২০২৬-২০২৭ আবেদন ও ভর্তি সংক্রান্ত নির্দেশি",
     "ocrMethod": "digital+gemini",
     "sourceDocumentHash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
-    "confidenceScore": 0.75,
-    "revisionNumber": 3,
+    "confidenceScore": 1.0,
+    "revisionNumber": 4,
     "revisionHistory": [
       {
         "field": "examLocation",
@@ -5451,9 +5579,18 @@ window.ADMISSION_EXAMS = [
         "new": "নির্ধারিত কেন্দ্রে",
         "at": "2026-12-23T21:33:34+06:00",
         "hash": "575b88622835"
+      },
+      {
+        "field": "examShift",
+        "old": null,
+        "new": "সকাল",
+        "at": "2026-12-25T13:32:28+06:00",
+        "hash": "575b88622835"
       }
     ],
-    "requiredDocuments": "অনলাইনে সংশ্লিষ্ট নম্বরপত্র আপলোডসহ"
+    "requiredDocuments": "অনলাইনে সংশ্লিষ্ট নম্বরপত্র আপলোডসহ",
+    "examShift": "সকাল",
+    "evidencePageNumber": 1
   },
   {
     "universityName": "International Islamic University Chittagong",
