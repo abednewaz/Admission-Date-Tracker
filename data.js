@@ -1951,7 +1951,7 @@ window.ADMISSION_EXAMS = [
     "unit": "Business Studies",
     "admissionType": "Public / Centralized",
     "applicationOpenDate": "2026-11-15",
-    "applicationDeadline": "2027-01-31",
+    "applicationDeadline": "2026-11-30",
     "examDate": "2027-02-12",
     "examTime": "11:00 AM–12:00 PM; 03:00 PM–04:00 PM (two shifts)",
     "examLocation": "Rajshahi, Dhaka, Chattogram, Khulna, Rangpur, Sylhet, Mymensingh and Barishal",
@@ -1963,36 +1963,53 @@ window.ADMISSION_EXAMS = [
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsByGroup": {
       "science": {
-        "eligible": false,
-        "text": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে",
-        "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+        "eligible": true,
+        "text": "বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০ পেতে হবে।",
+        "status": "verified",
+        "sscMin": 3.5,
+        "hscMin": 3.5,
+        "combinedMin": 7.5,
+        "previousText": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে"
       },
       "business": {
         "eligible": true,
-        "text": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
+        "text": "বাণিজ্য শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
         "status": "verified",
-        "sscMin": null,
-        "hscMin": null,
-        "combinedMin": null,
-        "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+        "sscMin": 3.0,
+        "hscMin": 3.0,
+        "combinedMin": 6.5,
+        "previousText": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;"
       },
       "humanities": {
         "eligible": true,
-        "text": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম",
-        "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+        "text": "মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+        "status": "verified",
+        "sscMin": 3.0,
+        "hscMin": 3.0,
+        "combinedMin": 6.5,
+        "previousText": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম"
       },
       "madrasa": {
         "eligible": null,
         "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
       },
       "technical": {
-        "eligible": null,
-        "text": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
-        "previousText": "Important Dates Online Application Nov 15, 2026 12:00 PM - Nov 30, 2026 11:59 PM Admit Card Download To Be Announced Admission Test (Unit - B) Feb 12, 2027 Admission Test (Unit - C) Feb 13, 2027 Admission Test (Unit - A) Feb 20, 2027 Undergraduate Admission 2026-2027 ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
+        "eligible": true,
+        "text": "কারিগরী শিক্ষা বোর্ডের অধীন কারিগরী শিক্ষা প্রতিষ্ঠানসমূহ থেকে ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ ৫.০০ স্কেলে নির্ধারিত হবে।",
+        "status": "verified",
+        "sscMin": null,
+        "hscMin": null,
+        "combinedMin": null,
+        "previousText": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
       },
       "oLevelALevel": {
-        "eligible": null,
-        "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+        "eligible": true,
+        "text": "জিসিই O লেভেল পরীক্ষায় ৫টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত ২টি বিষয়ে উত্তীর্ণ হতে হবে এবং উভয় লেভেলে মোট ৭টি বিষয়ের মধ্যে ৪টি বিষয়ে কমপক্ষে B গ্রেড এবং ৩টি বিষয়ে কমপক্ষে C গ্রেড পেতে হবে।",
+        "status": "verified",
+        "sscMin": null,
+        "hscMin": null,
+        "combinedMin": null,
+        "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
       },
       "others": {
         "eligible": null,
@@ -2000,68 +2017,85 @@ window.ADMISSION_EXAMS = [
       }
     },
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-23T21:33:34+06:00",
-    "requirementsSource": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
+    "requirementsLastChecked": "2026-12-26T13:08:16+06:00",
+    "requirementsSource": "https://admission.ru.ac.bd/",
     "requirementsStatus": "verified",
-    "requirements": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
+    "requirements": "২০২৫ ও ২০২৬ সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
     "canonicalUnitKey": "unit_b",
     "canonicalUnitLabel": "Business Studies",
     "fieldProvenance": {
       "applicationDeadline": {
-        "aiValue": "2027-01-31",
+        "aiValue": "2026-11-30",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
       "requirements": {
-        "aiValue": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
+        "aiValue": "২০২৫ ও ২০২৬ সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
       "requirementsByGroup": {
         "aiValue": {
           "science": {
-            "eligible": false,
-            "text": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে",
-            "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+            "eligible": true,
+            "text": "বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০ পেতে হবে।",
+            "status": "verified",
+            "sscMin": 3.5,
+            "hscMin": 3.5,
+            "combinedMin": 7.5,
+            "previousText": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে"
           },
           "business": {
             "eligible": true,
-            "text": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
+            "text": "বাণিজ্য শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
             "status": "verified",
-            "sscMin": null,
-            "hscMin": null,
-            "combinedMin": null,
-            "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+            "sscMin": 3.0,
+            "hscMin": 3.0,
+            "combinedMin": 6.5,
+            "previousText": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;"
           },
           "humanities": {
             "eligible": true,
-            "text": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম",
-            "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+            "text": "মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+            "status": "verified",
+            "sscMin": 3.0,
+            "hscMin": 3.0,
+            "combinedMin": 6.5,
+            "previousText": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম"
           },
           "madrasa": {
             "eligible": null,
             "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
           },
           "technical": {
-            "eligible": null,
-            "text": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
-            "previousText": "Important Dates Online Application Nov 15, 2026 12:00 PM - Nov 30, 2026 11:59 PM Admit Card Download To Be Announced Admission Test (Unit - B) Feb 12, 2027 Admission Test (Unit - C) Feb 13, 2027 Admission Test (Unit - A) Feb 20, 2027 Undergraduate Admission 2026-2027 ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
+            "eligible": true,
+            "text": "কারিগরী শিক্ষা বোর্ডের অধীন কারিগরী শিক্ষা প্রতিষ্ঠানসমূহ থেকে ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ ৫.০০ স্কেলে নির্ধারিত হবে।",
+            "status": "verified",
+            "sscMin": null,
+            "hscMin": null,
+            "combinedMin": null,
+            "previousText": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
           },
           "oLevelALevel": {
-            "eligible": null,
-            "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+            "eligible": true,
+            "text": "জিসিই O লেভেল পরীক্ষায় ৫টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত ২টি বিষয়ে উত্তীর্ণ হতে হবে এবং উভয় লেভেলে মোট ৭টি বিষয়ের মধ্যে ৪টি বিষয়ে কমপক্ষে B গ্রেড এবং ৩টি বিষয়ে কমপক্ষে C গ্রেড পেতে হবে।",
+            "status": "verified",
+            "sscMin": null,
+            "hscMin": null,
+            "combinedMin": null,
+            "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
           },
           "others": {
             "eligible": null,
@@ -2069,11 +2103,11 @@ window.ADMISSION_EXAMS = [
           }
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
@@ -2090,14 +2124,17 @@ window.ADMISSION_EXAMS = [
       },
       "gpaRequirements": {
         "aiValue": {
-          "summary": "Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system;"
+          "sscMin": 3.0,
+          "hscMin": 3.0,
+          "combinedMin": 6.5,
+          "summary": "মানব শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০। বিজ্ঞান শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০। বাণিজ্য শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০।"
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
@@ -2124,13 +2161,13 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "documentTitle": {
-        "aiValue": "University of Rajshahi Undergraduate/Masters Program Admission Information for International Students",
+        "aiValue": "University of Rajshahi Undergraduate Admission 2026-2027",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
@@ -2146,31 +2183,94 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "ocrMethod": {
-        "aiValue": "digital+gemini",
+        "aiValue": "gemini-vision",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
+        "overrideActive": false
+      },
+      "applicationOpenDate": {
+        "aiValue": "2026-11-15",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDate": {
+        "aiValue": "2027-02-12",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateStart": {
+        "aiValue": "2027-02-12",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateEnd": {
+        "aiValue": "2027-02-12",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateStatus": {
+        "aiValue": "confirmed",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateType": {
+        "aiValue": "exact",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
     },
-    "previousRequirements": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply.",
+    "previousRequirements": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
     "circularPdfUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
     "gpaRequirements": {
-      "summary": "Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system;"
+      "sscMin": 3.0,
+      "hscMin": 3.0,
+      "combinedMin": 6.5,
+      "summary": "মানব শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০। বিজ্ঞান শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০। বাণিজ্য শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০।"
     },
     "applicationInstructions": "International students seeking admission in the University of Rajshahi have to follow the seven steps to complete the admission process: 1. Go through the `Information for International Students' available on University website (www.ru.ac.bd); 2. Download the prescribed application form from the link; 3. Fill-up the form properly. Incomplete application will not be processed. A",
     "requiredDocuments": "All academic records (certificates); Marks Certificate /Transcript of the last public examination passed; Photo (passport size, taken within 3 months); A copy of the detailed syllabus of the last public examination passed; A copy of valid passport showing the name, photo, nationality and the passport number of the appl",
-    "documentTitle": "University of Rajshahi Undergraduate/Masters Program Admission Information for International Students",
+    "documentTitle": "University of Rajshahi Undergraduate Admission 2026-2027",
     "evidencePageNumber": 1,
-    "ocrMethod": "digital+gemini",
-    "sourceDocumentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-    "confidenceScore": 1,
-    "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
-    "revisionNumber": 2,
+    "ocrMethod": "gemini-vision",
+    "sourceDocumentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+    "confidenceScore": 1.0,
+    "lastVerifiedAt": "2026-12-26T13:08:16+06:00",
+    "revisionNumber": 3,
     "revisionHistory": [
       {
         "field": "applicationDeadline",
@@ -2178,8 +2278,47 @@ window.ADMISSION_EXAMS = [
         "new": "2027-01-31",
         "at": "2026-12-23T21:33:34+06:00",
         "hash": "bb52078c8c25"
+      },
+      {
+        "field": "applicationDeadline",
+        "old": "2027-01-31",
+        "new": "2026-11-30",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateStart",
+        "old": null,
+        "new": "2027-02-12",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateEnd",
+        "old": null,
+        "new": "2027-02-12",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateStatus",
+        "old": null,
+        "new": "confirmed",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateType",
+        "old": null,
+        "new": "exact",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
       }
-    ]
+    ],
+    "examDateStart": "2027-02-12",
+    "examDateEnd": "2027-02-12",
+    "examDateStatus": "confirmed",
+    "examDateType": "exact"
   },
   {
     "id": "e20",
@@ -2188,7 +2327,7 @@ window.ADMISSION_EXAMS = [
     "unit": "Science (Engg, Life Sci, Agri)",
     "admissionType": "Public / Centralized",
     "applicationOpenDate": "2026-11-15",
-    "applicationDeadline": "2027-01-31",
+    "applicationDeadline": "2026-11-30",
     "examDate": "2027-02-13",
     "examTime": "11:00 AM–12:00 PM; 01:00 PM–02:00 PM (two shifts)",
     "examLocation": "Rajshahi, Dhaka, Chattogram, Khulna, Rangpur, Sylhet, Mymensingh and Barishal",
@@ -2201,30 +2340,52 @@ window.ADMISSION_EXAMS = [
     "requirementsByGroup": {
       "science": {
         "eligible": true,
-        "text": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে",
-        "previousText": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;"
+        "text": "বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০ পেতে হবে।",
+        "status": "verified",
+        "sscMin": 3.5,
+        "hscMin": 3.5,
+        "combinedMin": 7.5,
+        "previousText": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে"
       },
       "business": {
         "eligible": true,
-        "text": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
+        "text": "বাণিজ্য শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+        "status": "verified",
+        "sscMin": 3.0,
+        "hscMin": 3.0,
+        "combinedMin": 6.5,
+        "previousText": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
       },
       "humanities": {
         "eligible": true,
-        "text": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম",
-        "previousText": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
+        "text": "মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+        "status": "verified",
+        "sscMin": 3.0,
+        "hscMin": 3.0,
+        "combinedMin": 6.5,
+        "previousText": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম"
       },
       "madrasa": {
         "eligible": null,
         "text": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
       },
       "technical": {
-        "eligible": null,
-        "text": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
-        "previousText": "Important Dates Online Application Nov 15, 2026 12:00 PM - Nov 30, 2026 11:59 PM Admit Card Download To Be Announced Admission Test (Unit - B) Feb 12, 2027 Admission Test (Unit - C) Feb 13, 2027 Admission Test (Unit - A) Feb 20, 2027 Undergraduate Admission 2026-2027 ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
+        "eligible": true,
+        "text": "কারিগরী শিক্ষা বোর্ডের অধীন কারিগরী শিক্ষা প্রতিষ্ঠানসমূহ থেকে ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ ৫.০০ স্কেলে নির্ধারিত হবে।",
+        "status": "verified",
+        "sscMin": null,
+        "hscMin": null,
+        "combinedMin": null,
+        "previousText": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
       },
       "oLevelALevel": {
-        "eligible": null,
-        "text": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
+        "eligible": true,
+        "text": "জিসিই O লেভেল পরীক্ষায় ৫টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত ২টি বিষয়ে উত্তীর্ণ হতে হবে এবং উভয় লেভেলে মোট ৭টি বিষয়ের মধ্যে ৪টি বিষয়ে কমপক্ষে B গ্রেড এবং ৩টি বিষয়ে কমপক্ষে C গ্রেড পেতে হবে।",
+        "status": "verified",
+        "sscMin": null,
+        "hscMin": null,
+        "combinedMin": null,
+        "previousText": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
       },
       "others": {
         "eligible": null,
@@ -2232,32 +2393,32 @@ window.ADMISSION_EXAMS = [
       }
     },
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-24T11:01:09+06:00",
-    "requirementsSource": "https://admission.ru.ac.bd",
+    "requirementsLastChecked": "2026-12-26T13:08:16+06:00",
+    "requirementsSource": "https://admission.ru.ac.bd/",
     "requirementsStatus": "verified",
-    "requirements": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
+    "requirements": "২০২৫ ও ২০২৬ সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
     "canonicalUnitKey": "unit_c",
     "canonicalUnitLabel": "Science (Engg, Life Sci, Agri)",
     "fieldProvenance": {
       "applicationDeadline": {
-        "aiValue": "2027-01-31",
+        "aiValue": "2026-11-30",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
       "requirements": {
-        "aiValue": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
+        "aiValue": "২০২৫ ও ২০২৬ সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
@@ -2265,34 +2426,52 @@ window.ADMISSION_EXAMS = [
         "aiValue": {
           "science": {
             "eligible": true,
-            "text": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
+            "text": "বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০ পেতে হবে।",
             "status": "verified",
-            "sscMin": null,
-            "hscMin": null,
-            "combinedMin": null,
+            "sscMin": 3.5,
+            "hscMin": 3.5,
+            "combinedMin": 7.5,
             "previousText": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে"
           },
           "business": {
             "eligible": true,
-            "text": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
+            "text": "বাণিজ্য শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+            "status": "verified",
+            "sscMin": 3.0,
+            "hscMin": 3.0,
+            "combinedMin": 6.5,
+            "previousText": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
           },
           "humanities": {
             "eligible": true,
-            "text": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম",
-            "previousText": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
+            "text": "মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+            "status": "verified",
+            "sscMin": 3.0,
+            "hscMin": 3.0,
+            "combinedMin": 6.5,
+            "previousText": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম"
           },
           "madrasa": {
             "eligible": null,
             "text": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
           },
           "technical": {
-            "eligible": null,
-            "text": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
-            "previousText": "Important Dates Online Application Nov 15, 2026 12:00 PM - Nov 30, 2026 11:59 PM Admit Card Download To Be Announced Admission Test (Unit - B) Feb 12, 2027 Admission Test (Unit - C) Feb 13, 2027 Admission Test (Unit - A) Feb 20, 2027 Undergraduate Admission 2026-2027 ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
+            "eligible": true,
+            "text": "কারিগরী শিক্ষা বোর্ডের অধীন কারিগরী শিক্ষা প্রতিষ্ঠানসমূহ থেকে ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ ৫.০০ স্কেলে নির্ধারিত হবে।",
+            "status": "verified",
+            "sscMin": null,
+            "hscMin": null,
+            "combinedMin": null,
+            "previousText": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
           },
           "oLevelALevel": {
-            "eligible": null,
-            "text": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
+            "eligible": true,
+            "text": "জিসিই O লেভেল পরীক্ষায় ৫টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত ২টি বিষয়ে উত্তীর্ণ হতে হবে এবং উভয় লেভেলে মোট ৭টি বিষয়ের মধ্যে ৪টি বিষয়ে কমপক্ষে B গ্রেড এবং ৩টি বিষয়ে কমপক্ষে C গ্রেড পেতে হবে।",
+            "status": "verified",
+            "sscMin": null,
+            "hscMin": null,
+            "combinedMin": null,
+            "previousText": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply."
           },
           "others": {
             "eligible": null,
@@ -2300,11 +2479,11 @@ window.ADMISSION_EXAMS = [
           }
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
@@ -2321,14 +2500,17 @@ window.ADMISSION_EXAMS = [
       },
       "gpaRequirements": {
         "aiValue": {
-          "summary": "Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system;"
+          "sscMin": 3.0,
+          "hscMin": 3.0,
+          "combinedMin": 6.5,
+          "summary": "মানব শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০। বিজ্ঞান শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০। বাণিজ্য শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০।"
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
@@ -2355,13 +2537,13 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "documentTitle": {
-        "aiValue": "University of Rajshahi Undergraduate/Masters Program Admission Information for International Students",
+        "aiValue": "University of Rajshahi Undergraduate Admission 2026-2027",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
         "overrideActive": false
       },
@@ -2377,31 +2559,94 @@ window.ADMISSION_EXAMS = [
         "overrideActive": false
       },
       "ocrMethod": {
-        "aiValue": "digital+gemini",
+        "aiValue": "gemini-vision",
         "activeSource": "ai",
-        "updatedAt": "2026-12-23T21:33:34+06:00",
-        "sourceUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
-        "documentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-        "confidence": 1,
-        "ocrMethod": "digital+gemini",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "pageNumber": 1,
+        "overrideActive": false
+      },
+      "applicationOpenDate": {
+        "aiValue": "2026-11-15",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDate": {
+        "aiValue": "2027-02-13",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateStart": {
+        "aiValue": "2027-02-13",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateEnd": {
+        "aiValue": "2027-02-13",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateStatus": {
+        "aiValue": "confirmed",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateType": {
+        "aiValue": "exact",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
         "overrideActive": false
       }
     },
-    "previousRequirements": "Rajshahi University Unit C: HSC/equivalent passed in 2025 or 2026; Science applicants need minimum GPA 3.50 in both SSC and HSC/equivalent including 4th subject, combined GPA 7.50. O/A-Level and department-specific conditions also apply.",
+    "previousRequirements": "Applicants have standard twelve years of formal education outside of Bangladesh; Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system; Have to apply for admission within two years from the date of completion of the standard twelve years education;",
     "circularPdfUrl": "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf",
     "gpaRequirements": {
-      "summary": "Students passed the standard School/ Higher School Certificate/ ‘O’ Level examinations having at least 60% marks in traditional system or grade B in grading system;"
+      "sscMin": 3.0,
+      "hscMin": 3.0,
+      "combinedMin": 6.5,
+      "summary": "মানব শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০। বিজ্ঞান শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০। বাণিজ্য শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০।"
     },
     "applicationInstructions": "International students seeking admission in the University of Rajshahi have to follow the seven steps to complete the admission process: 1. Go through the `Information for International Students' available on University website (www.ru.ac.bd); 2. Download the prescribed application form from the link; 3. Fill-up the form properly. Incomplete application will not be processed. A",
     "requiredDocuments": "All academic records (certificates); Marks Certificate /Transcript of the last public examination passed; Photo (passport size, taken within 3 months); A copy of the detailed syllabus of the last public examination passed; A copy of valid passport showing the name, photo, nationality and the passport number of the appl",
-    "documentTitle": "University of Rajshahi Undergraduate/Masters Program Admission Information for International Students",
+    "documentTitle": "University of Rajshahi Undergraduate Admission 2026-2027",
     "evidencePageNumber": 1,
-    "ocrMethod": "digital+gemini",
-    "sourceDocumentHash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
-    "confidenceScore": 1,
-    "lastVerifiedAt": "2026-12-23T21:33:34+06:00",
-    "revisionNumber": 2,
+    "ocrMethod": "gemini-vision",
+    "sourceDocumentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+    "confidenceScore": 1.0,
+    "lastVerifiedAt": "2026-12-26T13:08:16+06:00",
+    "revisionNumber": 3,
     "revisionHistory": [
       {
         "field": "applicationDeadline",
@@ -2409,8 +2654,47 @@ window.ADMISSION_EXAMS = [
         "new": "2027-01-31",
         "at": "2026-12-23T21:33:34+06:00",
         "hash": "bb52078c8c25"
+      },
+      {
+        "field": "applicationDeadline",
+        "old": "2027-01-31",
+        "new": "2026-11-30",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateStart",
+        "old": null,
+        "new": "2027-02-13",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateEnd",
+        "old": null,
+        "new": "2027-02-13",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateStatus",
+        "old": null,
+        "new": "confirmed",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateType",
+        "old": null,
+        "new": "exact",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
       }
-    ]
+    ],
+    "examDateStart": "2027-02-13",
+    "examDateEnd": "2027-02-13",
+    "examDateStatus": "confirmed",
+    "examDateType": "exact"
   },
   {
     "id": "e22",
@@ -2481,31 +2765,53 @@ window.ADMISSION_EXAMS = [
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsByGroup": {
       "science": {
-        "eligible": null,
-        "text": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে",
-        "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+        "eligible": true,
+        "text": "বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০ পেতে হবে।",
+        "status": "verified",
+        "sscMin": 3.5,
+        "hscMin": 3.5,
+        "combinedMin": 7.5,
+        "previousText": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে"
       },
       "business": {
-        "eligible": null,
-        "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+        "eligible": true,
+        "text": "বাণিজ্য শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+        "status": "verified",
+        "sscMin": 3.0,
+        "hscMin": 3.0,
+        "combinedMin": 6.5,
+        "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
       },
       "humanities": {
-        "eligible": null,
-        "text": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম",
-        "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+        "eligible": true,
+        "text": "মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+        "status": "verified",
+        "sscMin": 3.0,
+        "hscMin": 3.0,
+        "combinedMin": 6.5,
+        "previousText": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম"
       },
       "madrasa": {
         "eligible": null,
         "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
       },
       "technical": {
-        "eligible": null,
-        "text": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
-        "previousText": "Important Dates Online Application Nov 15, 2026 12:00 PM - Nov 30, 2026 11:59 PM Admit Card Download To Be Announced Admission Test (Unit - B) Feb 12, 2027 Admission Test (Unit - C) Feb 13, 2027 Admission Test (Unit - A) Feb 20, 2027 Undergraduate Admission 2026-2027 ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
+        "eligible": true,
+        "text": "কারিগরী শিক্ষা বোর্ডের অধীন কারিগরী শিক্ষা প্রতিষ্ঠানসমূহ থেকে ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ ৫.০০ স্কেলে নির্ধারিত হবে।",
+        "status": "verified",
+        "sscMin": null,
+        "hscMin": null,
+        "combinedMin": null,
+        "previousText": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
       },
       "oLevelALevel": {
-        "eligible": null,
-        "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+        "eligible": true,
+        "text": "জিসিই O লেভেল পরীক্ষায় ৫টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত ২টি বিষয়ে উত্তীর্ণ হতে হবে এবং উভয় লেভেলে মোট ৭টি বিষয়ের মধ্যে ৪টি বিষয়ে কমপক্ষে B গ্রেড এবং ৩টি বিষয়ে কমপক্ষে C গ্রেড পেতে হবে।",
+        "status": "verified",
+        "sscMin": null,
+        "hscMin": null,
+        "combinedMin": null,
+        "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
       },
       "others": {
         "eligible": null,
@@ -2513,12 +2819,240 @@ window.ADMISSION_EXAMS = [
       }
     },
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-02T21:55:33+06:00",
-    "requirementsSource": "https://admission.ru.ac.bd",
+    "requirementsLastChecked": "2026-12-26T13:08:16+06:00",
+    "requirementsSource": "https://admission.ru.ac.bd/",
     "requirementsStatus": "verified",
-    "requirements": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply.",
+    "requirements": "২০২৫ ও ২০২৬ সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
     "canonicalUnitKey": "unit_a",
-    "canonicalUnitLabel": "Arts, Law, Social Science, Fine Arts"
+    "canonicalUnitLabel": "Arts, Law, Social Science, Fine Arts",
+    "fieldProvenance": {
+      "applicationOpenDate": {
+        "aiValue": "2026-11-15",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "applicationDeadline": {
+        "aiValue": "2026-11-30",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDate": {
+        "aiValue": "2027-02-20",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateStart": {
+        "aiValue": "2027-02-20",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateEnd": {
+        "aiValue": "2027-02-20",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateStatus": {
+        "aiValue": "confirmed",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "examDateType": {
+        "aiValue": "exact",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "requirements": {
+        "aiValue": "২০২৫ ও ২০২৬ সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "requirementsByGroup": {
+        "aiValue": {
+          "science": {
+            "eligible": true,
+            "text": "বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০ পেতে হবে।",
+            "status": "verified",
+            "sscMin": 3.5,
+            "hscMin": 3.5,
+            "combinedMin": 7.5,
+            "previousText": "জিপিএ 3.00 সহ মোট জিপিএ 6.50 পেতে হবে। বিজ্ঞান শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম জিপিএ 3.50 সহ মোট জিপিএ 7.50 পেতে হবে। জিসিই O লেভেল পরীক্ষায় 5টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত 2টি বিষয়ে"
+          },
+          "business": {
+            "eligible": true,
+            "text": "বাণিজ্য শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+            "status": "verified",
+            "sscMin": 3.0,
+            "hscMin": 3.0,
+            "combinedMin": 6.5,
+            "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+          },
+          "humanities": {
+            "eligible": true,
+            "text": "মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (৪র্থ বিষয়সহ) ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০ পেতে হবে।",
+            "status": "verified",
+            "sscMin": 3.0,
+            "hscMin": 3.0,
+            "combinedMin": 6.5,
+            "previousText": "ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ 5.00 স্কেলে নির্ধারিত হবে। মানবিক শাখা থেকে উত্তীর্ণ আবেদনকারীদের এসএসসি/সমমান ও এইচএসসি/সমমান উভয় পরীক্ষায় (4র্থ বিষয়সহ) ন্যূনতম"
+          },
+          "madrasa": {
+            "eligible": null,
+            "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+          },
+          "technical": {
+            "eligible": true,
+            "text": "কারিগরী শিক্ষা বোর্ডের অধীন কারিগরী শিক্ষা প্রতিষ্ঠানসমূহ থেকে ডিপ্লোমা-ইন-ইঞ্জিনিয়ারিং পাশ করা শিক্ষার্থীরাও সংশ্লিষ্ট ইউনিটে আবেদন করতে পারবে, তবে তাদের প্রাপ্ত জিপিএ ৫.০০ স্কেলে নির্ধারিত হবে।",
+            "status": "verified",
+            "sscMin": null,
+            "hscMin": null,
+            "combinedMin": null,
+            "previousText": "ভর্তি আবেদনের যোগ্যতাঃ 2025 ও 2026 সালের এইচএসসি/সমমান, ডিপ্লোমা-ইন-কমার্স, বিএফএ (প্রাক), বাংলাদেশ কারিগরী শিক্ষা বোর্ডের অধীনে এইচএসসি (ভোকেশনাল), A লেভেল এবং অন্যান্য সমমান পরীক্ষায় (এইচএসসি সমমান নির্ধারণ কমিটি কর্তৃক অনুমোদন সাপেক্ষে) উত্তীর্ণ শিক্ষার্থীরা ভর্তি পরীক্ষার জন্য আবেদন করতে পারবে।"
+          },
+          "oLevelALevel": {
+            "eligible": true,
+            "text": "জিসিই O লেভেল পরীক্ষায় ৫টি বিষয়ে এবং A লেভেল পরীক্ষায় অন্তত ২টি বিষয়ে উত্তীর্ণ হতে হবে এবং উভয় লেভেলে মোট ৭টি বিষয়ের মধ্যে ৪টি বিষয়ে কমপক্ষে B গ্রেড এবং ৩টি বিষয়ে কমপক্ষে C গ্রেড পেতে হবে।",
+            "status": "verified",
+            "sscMin": null,
+            "hscMin": null,
+            "combinedMin": null,
+            "previousText": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+          },
+          "others": {
+            "eligible": null,
+            "text": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply."
+          }
+        },
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "gpaRequirements": {
+        "aiValue": {
+          "sscMin": 3.0,
+          "hscMin": 3.0,
+          "combinedMin": 6.5,
+          "summary": "মানব শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০। বিজ্ঞান শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০। বাণিজ্য শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০।"
+        },
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "documentTitle": {
+        "aiValue": "University of Rajshahi Undergraduate Admission 2026-2027",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      },
+      "ocrMethod": {
+        "aiValue": "gemini-vision",
+        "activeSource": "ai",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "sourceUrl": "https://admission.ru.ac.bd/",
+        "documentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+        "confidence": 1.0,
+        "ocrMethod": "gemini-vision",
+        "overrideActive": false
+      }
+    },
+    "examDateStart": "2027-02-20",
+    "examDateEnd": "2027-02-20",
+    "examDateStatus": "confirmed",
+    "examDateType": "exact",
+    "previousRequirements": "Rajshahi University: HSC/equivalent passed in 2025 or 2026. Humanities and Business Studies: minimum GPA 3.00 in both SSC and HSC/equivalent including 4th subject, combined GPA 6.50. Science: minimum GPA 3.50 in both, combined GPA 7.50. O/A-Level and unit/department-specific conditions also apply.",
+    "gpaRequirements": {
+      "sscMin": 3.0,
+      "hscMin": 3.0,
+      "combinedMin": 6.5,
+      "summary": "মানব শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০। বিজ্ঞান শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.৫০ সহ মোট জিপিএ ৭.৫০। বাণিজ্য শাখা: এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ৩.০০ সহ মোট জিপিএ ৬.৫০।"
+    },
+    "documentTitle": "University of Rajshahi Undergraduate Admission 2026-2027",
+    "ocrMethod": "gemini-vision",
+    "sourceDocumentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+    "confidenceScore": 1.0,
+    "lastVerifiedAt": "2026-12-26T13:08:16+06:00",
+    "revisionNumber": 2,
+    "revisionHistory": [
+      {
+        "field": "examDateStart",
+        "old": null,
+        "new": "2027-02-20",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateEnd",
+        "old": null,
+        "new": "2027-02-20",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateStatus",
+        "old": null,
+        "new": "confirmed",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      },
+      {
+        "field": "examDateType",
+        "old": null,
+        "new": "exact",
+        "at": "2026-12-26T13:08:16+06:00",
+        "hash": "cabf6730d158"
+      }
+    ]
   },
   {
     "id": "e26",
@@ -3319,7 +3853,7 @@ window.ADMISSION_EXAMS = [
     "previousRequirements": "Admission for foreign students is conducted directly through the International Affairs Office of CUET. All required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs. Admission is based on previous academic performance in Mathematics, Physics, Chemistry, and English, along with overall academic merit. Selected applicants will receive an official offer letter along with instructions regarding visa processing, enrollment, and accommodation",
     "requirements": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-25T13:32:28+06:00",
+    "requirementsLastChecked": "2026-12-26T13:08:16+06:00",
     "requirementsSource": "https://cuet.ac.bd/admission",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
@@ -3362,7 +3896,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": null,
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
+    "lastVerifiedAt": "2026-12-26T13:08:16+06:00",
     "applicationInstructions": "application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
     "fieldProvenance": {
       "examDate": {
@@ -3418,9 +3952,9 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "aiValue": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
         "sourceUrl": "https://cuet.ac.bd/admission",
-        "documentHash": "68eb33f3c46e0e51d7e8abc366fec263518f229852d16dd8f92c3eb92822bf49",
+        "documentHash": "a53fb0e2e9b875a730d4e7079f3062a6e7e71d22ebe82ca8c7041342925b2b66",
         "confidence": 0.85,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3543,9 +4077,9 @@ window.ADMISSION_EXAMS = [
     "requiredDocuments": "required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs.",
     "documentTitle": "Admission - CUET",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "68eb33f3c46e0e51d7e8abc366fec263518f229852d16dd8f92c3eb92822bf49",
+    "sourceDocumentHash": "a53fb0e2e9b875a730d4e7079f3062a6e7e71d22ebe82ca8c7041342925b2b66",
     "confidenceScore": 0.85,
-    "revisionNumber": 7,
+    "revisionNumber": 8,
     "revisionHistory": [
       {
         "field": "examDateStart",
@@ -3832,8 +4366,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "10:00 AM–11:00 AM",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
-        "documentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "documentHash": "6f59311df83519ec0c7fba0bce0a11e2864f2a7ee3e075c31c93eae75d4f2475",
         "ocrMethod": "digital"
       },
       "applicationFee": {
@@ -3852,16 +4386,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": true,
         "aiValue": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc.",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
-        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "documentHash": "1ed75b2b7223f17298dc44444abcc7bb07616eda5b879fee1c1b10bd3e19cad6",
         "ocrMethod": "digital"
       },
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
+        "documentHash": "1ed75b2b7223f17298dc44444abcc7bb07616eda5b879fee1c1b10bd3e19cad6",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3871,9 +4405,9 @@ window.ADMISSION_EXAMS = [
           "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
+        "documentHash": "1ed75b2b7223f17298dc44444abcc7bb07616eda5b879fee1c1b10bd3e19cad6",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3881,9 +4415,9 @@ window.ADMISSION_EXAMS = [
       "subjectEligibility": {
         "aiValue": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
+        "documentHash": "1ed75b2b7223f17298dc44444abcc7bb07616eda5b879fee1c1b10bd3e19cad6",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3891,9 +4425,9 @@ window.ADMISSION_EXAMS = [
       "specialConditions": {
         "aiValue": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
+        "documentHash": "1ed75b2b7223f17298dc44444abcc7bb07616eda5b879fee1c1b10bd3e19cad6",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4096,7 +4630,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "Tk 1,100",
     "examDateStatus": "confirmed",
     "examDateType": "written",
-    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
+    "lastVerifiedAt": "2026-12-26T13:08:16+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
@@ -4112,8 +4646,8 @@ window.ADMISSION_EXAMS = [
     "sourceUrl": "https://admission.mist.ac.bd/apply",
     "documentTitle": "MIST - Admission Portal",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "bd8386375f73957d639ea73456e04acb3f71c5a2f6b9239624d48abbcc4f0295",
-    "revisionNumber": 35,
+    "sourceDocumentHash": "1ed75b2b7223f17298dc44444abcc7bb07616eda5b879fee1c1b10bd3e19cad6",
+    "revisionNumber": 37,
     "revisionHistory": [
       {
         "field": "admitCardDate",
@@ -4344,16 +4878,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": true,
         "aiValue": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
-        "documentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
+        "documentHash": "6f59311df83519ec0c7fba0bce0a11e2864f2a7ee3e075c31c93eae75d4f2475",
         "ocrMethod": "digital"
       },
       "examShift": {
         "aiValue": "afternoon",
         "activeSource": "ai",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
+        "documentHash": "6f59311df83519ec0c7fba0bce0a11e2864f2a7ee3e075c31c93eae75d4f2475",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4361,9 +4895,9 @@ window.ADMISSION_EXAMS = [
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-25T13:32:28+06:00",
+        "updatedAt": "2026-12-26T13:08:16+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
+        "documentHash": "6f59311df83519ec0c7fba0bce0a11e2864f2a7ee3e075c31c93eae75d4f2475",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4554,7 +5088,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "Unit A: BDT 1,300; A+B: BDT 1,500 (see portal for D)",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-25T13:32:28+06:00",
+    "lastVerifiedAt": "2026-12-26T13:08:16+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
@@ -4572,7 +5106,7 @@ window.ADMISSION_EXAMS = [
     "documentTitle": "MIST - Admission Portal",
     "publicationDate": "2027-01-18",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "7d4412d0f5f7c0ba523383eb2d7d6296c8c0a1e224d31869339b1df2ad5e5e04",
+    "sourceDocumentHash": "6f59311df83519ec0c7fba0bce0a11e2864f2a7ee3e075c31c93eae75d4f2475",
     "revisionNumber": 14,
     "revisionHistory": [
       {
@@ -4742,11 +5276,11 @@ window.ADMISSION_EXAMS = [
     "unit": "B Unit — Humanities",
     "examDate": "2027-03-20",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-    "requirements": ") HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Phy GP (6) HSC Chem GP (7) SSC GPA Unit-B: (1) MCQ score (2) MCQ BAN score (3) MCQ ENG scor",
+    "previousRequirements": ") HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Phy GP (6) HSC Chem GP (7) SSC GPA Unit-B: (1) MCQ score (2) MCQ BAN score (3) MCQ ENG scor",
+    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-25T13:32:28+06:00",
-    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+    "requirementsLastChecked": "2026-12-26T13:08:15+06:00",
+    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
@@ -5030,11 +5564,11 @@ window.ADMISSION_EXAMS = [
     "unit": "C Unit — Business Studies",
     "examDate": "2027-03-19",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-    "requirements": "HSC Marks (6) HSC BAN GP (7) HSC BAN Mark (8) HSC ENG GP (9) HSC ENG Mark (10) SSC GPA Unit-B (GCE & Others): (1) MCQ score (2) MCQ BAN score (3) MCQ ENG score (4) HSC GPA (5) HSC ENG GP (6) SSC GPA Unit-C: (1) MCQ score (2) MCQ ACC score (3) MCQ BOM score (4)",
+    "previousRequirements": "HSC Marks (6) HSC BAN GP (7) HSC BAN Mark (8) HSC ENG GP (9) HSC ENG Mark (10) SSC GPA Unit-B (GCE & Others): (1) MCQ score (2) MCQ BAN score (3) MCQ ENG score (4) HSC GPA (5) HSC ENG GP (6) SSC GPA Unit-C: (1) MCQ score (2) MCQ ACC score (3) MCQ BOM score (4)",
+    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-25T13:32:28+06:00",
-    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+    "requirementsLastChecked": "2026-12-26T13:08:15+06:00",
+    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
@@ -5318,11 +5852,11 @@ window.ADMISSION_EXAMS = [
     "unit": "A Unit — Science",
     "examDate": "2027-03-27",
     "examTime": "11:00 AM–12:00 PM",
-    "previousRequirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
-    "requirements": "ার িতনিট ইউিনেটর েমধাকৰ্ম পৰ্স্তুত করা হেব: Unit – A: (1) MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Marks (6) HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy sco",
+    "previousRequirements": "ার িতনিট ইউিনেটর েমধাকৰ্ম পৰ্স্তুত করা হেব: Unit – A: (1) MCQ score (2) MCQ Phy score (3) MCQ Chem score (4) HSC GPA (5) HSC Marks (6) HSC Phy GP (7) HSC Phy Mark (8) HSC Chem GP (9) HSC Chem Mark (10) SSC GPA Unit – A (GCE & Others): MCQ score (2) MCQ Phy sco",
+    "requirements": "Official Web Site - JUST ADMISSION 2026-2027 JUST ADMISSION 2026-2027 Login যশোর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় ভর্তি আবেদন 2026-2027 সকল নোটিশ 2026-2027 শিক্ষাবর্ষে স্নাতক 1ম বর্ষে ভর্তির যোগ্যতা ও শর্তাবলী গুরুত্বপূর্ণ লিংক সমূহ PESS বিভাগে রেজিস্ট্রেশনের লিঙ্ক GST গুচ্ছভুক্ত বিশ্ববিদ্যালয়সমূহের ওয়েবসাইট (https://gstadmission.ac.bd/) গুরুত্বপূর্ণ তারিখ সমূহ GST আবেদনের গুরুত্বপূর্ণ তারিখ সমুহঃ আবেদন শুরু - 15-12-2026 তারিখ (মঙ্গলবার) - দুপুর 12:00 মিনিট আবেদন শেষ - 15-01-2027 তারিখ (শুক্রবার) - রাত 11:59 মিনিট পরীক্ষার সময়সূচিঃ ইউনিট C (বাণিজ্য) 19/03/2027 খ্রি. (শুক্রবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট B (মানবিক) 20/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা ইউনিট A (বিজ্ঞান) 27/03/2027 খ্রি. (শনিবার) বেলা 11:00 টা হতে দুপুর 12:00 টা আর্কিটেকচার ব্যবহারিক ( ড্রয়িং) পরীক্ষা বিকাল 03:00 টা হতে বিকাল 04:00 টা ভর্তি সংক্রান্ত যেকোনো তথ্য বা সমস্যার ক্ষেত্রে প্রথমে admsupport@just.edu.bd এ ইমেইল করুন © 2026 Department of Computer Science and Engineering, Jashore University of Science and Technology",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-25T13:32:28+06:00",
-    "requirementsSource": "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf",
+    "requirementsLastChecked": "2026-12-26T13:08:15+06:00",
+    "requirementsSource": "https://admission.just.edu.bd/Home/Index",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
       "science": {
