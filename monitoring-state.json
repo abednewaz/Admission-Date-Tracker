@@ -8,22 +8,22 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://admission.mist.ac.bd/apply": {
-      "hash": "b2262f54986aac188c0b7ecc0f72f7f6e4b31ba1730fed3c482dece5b43cfc84",
+      "hash": "8616deed39fd44c49a377c70ef3a3806cc72934e3d8803109e44038cba289c2e",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://special-enrollment.mist.ac.bd/": {
-      "hash": "6f59311df83519ec0c7fba0bce0a11e2864f2a7ee3e075c31c93eae75d4f2475",
+      "hash": "4fc5a7fad9d0aa8c4230c2ffcc33897adaf9100690e79599ec625e8deb5dc541",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://special-enrollment.mist.ac.bd/apply": {
-      "hash": "1ed75b2b7223f17298dc44444abcc7bb07616eda5b879fee1c1b10bd3e19cad6",
+      "hash": "57df1c2aa4e9f43e0d89ce65157b09c9d099dcb738c32c0b6b79a8ac27922e39",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://nstu.edu.bd/public/assets/documents/notices/2026/05/317e9397-40d0-4440-a410-27b35a84ff4c.pdf": {
       "hash": "f8cdea1b5ffe621c826714ca62085bd5db78e0dac5696f579a68eb50c734ad46",
@@ -44,28 +44,28 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://admission.aaub.edu.bd/": {
-      "hash": "65a8515db50dc539ac1b073380196567cfd0da454c1d3a6f769fdb050a027577",
+      "hash": "de7397ef5998f86011bdc30cf0c5d8f75e8b14ae9f56e723603732cb85cd96cf",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://www.afmc.edu.bd/": {
-      "hash": "cbc43b06f391b5b25e7d377e987dd3d8bd5df28b19423a2ce06adfb66a9396c3",
+      "hash": "58a7a759b7246a8278e0d70f2eaf66eded3b108a516e8e884e7c2c5b1a955857",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://afmc.edu.bd/": {
-      "hash": "ff8e2cff1d757e0f0b1547c73e73da4f9ecf1af21c9692f4bcd26e3d3ac01e7c",
+      "hash": "9e44267a62f1e0529f2aeb158f693666e507c010f1dbd85810326f5ffed476dc",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://study.aiub.edu/admission": {
-      "hash": "02928b5534f29360dfd6ee5b769f0fc400445c1b21a8fe94b05d19d0b16584b3",
-      "etag": "W/\"g39-fd8385b6\"",
+      "hash": "1f163ed5da72dd493056c1f9a68f09e7bf1f02095d61db61cf0d3ca274ad20f2",
+      "etag": "W/\"g19-402c52b9\"",
       "lastModified": null,
-      "checkedAt": "2026-12-23T18:10:23+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://study.aiub.edu/Files/Uploads/fst-&-fe-sample-question.pdf": {
       "hash": "7b693c6ed29e50743ef5153ce9dd7e20281ebb72336f13e0aef9108b69ec60e9",
@@ -74,10 +74,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://www.aiub.edu/admission": {
-      "hash": "6630a91fbea99400d0bd0405fb3deb4daf6a8d5707aa29d9ed8fdfd6614ebe1a",
-      "etag": "W/\"g75-34f32e0d\"",
+      "hash": "7a85db48a611a3d1ea9e070bfcc87de705ce5af721e4f163ca2a9758df678c17",
+      "etag": "W/\"g19-7d04f559\"",
       "lastModified": null,
-      "checkedAt": "2026-12-24T20:17:58+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://www.aiub.edu/Files/Uploads/fst-&-fe-sample-question.pdf": {
       "hash": "7b693c6ed29e50743ef5153ce9dd7e20281ebb72336f13e0aef9108b69ec60e9",
@@ -98,10 +98,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://applyonline.bmu.edu.bd/Admission/Candidate/SelectProgramV3": {
-      "hash": "e4141be6c36987747b6e90061c4af2183559856fa0478dcc6f122fa22dd59803",
+      "hash": "afa2a8f4a7b56df115d0c4632bf604290cd656288e684897af7d76f5287e49be",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://applyonline.bmu.edu.bd/ApplicationDocs/Admission Notice 2025-26.pdf": {
       "hash": "adade8071a359eaea51a7361cfc4083dcee46d7cb8cefaef1ba4d87a9496e286",
@@ -128,10 +128,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://admission.bup.edu.bd/Admission/Home": {
-      "hash": "be62273b41d0560f098a2bb718e17270fd84df629ec54c3e73567ea1f7b6a43e",
+      "hash": "984866a6dd83ec03c6242df2160216b172878246cc6f347804c1a85a3b838554",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://admission.bup.edu.bd/Upload/Notices/MISS%20Final%20Selected%20List%20Session%202026-2027.pdf": {
       "hash": "ca409fedd33bfdda79bc350595167d7b27a7a1ef31b39d6003201f7340b77af4",
@@ -146,16 +146,16 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://admission.bup.edu.bd/": {
-      "hash": "6a121f7232eccf4e2c63ed378d011280020f4d3d65ac2abcb6ffd9f518a56505",
+      "hash": "b99f7dcfbbac9b9ea39e657d5304c1257ae6170d20c8a2439a9ae5e2e99979dd",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://www.butex.edu.bd/": {
-      "hash": "bb61f62bdda343e402875d3581f973cd1d86d3fce217d0e1c334fc44b4e6e02a",
+      "hash": "4cf66bdc3182161e06bedee03d32a3005d8d09293a12986b7318604c77978377",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://www.butex.edu.bd/wp-content/uploads/2024/01/Academic-Regulations_0001.pdf": {
       "hash": "caa58e68e3fa56a25acf0c93945fc67db507ced85bbe2cb810ab83860c8f3030",
@@ -200,16 +200,16 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://cuet.ac.bd/admission": {
-      "hash": "a53fb0e2e9b875a730d4e7079f3062a6e7e71d22ebe82ca8c7041342925b2b66",
+      "hash": "0cffc928464f6ec7559a4c7f239311a8289bead7c03ab922c959abe144eec592",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://cuet.ac.bd/": {
-      "hash": "bdd39d84ba4d3bc1709268d40da378bfefdc69fee94a442e58277ce8d9b4bb22",
+      "hash": "d411ffe93bc9693bfd9d13853f77542484eb830360f5f7bc7dfcab4911d73656",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://webbackend.daffodilvarsity.edu.bd/photos/pdf/admission-checklist.pdf": {
       "hash": "4cbc376f48035f5d858ac02343c2633722e45247d741d73072bf2ff4a3c662ae",
@@ -236,10 +236,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://neu.ac.bd/gst-notice/": {
-      "hash": "512421277c61ec3db41ef569e4496ac29c556b20d274cd73e47584f52885e62b",
+      "hash": "1c1b540d3906d5f1eeff7ff2edad5248da1f31417626701dcb44a4ab5405da9f",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://neu.ac.bd/wp-content/uploads/2026/12/GST_Admission_Prospectus_2026_27.pdf": {
       "hash": "575b886228355f9fe5f92915072213639b7bd2e2f022a888849a78ca4b705b17",
@@ -284,10 +284,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://jnu.ac.bd/newsite/newsdetails/138779": {
-      "hash": "91b0c850bf2a9661e4fdd5add021b13081e2a61098874db37cfc6c1940c7fa19",
+      "hash": "27a26ebb1be7056687f4a0f2a38b6d3aa54e969ace4319076787b18998c1b519",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-24T11:01:11+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://jnu.ac.bd/assets/act2005.pdf": {
       "hash": "4fc20325b4fcfe1c5c368975d7970b2cae7c886702cc982ff1a68e8f9eb38710",
@@ -308,10 +308,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://admission.jnu.ac.bd/": {
-      "hash": "acbd1f195b12c6169074193f222306447b2471ba0733b42720cae5b9000b3f82",
+      "hash": "1a39a1052f0eba2db92e215eb224d8f2a08537e246cfeecda9e5c55883c6cd41",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-23T18:10:23+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://jnu.ac.bd/assets/notice/6fc81be295e0dd62747e3ad8f60bb336.pdf": {
       "hash": "f193644c4075ee0175e8b1bdbbdfee8db3361ea1475a6310befb16cc609768f2",
@@ -344,10 +344,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://ku.ac.bd/?page_id=1694": {
-      "hash": "0b887d49e02476ea1a73d62d8105ac5ce29f7b12c3a4363ca1490b2df8a4a93a",
+      "hash": "f850773272884331497e9f1f84607dd4c84a1c01e875a0a4a4ac63c620741873",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://ku.ac.bd/uploads/form/1674121984KU UG Examination Ordinance_01_01_2023.pdf": {
       "hash": "03dd8f9de96f08cd9b7bb0adbc58f84f3689fb44f32592176e1c2ef59d4a6405",
@@ -362,16 +362,16 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://ku.ac.bd/": {
-      "hash": "1b2003a70be7acd3a785f9d1383988242f0ac1b8c64286f25d723a0f44e3adc5",
+      "hash": "2b49daa8c0a61b68a8a6a6fbc0b7a9432da76904ab92af66e52aaf339d16a873",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://www.pust.ac.bd/admission": {
-      "hash": "a1aa1168353402721674b90d0682a7da5180c13a7d85369e7da5e3b142306c65",
+      "hash": "345267f464a97ef6bdf947c97e533f045a0f7ad3d720dba8c9714b352e567ec6",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://pust.ac.bd/includes/images/notices/PUST GST Admission Eligibility Criteria 2026-2027.pdf": {
       "hash": "fa12abb6353d86db8d2594b8d2bcadabe97b95d8b7cb1d0242fad16986006dfe",
@@ -380,10 +380,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://www.pust.ac.bd/": {
-      "hash": "15a41752871ad9ce8a06af0cf413f62b568f689b1ee2ed6233a11d746b0a5167",
+      "hash": "b3c3cc48b390fad66b51ce640669dc37537b94dc1e37919c9905b08df4bca537",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://pust.ac.bd/includes/images/notices/PDF=02.pdf": {
       "hash": "455c8428ea05c24f1b54956673ae22fcfe8ea593a1a3ad790def1b607ef52ca2",
@@ -404,10 +404,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://admission.ru.ac.bd/": {
-      "hash": "8da3c6892399e08fd488de4739b5b92d330bd586a0cc0a45d94d8a1e37ebe80f",
+      "hash": "a73b3c1538d3fe046cc2c7139967913768a976819e88a1d6f05a7d00904d1665",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://admstorage.ru.ac.bd/storage/files/DMJab9a4R6HUrjHLfdeRy55F2ng8JCWQ_1796104902.pdf": {
       "hash": "bb52078c8c2590dd8dbb63c951660b3557683dfd042cea610ba63246bfedb30b",
@@ -416,10 +416,10 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://admission.ru.ac.bd": {
-      "hash": "7b68716a7592de9e0a55e25e718a74aca480da6d35a3e199ea1e389803a2ef46",
+      "hash": "b557e2ba62c01685471b9f84c9931cc1fd4a09bccb58ee4911c57937f674e28b",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf": {
       "hash": "b0138f6b7acd3451dc8c7080bc6af49582c3b62aa0dc8aca9a5226f2948b90c5",
@@ -446,22 +446,22 @@
       "checkedAt": "2026-12-23T18:10:23+06:00"
     },
     "https://admission.uiu.ac.bd/admission/Home.aspx": {
-      "hash": "8e5911b9ee8c4a1b0413033d466eeb903ec492c860ecec7c66022e1e1f952066",
+      "hash": "8e8e90be0d187f189baebd4a610fd9327470e917e909a56e32249dd066931d73",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://admission.uiu.ac.bd/Admission/Home.aspx": {
-      "hash": "5f41830eff6b17c70d459240db9cfa01cdd5c11161b848ea16597f8a510350ea",
+      "hash": "3a3bbdd772a76c56fdf872f48b1cec3e2b0fee92a9c4082f746788376ee613c8",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://admissions.ulab.edu.bd/": {
-      "hash": "385bc879e1fda48fa6ffd092fd40e0ca1a0fc20326f82770d3f3d2360b5ee19b",
+      "hash": "0d06da5b54c99f087ee08cb015e8b0998cea6c28ae0fa0dbd1f1e13238a56282",
       "etag": null,
-      "lastModified": "Sat, 26 Dec 2026 04:33:34 GMT",
-      "checkedAt": "2026-12-26T13:08:16+06:00"
+      "lastModified": "Sun, 27 Dec 2026 04:34:28 GMT",
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://www.bracu.ac.bd/sites/default/files/uploads/2026/12/09/Admission%20Notice%20-%20Pre%20University%20Spring%202027.pdf": {
       "hash": "f2e7ca875783843e96079894638b3e4c06345d7431b7a8185aa331fafe993e60",
@@ -470,10 +470,10 @@
       "checkedAt": "2026-12-23T21:33:34+06:00"
     },
     "https://cu.ac.bd/notice-board/": {
-      "hash": "dbea5643e7034f1d82938cb4d309f66828b78e28d6f26014b21b1651cf007afb",
+      "hash": "fcf40f22c675544f54b238a96c4e1e8cc9f3987a3ff85fa007896a064292c1f3",
       "etag": null,
       "lastModified": null,
-      "checkedAt": "2026-12-25T13:32:28+06:00"
+      "checkedAt": "2026-12-27T12:59:38+06:00"
     },
     "https://cu.ac.bd/wp-content/uploads/2026/12/Class-Office-Vacation_21.12.26.pdf": {
       "hash": "c1abd5b705dd0d2059fa3281d8555e7b6b319b67b715479bd22655136baf54ea",
@@ -531,76 +531,6 @@
     }
   },
   "reviewQueue": [
-    {
-      "university": "Islamic University, Bangladesh (IU)",
-      "slug": "iu",
-      "unitKey": null,
-      "sourceUrl": "https://iu.ac.bd/public/images/notice/7b230317152b42d09d91e44f77c75cc6.pdf",
-      "status": "rejected",
-      "confidence": 0.3,
-      "reasons": [
-        "Official source is not a current-cycle undergraduate admission circular."
-      ],
-      "detectedAt": "2026-12-21T17:09:51+06:00",
-      "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 3
-    },
-    {
-      "university": "Jahangirnagar University (JU)",
-      "slug": "ju",
-      "unitKey": "iba_ju",
-      "sourceUrl": "https://www.iba-ju.edu.bd/admission",
-      "status": "rejected",
-      "confidence": 0.6,
-      "reasons": [
-        "Official source is not a current-cycle undergraduate admission circular."
-      ],
-      "detectedAt": "2026-12-21T17:09:51+06:00",
-      "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 1
-    },
-    {
-      "university": "Pabna University of Science and Technology (PUST)",
-      "slug": "pust",
-      "unitKey": null,
-      "sourceUrl": "https://pust.ac.bd/includes/images/notices/PUST%20GST%20Admission%20Eligibility%20Criteria%202026-2027.pdf",
-      "status": "rejected",
-      "confidence": 0.6,
-      "reasons": [
-        "Official source is not a current-cycle undergraduate admission circular."
-      ],
-      "detectedAt": "2026-12-23T13:02:20+06:00",
-      "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 1
-    },
-    {
-      "university": "Pabna University of Science and Technology (PUST)",
-      "slug": "pust",
-      "unitKey": null,
-      "sourceUrl": "https://pust.ac.bd/includes/images/notices/notice_regi.pdf",
-      "status": "rejected",
-      "confidence": 0.25,
-      "reasons": [
-        "Official source is not a current-cycle undergraduate admission circular."
-      ],
-      "detectedAt": "2026-12-21T17:09:51+06:00",
-      "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 1
-    },
-    {
-      "university": "Pabna University of Science and Technology (PUST)",
-      "slug": "pust",
-      "unitKey": null,
-      "sourceUrl": "https://pust.ac.bd/includes/images/notices/16%20december%20notice.pdf",
-      "status": "rejected",
-      "confidence": 0.25,
-      "reasons": [
-        "Official source is not a current-cycle undergraduate admission circular."
-      ],
-      "detectedAt": "2026-12-21T17:09:51+06:00",
-      "lastReviewedAt": "2026-12-23T18:10:23+06:00",
-      "reviewAttempts": 1
-    },
     {
       "university": "University of Chittagong (CU)",
       "slug": "cu",
@@ -665,7 +595,7 @@
       "reasons": [
         "GPA hscMin=5.5 out of Bangladesh 5.00 scale."
       ],
-      "detectedAt": "2026-12-24T11:01:11+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Bangladesh University of Professionals (BUP)",
@@ -748,8 +678,8 @@
       "reasons": [
         "Official source is not a current-cycle undergraduate admission circular."
       ],
-      "detectedAt": "2026-12-25T13:32:28+06:00",
-      "lastReviewedAt": "2026-12-26T13:08:16+06:00",
+      "detectedAt": "2026-12-26T13:08:16+06:00",
+      "lastReviewedAt": "2026-12-27T12:59:38+06:00",
       "reviewAttempts": 1
     },
     {
@@ -804,8 +734,8 @@
       "reasons": [
         "Official source is not a current-cycle undergraduate admission circular."
       ],
-      "detectedAt": "2026-12-25T13:32:28+06:00",
-      "lastReviewedAt": "2026-12-26T13:08:16+06:00",
+      "detectedAt": "2026-12-26T13:08:16+06:00",
+      "lastReviewedAt": "2026-12-27T12:59:38+06:00",
       "reviewAttempts": 1
     },
     {
@@ -1973,8 +1903,8 @@
       "reasons": [
         "Official source is not a current-cycle undergraduate admission circular."
       ],
-      "detectedAt": "2026-12-25T13:32:28+06:00",
-      "lastReviewedAt": "2026-12-26T13:08:16+06:00",
+      "detectedAt": "2026-12-26T13:08:16+06:00",
+      "lastReviewedAt": "2026-12-27T12:59:38+06:00",
       "reviewAttempts": 1
     },
     {
@@ -1991,7 +1921,7 @@
         "Chronology invalid: applicationDeadline (2025-12-22) > examDate (2025-07-01).",
         "Chronology invalid: applicationOpenDate (2025-11-11) > examDate (2025-07-01)."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Armed Forces Medical College (AFMC)",
@@ -2007,7 +1937,7 @@
         "Chronology invalid: applicationDeadline (2025-12-22) > examDate (2025-07-01).",
         "Chronology invalid: applicationOpenDate (2025-11-11) > examDate (2025-07-01)."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "University of Chittagong (CU)",
@@ -2019,7 +1949,7 @@
       "reasons": [
         "Stale admitCardDate 2025-12-03 predates admission cycle 2026-27 (minimum allowed year 2026)."
       ],
-      "detectedAt": "2026-12-25T13:32:28+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Pabna University of Science and Technology (PUST)",
@@ -2031,7 +1961,67 @@
       "reasons": [
         "Stale admission cycle 2025-26; current Bangladesh undergraduate cycle starts in 2026."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
+    },
+    {
+      "university": "Jagannath University (JnU)",
+      "slug": "jnu",
+      "unitKey": "unit_a",
+      "sourceUrl": "https://jnuadmission.com/",
+      "status": "rejected",
+      "confidence": 0.7,
+      "reasons": [
+        "Source URL domain is not in university's official allowlist: https://jnuadmission.com/"
+      ],
+      "detectedAt": "2026-12-27T12:59:38+06:00"
+    },
+    {
+      "university": "Jagannath University (JnU)",
+      "slug": "jnu",
+      "unitKey": "unit_b",
+      "sourceUrl": "https://jnuadmission.com/",
+      "status": "rejected",
+      "confidence": 0.7,
+      "reasons": [
+        "Source URL domain is not in university's official allowlist: https://jnuadmission.com/"
+      ],
+      "detectedAt": "2026-12-27T12:59:38+06:00"
+    },
+    {
+      "university": "Jagannath University (JnU)",
+      "slug": "jnu",
+      "unitKey": "unit_c",
+      "sourceUrl": "https://jnuadmission.com/",
+      "status": "rejected",
+      "confidence": 0.7,
+      "reasons": [
+        "Source URL domain is not in university's official allowlist: https://jnuadmission.com/"
+      ],
+      "detectedAt": "2026-12-27T12:59:38+06:00"
+    },
+    {
+      "university": "Jagannath University (JnU)",
+      "slug": "jnu",
+      "unitKey": "unit_d",
+      "sourceUrl": "https://jnuadmission.com/",
+      "status": "rejected",
+      "confidence": 0.7,
+      "reasons": [
+        "Source URL domain is not in university's official allowlist: https://jnuadmission.com/"
+      ],
+      "detectedAt": "2026-12-27T12:59:38+06:00"
+    },
+    {
+      "university": "Jagannath University (JnU)",
+      "slug": "jnu",
+      "unitKey": "unit_e",
+      "sourceUrl": "https://jnuadmission.com/",
+      "status": "rejected",
+      "confidence": 0.7,
+      "reasons": [
+        "Source URL domain is not in university's official allowlist: https://jnuadmission.com/"
+      ],
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Pabna University of Science and Technology (PUST)",
@@ -2044,7 +2034,7 @@
         "Box verification failed after upsert (action=updated); item retained in review queue.",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Begum Rokeya University, Rangpur (BRUR)",
@@ -2096,11 +2086,11 @@
       "status": "needs_review",
       "confidence": 0.45,
       "reasons": [
-        "Detailed undergraduate eligibility, GPA thresholds, and specific unit criteria are missing as the circular indicates they will be provided soon.",
+        "Missing verified source evidence for undergraduate eligibility criteria (BSc).",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "GST Cluster — 23 Public Universities",
@@ -2162,9 +2152,7 @@
         "Conflicting applicationDeadline values across official sources (2026-11-29, 2027-01-03) from https://study.aiub.edu/admission, https://study.aiub.edu/admission",
         "Admission cycle year is missing; held to prevent stale or cross-year publication."
       ],
-      "detectedAt": "2026-12-23T18:10:23+06:00",
-      "lastReviewedAt": "2026-12-25T13:32:28+06:00",
-      "reviewAttempts": 1
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "American International University-Bangladesh (AIUB)",
@@ -2177,9 +2165,7 @@
         "Gemini flagged mixed UG/PG schedule as ambiguous; kept in review queue.",
         "Admission cycle year is missing; held to prevent stale or cross-year publication."
       ],
-      "detectedAt": "2026-12-24T20:17:58+06:00",
-      "lastReviewedAt": "2026-12-25T13:32:28+06:00",
-      "reviewAttempts": 1
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "United International University (UIU)",
@@ -2192,7 +2178,7 @@
         "Missing verbatim source evidence for admission session/cycle.",
         "Admission cycle year is missing; held to prevent stale or cross-year publication."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "United International University (UIU)",
@@ -2205,7 +2191,7 @@
         "Missing verbatim source evidence for admission session/cycle.",
         "Admission cycle year is missing; held to prevent stale or cross-year publication."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Bangladesh Maritime University (BMU)",
@@ -2218,7 +2204,7 @@
         "Conflicting examDate values across official sources (2027-01-29, 2027-01-30) from https://applyonline.bmu.edu.bd/ApplicationDocs/Admission%20Notice%202025-26.pdf, https://applyonline.bmu.edu.bd/ApplicationDocs/Admission%20Notice%202025-26.pdf, https://applyonline.bmu.edu.bd/ApplicationDocs/Admission%20Notice%202025-26.pdf",
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Bangladesh Maritime University (BMU)",
@@ -2246,7 +2232,7 @@
         "Detailed undergraduate eligibility criteria, GPA requirements, application deadlines, and fee structure are missing or not yet published in this notice.",
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Begum Rokeya University, Rangpur (BRUR)",
@@ -2288,7 +2274,7 @@
         "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites.",
         "Unit ownership unclear or missing for multi-unit university (BUP); held for review."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "University of Liberal Arts Bangladesh (ULAB)",
@@ -2302,7 +2288,7 @@
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
         "Admission cycle year is missing; held to prevent stale or cross-year publication."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Comilla University (CoU)",
@@ -2339,7 +2325,22 @@
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
         "Unit ownership unclear or missing for multi-unit university (GST); held for review."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
+    },
+    {
+      "university": "University of Rajshahi (RU)",
+      "slug": "ru",
+      "unitKey": null,
+      "sourceUrl": "https://admission.ru.ac.bd/",
+      "status": "needs_review",
+      "confidence": 1.0,
+      "reasons": [
+        "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
+        "Missing verified source evidence for undergraduate eligibility criteria (unit_b).",
+        "Missing verified source evidence for undergraduate eligibility criteria (unit_c).",
+        "Unit ownership unclear or missing for multi-unit university (RU); held for review."
+      ],
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Bangladesh University of Textiles (BUTEX)",
@@ -2351,7 +2352,7 @@
       "reasons": [
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Khulna University (KU)",
@@ -2364,7 +2365,7 @@
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
         "Unit ownership unclear or missing for multi-unit university (KU); held for review."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     },
     {
       "university": "Khulna University (KU)",
@@ -2377,22 +2378,10 @@
         "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
         "Unit ownership unclear or missing for multi-unit university (KU); held for review."
       ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
-    },
-    {
-      "university": "University of Rajshahi (RU)",
-      "slug": "ru",
-      "unitKey": null,
-      "sourceUrl": "https://admission.ru.ac.bd/",
-      "status": "needs_review",
-      "confidence": 1.0,
-      "reasons": [
-        "Unit ownership unclear or missing for multi-unit university (RU); held for review."
-      ],
-      "detectedAt": "2026-12-26T13:08:16+06:00"
+      "detectedAt": "2026-12-27T12:59:38+06:00"
     }
   ],
-  "lastRunKey": "run-20261226-130816",
+  "lastRunKey": "run-20261227-125938",
   "pipelineVersion": 8,
   "geminiReviewedHashes": {
     "bup|https://admission.bup.edu.bd/Upload/Notices/Admission%20Test%20Result%20(MESM-2027).pdf": {
@@ -2524,12 +2513,12 @@
       "attempts": 2
     },
     "aaub|https://admission.aaub.edu.bd/": {
-      "contentHash": "443b9ebfa1e3f8213cbb84ab1faceb222bb29fda86c9c062084f3cbc1c448c0c",
+      "contentHash": "511533dd62d8805759f44b67d66e5aec0e9c4a4bd9c1fd5c5ea0b140b879faa6",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": "gemini-3.5-flash-lite",
       "outcome": "held",
-      "attempts": 6
+      "attempts": 7
     },
     "afmc|https://www.afmc.edu.bd/": {
       "contentHash": "5d9e317197df5bd3906595c4f48bb57e1978cd8440ea8c25aac7de68d39a54f5",
@@ -2644,12 +2633,12 @@
       "attempts": 2
     },
     "aiub|https://study.aiub.edu/admission": {
-      "contentHash": "02928b5534f29360dfd6ee5b769f0fc400445c1b21a8fe94b05d19d0b16584b3",
+      "contentHash": "1f163ed5da72dd493056c1f9a68f09e7bf1f02095d61db61cf0d3ca274ad20f2",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-23T17:16:08+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": "gemini-3.5-flash-lite",
       "outcome": "held",
-      "attempts": 2
+      "attempts": 3
     },
     "bmu|https://applyonline.bmu.edu.bd/ApplicationDocs/Masters_Instruction_2027.pdf": {
       "contentHash": "c7b0eba1ffc1f4c50c7408c0eaa314eee06314379f707f57753429898ca4d903",
@@ -2756,12 +2745,12 @@
       "attempts": 1
     },
     "ru|https://admission.ru.ac.bd/": {
-      "contentHash": "cabf6730d158b840b332de83474e988937634e3b329757734d01c314317464e8",
+      "contentHash": "659573bd453bf28d7f386880be139959cb1705886de9007b2f55737444d27ca3",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": "gemini-3.5-flash-lite",
-      "outcome": "resolved",
-      "attempts": 8
+      "outcome": "held",
+      "attempts": 9
     },
     "ruet|https://admission.ruet.ac.bd/": {
       "contentHash": "4f4dda27a658f88dfa1a4d6e6e591fe3b252dd5d0d85e30b70440527691d2d4b",
@@ -2772,12 +2761,12 @@
       "attempts": 2
     },
     "cuet|https://cuet.ac.bd/": {
-      "contentHash": "64316843392dd9aecf8b69dee8b789700380af190d8a5f1250b8c20b651e5bee",
+      "contentHash": "9ddfc4cb4bdbe3a00826551c671532b2d10a786a633e7a745261ec78d724f366",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": "gemini-3.5-flash-lite",
       "outcome": "held",
-      "attempts": 9
+      "attempts": 10
     },
     "jnu|https://jnu.ac.bd/assets/notice/c53de1afed2464521c3ddd2c20e2dd04.pdf": {
       "contentHash": "eff319da63c7fc755a955dade0504357d06938faf62fc065dc538d33040f7b4d",
@@ -2828,12 +2817,12 @@
       "attempts": 2
     },
     "ulab|https://admissions.ulab.edu.bd/": {
-      "contentHash": "71b29be076144396fd93466d1040ada5c435537351e270097d2e570bfa09c018",
+      "contentHash": "f6536995e8f4ea9bcc0cea6716562ebc077f74bfb054ce3e2391c12c20181fc5",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": "gemini-3.5-flash-lite",
       "outcome": "held",
-      "attempts": 7
+      "attempts": 8
     },
     "mist|https://special-enrollment.mist.ac.bd/": {
       "contentHash": "89cfd663dcce9c26d0927647e9d7aef4f6fd3fc7498d52efb92d7941eda6813a",
@@ -2910,10 +2899,10 @@
     "butex|https://www.butex.edu.bd/homepage/": {
       "contentHash": "caa58e68e3fa56a25acf0c93945fc67db507ced85bbe2cb810ab83860c8f3030",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": null,
       "outcome": "rejected_preflight_irrelevant",
-      "attempts": 5
+      "attempts": 6
     },
     "cou|https://www.cou.ac.bd/storage/app/public/upload/admission/1797226585.pdf": {
       "contentHash": "e2f126fe4362972c7afaaf4407979f18bed5ba1877b8982ab73cf1a8bc45132e",
@@ -2958,10 +2947,10 @@
     "ku|https://ku.ac.bd/?page_id=1694": {
       "contentHash": "03dd8f9de96f08cd9b7bb0adbc58f84f3689fb44f32592176e1c2ef59d4a6405",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": null,
       "outcome": "rejected_preflight_irrelevant",
-      "attempts": 7
+      "attempts": 8
     },
     "pust|https://pust.ac.bd/includes/images/notices/PDF=02.pdf": {
       "contentHash": "455c8428ea05c24f1b54956673ae22fcfe8ea593a1a3ad790def1b607ef52ca2",
@@ -2980,12 +2969,12 @@
       "attempts": 2
     },
     "uiu|https://admission.uiu.ac.bd/admission/Home.aspx": {
-      "contentHash": "44f1c79e7171b34f430cbbaef2483148a4bcf2cf537ecbeab9f51d019420d38e",
+      "contentHash": "939c83a3b7c1a02a11602bab0ef80dae68e86f828982eff133e775fd53728397",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": "gemini-3.5-flash-lite",
       "outcome": "held",
-      "attempts": 7
+      "attempts": 8
     },
     "mist|https://special-enrollment.mist.ac.bd/apply": {
       "contentHash": "8062a8b830cfcbc2df6164f13163e9eda24f23b8acd78b6204d223bd17f01f0e",
@@ -3030,10 +3019,10 @@
     "ku|https://ku.ac.bd/": {
       "contentHash": "03dd8f9de96f08cd9b7bb0adbc58f84f3689fb44f32592176e1c2ef59d4a6405",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": null,
       "outcome": "rejected_preflight_irrelevant",
-      "attempts": 7
+      "attempts": 8
     },
     "pust|https://pust.ac.bd/includes/images/notices/notice_regi.pdf": {
       "contentHash": "271da91f69607f80478e7346cde8fc36e6e1ca5dfaf0c3049145f54503432782",
@@ -3044,12 +3033,12 @@
       "attempts": 1
     },
     "uiu|https://admission.uiu.ac.bd/Admission/Home.aspx": {
-      "contentHash": "1f013ff10997070969e60ccf0249ff9830eeadb27bda427d320f7eb148017ea1",
+      "contentHash": "57c2f348a7f135b6ae3a6102f753deb97cf810e7e8b62528d7f4526db663c111",
       "schemaVersion": 1,
-      "reviewedAt": "2026-12-26T13:08:16+06:00",
+      "reviewedAt": "2026-12-27T12:59:38+06:00",
       "model": "gemini-3.5-flash-lite",
       "outcome": "held",
-      "attempts": 8
+      "attempts": 9
     },
     "bup|https://admission.bup.edu.bd/Admission/NoticeAll": {
       "contentHash": "81698b6dc314617d1212f1d5bdc34922b3a3aa5d01ae71a5f7285e1ecc4f7872",
