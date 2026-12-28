@@ -78,8 +78,8 @@ class GSTOfficialUnitStructureTests(unittest.TestCase):
         self.assertEqual(set(rows), {"gst-a-2026-27", "gst-b-2026-27", "gst-c-2026-27"})
         a = rows["gst-a-2026-27"]
         self.assertEqual(a["examDate"], "2027-03-27")
-        self.assertIn("27 March 2027", a["specialConditions"])
-        self.assertIn("additional practical fee BDT 600", a["specialConditions"])
+        self.assertIn("27 March 2027", a.get("notes", ""))
+        self.assertIn("additional BDT 600", a["applicationFee"])
         self.assertEqual(a["applicationFee"], "BDT 1,600 (Architecture drawing practical: additional BDT 600)")
         self.assertEqual(rows["gst-b-2026-27"]["examDate"], "2027-03-20")
         self.assertEqual(rows["gst-c-2026-27"]["examDate"], "2027-03-19")
