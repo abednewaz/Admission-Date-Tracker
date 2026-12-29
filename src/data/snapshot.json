@@ -8091,13 +8091,13 @@
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/sc-clears-way-public-universities-medical-colleges-hold-admission-tests-4331006",
       "appealStatus": "Appellate Division stay issued on 23 November 2026",
       "lastVerified": "2026-11-24T08:16:00+06:00",
-      "lastChecked": "2026-12-24T13:22:42+06:00",
+      "lastChecked": "2026-12-29T14:13:29+06:00",
       "lastStatusChange": "2026-11-24T08:16:00+06:00",
       "verificationStatus": "verified"
     }
   },
   "monitoringSummary": {
-    "runKey": "run-20261224-131102",
+    "runKey": "run-20261229-135932",
     "mode": "autonomous-daily",
     "timezone": "Asia/Dhaka",
     "status": "partial",
@@ -8106,46 +8106,54 @@
     "universitiesScheduledThisRun": 43,
     "universitiesCheckedThisRun": 43,
     "universitiesRemainingThisRun": 0,
-    "successfullyScannedUniversities": 40,
-    "failedScans": 3,
+    "successfullyScannedUniversities": 39,
+    "failedScans": 4,
     "candidateDocumentsDetected": 21,
     "validatedUGCirculars": 5,
     "newlyDetectedCirculars": 5,
     "autoPublishedBoxes": 0,
-    "updatedCirculars": 7,
-    "heldForReview": 19,
+    "updatedCirculars": 3,
+    "heldForReview": 23,
     "newlyDiscoveredUniversities": 0,
-    "ocrPagesProcessed": 58,
+    "ocrPagesProcessed": 65,
     "geminiModel": "gemini-3.5-flash-lite",
     "geminiModelStatus": "verified",
     "geminiMaxReviewsPerRun": 30,
-    "geminiReviewsAttempted": 9,
-    "geminiReviewsCompleted": 9,
-    "geminiReviewsSucceeded": 2,
+    "geminiReviewsAttempted": 5,
+    "geminiReviewsCompleted": 5,
+    "geminiReviewsSucceeded": 0,
     "geminiReviewResolvedItems": 0,
-    "geminiDuplicatesSuppressed": 23,
+    "geminiDuplicatesSuppressed": 15,
     "geminiQuotaLimited": false,
     "geminiCircuitBreakerReason": null,
     "geminiReviewReport": {
-      "verifiedItems": [
+      "verifiedItems": [],
+      "rejectedItems": [
         {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "unitKey": "unit_abd",
-          "action": "updated",
-          "examDate": "2027-02-06"
+          "slug": "butex",
+          "university": "Bangladesh University of Textiles (BUTEX)",
+          "sourceUrl": "https://www.butex.edu.bd/homepage/",
+          "reasons": [
+            "Official source is not a current-cycle undergraduate admission circular."
+          ]
         },
         {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "unitKey": "unit_c",
-          "action": "updated",
-          "examDate": "2027-02-05"
+          "slug": "ku",
+          "university": "Khulna University (KU)",
+          "sourceUrl": "https://ku.ac.bd/?page_id=1694",
+          "reasons": [
+            "Official source is not a current-cycle undergraduate admission circular."
+          ]
+        },
+        {
+          "slug": "ku",
+          "university": "Khulna University (KU)",
+          "sourceUrl": "https://ku.ac.bd/",
+          "reasons": [
+            "Official source is not a current-cycle undergraduate admission circular."
+          ]
         }
       ],
-      "rejectedItems": [],
       "pendingItems": [
         {
           "slug": "pust",
@@ -8155,16 +8163,6 @@
           "reasons": [
             "Box verification failed after upsert (action=updated); item retained in review queue.",
             "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ru",
-          "university": "University of Rajshahi (RU)",
-          "sourceUrl": "https://admission.ru.ac.bd/",
-          "unitKey": null,
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
           ]
         },
         {
@@ -8186,16 +8184,6 @@
           ]
         },
         {
-          "slug": "bup",
-          "university": "Bangladesh University of Professionals (BUP)",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-          "unitKey": "fbs_bba_general",
-          "reasons": [
-            "Unit 'fbs_bba_general' could not be mapped to an official BUP canonical unit.",
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
           "slug": "cu",
           "university": "University of Chittagong (CU)",
           "sourceUrl": "https://cu.ac.bd/wp-content/uploads/2026/12/Admission_Correction-_26-27.pdf",
@@ -8205,69 +8193,13 @@
           ]
         },
         {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juadmission.org/",
-          "unitKey": null,
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
-          ]
-        },
-        {
           "slug": "aaub",
           "university": "Aviation and Aerospace University, Bangladesh (AAUB)",
           "sourceUrl": "https://admission.aaub.edu.bd/",
           "unitKey": null,
           "reasons": [
-            "Gemini flagged mixed UG/PG schedule as ambiguous; kept in review queue.",
+            "Missing verified source evidence for undergraduate eligibility criteria (BSc).",
             "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "bup",
-          "university": "Bangladesh University of Professionals (BUP)",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-          "unitKey": "fass",
-          "reasons": [
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "bup",
-          "university": "Bangladesh University of Professionals (BUP)",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-          "unitKey": "fst",
-          "reasons": [
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "bup",
-          "university": "Bangladesh University of Professionals (BUP)",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-          "unitKey": "fet",
-          "reasons": [
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "bup",
-          "university": "Bangladesh University of Professionals (BUP)",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-          "unitKey": "fms",
-          "reasons": [
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
-          ]
-        },
-        {
-          "slug": "bup",
-          "university": "Bangladesh University of Professionals (BUP)",
-          "sourceUrl": "https://admission.bup.edu.bd/Upload/Notices/BUP%20Admission%20Advertisement%202026-2027.pdf",
-          "unitKey": "fsss",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
-            "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
           ]
         },
         {
@@ -8288,115 +8220,6 @@
           "reasons": [
             "Missing verbatim source evidence for admission session/cycle.",
             "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-          "unitKey": "unit_c1",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-          "unitKey": "unit_b",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-          "unitKey": "unit_c",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juadmission.org/circular/JU_Admission_Circular_2026-27.pdf",
-          "unitKey": "iba_ju",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juniv.edu/discussion/18716",
-          "unitKey": null,
-          "reasons": [
-            "Detailed undergraduate eligibility criteria, GPA requirements, application fees, and application deadlines are not provided in this specific schedule and instructions notice."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_6_1797332775ab91.pdf",
-          "unitKey": "iba_ju",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (iba_ju).",
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juniv.edu/discussion/18670",
-          "unitKey": null,
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
-          "unitKey": "unit_c1",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
-          "unitKey": "unit_b",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
-          "unitKey": "unit_c",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://juniv.edu/discussion/18670/file/18081",
-          "unitKey": "iba_ju",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
           ]
         },
         {
@@ -8448,165 +8271,6 @@
           ]
         },
         {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-          "unitKey": null,
-          "reasons": [
-            "Ambiguous multi-unit segment(s) skipped from auto-publishing: 19-01-2027, | C1 Unit কলা ও মানবিকী অনুষদ্"
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-          "unitKey": "unit_d",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-          "unitKey": "unit_e",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-          "unitKey": "iba_ju",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-          "unitKey": "unit_a",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-          "unitKey": "unit_c1",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-          "unitKey": "unit_c",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797870850d923.pdf",
-          "unitKey": "unit_b",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "unitKey": "unit_a",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "unitKey": "unit_b",
-          "reasons": [
-            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://admission.mist.ac.bd/apply",
-          "unitKey": "unit_a",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_abd).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_c)."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://admission.mist.ac.bd/apply",
-          "unitKey": "unit_b",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_abd).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_c)."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://admission.mist.ac.bd/apply",
-          "unitKey": "unit_d",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_abd).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_c)."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-          "unitKey": "unit_a",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (Unit A, B & D).",
-            "Missing verified source evidence for undergraduate eligibility criteria (Unit C)."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-          "unitKey": "unit_b",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (Unit A, B & D).",
-            "Missing verified source evidence for undergraduate eligibility criteria (Unit C)."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-          "unitKey": "unit_d",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (Unit A, B & D).",
-            "Missing verified source evidence for undergraduate eligibility criteria (Unit C)."
-          ]
-        },
-        {
-          "slug": "mist",
-          "university": "Military Institute of Science and Technology (MIST)",
-          "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-          "unitKey": "unit_d",
-          "reasons": [
-            "Box verification failed after publication attempt; item retained in review queue."
-          ]
-        },
-        {
           "slug": "bmu",
           "university": "Bangladesh Maritime University (BMU)",
           "sourceUrl": "https://applyonline.bmu.edu.bd/Admission/Candidate/SelectProgramV3",
@@ -8636,146 +8300,6 @@
           ]
         },
         {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-          "unitKey": null,
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-          "unitKey": "unit_d",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-          "unitKey": "unit_e",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-          "unitKey": "iba_ju",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-          "unitKey": "unit_a",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-          "unitKey": "unit_c1",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-          "unitKey": "unit_c",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ju",
-          "university": "Jahangirnagar University (JU)",
-          "sourceUrl": "https://api.juadmission.org/storage/uploads/2026-2027/notice/notice_7_1797916487a976.pdf",
-          "unitKey": "unit_b",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_d).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "ruet",
-          "university": "Rajshahi University of Engineering & Technology (RUET)",
-          "sourceUrl": "https://admission.ruet.ac.bd/notices/uploads/2026/Prospectus_English_2026-2027-ed36a9.pdf",
-          "unitKey": "ka",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (KA).",
-            "Missing verified source evidence for undergraduate eligibility criteria (KHA)."
-          ]
-        },
-        {
-          "slug": "jnu",
-          "university": "Jagannath University (JnU)",
-          "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-          "unitKey": "unit_a",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "jnu",
-          "university": "Jagannath University (JnU)",
-          "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-          "unitKey": "unit_e",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "jnu",
-          "university": "Jagannath University (JnU)",
-          "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-          "unitKey": "unit_b",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "jnu",
-          "university": "Jagannath University (JnU)",
-          "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-          "unitKey": "unit_c",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
-          "slug": "jnu",
-          "university": "Jagannath University (JnU)",
-          "sourceUrl": "https://jnu.ac.bd/assets/notice/9ea6d52bc7a947d600093ba06052e3cc.pdf",
-          "unitKey": "unit_d",
-          "reasons": [
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
-            "Missing verified source evidence for undergraduate eligibility criteria (unit_e)."
-          ]
-        },
-        {
           "slug": "brur",
           "university": "Begum Rokeya University, Rangpur (BRUR)",
           "sourceUrl": "https://brur.ac.bd/public/storage/academic/2026/Dec/2026-27-sikshabrshe-..._1796725043_144.pdf",
@@ -8802,37 +8326,90 @@
             "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
             "Admission session/cycle is unclear or missing; held to prevent cross-year overwrites."
           ]
+        },
+        {
+          "slug": "ulab",
+          "university": "University of Liberal Arts Bangladesh (ULAB)",
+          "sourceUrl": "https://admissions.ulab.edu.bd/",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility threshold values (minimum GPA/grades for SSC and HSC) are missing from the circular text.; Application dates, deadlines, fees, and application instructions are not provided in the source text."
+          ]
+        },
+        {
+          "slug": "cou",
+          "university": "Comilla University (CoU)",
+          "sourceUrl": "https://www.cou.ac.bd/index.php/admission",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "cou",
+          "university": "Comilla University (CoU)",
+          "sourceUrl": "https://www.cou.ac.bd/",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed."
+          ]
+        },
+        {
+          "slug": "gst-cluster",
+          "university": "GST Cluster — 23 Public Universities",
+          "sourceUrl": "https://neu.ac.bd/gst-notice/",
+          "unitKey": null,
+          "reasons": [
+            "Detailed undergraduate eligibility is missing, generic, or lacks a verifiable threshold; box held until current-cycle official requirements are confirmed.",
+            "Unit ownership unclear or missing for multi-unit university (GST); held for review."
+          ]
+        },
+        {
+          "slug": "ru",
+          "university": "University of Rajshahi (RU)",
+          "sourceUrl": "https://admission.ru.ac.bd/",
+          "unitKey": null,
+          "reasons": [
+            "Missing verified source evidence for undergraduate eligibility criteria (unit_a).",
+            "Missing verified source evidence for undergraduate eligibility criteria (unit_b)."
+          ]
         }
       ]
     },
-    "reviewQueueRemaining": 152,
-    "pendingReviewCount": 72,
+    "reviewQueueRemaining": 106,
+    "pendingReviewCount": 26,
     "rejectedReviewCount": 80,
     "incompleteMultiUnitCount": 0,
     "incompleteMultiUnitUniversities": [],
-    "lastSuccessfulScanAt": "2026-12-24T13:21:00+06:00",
-    "durationSec": 597.71,
+    "lastSuccessfulScanAt": "2026-12-29T14:11:26+06:00",
+    "durationSec": 713.63,
     "recentErrors": [
       {
         "university": "Khulna University of Engineering & Technology (KUET)",
         "shortName": "KUET",
         "error": "https://kuet.ac.bd/notices/all: HTTPSConnectionPool(host='kuet.ac.bd', port=443): Max retries exceeded with url: /notices/all (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate ",
-        "at": "2026-12-24T13:11:02+06:00"
+        "at": "2026-12-29T13:59:32+06:00"
       },
       {
         "university": "North South University (NSU)",
         "shortName": "NSU",
         "error": "https://admissions.northsouth.edu/: 403 Client Error: Forbidden for url: https://admissions.northsouth.edu/; https://apply.northsouth.edu/: 403 Client Error: Forbidden for url: https://apply.northsouth.edu/",
-        "at": "2026-12-24T13:11:02+06:00"
+        "at": "2026-12-29T13:59:32+06:00"
       },
       {
         "university": "Southeast University (SEU)",
         "shortName": "SEU",
         "error": "https://seu.edu.bd/public/admissions: 403 Client Error: Forbidden for url: https://seu.edu.bd/public/admissions; https://admission.seu.edu.bd/: 403 Client Error: Forbidden for url: https://admission.seu.edu.bd/",
-        "at": "2026-12-24T13:11:02+06:00"
+        "at": "2026-12-29T13:59:32+06:00"
+      },
+      {
+        "university": "Bangladesh Maritime University (BMU)",
+        "shortName": "BMU",
+        "error": "https://applyonline.bmu.edu.bd/Admission/Home: HTTPSConnectionPool(host='applyonline.bmu.edu.bd', port=443): Max retries exceeded with url: /Admission/Home (Caused by ConnectTimeoutError(<HTTPSConnection(host='applyonlin",
+        "at": "2026-12-29T13:59:32+06:00"
       }
     ]
   },
   "source": "snapshot",
-  "fetchedAt": "2026-12-24T13:22:42+06:00"
+  "fetchedAt": "2026-12-29T14:13:29+06:00"
 }
