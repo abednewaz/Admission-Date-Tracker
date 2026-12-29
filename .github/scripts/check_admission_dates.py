@@ -501,9 +501,45 @@ NOISE_REQUIREMENT_RE = re.compile(
     r"graduate admission|post\s*graduate|postgraduate program|master of science|"
     r"\bmscse\b|\bm\.?\s*sc\.?\s*eng|doctor of philosophy|\bphd\b|dissertation|"
     r"reputed journal|all rights reserved|edusoft consultants|"
+    r"select\s+pass\s+year|check\s+info\s+cancel|days\s+hours\s+minutes\s+seconds|^seconds\s+eligibility|"
     r"contact[_\s]*phone|close\s*×|হেল্প ডেস্ক|ঠিকানাঃ|ডিন অফিস",
     re.I,
 )
+
+
+def _normalize_source_url(url):
+    return str(url or "").strip().rstrip("/").lower()
+
+
+def _is_field_manually_overridden(row, field_name):
+    manual_overrides = row.get("manualOverrides")
+    if isinstance(manual_overrides, dict) and manual_overrides.get(field_name):
+        return True
+    fp = row.get("fieldProvenance")
+    if isinstance(fp, dict):
+        entry = fp.get(field_name)
+        if isinstance(entry, dict) and (entry.get("activeSource") == "manual" or entry.get("overrideActive")):
+            return True
+    return False
+
+
+def _is_confirmed_exact_exam_date(row):
+    exam_date = str(row.get("examDate") or "").strip()
+    if not re.match(r"^\d{4}-\d{2}-\d{2}(?:\s+to\s+\d{4}-\d{2}-\d{2})?$", exam_date):
+        return False
+    status = str(row.get("examDateStatus") or "").strip().lower()
+    dtype = str(row.get("examDateType") or "").strip().lower()
+    fp = row.get("fieldProvenance")
+    conf = fp.get("examDate", {}).get("confidence") if isinstance(fp, dict) and isinstance(fp.get("examDate"), dict) else None
+    return status == "confirmed" and dtype in ("exact", "final", "written", "mcq") and (conf is None or float(conf) >= 0.70)
+
+
+def _sync_exam_date_bounds(row, new_date):
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})(?:\s+to\s+(\d{4}-\d{2}-\d{2}))?$", str(new_date or "").strip())
+    if not m:
+        return
+    row["examDateStart"] = m.group(1)
+    row["examDateEnd"] = m.group(2) or m.group(1)
 
 
 def normalize_requirement_text(text):
@@ -1673,8 +1709,8 @@ def main(argv=None):
     parser.add_argument(
         "--max-gemini-reviews",
         type=int,
-        default=int(os.environ.get("GEMINI_MAX_REVIEW_ITEMS", "20") or "20"),
-        help="Maximum unique pending circulars sent to Gemini per run (default 3).",
+        default=int(os.environ.get("GEMINI_MAX_REVIEW_ITEMS", "30") or "30"),
+        help="Maximum unique pending circulars sent to Gemini per run (default 30).",
     )
     parser.add_argument(
         "--origin-state",
@@ -1761,6 +1797,12 @@ def main(argv=None):
             print("AUTOMATION_REPORT_JSON=" + json.dumps(report, ensure_ascii=False))
             raise SystemExit("All official admission sources failed; refusing to report success.")
 
+        shared_url_counts = {}
+        for row in rows:
+            norm_url = _normalize_source_url(row.get("officialUrl"))
+            if norm_url:
+                shared_url_counts[norm_url] = shared_url_counts.get(norm_url, 0) + 1
+
         for row in rows:
             url = row.get("officialUrl")
             if not url or row.get("autoDateCheck") is False:
@@ -1772,17 +1814,28 @@ def main(argv=None):
             if not texts:
                 continue
 
+            is_shared_multi_unit_url = shared_url_counts.get(_normalize_source_url(url), 0) > 1
+
             try:
                 # -------------------------
                 # Admission-test date check
                 # -------------------------
-                result = choose_exam_date(row, texts)
+                # Legacy HTML matching lacks unit-level isolation and must never
+                # overwrite shared multi-unit portals (handled by circular_pipeline),
+                # manually overridden records, or verified exact confirmed dates.
+                allow_legacy_date_update = (
+                    not is_shared_multi_unit_url
+                    and not _is_field_manually_overridden(row, "examDate")
+                    and not _is_confirmed_exact_exam_date(row)
+                )
+                result = choose_exam_date(row, texts) if allow_legacy_date_update else None
                 if result:
                     new_date, source_url, ctx = result
                     old_date = row.get("examDate")
                     if new_date != old_date:
                         row["previousExamDate"] = old_date
                         row["examDate"] = new_date
+                        _sync_exam_date_bounds(row, new_date)
                         row["dateChanged"] = True
                         row["status"] = "Automatically updated from official source"
                         row["notes"] = (
@@ -1824,35 +1877,40 @@ def main(argv=None):
                 # -------------------------
                 # Requirements check
                 # -------------------------
-                req_result = choose_requirement(row, texts)
-                if req_result:
-                    new_req, req_source = req_result
-                    old_req = row.get("requirements")
-                    row["previousRequirements"] = old_req
-                    row["requirements"] = new_req
-                    row["requirementsChanged"] = True
-                    row["requirementsLastChecked"] = datetime.now(
-                        ZoneInfo("Asia/Dhaka")
-                    ).isoformat(timespec="seconds")
-                    row["requirementsSource"] = req_source
-                    requirement_changed.append(
-                        (row["universityShortName"], "general", req_source)
-                    )
-
-                group_updates = choose_group_requirements(row, texts)
-                if group_updates:
-                    for group, value in group_updates.items():
-                        old = row["requirementsByGroup"].get(group, {})
-                        value["previousText"] = old.get("text") if isinstance(old, dict) else None
-                        row["requirementsByGroup"][group] = value
+                # Skip naive requirement overwrites on shared multi-unit portals
+                # or manually overridden fields to avoid cross-unit contamination.
+                req_result = None
+                if not is_shared_multi_unit_url and not _is_field_manually_overridden(row, "requirements"):
+                    req_result = choose_requirement(row, texts)
+                    if req_result:
+                        new_req, req_source = req_result
+                        old_req = row.get("requirements")
+                        row["previousRequirements"] = old_req
+                        row["requirements"] = new_req
                         row["requirementsChanged"] = True
                         row["requirementsLastChecked"] = datetime.now(
                             ZoneInfo("Asia/Dhaka")
                         ).isoformat(timespec="seconds")
-                        row["requirementsSource"] = req_result[1] if req_result else url
+                        row["requirementsSource"] = req_source
                         requirement_changed.append(
-                            (row["universityShortName"], group, row["requirementsSource"])
+                            (row["universityShortName"], "general", req_source)
                         )
+
+                if not is_shared_multi_unit_url and not _is_field_manually_overridden(row, "requirementsByGroup"):
+                    group_updates = choose_group_requirements(row, texts)
+                    if group_updates:
+                        for group, value in group_updates.items():
+                            old = row["requirementsByGroup"].get(group, {})
+                            value["previousText"] = old.get("text") if isinstance(old, dict) else None
+                            row["requirementsByGroup"][group] = value
+                            row["requirementsChanged"] = True
+                            row["requirementsLastChecked"] = datetime.now(
+                                ZoneInfo("Asia/Dhaka")
+                            ).isoformat(timespec="seconds")
+                            row["requirementsSource"] = req_result[1] if req_result else url
+                            requirement_changed.append(
+                                (row["universityShortName"], group, row["requirementsSource"])
+                            )
 
             except Exception as exc:
                 failures.append((row.get("universityShortName"), url, str(exc)))

@@ -324,7 +324,7 @@ jobs:
                   f"- **Monitored universities**: {auto.get('totalMonitoredUniversities', 0)} (excluded non-test: {auto.get('excludedNonTestUniversities', 0)})",
                   f"- **Scanned**: {auto.get('successfullyScannedUniversities', 0)} ok / {auto.get('failedScans', 0)} failed",
                   f"- **Candidate documents detected**: {auto.get('candidateDocumentsDetected', 0)} | **Validated UG circulars**: {auto.get('validatedUGCirculars', auto.get('newlyDetectedCirculars', 0))} | **Auto-published boxes**: {auto.get('autoPublishedBoxes', 0)} | **Updated circulars**: {auto.get('updatedCirculars', 0)}",
-                  f"- **Gemini review**: model=`{auto.get('geminiModel')}` (`{auto.get('geminiModelStatus')}`), attempted={auto.get('geminiReviewsAttempted', 0)}/{auto.get('geminiMaxReviewsPerRun', 3)}, resolved={auto.get('geminiReviewResolvedItems', 0)}, dupesSkipped={auto.get('geminiDuplicatesSuppressed', 0)}, quotaLimited=`{auto.get('geminiQuotaLimited', False)}`, queueRemaining={auto.get('reviewQueueRemaining', 0)}",
+                  f"- **Gemini review**: model=`{auto.get('geminiModel')}` (`{auto.get('geminiModelStatus')}`), attempted={auto.get('geminiReviewsAttempted', 0)}/{auto.get('geminiMaxReviewsPerRun', 30)}, resolved={auto.get('geminiReviewResolvedItems', 0)}, dupesSkipped={auto.get('geminiDuplicatesSuppressed', 0)}, quotaLimited=`{auto.get('geminiQuotaLimited', False)}`, queueRemaining={auto.get('reviewQueueRemaining', 0)}",
                   f"- **OCR pages processed**: {auto.get('ocrPagesProcessed', 0)} | **Newly discovered universities**: {auto.get('newlyDiscoveredUniversities', 0)}",
                   f"- **Duration**: {r.get('durationSec')}s",
               ])

@@ -480,6 +480,7 @@ def upsert_admission_box(
 
         if new_exam and _can_update_exam_schedule(target_row, extracted):
             old_exam = target_row.get("examDate")
+            exam_manually_locked = _is_field_manually_overridden(target_row, "examDate")
             date_value_changed = _apply_field("examDate", new_exam)
             if date_value_changed:
                 if old_exam and old_exam not in ("Not published yet", "Better check Yourself"):
@@ -487,9 +488,24 @@ def upsert_admission_box(
                     target_row["dateChanged"] = True
                 target_row["status"] = "Automatically updated from verified official circular"
                 changed = True
-            for sched_key in ("examDateStart", "examDateEnd", "examDateStatus", "examDateType"):
-                if _apply_field(sched_key, extracted.get(sched_key)):
-                    changed = True
+            if not exam_manually_locked:
+                explicit_start = extracted.get("examDateStart")
+                explicit_end = extracted.get("examDateEnd")
+                for sched_key, sched_val in (
+                    ("examDateStart", explicit_start),
+                    ("examDateEnd", explicit_end),
+                    ("examDateStatus", extracted.get("examDateStatus")),
+                    ("examDateType", extracted.get("examDateType")),
+                ):
+                    if _apply_field(sched_key, sched_val):
+                        changed = True
+                if date_value_changed and (not explicit_start or not explicit_end):
+                    _dm = re.match(r"^(\d{4}-\d{2}-\d{2})(?:\s+to\s+(\d{4}-\d{2}-\d{2}))?$", str(new_exam).strip())
+                    if _dm:
+                        if not explicit_start and target_row.get("examDateStart"):
+                            target_row["examDateStart"] = _dm.group(1)
+                        if not explicit_end and target_row.get("examDateEnd"):
+                            target_row["examDateEnd"] = _dm.group(2) or _dm.group(1)
         elif new_exam and not _is_field_manually_overridden(target_row, "examDate"):
             # Even if examDate string itself matches, ensure structured metadata gets filled
             for sched_key in ("examDateStart", "examDateEnd", "examDateStatus", "examDateType"):
@@ -500,7 +516,11 @@ def upsert_admission_box(
             if _apply_field(tf, extracted.get(tf), allow_overwrite_non_empty=(tf != "cycle")):
                 changed = True
 
-        if not new_exam and extracted.get("examDateStatus") in {"cancelled", "postponed", "rescheduled"}:
+        if (
+            not new_exam
+            and not _is_field_manually_overridden(target_row, "examDate")
+            and extracted.get("examDateStatus") in {"cancelled", "postponed", "rescheduled"}
+        ):
             for sched_key in ("examDateStatus", "examDateType", "examDateStart", "examDateEnd"):
                 if _apply_field(sched_key, extracted.get(sched_key)):
                     changed = True

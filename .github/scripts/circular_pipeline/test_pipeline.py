@@ -3115,6 +3115,258 @@ class ProductionHardeningRegressionTests(unittest.TestCase):
         self.assertIn(pust.get("requirementsStatus"), ("check_official", "verified"))
         self.assertFalse(is_bijoy_ansi_mojibake(str(pust.get("requirements") or "")))
 
+    def test_sust_unit_a_and_unit_b_schedule_and_clean_requirements(self):
+        import re as _re
+        from circular_pipeline.runner import DATA_FILE, load_data_exams
+
+        rows = load_data_exams(DATA_FILE)
+        noise_re = _re.compile(
+            r"select\s+pass\s+year|check\s+info\s+cancel|days\s+hours\s+minutes\s+seconds|^seconds\s+eligibility",
+            _re.I,
+        )
+        expected = {
+            "sust-2026-27-a1": ("unit_a1", "2027-01-17"),
+            "sust-2026-27-a2": ("unit_a2", "2027-01-17"),
+            "sust-2026-27-b": ("unit_b", "2027-01-18"),
+        }
+        for row_id, (unit_key, expected_date) in expected.items():
+            row = next(r for r in rows if r.get("id") == row_id)
+            self.assertEqual(row.get("canonicalUnitKey"), unit_key)
+            self.assertEqual(row.get("examDate"), expected_date)
+            self.assertEqual(row.get("examDateStart"), expected_date)
+            self.assertEqual(row.get("examDateEnd"), expected_date)
+            self.assertFalse(noise_re.search(str(row.get("requirements") or "")))
+            for grp_name, grp_entry in (row.get("requirementsByGroup") or {}).items():
+                if isinstance(grp_entry, dict):
+                    self.assertFalse(
+                        noise_re.search(str(grp_entry.get("text") or "")),
+                        msg=f"Widget noise in {row_id}.requirementsByGroup.{grp_name}",
+                    )
+        sust_b = next(r for r in rows if r.get("id") == "sust-2026-27-b")
+        self.assertFalse(sust_b.get("dateChanged"))
+        self.assertIsNone(sust_b.get("previousExamDate"))
+        self.assertEqual(sust_b.get("fieldProvenance", {}).get("examDate", {}).get("confidence"), 1)
+
+    def test_validator_rejects_mismatched_exam_date_bounds(self):
+        from circular_pipeline.validator import validate_extracted_circular
+
+        outcome = validate_extracted_circular(
+            {
+                "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+                "isUndergraduate": True,
+                "cycle": "2026-27",
+                "canonicalUnitKey": "unit_b",
+                "applicationOpenDate": "2026-12-20",
+                "applicationDeadline": "2027-01-02",
+                "examDate": "2027-01-17",
+                "examDateStart": "2027-01-18",
+                "examDateEnd": "2027-01-18",
+                "eligibilityCriteria": "Minimum GPA 3.00 in SSC and HSC examinations separately.",
+                "gpaRequirements": {"sscMin": 3.0, "hscMin": 3.0, "combinedMin": 6.0},
+            },
+            registry_entry={"slug": "sust", "shortName": "SUST", "allowedDomains": ["sust.edu.bd"]},
+            require_unit_key=True,
+        )
+        self.assertEqual(outcome.status, "rejected")
+        self.assertTrue(any("Inconsistent examDateStart" in e for e in outcome.errors))
+
+    def test_publisher_manual_override_protects_exam_date_bounds_and_syncs_unlocked_updates(self):
+        from circular_pipeline.publisher import upsert_admission_box
+
+        # Locked record: manualOverrides.examDate must prevent mutating examDateStart/End/Status/Type
+        locked_rows = [
+            {
+                "id": "sust-2026-27-b",
+                "universityName": "Shahjalal University of Science & Technology",
+                "universityShortName": "SUST",
+                "unit": "B Unit — Social Sciences, Humanities & Business",
+                "canonicalUnitKey": "unit_b",
+                "admissionType": "Public",
+                "officialUrl": "https://admission.sust.edu.bd/",
+                "cycle": "2026-27 / HSC Batch 2026",
+                "examDate": "2027-01-18",
+                "examDateStart": "2027-01-18",
+                "examDateEnd": "2027-01-18",
+                "examDateStatus": "confirmed",
+                "examDateType": "exact",
+                "manualOverrides": {"examDate": True},
+            }
+        ]
+        upsert_admission_box(
+            locked_rows,
+            uni={
+                "slug": "sust",
+                "shortName": "SUST",
+                "name": "Shahjalal University of Science & Technology",
+                "institutionType": "Public",
+                "officialUrl": "https://admission.sust.edu.bd/",
+            },
+            extracted={
+                "sourceUrl": "https://admission.sust.edu.bd/prospectus_eng_2026.pdf",
+                "canonicalUnitKey": "unit_b",
+                "cycle": "2026-27",
+                "examDate": "2027-01-17",
+                "examDateStart": "2027-01-17",
+                "examDateEnd": "2027-01-17",
+                "examDateStatus": "tentative",
+                "examDateType": "preliminary",
+            },
+            content_hash="abc123",
+            confidence_score=0.95,
+        )
+        self.assertEqual(locked_rows[0]["examDate"], "2027-01-18")
+        self.assertEqual(locked_rows[0]["examDateStart"], "2027-01-18")
+        self.assertEqual(locked_rows[0]["examDateEnd"], "2027-01-18")
+        self.assertEqual(locked_rows[0]["examDateStatus"], "confirmed")
+        self.assertEqual(locked_rows[0]["examDateType"], "exact")
+
+        # Status-only postponed/cancelled circular with no examDate must also respect manualOverrides.examDate
+        upsert_admission_box(
+            locked_rows,
+            uni={
+                "slug": "sust",
+                "shortName": "SUST",
+                "name": "Shahjalal University of Science & Technology",
+                "institutionType": "Public",
+                "officialUrl": "https://admission.sust.edu.bd/",
+            },
+            extracted={
+                "sourceUrl": "https://admission.sust.edu.bd/postpone-notice.pdf",
+                "canonicalUnitKey": "unit_b",
+                "cycle": "2026-27",
+                "examDateStatus": "postponed",
+                "examDateStart": "2027-02-01",
+                "examDateEnd": "2027-02-01",
+            },
+            content_hash="abc999",
+            confidence_score=0.95,
+        )
+        self.assertEqual(locked_rows[0]["examDate"], "2027-01-18")
+        self.assertEqual(locked_rows[0]["examDateStart"], "2027-01-18")
+        self.assertEqual(locked_rows[0]["examDateEnd"], "2027-01-18")
+        self.assertEqual(locked_rows[0]["examDateStatus"], "confirmed")
+        self.assertEqual(locked_rows[0]["examDateType"], "exact")
+
+        # Unlocked record updated with examDate only must sync existing examDateStart/examDateEnd
+        unlocked_rows = [
+            {
+                "id": "demo-2026-27-a",
+                "universityName": "Demo University",
+                "universityShortName": "DUX",
+                "unit": "Unit A",
+                "canonicalUnitKey": "unit_a",
+                "admissionType": "Public",
+                "officialUrl": "https://demo.edu.bd/",
+                "cycle": "2026-27",
+                "examDate": "2027-01-10",
+                "examDateStart": "2027-01-10",
+                "examDateEnd": "2027-01-10",
+                "examDateStatus": "tentative",
+                "examDateType": "preliminary",
+            }
+        ]
+        upsert_admission_box(
+            unlocked_rows,
+            uni={
+                "slug": "dux",
+                "shortName": "DUX",
+                "name": "Demo University",
+                "institutionType": "Public",
+                "officialUrl": "https://demo.edu.bd/",
+            },
+            extracted={
+                "sourceUrl": "https://demo.edu.bd/notice.pdf",
+                "canonicalUnitKey": "unit_a",
+                "cycle": "2026-27",
+                "examDate": "2027-01-25",
+                "examDateStatus": "confirmed",
+                "examDateType": "exact",
+            },
+            content_hash="def456",
+            confidence_score=0.95,
+        )
+        self.assertEqual(unlocked_rows[0]["examDate"], "2027-01-25")
+        self.assertEqual(unlocked_rows[0]["examDateStart"], "2027-01-25")
+        self.assertEqual(unlocked_rows[0]["examDateEnd"], "2027-01-25")
+
+    def test_legacy_scraper_protects_shared_urls_overrides_and_confirmed_dates(self):
+        import ast
+        import re as _re
+
+        script_path = Path(__file__).resolve().parents[1] / "check_admission_dates.py"
+        src = script_path.read_text(encoding="utf-8")
+        tree = ast.parse(src, filename=str(script_path))
+
+        # Execute only the pure helper functions and NOISE_REQUIREMENT_RE without importing requests
+        wanted_funcs = {
+            "_normalize_source_url",
+            "_is_field_manually_overridden",
+            "_is_confirmed_exact_exam_date",
+            "_sync_exam_date_bounds",
+        }
+        ns = {"re": _re}
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name in wanted_funcs:
+                mod = ast.Module(body=[node], type_ignores=[])
+                exec(compile(mod, str(script_path), "exec"), ns)
+            elif isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name) and target.id == "NOISE_REQUIREMENT_RE":
+                        mod = ast.Module(body=[node], type_ignores=[])
+                        exec(compile(mod, str(script_path), "exec"), ns)
+
+        self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("SSC Pass Year Select Pass Year 2024 Check Info Cancel"))
+        self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("Days Hours Minutes Seconds Eligibility Information"))
+        self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("Seconds Eligibility Information for Application"))
+
+        self.assertEqual(
+            ns["_normalize_source_url"]("https://admission.sust.edu.bd/"),
+            ns["_normalize_source_url"]("https://ADMISSION.SUST.EDU.BD"),
+        )
+        self.assertTrue(ns["_is_field_manually_overridden"]({"manualOverrides": {"examDate": True}}, "examDate"))
+        self.assertTrue(
+            ns["_is_field_manually_overridden"](
+                {"fieldProvenance": {"examDate": {"overrideActive": True}}}, "examDate"
+            )
+        )
+        self.assertTrue(
+            ns["_is_confirmed_exact_exam_date"](
+                {
+                    "examDate": "2027-01-18",
+                    "examDateStatus": "confirmed",
+                    "examDateType": "exact",
+                    "fieldProvenance": {"examDate": {"confidence": 1}},
+                }
+            )
+        )
+        self.assertTrue(
+            ns["_is_confirmed_exact_exam_date"](
+                {
+                    "examDate": "2027-01-23",
+                    "examDateStatus": "confirmed",
+                    "examDateType": "exact",
+                    "fieldProvenance": {"examDate": {"confidence": 0.85}},
+                }
+            )
+        )
+        self.assertFalse(
+            ns["_is_confirmed_exact_exam_date"](
+                {"examDate": "2027-01-18", "examDateStatus": "tentative", "examDateType": "preliminary"}
+            )
+        )
+        sample_row = {}
+        ns["_sync_exam_date_bounds"](sample_row, "2027-01-18")
+        self.assertEqual(sample_row["examDateStart"], "2027-01-18")
+        self.assertEqual(sample_row["examDateEnd"], "2027-01-18")
+
+        # Verify main() enforces shared-URL, manual-override, and confirmed-date guards + bound sync
+        self.assertIn("shared_url_counts", src)
+        self.assertIn("is_shared_multi_unit_url", src)
+        self.assertIn("not is_shared_multi_unit_url", src)
+        self.assertIn('not _is_field_manually_overridden(row, "examDate")', src)
+        self.assertIn("not _is_confirmed_exact_exam_date(row)", src)
+        self.assertIn("_sync_exam_date_bounds(row, new_date)", src)
+
 
 if __name__ == "__main__":
     unittest.main()

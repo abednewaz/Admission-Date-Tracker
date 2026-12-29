@@ -13,7 +13,8 @@ MIN_AUTO_PUBLISH_CONFIDENCE = 0.70
 
 NOISE_RE = re.compile(
     r"skip to (?:main )?content|edusoft consultants|home\s+faq|how\s+to\s+apply\s+mphil/phd|"
-    r"select\s+pass\s+year|enter\s+your\s+hsc\s+and\s+ssc\s+information\s+correctly\.\s*check\s+info\s+cancel",
+    r"select\s+pass\s+year|days\s+hours\s+minutes\s+seconds|^seconds\s+eligibility|"
+    r"enter\s+your\s+hsc\s+and\s+ssc\s+information\s+correctly\.\s*check\s+info\s+cancel",
     re.I,
 )
 FOREIGN_ONLY_RE = re.compile(
@@ -246,18 +247,34 @@ def validate_extracted_circular(
     # Validate explicit examDateStart / examDateEnd consistency
     start_raw = extracted.get("examDateStart")
     end_raw = extracted.get("examDateEnd")
-    if start_raw and end_raw:
+    s_tuple = None
+    e_tuple = None
+    if start_raw:
         try:
             s_tuple = _parse_iso(start_raw)
-            e_tuple = _parse_iso(end_raw)
-            if s_tuple and e_tuple and s_tuple[0] > e_tuple[1]:
-                errors.append(f"Invalid exam date range: start ({start_raw}) > end ({end_raw}).")
         except ValueError as exc:
-            errors.append(f"Invalid examDateStart/examDateEnd: {exc}")
+            errors.append(f"Invalid examDateStart: {exc}")
+    if end_raw:
+        try:
+            e_tuple = _parse_iso(end_raw)
+        except ValueError as exc:
+            errors.append(f"Invalid examDateEnd: {exc}")
+    if s_tuple and e_tuple and s_tuple[0] > e_tuple[1]:
+        errors.append(f"Invalid exam date range: start ({start_raw}) > end ({end_raw}).")
 
     open_rng = parsed_dates["applicationOpenDate"]
     dead_rng = parsed_dates["applicationDeadline"]
     exam_rng = parsed_dates["examDate"]
+
+    if exam_rng:
+        if s_tuple and s_tuple[0] != exam_rng[0]:
+            errors.append(
+                f"Inconsistent examDateStart ({start_raw}) vs examDate ({extracted.get('examDate')})."
+            )
+        if e_tuple and e_tuple[1] != exam_rng[1]:
+            errors.append(
+                f"Inconsistent examDateEnd ({end_raw}) vs examDate ({extracted.get('examDate')})."
+            )
 
     if open_rng and dead_rng and open_rng[0] > dead_rng[1]:
         errors.append(

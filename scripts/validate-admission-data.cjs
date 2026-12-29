@@ -29,7 +29,7 @@ for (const field of ['effectiveFrom', 'through', 'appliesTo', 'label', 'source',
 
 const PLACEHOLDERS = new Set(['Not published yet', 'Better check Yourself']);
 const NOISE_REQUIREMENT_RE =
-  /skip to (?:main )?content|useful links|important links|quick links|students information|upcoming students|notices search notices|(?<!under)graduate admission requirement|post\s*graduate|postgraduate program|\bmscse\b|reputed journal|dissertation|edusoft consultants|contact[_\s]*phone|close\s*×|4360 ঠিকানাঃ/i;
+  /skip to (?:main )?content|useful links|important links|quick links|students information|upcoming students|notices search notices|(?<!under)graduate admission requirement|post\s*graduate|postgraduate program|\bmscse\b|reputed journal|dissertation|edusoft consultants|select\s+pass\s+year|check\s+info\s+cancel|days\s+hours\s+minutes\s+seconds|^seconds\s+eligibility|contact[_\s]*phone|close\s*×|4360 ঠিকানাঃ/i;
 const VALID_REQUIREMENTS_STATUS = new Set(['verified', 'check_official', 'not_published']);
 const VALID_EXAM_DATE_STATUS = new Set(['confirmed', 'tentative', 'postponed', 'rescheduled', 'cancelled']);
 const VALID_EXAM_DATE_TYPE = new Set(['exact', 'range', 'preliminary', 'final', 'written', 'mcq']);
@@ -103,6 +103,25 @@ for (const exam of exams) {
   }
   if (exam.examDateType && !VALID_EXAM_DATE_TYPE.has(exam.examDateType)) {
     throw new Error('Invalid examDateType for ' + exam.id + ': ' + exam.examDateType);
+  }
+  if (exam.examDateStart != null || exam.examDateEnd != null) {
+    const startDt = exam.examDateStart ? parseIsoDateStrict(String(exam.examDateStart)) : null;
+    const endDt = exam.examDateEnd ? parseIsoDateStrict(String(exam.examDateEnd)) : null;
+    if (exam.examDateStart && !startDt) {
+      throw new Error('Invalid examDateStart for ' + exam.id + ': ' + exam.examDateStart);
+    }
+    if (exam.examDateEnd && !endDt) {
+      throw new Error('Invalid examDateEnd for ' + exam.id + ': ' + exam.examDateEnd);
+    }
+    if (startDt && endDt && startDt.getTime() > endDt.getTime()) {
+      throw new Error(`examDateStart (${exam.examDateStart}) is after examDateEnd (${exam.examDateEnd}) for ${exam.id}`);
+    }
+    if (parsedDates.examDate.start && startDt && startDt.getTime() !== parsedDates.examDate.start.getTime()) {
+      throw new Error(`examDateStart (${exam.examDateStart}) does not match examDate (${exam.examDate}) for ${exam.id}`);
+    }
+    if (parsedDates.examDate.end && endDt && endDt.getTime() !== parsedDates.examDate.end.getTime()) {
+      throw new Error(`examDateEnd (${exam.examDateEnd}) does not match examDate (${exam.examDate}) for ${exam.id}`);
+    }
   }
 
   if (exam.requirementsStatus && !VALID_REQUIREMENTS_STATUS.has(exam.requirementsStatus)) {

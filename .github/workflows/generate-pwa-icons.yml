@@ -8,6 +8,10 @@ on:
       - '.github/workflows/generate-pwa-icons.yml'
   workflow_dispatch:
 
+concurrency:
+  group: generate-pwa-icons
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -18,7 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install SVG renderer
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+        run: |
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -qq
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -qq librsvg2-bin
       - name: Generate PNG icons from public/icon.svg
         run: |
           rsvg-convert -w 192 -h 192 public/icon.svg -o public/icon-192.png
