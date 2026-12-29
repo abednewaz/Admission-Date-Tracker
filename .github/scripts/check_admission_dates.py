@@ -502,6 +502,8 @@ NOISE_REQUIREMENT_RE = re.compile(
     r"\bmscse\b|\bm\.?\s*sc\.?\s*eng|doctor of philosophy|\bphd\b|dissertation|"
     r"reputed journal|all rights reserved|edusoft consultants|"
     r"select\s+pass\s+year|check\s+info\s+cancel|days\s+hours\s+minutes\s+seconds|^seconds\s+eligibility|"
+    r"apply\s+now\s+login|login\s+home\s+circular|something\s+went\s+wrong|official\s+web\s+site\s*-|"
+    r"dealing\s+(?:the\s+)?unfair\s+means|new\s+bus\s+schedule|\bread\s+more\s+\d{2}\s+[a-z]{3}\s+20\d{2}\b|"
     r"contact[_\s]*phone|close\s*×|হেল্প ডেস্ক|ঠিকানাঃ|ডিন অফিস",
     re.I,
 )
@@ -1877,10 +1879,16 @@ def main(argv=None):
                 # -------------------------
                 # Requirements check
                 # -------------------------
-                # Skip naive requirement overwrites on shared multi-unit portals
-                # or manually overridden fields to avoid cross-unit contamination.
+                # Skip naive HTML requirement overwrites on shared multi-unit portals,
+                # manually overridden fields, already-verified requirements, or
+                # not_published placeholders (managed by circular_pipeline with provenance).
+                req_status = str(row.get("requirementsStatus") or "").strip().lower()
+                allow_legacy_req_update = (
+                    not is_shared_multi_unit_url
+                    and req_status not in ("verified", "not_published")
+                )
                 req_result = None
-                if not is_shared_multi_unit_url and not _is_field_manually_overridden(row, "requirements"):
+                if allow_legacy_req_update and not _is_field_manually_overridden(row, "requirements"):
                     req_result = choose_requirement(row, texts)
                     if req_result:
                         new_req, req_source = req_result
@@ -1896,7 +1904,7 @@ def main(argv=None):
                             (row["universityShortName"], "general", req_source)
                         )
 
-                if not is_shared_multi_unit_url and not _is_field_manually_overridden(row, "requirementsByGroup"):
+                if allow_legacy_req_update and not _is_field_manually_overridden(row, "requirementsByGroup"):
                     group_updates = choose_group_requirements(row, texts)
                     if group_updates:
                         for group, value in group_updates.items():

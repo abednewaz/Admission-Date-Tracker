@@ -14,6 +14,8 @@ MIN_AUTO_PUBLISH_CONFIDENCE = 0.70
 NOISE_RE = re.compile(
     r"skip to (?:main )?content|edusoft consultants|home\s+faq|how\s+to\s+apply\s+mphil/phd|"
     r"select\s+pass\s+year|days\s+hours\s+minutes\s+seconds|^seconds\s+eligibility|"
+    r"apply\s+now\s+login|login\s+home\s+circular|something\s+went\s+wrong|official\s+web\s+site\s*-|"
+    r"dealing\s+(?:the\s+)?unfair\s+means|new\s+bus\s+schedule|\bread\s+more\s+\d{2}\s+[a-z]{3}\s+20\d{2}\b|"
     r"enter\s+your\s+hsc\s+and\s+ssc\s+information\s+correctly\.\s*check\s+info\s+cancel",
     re.I,
 )

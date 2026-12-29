@@ -3318,6 +3318,10 @@ class ProductionHardeningRegressionTests(unittest.TestCase):
         self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("SSC Pass Year Select Pass Year 2024 Check Info Cancel"))
         self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("Days Hours Minutes Seconds Eligibility Information"))
         self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("Seconds Eligibility Information for Application"))
+        self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("Apply Now Login Home Circular Tutorial FAQ"))
+        self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("Official Web Site - JUST ADMISSION 2026-2027"))
+        self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("02:15 PM Read more 04 Mar 2022 New Bus Schedule"))
+        self.assertTrue(ns["NOISE_REQUIREMENT_RE"].search("Scholarship/Stipend/ Grants : Dealing the Unfair means"))
 
         self.assertEqual(
             ns["_normalize_source_url"]("https://admission.sust.edu.bd/"),
@@ -3359,10 +3363,11 @@ class ProductionHardeningRegressionTests(unittest.TestCase):
         self.assertEqual(sample_row["examDateStart"], "2027-01-18")
         self.assertEqual(sample_row["examDateEnd"], "2027-01-18")
 
-        # Verify main() enforces shared-URL, manual-override, and confirmed-date guards + bound sync
+        # Verify main() enforces shared-URL, manual-override, verified/not_published req, and confirmed-date guards
         self.assertIn("shared_url_counts", src)
         self.assertIn("is_shared_multi_unit_url", src)
         self.assertIn("not is_shared_multi_unit_url", src)
+        self.assertIn('req_status not in ("verified", "not_published")', src)
         self.assertIn('not _is_field_manually_overridden(row, "examDate")', src)
         self.assertIn("not _is_confirmed_exact_exam_date(row)", src)
         self.assertIn("_sync_exam_date_bounds(row, new_date)", src)

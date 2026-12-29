@@ -29,7 +29,7 @@ for (const field of ['effectiveFrom', 'through', 'appliesTo', 'label', 'source',
 
 const PLACEHOLDERS = new Set(['Not published yet', 'Better check Yourself']);
 const NOISE_REQUIREMENT_RE =
-  /skip to (?:main )?content|useful links|important links|quick links|students information|upcoming students|notices search notices|(?<!under)graduate admission requirement|post\s*graduate|postgraduate program|\bmscse\b|reputed journal|dissertation|edusoft consultants|select\s+pass\s+year|check\s+info\s+cancel|days\s+hours\s+minutes\s+seconds|^seconds\s+eligibility|contact[_\s]*phone|close\s*×|4360 ঠিকানাঃ/i;
+  /skip to (?:main )?content|useful links|important links|quick links|students information|upcoming students|notices search notices|(?<!under)graduate admission requirement|post\s*graduate|postgraduate program|\bmscse\b|reputed journal|dissertation|edusoft consultants|select\s+pass\s+year|check\s+info\s+cancel|days\s+hours\s+minutes\s+seconds|^seconds\s+eligibility|apply\s+now\s+login|login\s+home\s+circular|something\s+went\s+wrong|official\s+web\s+site\s*-|dealing\s+(?:the\s+)?unfair\s+means|new\s+bus\s+schedule|\bread\s+more\s+\d{2}\s+[a-z]{3}\s+20\d{2}\b|contact[_\s]*phone|close\s*×|4360 ঠিকানাঃ/i;
 const VALID_REQUIREMENTS_STATUS = new Set(['verified', 'check_official', 'not_published']);
 const VALID_EXAM_DATE_STATUS = new Set(['confirmed', 'tentative', 'postponed', 'rescheduled', 'cancelled']);
 const VALID_EXAM_DATE_TYPE = new Set(['exact', 'range', 'preliminary', 'final', 'written', 'mcq']);
