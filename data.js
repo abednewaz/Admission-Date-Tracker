@@ -3319,7 +3319,7 @@ window.ADMISSION_EXAMS = [
     "previousRequirements": "Admission for foreign students is conducted directly through the International Affairs Office of CUET. All required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs. Admission is based on previous academic performance in Mathematics, Physics, Chemistry, and English, along with overall academic merit. Selected applicants will receive an official offer letter along with instructions regarding visa processing, enrollment, and accommodation",
     "requirements": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
     "requirementsChanged": true,
-    "requirementsLastChecked": "2026-12-24T13:11:02+06:00",
+    "requirementsLastChecked": "2026-12-29T21:29:41+06:00",
     "requirementsSource": "https://cuet.ac.bd/admission",
     "requirementsStatus": "verified",
     "requirementsByGroup": {
@@ -3362,7 +3362,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": null,
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-24T13:11:02+06:00",
+    "lastVerifiedAt": "2026-12-29T21:29:41+06:00",
     "applicationInstructions": "application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
     "fieldProvenance": {
       "examDate": {
@@ -3418,9 +3418,9 @@ window.ADMISSION_EXAMS = [
       "requirements": {
         "aiValue": "eligibility criteria, application procedures, and test schedules will be published exclusively through CUET's official website and other authorized channels. Prospective applicants are strongly advised to regularly visit the CUET website to stay informed about the latest updates, notifications, and official instructions regarding undergraduate admissions.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
         "sourceUrl": "https://cuet.ac.bd/admission",
-        "documentHash": "1dd965b78b0a88752fdcdd57c6b4d3741ea2f05a996e74e75470578eb942e9ba",
+        "documentHash": "ac1498bd8acb70032cb8d07de1ff792ef265f0d62f22b67d2652e4c3c8e624a6",
         "confidence": 0.85,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3543,9 +3543,9 @@ window.ADMISSION_EXAMS = [
     "requiredDocuments": "required documents, eligibility criteria, and application deadlines are published on the official CUET website and must be strictly followed by applicants. Applicants must submit academic transcripts, passport copy, and relevant certificates attested by their Ministry of Education / Foreign Affairs.",
     "documentTitle": "Admission - CUET",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "1dd965b78b0a88752fdcdd57c6b4d3741ea2f05a996e74e75470578eb942e9ba",
+    "sourceDocumentHash": "ac1498bd8acb70032cb8d07de1ff792ef265f0d62f22b67d2652e4c3c8e624a6",
     "confidenceScore": 0.85,
-    "revisionNumber": 5,
+    "revisionNumber": 6,
     "revisionHistory": [
       {
         "field": "examDateStart",
@@ -3837,11 +3837,11 @@ window.ADMISSION_EXAMS = [
       "examTime": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
         "activeSource": "ai",
-        "confidence": 1,
+        "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "10:00 AM–11:00 AM",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
-        "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
+        "documentHash": "a1a00101f81411589f58d092af5b8b61adab4e3901d1ad73bbb8b8748614c8c9",
         "ocrMethod": "digital"
       },
       "applicationFee": {
@@ -3856,20 +3856,20 @@ window.ADMISSION_EXAMS = [
       },
       "requirements": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "activeSource": "ai",
+        "activeSource": "manual",
         "confidence": 0.75,
-        "overrideActive": false,
+        "overrideActive": true,
         "aiValue": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc.",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
-        "documentHash": "71c8a53d3ccc6fc468ffab16261a35471f641cd9ced48922003a9a52e7108bab",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
+        "documentHash": "26e6aca3ea19b3df47ba8e775a55d72adbd62ffdd2fe7c34dcdf5d95efb90eca",
         "ocrMethod": "digital"
       },
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "71c8a53d3ccc6fc468ffab16261a35471f641cd9ced48922003a9a52e7108bab",
+        "documentHash": "26e6aca3ea19b3df47ba8e775a55d72adbd62ffdd2fe7c34dcdf5d95efb90eca",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3879,9 +3879,9 @@ window.ADMISSION_EXAMS = [
           "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "71c8a53d3ccc6fc468ffab16261a35471f641cd9ced48922003a9a52e7108bab",
+        "documentHash": "26e6aca3ea19b3df47ba8e775a55d72adbd62ffdd2fe7c34dcdf5d95efb90eca",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3889,9 +3889,9 @@ window.ADMISSION_EXAMS = [
       "subjectEligibility": {
         "aiValue": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "71c8a53d3ccc6fc468ffab16261a35471f641cd9ced48922003a9a52e7108bab",
+        "documentHash": "26e6aca3ea19b3df47ba8e775a55d72adbd62ffdd2fe7c34dcdf5d95efb90eca",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3899,9 +3899,9 @@ window.ADMISSION_EXAMS = [
       "specialConditions": {
         "aiValue": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "71c8a53d3ccc6fc468ffab16261a35471f641cd9ced48922003a9a52e7108bab",
+        "documentHash": "26e6aca3ea19b3df47ba8e775a55d72adbd62ffdd2fe7c34dcdf5d95efb90eca",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4104,7 +4104,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "Tk 1,100",
     "examDateStatus": "confirmed",
     "examDateType": "written",
-    "lastVerifiedAt": "2026-12-24T13:11:02+06:00",
+    "lastVerifiedAt": "2026-12-29T21:29:41+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
@@ -4120,8 +4120,8 @@ window.ADMISSION_EXAMS = [
     "sourceUrl": "https://admission.mist.ac.bd/apply",
     "documentTitle": "MIST - Admission Portal",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "71c8a53d3ccc6fc468ffab16261a35471f641cd9ced48922003a9a52e7108bab",
-    "revisionNumber": 31,
+    "sourceDocumentHash": "26e6aca3ea19b3df47ba8e775a55d72adbd62ffdd2fe7c34dcdf5d95efb90eca",
+    "revisionNumber": 33,
     "revisionHistory": [
       {
         "field": "admitCardDate",
@@ -4356,20 +4356,20 @@ window.ADMISSION_EXAMS = [
       },
       "requirements": {
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "activeSource": "ai",
+        "activeSource": "manual",
         "confidence": 0.75,
-        "overrideActive": false,
+        "overrideActive": true,
         "aiValue": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
-        "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
+        "documentHash": "a1a00101f81411589f58d092af5b8b61adab4e3901d1ad73bbb8b8748614c8c9",
         "ocrMethod": "digital"
       },
       "examShift": {
         "aiValue": "afternoon",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
+        "documentHash": "a1a00101f81411589f58d092af5b8b61adab4e3901d1ad73bbb8b8748614c8c9",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4377,9 +4377,9 @@ window.ADMISSION_EXAMS = [
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-24T13:11:02+06:00",
+        "updatedAt": "2026-12-29T21:29:41+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
+        "documentHash": "a1a00101f81411589f58d092af5b8b61adab4e3901d1ad73bbb8b8748614c8c9",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4570,7 +4570,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "Unit A: BDT 1,300; A+B: BDT 1,500 (see portal for D)",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-24T13:11:02+06:00",
+    "lastVerifiedAt": "2026-12-29T21:29:41+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
@@ -4588,7 +4588,7 @@ window.ADMISSION_EXAMS = [
     "documentTitle": "MIST - Admission Portal",
     "publicationDate": "2027-01-18",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "73e42e7e7a6c478a10ed0de445e8f44d9ef27b1308bbabfdc307a0db42094767",
+    "sourceDocumentHash": "a1a00101f81411589f58d092af5b8b61adab4e3901d1ad73bbb8b8748614c8c9",
     "revisionNumber": 14,
     "revisionHistory": [
       {
@@ -6396,9 +6396,13 @@ window.ADMISSION_EXAMS = [
     "previousExamDate": "2026-12-05",
     "cycle": "2026-27 / HSC Batch 2026",
     "requirementsStatus": "not_published",
-    "requirements": "The current official AAUB admission portal lists the BSc admission test for 30 January 2027 and states that the undergraduate admission-test notice containing eligibility and application details will be published. Do not rely on older eligibility information until that notice is released.",
+    "requirements": "Apply Now - AAUB Online Admission System Apply Now Login Home Circular Tutorial FAQ Notice Contact Something Went Wrong Close Login NOTICES BSc & Master's Admission 2026-2027 Apply Now Application Steps 1 Online Application 2 Fee Payment 3 Publish Eligible List 4 Admit Card Download 5 Sit for Exam 6 Result Publish 7 Take Admission 8 Class Start Application Start Date BSc - 27 Dec, 2026 Master's - Application Closed Application End Date BSc - 20 Jan, 2027 Master's - Application Closed Admit Download Start BSc - 24 Jan, 2027 Master's - Application Closed Admission Exam Date BSc - 30 Jan, 2027 Master's - 04 Dec, 2026 Circular Infomration Admission Ciruclar: 2026-2027 Details About the Application Process, Eligibility, and Other Information. Circular Admission Information Application Guidelines All Guidelines Application Guidelines Read the details carefully to complete your application correctly. FAQ All FAQs Frequently Asked Questions (FAQ) Answers to frequently asked questions about admission, applications and other matters",
     "requirementsByGroup": {},
-    "notes": "Programs: BSc in Aerospace Engineering, Avionics Engineering, Aircraft Maintenance Engineering (Aerospace), and Aircraft Maintenance Engineering (Avionics)."
+    "notes": "Programs: BSc in Aerospace Engineering, Avionics Engineering, Aircraft Maintenance Engineering (Aerospace), and Aircraft Maintenance Engineering (Avionics).",
+    "previousRequirements": "The current official AAUB admission portal lists the BSc admission test for 30 January 2027 and states that the undergraduate admission-test notice containing eligibility and application details will be published. Do not rely on older eligibility information until that notice is released.",
+    "requirementsChanged": true,
+    "requirementsLastChecked": "2026-12-29T21:29:40+06:00",
+    "requirementsSource": "https://admission.aaub.edu.bd/"
   },
   {
     "id": "bmu-2026-27",
