@@ -3840,8 +3840,8 @@ window.ADMISSION_EXAMS = [
         "confidence": 1.0,
         "overrideActive": false,
         "aiValue": "10:00 AM–11:00 AM",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
-        "documentHash": "a0ae13f2846ae7523c9c7848cc8c408e91fa278f3fb0b14a71e0e729694e34f9",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
+        "documentHash": "861d3b1ee308963497298b61ea6f107719ce33bebaa2f6d9b9ef9cf78a7b94e2",
         "ocrMethod": "digital"
       },
       "applicationFee": {
@@ -3860,16 +3860,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": true,
         "aiValue": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc.",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
-        "documentHash": "6e197520d56d5698c9eb4d9957275a16484c905def0b95a9deae52038c7a80da",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
+        "documentHash": "9f5342ad1995530bf95fbebbdaac4c8c5c544bea726750019505f5635ea8fcd0",
         "ocrMethod": "digital"
       },
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "6e197520d56d5698c9eb4d9957275a16484c905def0b95a9deae52038c7a80da",
+        "documentHash": "9f5342ad1995530bf95fbebbdaac4c8c5c544bea726750019505f5635ea8fcd0",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3879,9 +3879,9 @@ window.ADMISSION_EXAMS = [
           "summary": "Eligibility\nEnter result information and check your eligibility. 4\nUnits, Programs & Application Fee\nB.Sc. in Computer Science and Engineering (CSE)\nB.Sc. in Electrical and Electronic Engineering (EEE)\nB.Sc. in Environmental, Water Resources and Coastal Engineering (EWCE)\nB.Sc. in Industrial and Production Engineering (IPE)\nB.Sc. in Mechanical Engineering (ME)\nB.Sc."
         },
         "activeSource": "ai",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "6e197520d56d5698c9eb4d9957275a16484c905def0b95a9deae52038c7a80da",
+        "documentHash": "9f5342ad1995530bf95fbebbdaac4c8c5c544bea726750019505f5635ea8fcd0",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3889,9 +3889,9 @@ window.ADMISSION_EXAMS = [
       "subjectEligibility": {
         "aiValue": "Chemistry and Nanoscience (CHN)\nB.Sc. (Hons.) in Mathematics and Data Science (MDS)\nApplication fee\n| If you apply for | You pay\n| CUnit ConlyScience | Tk 1,100\nStep 4: Create Account\nCreate account and get password if you are eligible to apply. One mobile number can be used for one applicant only.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "6e197520d56d5698c9eb4d9957275a16484c905def0b95a9deae52038c7a80da",
+        "documentHash": "9f5342ad1995530bf95fbebbdaac4c8c5c544bea726750019505f5635ea8fcd0",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -3899,9 +3899,9 @@ window.ADMISSION_EXAMS = [
       "specialConditions": {
         "aiValue": "Quota-supporting documents (if applicable)\n6\nStep 6: Pay Application Fee\nPay application fee within the timeline. 7\nStep 7: Admit Card Download\nAdmit Card can be downloaded after the publication of eligible examinees list.",
         "activeSource": "ai",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/apply",
-        "documentHash": "6e197520d56d5698c9eb4d9957275a16484c905def0b95a9deae52038c7a80da",
+        "documentHash": "9f5342ad1995530bf95fbebbdaac4c8c5c544bea726750019505f5635ea8fcd0",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4104,7 +4104,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "Tk 1,100",
     "examDateStatus": "confirmed",
     "examDateType": "written",
-    "lastVerifiedAt": "2026-12-30T13:42:02+06:00",
+    "lastVerifiedAt": "2026-12-31T13:52:00+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
@@ -4120,8 +4120,8 @@ window.ADMISSION_EXAMS = [
     "sourceUrl": "https://admission.mist.ac.bd/apply",
     "documentTitle": "MIST - Admission Portal",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "6e197520d56d5698c9eb4d9957275a16484c905def0b95a9deae52038c7a80da",
-    "revisionNumber": 37,
+    "sourceDocumentHash": "9f5342ad1995530bf95fbebbdaac4c8c5c544bea726750019505f5635ea8fcd0",
+    "revisionNumber": 39,
     "revisionHistory": [
       {
         "field": "admitCardDate",
@@ -4360,16 +4360,16 @@ window.ADMISSION_EXAMS = [
         "confidence": 0.75,
         "overrideActive": true,
         "aiValue": "eligibility requirements for Units A, B and D? Can GCE 'O' Level and 'A' Level students apply in Units A, B and D? Yes. Applicants must meet the prescribed grades and passing-year requirements with a minimum five B grades at 'O' Level, including Mathematics, Physics, Chemistry, and English, and three B grades at 'A' Level in Mathematics, Physics, and Chemistry.",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
-        "documentHash": "a0ae13f2846ae7523c9c7848cc8c408e91fa278f3fb0b14a71e0e729694e34f9",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
+        "documentHash": "861d3b1ee308963497298b61ea6f107719ce33bebaa2f6d9b9ef9cf78a7b94e2",
         "ocrMethod": "digital"
       },
       "examShift": {
         "aiValue": "afternoon",
         "activeSource": "ai",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "a0ae13f2846ae7523c9c7848cc8c408e91fa278f3fb0b14a71e0e729694e34f9",
+        "documentHash": "861d3b1ee308963497298b61ea6f107719ce33bebaa2f6d9b9ef9cf78a7b94e2",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4377,9 +4377,9 @@ window.ADMISSION_EXAMS = [
       "cycle": {
         "aiValue": "2026-27",
         "activeSource": "ai",
-        "updatedAt": "2026-12-30T13:42:02+06:00",
+        "updatedAt": "2026-12-31T13:52:00+06:00",
         "sourceUrl": "https://special-enrollment.mist.ac.bd/",
-        "documentHash": "a0ae13f2846ae7523c9c7848cc8c408e91fa278f3fb0b14a71e0e729694e34f9",
+        "documentHash": "861d3b1ee308963497298b61ea6f107719ce33bebaa2f6d9b9ef9cf78a7b94e2",
         "confidence": 0.75,
         "ocrMethod": "digital",
         "overrideActive": false
@@ -4570,7 +4570,7 @@ window.ADMISSION_EXAMS = [
     "applicationFee": "Unit A: BDT 1,300; A+B: BDT 1,500 (see portal for D)",
     "examDateStatus": "confirmed",
     "examDateType": "exact",
-    "lastVerifiedAt": "2026-12-30T13:42:02+06:00",
+    "lastVerifiedAt": "2026-12-31T13:52:00+06:00",
     "confidenceScore": 0.75,
     "autoDateCheck": true,
     "gpaRequirements": {
@@ -4588,7 +4588,7 @@ window.ADMISSION_EXAMS = [
     "documentTitle": "MIST - Admission Portal",
     "publicationDate": "2027-01-18",
     "ocrMethod": "digital",
-    "sourceDocumentHash": "a0ae13f2846ae7523c9c7848cc8c408e91fa278f3fb0b14a71e0e729694e34f9",
+    "sourceDocumentHash": "861d3b1ee308963497298b61ea6f107719ce33bebaa2f6d9b9ef9cf78a7b94e2",
     "revisionNumber": 14,
     "revisionHistory": [
       {
